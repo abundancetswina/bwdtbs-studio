@@ -28,6 +28,13 @@ Each role below is a step. The Fact-checker is a SEPARATE agent that has not see
   - ElevenLabs when credits allow (cost + 300 spare): Skeptic = Chad (wiy1Gg8ir59Wz8fJAOFD), Friend/narrator = Jerry B. (zDBYcuJrpuZ6YQ7AgRUw), model eleven_v4, generations_count 1. A 50–60 s video costs about 900 credits.
   - Otherwise the free Kokoro voices (Abundance's pick, 24 Nov 2026): Skeptic = am_puck, Friend/narrator = am_fenrir, made by `python3 pipeline/kokoro_voice.py scripts/qNN` (no credits, no Drive step). Credits never limit the number of videos: the day always gets its full 3.
 
+## ORIGINAL ANIMATION ONLY (Abundance, 29 Nov 2026 — this overrides every older look rule below, including "NEW SCENES FOR EVERY SCRIPT", "V2 LOOK" scene-making and the 3D/Kit3D pilots)
+"Please go back to the original that we used for Season 1 and Season 2" — he does not want to repeat this again.
+- Use ONLY the original Season 1/Season 2 clips: stage_skeptic, stage_skeptic2, stage_both, stage_both2, outro, jesus_crowd, jesus_sunset, garden_night, temple_night, temple_day, manger, house_child, caravan_star, town_star, tomb_risen, meadow, angry_crowd, night_room, storm_sea (library.json entries with look "3d" and NO "made" date).
+- Do NOT draw new scenes (Scenes3/Scenes4/Scenes3D), do NOT change the characters, and do NOT use clips marked "flat" or with a "made" date.
+- Reuse is fine (he said "just recycle"). Pick the clip that best fits each line; when no story clip fits, use a stage clip (stage_both/stage_both2) with the Friend explaining. Topics should favour stories these clips can show (Jesus' life, birth, temple, Gethsemane, resurrection, sea, creation).
+- New original-look scenes only come from the original kit (bwdtbs-animation-kit.zip, "In the Beginning" Season 1 kit) once Abundance provides it.
+
 ## 10/10 checklist (Abundance, 26 Nov 2026; every video, checked before publishing)
 - Hook (first 1-2 s): one line of 6-12 words with tension (a myth, a contradiction, a story in motion or a surprising fact; not a familiar skeptic question). Voice, motion and its big on-screen words start on frame 0 (no still card in the video; titleFrames is ignored). Check out/first_frame.jpg: it must show a topic scene plus readable hook words.
 - Open a loop early ("The answer surprises people." / "So who picked the date?" / "Stay to the end.") and pay it off; put a re-hook or twist line around the middle.
