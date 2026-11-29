@@ -3,6 +3,8 @@ import {AbsoluteFill, interpolate, Easing, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
+import {Toon} from './Toon';
+import {LOOKS} from './Scenes';
 
 // TRUE 3D scene kit (29 Nov 2026, Abundance: "too cartoonish... I want the characters and the surroundings 3-D",
 // like the early 3D clips / S1E5 and the 1poun reference: real perspective worlds, solid shaded characters,
@@ -44,14 +46,41 @@ export const tex = (kind: 'grass' | 'sand' | 'cobble' | 'stone' | 'wood' | 'plas
 
 // ---------- camera ----------
 export type Shot = {from: V3; to: V3; look: V3; lookTo?: V3; fov?: number; frames?: number};
-const CamRig: React.FC<{f: number; shot: Shot}> = ({f, shot}) => {
-  const {camera, size} = useThree();
+export const camAt = (f: number, shot: Shot) => {
   const p = interpolate(f, [0, shot.frames ?? 240], [0, 1], {...clamp, easing: Easing.inOut(Easing.sin)});
   const pos = shot.from.map((a, i) => a + (shot.to[i] - a) * p) as V3;
   const lt = shot.lookTo ?? shot.look; const look = shot.look.map((a, i) => a + (lt[i] - a) * p) as V3;
+  return {pos, look, fov: shot.fov ?? 38};
+};
+const CamRig: React.FC<{f: number; shot: Shot}> = ({f, shot}) => {
+  const {camera, size} = useThree();
+  const {pos, look, fov} = camAt(f, shot);
   const c = camera as THREE.PerspectiveCamera;
-  c.position.set(...pos); c.fov = shot.fov ?? 38; c.near = 0.1; c.far = 400; c.aspect = size.width / size.height; c.lookAt(...look); c.updateProjectionMatrix();
+  c.position.set(...pos); c.fov = fov; c.near = 0.1; c.far = 400; c.aspect = size.width / size.height; c.lookAt(...look); c.updateProjectionMatrix();
   return null;
+};
+
+// ---------- flat series characters standing in the 3D world (S1E5 / reference look) ----------
+// Each actor is the series' own 2D Toon character, placed by projecting its 3D feet/head position through the
+// same camera; an invisible body-shaped proxy casts its real shadow onto the 3D ground.
+export type Actor = {who: string; p: V3; h?: number; expr?: any; arms?: any; flip?: boolean; tilt?: number; talk?: boolean; seed?: number; baby?: boolean; light?: number};
+const ShadowProxy: React.FC<{a: Actor}> = ({a}) => {
+  const k = (a.h ?? 1.75) / 1.75;
+  return <group position={a.p} scale={k}>
+    <mesh position={[0, 0.62, 0]} castShadow><cylinderGeometry args={[0.2, 0.26, 1.15, 12]} /><meshBasicMaterial colorWrite={false} depthWrite={false} /></mesh>
+    <mesh position={[0, 1.42, 0]} castShadow><sphereGeometry args={[0.36, 16, 12]} /><meshBasicMaterial colorWrite={false} depthWrite={false} /></mesh>
+  </group>;
+};
+const Actors: React.FC<{f: number; shot: Shot; cast: Actor[]; w: number; hgt: number; tint: string}> = ({f, shot, cast, w, hgt, tint}) => {
+  const {pos, look, fov} = camAt(f, shot);
+  const cam = new THREE.PerspectiveCamera(fov, w / hgt, 0.1, 400); cam.position.set(...pos); cam.lookAt(...look); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  const scr = (v: V3) => { const q = new THREE.Vector3(...v).project(cam); return {x: (q.x + 1) / 2 * w, y: (1 - q.y) / 2 * hgt, z: q.z}; };
+  const items = cast.map((a, i) => { const ft = scr(a.p), hd = scr([a.p[0], a.p[1] + (a.h ?? 1.75), a.p[2]]); const d = new THREE.Vector3(...a.p).distanceTo(new THREE.Vector3(...pos));
+    return {a, i, x: ft.x, y: ft.y, s: Math.max(0.05, (ft.y - hd.y) / 474), d, ok: ft.z < 1}; }).filter((o) => o.ok).sort((m, n) => n.d - m.d);
+  return <AbsoluteFill style={{pointerEvents: 'none'}}>{items.map(({a, i, x, y, s}) =>
+    <div key={i} style={{position: 'absolute', inset: 0, filter: `${tint} brightness(${a.light ?? 1})`}}>
+      <Toon look={LOOKS[a.who]} x={x - 150 * s} y={y - 474 * s} scale={s} expr={a.talk ? 'talk' : a.expr} arms={a.arms} flip={a.flip} seed={a.seed ?? i} baby={a.baby} tilt={a.tilt} />
+    </div>)}</AbsoluteFill>;
 };
 
 // ---------- world ----------
@@ -65,10 +94,12 @@ export const SKIES: Record<string, Sky> = {
   interior: {top: '#2a1c14', mid: '#3a281c', horizon: '#4a3424', sun: [4, 9, 6], sunColor: '#ffc880', sunI: 1.6, amb: 0.6, fog: [14, 50]},
 };
 
-export const World: React.FC<{f: number; shot: Shot; sky?: keyof typeof SKIES | Sky; stars?: boolean; children: React.ReactNode; grade?: string; dust?: boolean}> = ({f, shot, sky = 'day', stars, children, grade, dust = true}) => {
+export const World: React.FC<{f: number; shot: Shot; sky?: keyof typeof SKIES | Sky; stars?: boolean; children?: React.ReactNode; grade?: string; dust?: boolean; cast?: Actor[]; tint?: string; clouds?: boolean; front?: React.ReactNode}> = ({f, shot, sky = 'day', stars, children, grade, dust = true, cast = [], tint, clouds, front}) => {
   const {width, height} = useVideoConfig();
   const S = typeof sky === 'string' ? SKIES[sky] : sky;
   return <AbsoluteFill style={{background: `linear-gradient(180deg, ${S.top} 0%, ${S.mid} 45%, ${S.horizon} 70%)`}}>
+    {clouds && <AbsoluteFill>{[[60, 180, 1], [520, 120, 1.3], [820, 330, 0.9], [250, 420, 0.7]].map(([x, y, k], i) => { const xx = (x + f * (0.25 + i * 0.08)) % 1300 - 150;
+      return <div key={i} style={{position: 'absolute', left: xx, top: y, transform: `scale(${k})`}}>{[[0, 30, 90], [70, 0, 120], [160, 25, 95], [230, 45, 70]].map(([cx, cy, r], j) => <div key={j} style={{position: 'absolute', left: cx, top: cy, width: r, height: r, borderRadius: '50%', background: 'radial-gradient(circle at 40% 35%, #ffffff 55%, #dfe8f2 100%)'}} />)}</div>; })}</AbsoluteFill>}
     {stars && <AbsoluteFill>{Array.from({length: 120}).map((_, i) => <div key={i} style={{position: 'absolute', left: `${rnd(i) * 100}%`, top: `${rnd(i * 3) * 55}%`, width: 3 + rnd(i * 5) * 3, height: 3 + rnd(i * 5) * 3, borderRadius: 9, background: '#fff8e0', opacity: 0.4 + 0.5 * Math.abs(Math.sin(f / 15 + i))}} />)}</AbsoluteFill>}
     <ThreeCanvas width={width} height={height} linear={false} flat={false} shadows={{type: THREE.PCFSoftShadowMap}} gl={{alpha: true, antialias: true, preserveDrawingBuffer: true}}
       onCreated={({gl}) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; }}>
@@ -78,7 +109,10 @@ export const World: React.FC<{f: number; shot: Shot; sky?: keyof typeof SKIES | 
       <directionalLight position={S.sun ?? [10, 16, 8]} intensity={S.sunI ?? 2.4} color={S.sunColor ?? '#fff1d6'} castShadow
         shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-22} shadow-camera-right={22} shadow-camera-top={22} shadow-camera-bottom={-22} shadow-camera-far={80} shadow-bias={-0.0004} shadow-radius={4} />
       {children}
+      {cast.map((a, i) => <ShadowProxy key={i} a={a} />)}
     </ThreeCanvas>
+    <Actors f={f} shot={shot} cast={cast} w={width} hgt={height} tint={tint ?? (S.night ? 'saturate(0.85) brightness(0.78)' : 'saturate(1.02)')} />
+    {front}
     {dust && <AbsoluteFill style={{pointerEvents: 'none'}}>{Array.from({length: 26}).map((_, i) => { const x = (rnd(i) * 1080 + f * (0.3 + rnd(i * 2) * 0.8)) % 1080; const y = 300 + rnd(i * 7) * 1300 + Math.sin(f / 25 + i) * 20;
       return <div key={i} style={{position: 'absolute', left: x, top: y, width: 4 + rnd(i * 3) * 6, height: 4 + rnd(i * 3) * 6, borderRadius: 9, background: S.night ? '#dde4ff' : '#fff1c8', opacity: 0.18 + 0.2 * Math.sin(f / 18 + i), filter: 'blur(1px)'}} />; })}</AbsoluteFill>}
     <AbsoluteFill style={{pointerEvents: 'none', background: grade ?? 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%)'}} />
@@ -93,7 +127,8 @@ export const Ground: React.FC<{kind?: Parameters<typeof tex>[0]; size?: number; 
 );
 export const Path: React.FC<{from: V3; to: V3; w?: number; kind?: Parameters<typeof tex>[0]}> = ({from, to, w = 2.2, kind = 'dirt'}) => {
   const dx = to[0] - from[0], dz = to[2] - from[2], len = Math.hypot(dx, dz), a = Math.atan2(dx, dz);
-  return <mesh rotation={[-Math.PI / 2, 0, a]} position={[(from[0] + to[0]) / 2, 0.01, (from[2] + to[2]) / 2]} receiveShadow><planeGeometry args={[w, len]} /><meshStandardMaterial map={tex(kind, 4)} roughness={1} /></mesh>;
+  const t = useMemo(() => { const x = tex(kind, 1).clone(); x.repeat.set(w / 1.2, len / 1.2); x.needsUpdate = true; return x; }, [kind, w, len]);
+  return <mesh rotation={[-Math.PI / 2, 0, a]} position={[(from[0] + to[0]) / 2, 0.01, (from[2] + to[2]) / 2]} receiveShadow><planeGeometry args={[w, len]} /><meshStandardMaterial map={t} roughness={1} /></mesh>;
 };
 export const Tree: React.FC<{p: V3; s?: number; c?: string; f?: number; seed?: number; fruit?: string}> = ({p, s = 1, c = '#5f9a3a', f = 0, seed = 0, fruit}) => {
   const sw = Math.sin(f / 40 + seed) * 0.03;
