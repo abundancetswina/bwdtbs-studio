@@ -1,0 +1,146 @@
+{
+ "id": "q31",
+ "slug": "The_Bible_Never_Says_It_Was_An_Apple",
+ "name": "The Bible Never Says It Was an Apple",
+ "format": "B",
+ "key": "A",
+ "style": "v2",
+ "title": {
+  "theme": "earth",
+  "top": 300,
+  "kicker": "THE BIBLE NEVER SAYS",
+  "lines": [
+   {
+    "text": "ADAM AND EVE",
+    "size": 110
+   },
+   {
+    "text": "ATE AN APPLE",
+    "color": "gold",
+    "size": 120
+   }
+  ],
+  "crossed": "APPLE"
+ },
+ "keywords": [
+  "apple",
+  "never",
+  "genesis",
+  "eden",
+  "fruit",
+  "tree",
+  "latin",
+  "malum",
+  "evil",
+  "painters",
+  "peter",
+  "cross",
+  "jesus",
+  "life",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "narr",
+   "say": "The Bible never says Adam and Eve ate an apple.",
+   "clip": "eden_tree",
+   "myth": "AN APPLE"
+  },
+  {
+   "who": "narr",
+   "say": "So who put the apple in the story?",
+   "clip": "eden_tree"
+  },
+  {
+   "who": "narr",
+   "say": "In Genesis, the Bible's first book, God plants a garden in Eden.",
+   "clip": "eden_walk",
+   "show": [
+    {
+     "pill": "GENESIS · THE BIBLE'S FIRST BOOK",
+     "bg": "#3f6aa0",
+     "on": "genesis"
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "say": "One tree is off-limits. Genesis 3, verse 6:",
+   "clip": "eve_fruit"
+  },
+  {
+   "who": "narr",
+   "say": "\"So when the woman saw that the tree was good for food... she took of its fruit and ate.\"",
+   "clip": "fruit_close",
+   "scroll": {
+    "text": "\"So when the woman saw that the tree was good for food… she took of its fruit and ate…\"",
+    "ref": "GENESIS 3:6 NKJV",
+    "hot": "^(tree|fruit)$"
+   }
+  },
+  {
+   "who": "narr",
+   "say": "Just fruit. No apple, no fig. No name at all.",
+   "clip": "fruit_stall",
+   "show": [
+    {
+     "pill": "NO FRUIT IS NAMED",
+     "bg": "#7a3a3a",
+     "on": "name"
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "say": "A popular theory: in Latin, Europe's old church language, malum means evil, and malum means apple.",
+   "clip": "monk_latin"
+  },
+  {
+   "who": "narr",
+   "say": "Then European painters made it an apple, the fruit their viewers knew.",
+   "clip": "apple_painter"
+  },
+  {
+   "who": "narr",
+   "say": "But the story doesn't end at a tree. Peter, one of Jesus' first disciples, points to another one. 1 Peter 2, verse 24:",
+   "clip": "cross_hill",
+   "show": [
+    {
+     "pill": "PETER · ONE OF JESUS' FIRST DISCIPLES",
+     "bg": "#2e8a56",
+     "on": "peter"
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "say": "\"who Himself bore our sins in His own body on the tree...\"",
+   "clip": "cross_carry",
+   "scroll": {
+    "text": "\"…who Himself bore our sins in His own body on the tree…\"",
+    "ref": "1 PETER 2:24 NKJV",
+    "hot": "^(sins|body|tree…?)$"
+   }
+  },
+  {
+   "who": "narr",
+   "say": "One tree brought death into the story. The cross brought life, because Jesus didn't stay dead.",
+   "clip": "jesus_garden",
+   "jesus": true
+  },
+  {
+   "who": "narr",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "The Bible Never Says Adam and Eve Ate an Apple #shorts",
+  "yt_desc": "The Bible never says Adam and Eve ate an apple. In Genesis, the Bible's first book: \"So when the woman saw that the tree was good for food, that it was pleasant to the eyes, and a tree desirable to make one wise, she took of its fruit and ate\" (Genesis 3:6 NKJV). Just fruit. No species is named.\n\nWhere did the apple come from? A popular theory is a Latin wordplay: malum means \"evil\" and malum (mālum) means \"apple\". European artists then often painted the fruit as an apple, a fruit their viewers knew.\n\nBut the story doesn't end at a tree. Peter wrote that Jesus \"Himself bore our sins in His own body on the tree\" (1 Peter 2:24 NKJV). One tree brought death into the story. The cross brought life, because Jesus didn't stay dead.\n\n📖 Read it yourself: Genesis 2:15-17 · Genesis 3:1-7 · 1 Peter 2:24 (NKJV)\n\nWhat myth should we check next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #Genesis #Jesus #shorts",
+  "tiktok": "Wait… it was never an apple? 🍎❌ The Bible just says \"fruit.\" So who added the apple?\n\n📖 Genesis 3:6 · 1 Peter 2:24 (NKJV)\nWhat myth should we check next? 👇\n\n#ButWhatDoesTheBibleSay #BibleTok #ChristianTok #Genesis #BibleFacts",
+  "instagram": "The Bible never says it was an apple 🍎❌ Here's where that idea came from, and the tree that really matters.\n\n📖 Genesis 3:6 · 1 Peter 2:24 (NKJV)\nWhat myth should we check next? 👇\n\n#ButWhatDoesTheBibleSay #Bible #Genesis #Jesus #ChristianReels",
+  "pinned": "Next: if Jesus is God, why come as a helpless baby? Follow so you don't miss it 🙏",
+  "notes": "- Genesis 3:6 verified on bible.com NKJV v114. Scroll elides the middle ('that it was pleasant to the eyes, and a tree desirable to make one wise,') with … and the verse continues ('She also gave to her husband...') — trailing …. Spoken words = the shown words.\n- Genesis 2:16-17: every tree may be eaten except the tree of the knowledge of good and evil ('one tree is off-limits').\n- Latin pun: malum 'evil' / mālum 'apple' — presented as 'a popular theory' (widely cited, not proven). Latin was the church's language in medieval Western Europe (Vulgate).\n- European art often showed an apple (e.g. Dürer, Cranach); stated generally.\n- 1 Peter 2:24 verified v114, partial (verse continues). Peter = one of the first disciples called (Mark 1:16-18). 'On the tree' = the cross.\n- 'Jesus didn't stay dead' = resurrection (1 Corinthians 15:3-4).\n- Fact-checker 29 Nov: PASS after fix ('a garden in Eden', Genesis 2:8)."
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "id": "q30",
+ "slug": "If_God_Made_Everything_Who_Made_God",
+ "name": "If God Made Everything, Who Made God?",
+ "format": "A",
+ "key": "D",
+ "style": "v2",
+ "title": {
+  "theme": "night",
+  "top": 300,
+  "lines": [
+   {
+    "text": "IF GOD MADE",
+    "size": 120
+   },
+   {
+    "text": "EVERYTHING,",
+    "size": 120
+   },
+   {
+    "text": "WHO MADE GOD?",
+    "color": "gold",
+    "size": 130
+   }
+  ]
+ },
+ "keywords": [
+  "beginning",
+  "universe",
+  "genesis",
+  "god",
+  "potter",
+  "moses",
+  "everlasting",
+  "never",
+  "began",
+  "maker",
+  "john",
+  "everything",
+  "jesus",
+  "home",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "friend",
+   "say": "Scientists say the universe had a beginning.",
+   "clip": "universe_begin",
+   "show": [
+    {
+     "big": "THE UNIVERSE",
+     "size": 110
+    },
+    {
+     "big": "HAD A BEGINNING",
+     "color": "gold",
+     "size": 110,
+     "on": "beginning"
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "Then here's my question. If everything needs a maker, who made God?",
+   "clip": "stage_skeptic2"
+  },
+  {
+   "who": "friend",
+   "say": "The answer surprises people. The Bible never says God began. Genesis 1, verse 1:",
+   "clip": "stage_both",
+   "show": [
+    {
+     "pill": "GENESIS · THE BIBLE'S FIRST BOOK",
+     "bg": "#3f6aa0",
+     "on": "genesis"
+    }
+   ]
+  },
+  {
+   "who": "friend",
+   "say": "\"In the beginning God created the heavens and the earth.\"",
+   "clip": "genesis_light",
+   "scroll": {
+    "text": "\"In the beginning God created the heavens and the earth.\"",
+    "ref": "GENESIS 1:1 NKJV",
+    "hot": "^(beginning|God|created)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "When the beginning starts, God's already there, like a potter before the pot.",
+   "clip": "potter_wheel"
+  },
+  {
+   "who": "friend",
+   "say": "Moses, who led Israel out of Egypt, prays in Psalm 90, verse 2:",
+   "clip": "moses_pray",
+   "show": [
+    {
+     "pill": "MOSES · LED ISRAEL OUT OF EGYPT",
+     "bg": "#c0532e",
+     "on": "moses"
+    }
+   ]
+  },
+  {
+   "who": "friend",
+   "say": "\"Before the mountains were brought forth, Or ever You had formed the earth and the world, Even from everlasting to everlasting, You are God.\"",
+   "clip": "mountains_rise",
+   "scroll": {
+    "text": "\"Before the mountains were brought forth, Or ever You had formed the earth and the world, Even from everlasting to everlasting, You are God.\"",
+    "ref": "PSALM 90:2 NKJV",
+    "hot": "^(everlasting|God\\.?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Everlasting: no starting point. Things that begin need a maker. God never began.",
+   "clip": "endless_sea"
+  },
+  {
+   "who": "skep",
+   "say": "So He just... always was?",
+   "clip": "stage_skeptic"
+  },
+  {
+   "who": "friend",
+   "say": "That's the claim. And John, Jesus' close friend, says who made everything. John 1, verse 3:",
+   "clip": "stage_both2",
+   "show": [
+    {
+     "pill": "JOHN · ONE OF JESUS' TWELVE DISCIPLES",
+     "bg": "#2e8a56",
+     "on": "john"
+    }
+   ]
+  },
+  {
+   "who": "friend",
+   "say": "\"All things were made through Him, and without Him nothing was made that was made.\"",
+   "clip": "all_things",
+   "scroll": {
+    "text": "\"All things were made through Him, and without Him nothing was made that was made.\"",
+    "ref": "JOHN 1:3 NKJV",
+    "hot": "^(All|Him,?|nothing)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Him means Jesus. The One with no beginning stepped into His creation, to bring you home.",
+   "clip": "jesus_village",
+   "jesus": true
+  },
+  {
+   "who": "skep",
+   "say": "Hm.",
+   "clip": "outro",
+   "hm": true
+  },
+  {
+   "who": "friend",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "If God Made Everything, Who Made God? The Bible's Answer #shorts",
+  "yt_desc": "\"If everything needs a maker, who made God?\" The Bible never says God had a beginning. Its first line: \"In the beginning God created the heavens and the earth\" (Genesis 1:1 NKJV). When the beginning starts, God is already there, like a potter who exists before the pot.\n\nMoses prays: \"Before the mountains were brought forth, Or ever You had formed the earth and the world, Even from everlasting to everlasting, You are God\" (Psalm 90:2 NKJV). Things that begin need a maker. God never began.\n\nAnd John, one of Jesus' disciples, says who made everything: \"All things were made through Him, and without Him nothing was made that was made\" (John 1:3 NKJV). \"Him\" is the Word, Jesus (John 1:14). The One with no beginning stepped into His own creation to bring us home.\n\n📖 Read it yourself: Genesis 1:1 · Psalm 90:1-2 · John 1:1-14 (NKJV)\n\nWhat question should we answer next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #God #Jesus #shorts",
+  "tiktok": "\"If God made everything… who made God?\" 🤯 The Bible's answer might surprise you.\n\n📖 Genesis 1:1 · Psalm 90:2 · John 1:3 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #BibleTok #ChristianTok #Apologetics #Jesus",
+  "instagram": "Who made God? The Bible's answer: no one. He never began 🌌\n\n📖 Genesis 1:1 · Psalm 90:2 · John 1:3 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Bible #Apologetics #Jesus #ChristianReels",
+  "pinned": "Next: the Bible never says Adam and Eve ate an apple 🍎 Follow so you don't miss it 🙏",
+  "notes": "- Genesis 1:1, Psalm 90:2, John 1:3 verified word for word on bible.com NKJV (v114), 29 Nov 2026.\n- 'Scientists say the universe had a beginning': mainstream Big Bang cosmology (about 13.8 billion years ago). No claim that the Bible predicted it.\n- Psalm 90's heading: 'A Prayer of Moses the man of God'. Moses led Israel out of Egypt (Exodus).\n- 'The Bible never says God began' = Psalm 90:2 'from everlasting'. 'Things that begin need a maker' is a philosophical premise stated as the Friend's reasoning, not a quote.\n- John 1:3 'Him' = the Word (John 1:1), who became flesh (John 1:14) = Jesus. John = one of the Twelve, traditionally the Gospel's author ('the disciple whom Jesus loved', John 21:20-24).\n- Fact-checker 29 Nov: PASS."
+ }
+}

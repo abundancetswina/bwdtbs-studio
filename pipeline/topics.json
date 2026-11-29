@@ -200,6 +200,57 @@
    "n": 30,
    "title": "If God made everything, who made God?",
    "format": "A",
+   "status": "done",
+   "id": "q30"
+  },
+  {
+   "n": 31,
+   "title": "The Bible never says Adam and Eve ate an apple",
+   "format": "B",
+   "status": "done",
+   "id": "q31"
+  },
+  {
+   "n": 32,
+   "title": "If Jesus is God, why come as a helpless baby?",
+   "format": "A",
+   "status": "done",
+   "id": "q32"
+  },
+  {
+   "n": 33,
+   "title": "Was Jesus really born of a virgin?",
+   "format": "A",
+   "status": "queued"
+  },
+  {
+   "n": 34,
+   "title": "The Bible never says \"this too shall pass\"",
+   "format": "B",
+   "status": "queued"
+  },
+  {
+   "n": 35,
+   "title": "Why did God announce Jesus' birth to shepherds first?",
+   "format": "A",
+   "status": "queued"
+  },
+  {
+   "n": 36,
+   "title": "Can God really forgive anything?",
+   "format": "A",
+   "status": "queued"
+  },
+  {
+   "n": 37,
+   "title": "The Bible never says \"God won't give you more than you can handle\"",
+   "format": "B",
+   "status": "queued"
+  },
+  {
+   "n": 38,
+   "title": "Why are there four Gospels?",
+   "format": "A",
    "status": "queued"
   }
  ]

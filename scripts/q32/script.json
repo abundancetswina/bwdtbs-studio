@@ -1,0 +1,189 @@
+{
+ "id": "q32",
+ "slug": "Why_Did_God_Come_As_A_Baby",
+ "name": "If Jesus Is God, Why Come as a Baby?",
+ "format": "A",
+ "key": "G",
+ "style": "v2",
+ "title": {
+  "theme": "night",
+  "top": 300,
+  "lines": [
+   {
+    "text": "IF JESUS IS GOD,",
+    "size": 110
+   },
+   {
+    "text": "WHY COME AS",
+    "size": 110
+   },
+   {
+    "text": "A BABY?",
+    "color": "gold",
+    "size": 150
+   }
+  ]
+ },
+ "keywords": [
+  "king",
+  "trough",
+  "baby",
+  "luke",
+  "manger",
+  "inn",
+  "bottom",
+  "paul",
+  "bondservant",
+  "human",
+  "carpenter",
+  "gets",
+  "hebrews",
+  "weaknesses",
+  "tempted",
+  "close",
+  "cross",
+  "jesus",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "friend",
+   "say": "The King of heaven arrives. His first bed? A feeding trough.",
+   "clip": "trough_close",
+   "show": [
+    {
+     "big": "HIS FIRST BED:",
+     "size": 110
+    },
+    {
+     "big": "A FEEDING TROUGH",
+     "color": "gold",
+     "size": 86,
+     "on": "trough"
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "Wait. If Jesus is God, why show up as a helpless baby?",
+   "clip": "stage_skeptic2"
+  },
+  {
+   "who": "friend",
+   "say": "Luke, a doctor, tells it. Luke 2, verse 7:",
+   "clip": "stage_both",
+   "show": [
+    {
+     "pill": "LUKE · A DOCTOR WHO WROTE A GOSPEL",
+     "bg": "#3f6aa0",
+     "on": "luke"
+    }
+   ]
+  },
+  {
+   "who": "friend",
+   "say": "\"and laid Him in a manger, because there was no room for them in the inn.\"",
+   "clip": "bethlehem_inn",
+   "scroll": {
+    "text": "\"…and laid Him in a manger, because there was no room for them in the inn.\"",
+    "ref": "LUKE 2:7 NKJV",
+    "hot": "^(manger,?|room|inn\\.?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "A manger is an animal's feeding box. God started at the bottom.",
+   "clip": "animals_trough"
+  },
+  {
+   "who": "friend",
+   "say": "Paul, who wrote much of the New Testament, explains. Philippians 2, verse 7:",
+   "clip": "paul_writes",
+   "show": [
+    {
+     "pill": "PAUL · WROTE MUCH OF THE NEW TESTAMENT",
+     "bg": "#c0532e",
+     "on": "paul"
+    }
+   ]
+  },
+  {
+   "who": "friend",
+   "say": "\"but made Himself of no reputation, taking the form of a bondservant, and coming in the likeness of men.\"",
+   "clip": "jesus_washes",
+   "scroll": {
+    "text": "\"…but made Himself of no reputation, taking the form of a bondservant, and coming in the likeness of men.\"",
+    "ref": "PHILIPPIANS 2:7 NKJV",
+    "hot": "^(bondservant,?|likeness|men\\.?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Baby. Boy. Carpenter. He lived a real human life, like ours.",
+   "clip": "carpenter_shop"
+  },
+  {
+   "who": "skep",
+   "say": "Okay. But why does that matter?",
+   "clip": "stage_skeptic"
+  },
+  {
+   "who": "friend",
+   "say": "Because He gets you. The letter to the Hebrews, chapter 4, verse 15:",
+   "clip": "stage_both2",
+   "show": [
+    {
+     "pill": "HIGH PRIEST = OUR GO-BETWEEN WITH GOD",
+     "bg": "#2e8a56",
+     "on": "hebrews"
+    }
+   ]
+  },
+  {
+   "who": "friend",
+   "say": "\"For we do not have a High Priest who cannot sympathize with our weaknesses,",
+   "clip": "jesus_heals",
+   "scroll": {
+    "text": "\"For we do not have a High Priest who cannot sympathize with our weaknesses,",
+    "ref": "HEBREWS 4:15 NKJV",
+    "hot": "^(sympathize|weaknesses,?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "but was in all points tempted as we are, yet without sin.\"",
+   "clip": "jesus_desert",
+   "scroll": {
+    "text": "but was in all points tempted as we are, yet without sin.\"",
+    "ref": "HEBREWS 4:15 NKJV",
+    "hot": "^(tempted|without|sin\\.?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "God came small to come close. Then He carried your sin to the cross.",
+   "clip": "jesus_near",
+   "jesus": true
+  },
+  {
+   "who": "skep",
+   "say": "Hm.",
+   "clip": "outro",
+   "hm": true
+  },
+  {
+   "who": "friend",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "If Jesus Is God, Why Come as a Helpless Baby? #shorts",
+  "yt_desc": "\"If Jesus is God, why show up as a helpless baby?\" Luke, a doctor who wrote one of the Gospels, tells it: Mary \"brought forth her firstborn Son, and wrapped Him in swaddling cloths, and laid Him in a manger, because there was no room for them in the inn\" (Luke 2:7 NKJV). A manger is an animal's feeding trough. God started at the bottom.\n\nPaul explains: Jesus \"made Himself of no reputation, taking the form of a bondservant, and coming in the likeness of men\" (Philippians 2:7 NKJV). Baby, boy, carpenter: He lived a real human life, like ours. So He gets you: \"For we do not have a High Priest who cannot sympathize with our weaknesses, but was in all points tempted as we are, yet without sin\" (Hebrews 4:15 NKJV).\n\nGod came small to come close. Then He carried our sin to the cross.\n\n📖 Read it yourself: Luke 2:1-7 · Philippians 2:5-8 · Hebrews 4:14-16 (NKJV)\n\nWhat question should we answer next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #Advent #Jesus #shorts",
+  "tiktok": "The King of heaven's first bed was a feeding trough 🐑 Why would God come as a baby?\n\n📖 Luke 2:7 · Philippians 2:7 · Hebrews 4:15 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #ChristianTok #Advent #Christmas #Jesus",
+  "instagram": "God came small to come close 🤍 Why Jesus came as a baby, from the Bible itself.\n\n📖 Luke 2:7 · Philippians 2:7 · Hebrews 4:15 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Advent #Christmas #Jesus #ChristianReels",
+  "pinned": "Next: was Jesus really born of a virgin? Follow so you don't miss it 🙏",
+  "notes": "- Luke 2:7, Philippians 2:7, Hebrews 4:15 verified word for word on bible.com NKJV v114. Luke 2:7 shown from 'and laid Him...' (partial, leading …). Hebrews 4:15 split over two scroll beats (full verse).\n- Luke 'the beloved physician' (Colossians 4:14), traditionally the author of Luke's Gospel. 'Manger' = feeding trough for animals (Greek phatnē).\n- Jesus 'the carpenter' (Mark 6:3). 'A real human life' = born a baby (Luke 2:7), grew as a boy (Luke 2:40-52), worked as a carpenter (Mark 6:3).\n- High Priest = go-between/mediator (Hebrews 4:14; 1 Timothy 2:5).\n- Paul wrote 13 of the 27 New Testament books ('much of').\n- 'Carried your sin to the cross' = 1 Peter 2:24; Hebrews 9:28.\n- Fact-checker 29 Nov: PASS after fix ('a real human life, like ours')."
+ }
+}
