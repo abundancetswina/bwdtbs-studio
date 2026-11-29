@@ -491,3 +491,6 @@ export const SCENES3: Record<string, Sc> = {
 // q30-q32 scenes (29 Nov 2026) live in Scenes4.tsx
 import {SCENES4} from './Scenes4';
 Object.assign(SCENES3, SCENES4);
+// true-3D scenes (three.js) live in Scenes3D.tsx
+import {SCENES3D} from './Scenes3D';
+Object.assign(SCENES3, SCENES3D);
