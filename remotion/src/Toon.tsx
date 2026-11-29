@@ -34,9 +34,9 @@ export const Toon: React.FC<{
     const mx = (sx + ex) / 2 - Math.sin(a) * 14 * side, my = (sy + ey) / 2 + Math.cos(a) * 14 * side;
     return (
       <g>
-        <path d={`M${sx} ${sy} Q${mx} ${my} ${ex} ${ey}`} stroke={INK} strokeWidth={11} fill="none" strokeLinecap="round" />
+        <path d={`M${sx} ${sy} Q${mx} ${my} ${ex} ${ey}`} stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" />
         <path d={`M${sx} ${sy} Q${mx} ${my} ${ex} ${ey}`} stroke={look.tunic} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.0} />
-        <circle cx={ex} cy={ey} r={13} fill={INK} />
+        <circle cx={ex} cy={ey} r={10} fill={INK} />
         {look.staff && side === 1 && <path d={`M${ex} ${ey - 70} L${ex + 6} ${ey + 210}`} stroke="#6e4424" strokeWidth={12} strokeLinecap="round" />}
       </g>
     );
@@ -72,12 +72,12 @@ export const Toon: React.FC<{
         </g>
       ))}
       {/* legs */}
-      {!look.dress && <g stroke={INK} strokeWidth={11} strokeLinecap="round"><path d="M128 380 L122 470" /><path d="M172 380 L178 470" /></g>}
+      {!look.dress && <g stroke={INK} strokeWidth={10} strokeLinecap="round"><path d="M132 392 L128 470" /><path d="M168 392 L172 470" /></g>}
       {!look.dress && <g fill={INK}><ellipse cx={112} cy={474} rx={22} ry={11} /><ellipse cx={188} cy={474} rx={22} ry={11} /></g>}
       {/* body */}
-      <path d={look.dress ? 'M108 226 L192 226 L226 462 Q150 478 74 462 Z' : 'M106 226 L194 226 L214 392 Q150 404 86 392 Z'} fill={look.dress ?? look.tunic} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d={look.dress ? 'M150 168 C212 168 222 210 224 260 L236 446 Q150 474 64 446 L76 260 C78 210 88 168 150 168 Z' : 'M150 168 C208 168 214 205 214 250 L214 360 Q214 400 176 400 L124 400 Q86 400 86 360 L86 250 C86 205 92 168 150 168 Z'} fill={look.dress ?? look.tunic} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
       {look.dress && <ellipse cx={150} cy={470} rx={40} ry={8} fill={INK} />}
-      {look.toga && <path d="M108 228 L148 228 L212 372 L186 386 Z" fill={look.toga} stroke={INK} strokeWidth={5} strokeLinejoin="round" />}
+      {look.toga && <path d="M96 214 L122 196 L212 352 L206 380 Z" fill={look.toga} stroke={INK} strokeWidth={5} strokeLinejoin="round" />}
       {look.hoodie && <><path d="M120 300 L180 300 L184 340 L116 340 Z" fill="rgba(0,0,0,0.18)" stroke={INK} strokeWidth={4} /><path d="M138 232 L134 280 M162 232 L166 280" stroke="#f2efe6" strokeWidth={5} strokeLinecap="round" /></>}
       {baby && (
         <g>
@@ -88,16 +88,14 @@ export const Toon: React.FC<{
         </g>
       )}
       {/* arms */}
-      {arm(108, 252, la, ll, -1)}
-      {arm(192, 252, ra, rl, 1)}
+      {arm(92, 250, la, ll, -1)}
+      {arm(208, 250, ra, rl, 1)}
       {/* head */}
-      <g transform={`rotate(${tilt + sway * 1.5} 150 210)`}>
+      <g transform={`rotate(${tilt + sway * 1.5} 150 210) translate(33 52) scale(0.78)`}>
         {look.hoodie && <path d="M44 150 Q40 250 150 262 Q260 250 256 150 Z" fill={look.tunic} stroke={INK} strokeWidth={6} />}
         {look.longHair && <path d="M48 110 Q40 250 70 280 L230 280 Q260 250 252 110 Z" fill={look.longHair} stroke={INK} strokeWidth={6} />}
         {look.headcloth && <path d="M36 250 L36 128 A114 114 0 0 1 264 128 L264 250 Z" fill={look.headcloth} stroke={INK} strokeWidth={6} />}
         <circle cx={150} cy={140} r={100} fill={look.skin} stroke={INK} strokeWidth={7} />
-        <ellipse cx={92} cy={170} rx={16} ry={10} fill="#e86a6a" opacity={0.25} />
-        <ellipse cx={208} cy={170} rx={16} ry={10} fill="#e86a6a" opacity={0.25} />
         {look.beard && (look.shortBeard
           ? <path d="M58 160 Q66 236 150 240 Q234 236 242 160 Q222 200 150 204 Q78 200 58 160 Z" fill={look.beard} stroke={INK} strokeWidth={6} />
           : <path d="M52 150 Q58 268 150 276 Q242 268 248 150 Q222 206 150 206 Q78 206 52 150 Z" fill={look.beard} stroke={INK} strokeWidth={6} />)}
