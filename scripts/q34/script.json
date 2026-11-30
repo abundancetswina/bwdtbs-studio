@@ -1,0 +1,140 @@
+{
+ "id": "q34",
+ "slug": "The_Bible_Never_Says_This_Too_Shall_Pass",
+ "name": "The Bible Never Says \"This Too Shall Pass\"",
+ "format": "B",
+ "key": "E",
+ "style": "v2",
+ "title": {
+  "theme": "dawn",
+  "top": 300,
+  "kicker": "THE BIBLE NEVER SAYS",
+  "lines": [
+   {
+    "text": "THIS TOO",
+    "size": 120
+   },
+   {
+    "text": "SHALL PASS",
+    "color": "gold",
+    "size": 130
+   }
+  ],
+  "crossed": "PASS"
+ },
+ "keywords": [
+  "never",
+  "pass",
+  "fable",
+  "king",
+  "lincoln",
+  "1859",
+  "paul",
+  "shipwrecked",
+  "moment",
+  "glory",
+  "jesus",
+  "words",
+  "rose",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "narr",
+   "say": "The Bible never says \"this too shall pass.\"",
+   "clip": "meadow",
+   "myth": "THIS TOO SHALL PASS"
+  },
+  {
+   "who": "narr",
+   "say": "So where did it come from?",
+   "clip": "meadow"
+  },
+  {
+   "who": "narr",
+   "say": "An old Eastern fable. A king asks his wise men for words true in every situation.",
+   "clip": "caravan_star",
+   "show": [
+    {
+     "pill": "AN OLD EASTERN FABLE",
+     "bg": "#7a3a3a",
+     "on": "fable."
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "say": "Their answer: this, too, shall pass away. Abraham Lincoln retold it in 1859.",
+   "clip": "stage_both",
+   "show": [
+    {
+     "pill": "ABRAHAM LINCOLN · SPEECH, 1859",
+     "bg": "#3f6aa0",
+     "on": "lincoln"
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "say": "The Bible goes further. Paul, who wrote much of the New Testament, was shipwrecked three times. He wrote, 2 Corinthians 4, verse 17:",
+   "clip": "storm_sea",
+   "show": [
+    {
+     "pill": "PAUL · WROTE MUCH OF THE NEW TESTAMENT",
+     "bg": "#c0532e",
+     "on": "paul,"
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "say": "\"For our light affliction, which is but for a moment, is working for us a far more exceeding and eternal weight of glory,\"",
+   "clip": "jesus_sunset",
+   "scroll": {
+    "text": "\"For our light affliction, which is but for a moment, is working for us a far more exceeding and eternal weight of glory,\"",
+    "ref": "2 CORINTHIANS 4:17 NKJV",
+    "hot": "^(moment,?|working|eternal|glory,?\"?)$"
+   }
+  },
+  {
+   "who": "narr",
+   "say": "Your pain doesn't just pass. It is working toward something.",
+   "clip": "stage_both2"
+  },
+  {
+   "who": "narr",
+   "say": "And Jesus told us what will never pass. Matthew 24, verse 35:",
+   "clip": "jesus_crowd"
+  },
+  {
+   "who": "narr",
+   "say": "\"Heaven and earth will pass away, but My words will by no means pass away.\"",
+   "clip": "jesus_crowd",
+   "scroll": {
+    "text": "\"Heaven and earth will pass away, but My words will by no means pass away.\"",
+    "ref": "MATTHEW 24:35 NKJV",
+    "hot": "^(My|words|by|no|means)$"
+   }
+  },
+  {
+   "who": "narr",
+   "say": "Your hard season will end. Jesus won't. He died, rose again, and keeps every word.",
+   "clip": "tomb_risen",
+   "jesus": true
+  },
+  {
+   "who": "narr",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "The Bible Never Says \"This Too Shall Pass\" #shorts",
+  "yt_desc": "The Bible never says \"this too shall pass.\" The line comes from an old Eastern fable: a king asks his wise men for words that are true in every situation, and they give him \"And this, too, shall pass away.\" Abraham Lincoln retold the story in a speech in 1859.\n\nThe Bible goes further. Paul, who was shipwrecked three times (2 Corinthians 11:25), wrote: \"For our light affliction, which is but for a moment, is working for us a far more exceeding and eternal weight of glory\" (2 Corinthians 4:17 NKJV). Pain doesn't just pass. It is working toward something.\n\nAnd Jesus told us what never passes: \"Heaven and earth will pass away, but My words will by no means pass away\" (Matthew 24:35 NKJV). Your hard season will end. Jesus won't. He died, rose again, and keeps every word.\n\n📖 Read it yourself: 2 Corinthians 4:16-18 · Matthew 24:35 (NKJV)\n\nWhat myth should we check next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #BibleMyths #Jesus #shorts",
+  "tiktok": "\"This too shall pass\" isn't in the Bible ❌ So where did it come from? And what does the Bible say instead?\n\n📖 2 Corinthians 4:17 · Matthew 24:35 (NKJV)\nWhat myth should we check next? 👇\n\n#ButWhatDoesTheBibleSay #BibleTok #ChristianTok #Faith #Hope",
+  "instagram": "The Bible never says \"this too shall pass\" ❌ It says something better 🤍\n\n📖 2 Corinthians 4:17 · Matthew 24:35 (NKJV)\nWhat myth should we check next? 👇\n\n#ButWhatDoesTheBibleSay #BibleVerse #Faith #Jesus #ChristianReels",
+  "pinned": "Next: why did God announce Jesus' birth to shepherds first? Follow so you don't miss it 🙏",
+  "notes": "- 'This too shall pass' is not in any Bible translation. Origin: a medieval Persian/Eastern fable (often linked to Sufi poets; Jewish folklore later attached it to Solomon). Lincoln, Address to the Wisconsin State Agricultural Society, Milwaukee, 30 Sep 1859: 'It is said an Eastern monarch once charged his wise men to invent him a sentence... They presented him the words: \"And this, too, shall pass away.\"'\n- Paul shipwrecked three times: 2 Corinthians 11:25 ('three times I was shipwrecked'), so it happened before he wrote 2 Corinthians. Paul wrote 13 of 27 NT books.\n- 2 Corinthians 4:17 (full verse) and Matthew 24:35 (full verse) checked on bible.com NKJV v114 (30 Nov 2026).\n- 'Died, rose again' = 1 Corinthians 15:3-4.\n- Fact-checker 30 Nov: PASS."
+ }
+}

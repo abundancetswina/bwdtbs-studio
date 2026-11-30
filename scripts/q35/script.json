@@ -1,0 +1,177 @@
+{
+ "id": "q35",
+ "slug": "Why_Did_God_Tell_Shepherds_First",
+ "name": "Why Did God Tell Shepherds First?",
+ "format": "A",
+ "key": "G",
+ "style": "v2",
+ "title": {
+  "theme": "night",
+  "top": 300,
+  "lines": [
+   {
+    "text": "WHY DID GOD",
+    "size": 110
+   },
+   {
+    "text": "TELL SHEPHERDS",
+    "size": 96
+   },
+   {
+    "text": "FIRST?",
+    "color": "gold",
+    "size": 150
+   }
+  ]
+ },
+ "keywords": [
+  "night",
+  "shift",
+  "shepherds",
+  "king",
+  "luke",
+  "doctor",
+  "fields",
+  "afraid",
+  "joy",
+  "all",
+  "savior",
+  "david",
+  "bethlehem",
+  "shepherd",
+  "life",
+  "ordinary",
+  "rose",
+  "jesus",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "friend",
+   "say": "Night shift near Bethlehem. Then the dark sky fills with light.",
+   "clip": "town_star",
+   "show": [
+    {
+     "big": "NIGHT SHIFT.",
+     "size": 120
+    },
+    {
+     "big": "THEN THE SKY LIGHTS UP",
+     "color": "gold",
+     "size": 86,
+     "on": "light."
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "Wait. God's Son is born, and He tells shepherds first? Why not the king?",
+   "clip": "stage_skeptic2"
+  },
+  {
+   "who": "friend",
+   "say": "Luke, a doctor, sets the scene. Luke 2, verse 8:",
+   "clip": "stage_both",
+   "show": [
+    {
+     "pill": "LUKE · A DOCTOR WHO WROTE A GOSPEL",
+     "bg": "#3f6aa0",
+     "on": "luke"
+    }
+   ]
+  },
+  {
+   "who": "friend",
+   "say": "\"Now there were in the same country shepherds living out in the fields, keeping watch over their flock by night.\"",
+   "clip": "meadow",
+   "scroll": {
+    "text": "\"Now there were in the same country shepherds living out in the fields, keeping watch over their flock by night.\"",
+    "ref": "LUKE 2:8 NKJV",
+    "hot": "^(shepherds|fields,?|night\\.?\"?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Not priests or kings. Workers. And the angel says, verses 10 and 11:",
+   "clip": "stage_both2"
+  },
+  {
+   "who": "friend",
+   "say": "\"I bring you good tidings of great joy which will be to all people.",
+   "clip": "jesus_sunset",
+   "scroll": {
+    "text": "\"…I bring you good tidings of great joy which will be to all people.",
+    "ref": "LUKE 2:10-11 NKJV",
+    "hot": "^(good|tidings|joy|all|people\\.?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "For there is born to you this day in the city of David a Savior, who is Christ the Lord.\"",
+   "clip": "manger",
+   "scroll": {
+    "text": "For there is born to you this day in the city of David a Savior, who is Christ the Lord.\"",
+    "ref": "LUKE 2:10-11 NKJV",
+    "hot": "^(born|David|Savior,?|Christ|Lord\\.\"?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Joy for all, starting with the overlooked. King David, from Bethlehem, was a shepherd too.",
+   "clip": "stage_both",
+   "show": [
+    {
+     "pill": "KING DAVID · A SHEPHERD BOY FROM BETHLEHEM",
+     "bg": "#2e8a56",
+     "on": "david"
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "Okay. So why does that matter?",
+   "clip": "stage_skeptic"
+  },
+  {
+   "who": "friend",
+   "say": "That baby grew up and said, John 10, verse 11:",
+   "clip": "jesus_crowd"
+  },
+  {
+   "who": "friend",
+   "say": "\"I am the good shepherd. The good shepherd gives His life for the sheep.\"",
+   "clip": "garden_night",
+   "scroll": {
+    "text": "\"I am the good shepherd. The good shepherd gives His life for the sheep.\"",
+    "ref": "JOHN 10:11 NKJV",
+    "hot": "^(good|shepherd\\.?|life|sheep\\.?\"?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Jesus came for ordinary people. He gave His life for you, and rose again.",
+   "clip": "tomb_risen",
+   "jesus": true
+  },
+  {
+   "who": "skep",
+   "say": "Hm.",
+   "clip": "outro",
+   "hm": true
+  },
+  {
+   "who": "friend",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "Why Did God Announce Jesus' Birth to Shepherds First? #shorts",
+  "yt_desc": "\"God's Son is born, and He tells shepherds first? Why not the king?\" Luke, a doctor who wrote one of the Gospels, sets the scene: \"Now there were in the same country shepherds living out in the fields, keeping watch over their flock by night\" (Luke 2:8 NKJV). Not priests, not kings: ordinary working men on the night shift.\n\nThe angel said: \"Do not be afraid, for behold, I bring you good tidings of great joy which will be to all people. For there is born to you this day in the city of David a Savior, who is Christ the Lord\" (Luke 2:10-11 NKJV). The city of David is Bethlehem, and King David was a shepherd from there too.\n\nThat baby grew up and said: \"I am the good shepherd. The good shepherd gives His life for the sheep\" (John 10:11 NKJV). Shepherds heard first because Jesus came for ordinary people. He gave His life for us, and He rose again.\n\n📖 Read it yourself: Luke 2:8-20 · 1 Samuel 16:11-13 · John 10:11 (NKJV)\n\nWhat question should we answer next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #Christmas #Jesus #shorts",
+  "tiktok": "God's Son is born… and the first to hear are shepherds on the night shift 🐑✨ Why not the king?\n\n📖 Luke 2:8-11 · John 10:11 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #ChristianTok #ChristmasStory #Advent #Jesus",
+  "instagram": "Why did God tell shepherds first? 🐑✨ The answer points straight to Jesus.\n\n📖 Luke 2:8-11 · John 10:11 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #ChristmasStory #Advent #Jesus #ChristianReels",
+  "pinned": "Next: can God really forgive anything? Follow so you don't miss it 🙏",
+  "notes": "- Luke 2:8, 2:10, 2:11, John 10:11 checked word for word on bible.com NKJV v114 (30 Nov 2026). Luke 2:10 shown from 'I bring you' (leading … for 'Then the angel said to them, “Do not be afraid, for behold,'); Luke 2:11 ends the quote.\n- 'Near Bethlehem': Luke 2:4-8 ('in the same country'). 'The dark sky fills with light' = 'the glory of the Lord shone around them' (Luke 2:9) at night.\n- City of David = Bethlehem (Luke 2:4, 2:11). David the shepherd from Bethlehem: 1 Samuel 16:1, 16:11; 17:15.\n- Shepherds as ordinary working men: they were labourers, not priests or rulers. We avoid the disputed claim that shepherds were legally barred from testifying.\n- 'He gave His life ... rose again' = John 10:11,17-18; 1 Corinthians 15:3-4.\n- Fact-checker 30 Nov: PASS after fix (removed stray … at end of Luke 2:11 scroll)."
+ }
+}

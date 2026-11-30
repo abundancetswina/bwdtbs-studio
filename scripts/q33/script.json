@@ -1,0 +1,199 @@
+{
+ "id": "q33",
+ "slug": "Was_Jesus_Really_Born_Of_A_Virgin",
+ "name": "Was Jesus Really Born of a Virgin?",
+ "format": "A",
+ "key": "D",
+ "style": "v2",
+ "title": {
+  "theme": "night",
+  "top": 300,
+  "lines": [
+   {
+    "text": "WAS JESUS REALLY",
+    "size": 92
+   },
+   {
+    "text": "BORN OF A",
+    "size": 100
+   },
+   {
+    "text": "VIRGIN?",
+    "color": "gold",
+    "size": 150
+   }
+  ]
+ },
+ "keywords": [
+  "virgin",
+  "impossible",
+  "mary",
+  "luke",
+  "doctor",
+  "know",
+  "angel",
+  "holy",
+  "spirit",
+  "son",
+  "isaiah",
+  "700",
+  "immanuel",
+  "god",
+  "life",
+  "cross",
+  "rose",
+  "jesus",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "friend",
+   "say": "A young woman in a small town hears news nobody will believe.",
+   "clip": "town_star",
+   "show": [
+    {
+     "big": "NEWS NOBODY",
+     "size": 110
+    },
+    {
+     "big": "WILL BELIEVE",
+     "color": "gold",
+     "size": 120,
+     "on": "believe."
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "A virgin birth? Come on. That's biologically impossible.",
+   "clip": "stage_skeptic2"
+  },
+  {
+   "who": "friend",
+   "say": "Mary asked that first. Luke 1, verse 34:",
+   "clip": "stage_both",
+   "show": [
+    {
+     "pill": "LUKE · A DOCTOR WHO WROTE A GOSPEL",
+     "bg": "#3f6aa0",
+     "on": "luke"
+    }
+   ]
+  },
+  {
+   "who": "friend",
+   "say": "\"How can this be, since I do not know a man?\"",
+   "clip": "stage_both2",
+   "scroll": {
+    "text": "…“How can this be, since I do not know a man?”",
+    "ref": "LUKE 1:34 NKJV",
+    "hot": "^(“?How|be,?|know|man\\?”)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "She'd never been with a man. The angel answers, verse 35:",
+   "clip": "stage_both2"
+  },
+  {
+   "who": "friend",
+   "say": "\"The Holy Spirit will come upon you, and the power of the Highest will overshadow you;",
+   "clip": "meadow",
+   "scroll": {
+    "text": "\"…The Holy Spirit will come upon you, and the power of the Highest will overshadow you;",
+    "ref": "LUKE 1:35 NKJV",
+    "hot": "^(Holy|Spirit|Highest|overshadow)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "therefore, also, that Holy One who is to be born will be called the Son of God.\"",
+   "clip": "manger",
+   "scroll": {
+    "text": "therefore, also, that Holy One who is to be born will be called the Son of God.\"",
+    "ref": "LUKE 1:35 NKJV",
+    "hot": "^(Holy|One|Son|God\\.?\"?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "And 700 years earlier, the prophet Isaiah wrote this. Isaiah 7, verse 14:",
+   "clip": "stage_both",
+   "show": [
+    {
+     "pill": "ISAIAH · A PROPHET, ABOUT 700 YEARS EARLIER",
+     "bg": "#c0532e",
+     "on": "prophet"
+    }
+   ]
+  },
+  {
+   "who": "friend",
+   "say": "\"Behold, the virgin shall conceive and bear a Son, and shall call His name Immanuel.\"",
+   "clip": "caravan_star",
+   "scroll": {
+    "text": "\"…Behold, the virgin shall conceive and bear a Son, and shall call His name Immanuel.\"",
+    "ref": "ISAIAH 7:14 NKJV",
+    "hot": "^(virgin|Son,?|Immanuel\\.?\"?)$"
+   }
+  },
+  {
+   "who": "skep",
+   "say": "Okay. But why would God do it that way?",
+   "clip": "stage_skeptic"
+  },
+  {
+   "who": "friend",
+   "say": "Because this baby is more than a man. Matthew 1, verse 23: Immanuel means",
+   "clip": "stage_both2",
+   "show": [
+    {
+     "pill": "MATTHEW · ONE OF JESUS' 12 DISCIPLES",
+     "bg": "#2e8a56",
+     "on": "matthew"
+    }
+   ]
+  },
+  {
+   "who": "friend",
+   "say": "\"God with us.\"",
+   "clip": "jesus_crowd",
+   "scroll": {
+    "text": "…which is translated, “God with us.”",
+    "ref": "MATTHEW 1:23 NKJV",
+    "hot": "^(“?God|with|us\\.”)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "If God made life itself, one miracle birth is easy.",
+   "clip": "jesus_crowd"
+  },
+  {
+   "who": "friend",
+   "say": "God became one of us, to die for us and rise again.",
+   "clip": "tomb_risen",
+   "jesus": true
+  },
+  {
+   "who": "skep",
+   "say": "Hm.",
+   "clip": "outro",
+   "hm": true
+  },
+  {
+   "who": "friend",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "Was Jesus Really Born of a Virgin? What the Bible Says #shorts",
+  "yt_desc": "\"A virgin birth? That's biologically impossible.\" Mary said the same thing. Luke, a doctor who wrote one of the Gospels, records it: \"Then Mary said to the angel, “How can this be, since I do not know a man?”\" (Luke 1:34 NKJV). The angel answered: \"The Holy Spirit will come upon you, and the power of the Highest will overshadow you; therefore, also, that Holy One who is to be born will be called the Son of God\" (Luke 1:35 NKJV).\n\nAbout 700 years earlier the prophet Isaiah wrote: \"Behold, the virgin shall conceive and bear a Son, and shall call His name Immanuel\" (Isaiah 7:14 NKJV). Matthew tells us Immanuel means \"God with us\" (Matthew 1:23 NKJV). If God made life in the first place, one miracle birth is not too hard for Him. God became one of us, so Jesus could die for us and rise again.\n\n📖 Read it yourself: Luke 1:26-38 · Isaiah 7:14 · Matthew 1:18-25 (NKJV)\n\nWhat question should we answer next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #Christmas #Jesus #shorts",
+  "tiktok": "A virgin birth? Even Mary asked \"How can this be?\" 👶✨ Here's what the Bible actually says.\n\n📖 Luke 1:34-35 · Isaiah 7:14 · Matthew 1:23 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #ChristianTok #VirginBirth #Christmas #Jesus",
+  "instagram": "Mary asked it first: \"How can this be?\" 🤍 The virgin birth, from the Bible itself.\n\n📖 Luke 1:34-35 · Isaiah 7:14 · Matthew 1:23 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Jesus #Advent #VirginBirth #ChristianReels",
+  "pinned": "Next: the Bible never says \"this too shall pass.\" Follow so you don't miss it 🙏",
+  "notes": "- Luke 1:34, Luke 1:35, Isaiah 7:14, Matthew 1:23 checked word for word on bible.com NKJV v114 (30 Nov 2026). Luke 1:34 shown from Mary's words (leading … for 'Then Mary said to the angel,'); Isaiah 7:14 and Matthew 1:23 shown partial with leading …; Luke 1:35 shown from 'The Holy Spirit' (leading … for 'And the angel answered and said to her').\n- Luke 'the beloved physician' (Colossians 4:14), traditionally the author of Luke's Gospel. Matthew = one of the Twelve (Matthew 10:3), traditionally the author of Matthew.\n- Nazareth, 'a city of Galilee' (Luke 1:26) = small town. 'Know a man' = sexual relations (Hebrew/Greek idiom, cf. Genesis 4:1).\n- Isaiah prophesied c. 740-680 BC (Isaiah 1:1) = about 700 years before Jesus. Christians debate a near fulfilment in Ahaz's day; Matthew 1:22-23 applies it to Jesus.\n- Matthew and Luke both report the virgin birth.\n- 'Die for us and rise again' = 1 Corinthians 15:3-4.\n- Fact-checker 30 Nov: PASS."
+ }
+}

@@ -1,16 +1,16 @@
 {
  "note": "Posting times in South Africa time (+02:00). Video 1 takes each platform's first slot, video 2 the second, video 3 the third. Starting points come from Buffer's 2026 study of millions of posts (buffer.com/best-time-to-post, buffer.com/library/best-time-to-post-on-tiktok); the Trends agent updates them every Monday from this channel's own results.",
- "source_checked": "2026-11-23",
+ "source_checked": "2026-11-30",
  "tiktok": {
   "mon": [
    "13:00",
    "18:00",
-   "21:00"
+   "20:00"
   ],
   "tue": [
    "09:00",
    "18:00",
-   "21:00"
+   "20:00"
   ],
   "wed": [
    "18:00",
@@ -20,7 +20,7 @@
   "thu": [
    "13:00",
    "18:00",
-   "21:00"
+   "20:00"
   ],
   "fri": [
    "15:00",
@@ -34,7 +34,7 @@
   ],
   "sun": [
    "09:00",
-   "13:00",
+   "16:00",
    "19:00"
   ]
  },
@@ -112,5 +112,5 @@
    "19:00"
   ]
  },
- "changes": "2026-11-23: YouTube Mon-Thu first slot 12:00 -> 11:00 (last week our 10:00-14:00 Shorts got ~1,000 views vs under 150 in the evening). TikTok and Instagram kept: Instagram mornings (09:00-13:00) did best, 18:00 weaker but too few days of data to move yet."
+ "changes": "2026-11-30: TikTok Mon/Tue/Thu last slot 21:00 -> 20:00 (weekday 21:00 posts got 98-168 views vs 300+ at 18:00-20:00; Fri/Sat 21:00 stayed strong, kept). TikTok Sun 13:00 -> 16:00 (73 views at 13:00). Instagram and YouTube kept: IG mornings 09:00-10:00 still best on average (515 avg), YouTube 11:00-19:00 all ~700-1,300 when posts processed; the near-zero YouTube posts (q21, q24, q25, q27b) look like upload problems, not timing. Buffer's 2026 studies still favour TikTok evenings and IG mornings. | 2026-11-23: YouTube Mon-Thu first slot 12:00 -> 11:00 (last week our 10:00-14:00 Shorts got ~1,000 views vs under 150 in the evening). TikTok and Instagram kept: Instagram mornings (09:00-13:00) did best, 18:00 weaker but too few days of data to move yet."
 }
