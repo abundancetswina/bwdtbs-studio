@@ -1,0 +1,136 @@
+{
+ "id": "q37",
+ "slug": "God_Wont_Give_You_More_Than_You_Can_Handle",
+ "name": "The Bible Never Says God Won't Give You More Than You Can Handle",
+ "format": "B",
+ "key": "A",
+ "style": "v2",
+ "title": {
+  "theme": "dawn",
+  "top": 300,
+  "kicker": "THE BIBLE NEVER SAYS",
+  "lines": [
+   {
+    "text": "\"GOD WON'T GIVE YOU",
+    "size": 92
+   },
+   {
+    "text": "MORE THAN YOU",
+    "size": 100
+   },
+   {
+    "text": "CAN HANDLE\"",
+    "color": "gold",
+    "size": 120
+   }
+  ],
+  "crossed": "TOO MUCH?"
+ },
+ "keywords": [
+  "never",
+  "handle",
+  "paul",
+  "temptation",
+  "faithful",
+  "escape",
+  "pain",
+  "burdened",
+  "strength",
+  "trust",
+  "raises",
+  "rest",
+  "jesus",
+  "rose",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "narr",
+   "say": "The Bible never says God won't give you more than you can handle.",
+   "clip": "overwhelmed_night",
+   "myth": "\"GOD WON'T GIVE YOU MORE THAN YOU CAN HANDLE\""
+  },
+  {
+   "who": "narr",
+   "say": "So who made it up?",
+   "clip": "overwhelmed_night"
+  },
+  {
+   "who": "narr",
+   "say": "It probably comes from a verse about temptation. Paul wrote to the church in Corinth, 1 Corinthians 10, verse 13:",
+   "clip": "paul_dictates",
+   "show": [
+    {
+     "pill": "CORINTH · A BUSY GREEK PORT CITY",
+     "bg": "#3f6aa0",
+     "on": "corinth,"
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "say": "\"God is faithful, who will not allow you to be tempted beyond what you are able.\"",
+   "clip": "fork_road",
+   "scroll": {
+    "text": "\"…God is faithful, who will not allow you to be tempted beyond what you are able…\"",
+    "ref": "1 CORINTHIANS 10:13 NKJV",
+    "hot": "^(temptation|faithful,?|tempted|able…?)$"
+   }
+  },
+  {
+   "who": "narr",
+   "say": "That's a promise of a way out of sin. Not a limit on pain.",
+   "clip": "door_light"
+  },
+  {
+   "who": "narr",
+   "say": "Paul even admits the opposite. 2 Corinthians 1, verse 8:",
+   "clip": "paul_weary"
+  },
+  {
+   "who": "narr",
+   "say": "\"We were burdened beyond measure, above strength, so that we despaired even of life.\"",
+   "clip": "paul_weary",
+   "scroll": {
+    "text": "\"…we were burdened beyond measure, above strength, so that we despaired even of life.\"",
+    "ref": "2 CORINTHIANS 1:8 NKJV",
+    "hot": "^(burdened|measure,?|strength,?|life\\.?)$"
+   }
+  },
+  {
+   "who": "narr",
+   "say": "Life can give you more than you can handle. But never more than God can. Jesus said, Matthew 11, verse 28:",
+   "clip": "jesus_calls"
+  },
+  {
+   "who": "narr",
+   "say": "\"Come to Me, all you who labor and are heavy laden, and I will give you rest.\"",
+   "clip": "jesus_calls",
+   "scroll": {
+    "text": "\"Come to Me, all you who labor and are heavy laden, and I will give you rest.\"",
+    "ref": "MATTHEW 11:28 NKJV",
+    "hot": "^(Come|labor|laden,?|rest\\.?\"?)$"
+   }
+  },
+  {
+   "who": "narr",
+   "say": "He carried our heaviest load, our sin, to the cross, and rose again. You're not alone.",
+   "clip": "jesus_lifts",
+   "jesus": true
+  },
+  {
+   "who": "narr",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "The Bible Never Says \"God Won't Give You More Than You Can Handle\" #shorts",
+  "yt_desc": "The Bible never says God won't give you more than you can handle. The line probably comes from a verse about temptation. Paul wrote to the church in Corinth: \"No temptation has overtaken you except such as is common to man; but God is faithful, who will not allow you to be tempted beyond what you are able…\" (1 Corinthians 10:13 NKJV). That's a promise of a way out of sin, not a limit on pain.\n\nIn fact, Paul admits the opposite: \"…we were burdened beyond measure, above strength, so that we despaired even of life\" (2 Corinthians 1:8 NKJV).\n\nLife can give you more than you can handle, but never more than God can. Jesus said: \"Come to Me, all you who labor and are heavy laden, and I will give you rest\" (Matthew 11:28 NKJV). He carried the heaviest load, our sin, to the cross, and He rose again.\n\n📖 Read it yourself: 1 Corinthians 10:13 · 2 Corinthians 1:8-10 · Matthew 11:28-30 (NKJV)\n\nWhat myth should we check next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #BibleMyths #Jesus #shorts",
+  "tiktok": "\"God won't give you more than you can handle\"… the Bible never says that 😳 Here's what it does say.\n\n📖 1 Corinthians 10:13 · 2 Corinthians 1:8 · Matthew 11:28 (NKJV)\nWhat myth should we check next? 👇\n\n#ButWhatDoesTheBibleSay #BibleMyths #ChristianTok #Faith #Jesus",
+  "instagram": "\"God won't give you more than you can handle\" isn't in the Bible. Something better is. 🙏\n\n📖 1 Corinthians 10:13 · 2 Corinthians 1:8 · Matthew 11:28 (NKJV)\nWhat myth should we check next? 👇\n\n#ButWhatDoesTheBibleSay #BibleMyths #Faith #Jesus #ChristianReels",
+  "pinned": "Next: why are there four Gospels? Follow so you don't miss it 🙏",
+  "notes": "- 1 Corinthians 10:13, 2 Corinthians 1:8, Matthew 11:28 checked on bible.com NKJV v114 (1 Dec 2026). 1 Cor 10:13 shown from 'God is faithful' (… for 'No temptation has overtaken you except such as is common to man; but') up to 'able' (… for the rest: 'but with the temptation will also make the way of escape...'). 2 Cor 1:8 shown from 'we were burdened' (… for 'For we do not want you to be ignorant, brethren, of our trouble which came to us in Asia: that').\n- Spoken 2 Cor 1:8 starts 'We were burdened' (the verse's own words, starting mid-sentence).\n- 'Probably from a verse about temptation': the saying is widely seen as a loose paraphrase of 1 Cor 10:13; its exact origin is unknown, so we say 'probably'.\n- Corinth: Greek city on the isthmus, a major trade port (two harbours).\n- 'He carried our sin to the cross': 1 Peter 2:24; rose again: 1 Corinthians 15:3-4.\n- Fact-checker 1 Dec: closing quote marks + yt_desc 'can' fixed; PASS after fixes."
+ }
+}

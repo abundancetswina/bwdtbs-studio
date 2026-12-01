@@ -1,0 +1,164 @@
+{
+ "id": "q36",
+ "slug": "Can_God_Really_Forgive_Anything",
+ "name": "Can God Really Forgive Anything?",
+ "format": "A",
+ "key": "D",
+ "style": "v2",
+ "title": {
+  "theme": "night",
+  "top": 300,
+  "lines": [
+   {
+    "text": "CAN GOD",
+    "size": 120
+   },
+   {
+    "text": "REALLY FORGIVE",
+    "size": 100
+   },
+   {
+    "text": "ANYTHING?",
+    "color": "gold",
+    "size": 140
+   }
+  ]
+ },
+ "keywords": [
+  "hunted",
+  "saul",
+  "prison",
+  "damascus",
+  "light",
+  "paul",
+  "sinners",
+  "chief",
+  "me",
+  "confess",
+  "all",
+  "cross",
+  "rose",
+  "jesus",
+  "follow",
+  "chose"
+ ],
+ "beats": [
+  {
+   "who": "friend",
+   "say": "He hunted Christians, house by house. God chose him anyway.",
+   "clip": "saul_door",
+   "show": [
+    {
+     "big": "HUNTED CHRISTIANS.",
+     "size": 76
+    },
+    {
+     "big": "GOD CHOSE HIM ANYWAY",
+     "color": "gold",
+     "size": 70,
+     "on": "chose"
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "Wait. God forgives anything? Even that?",
+   "clip": "stage_skeptic2"
+  },
+  {
+   "who": "friend",
+   "say": "His name was Saul, a zealous expert in Jewish law. Acts 8, verse 3:",
+   "clip": "stage_both",
+   "show": [
+    {
+     "pill": "SAUL · LATER CALLED PAUL",
+     "bg": "#7a3a3a",
+     "on": "saul,"
+    }
+   ]
+  },
+  {
+   "who": "friend",
+   "say": "\"As for Saul, he made havoc of the church, entering every house, and dragging off men and women, committing them to prison.\"",
+   "clip": "saul_street",
+   "scroll": {
+    "text": "\"As for Saul, he made havoc of the church, entering every house, and dragging off men and women, committing them to prison.\"",
+    "ref": "ACTS 8:3 NKJV",
+    "hot": "^(havoc|church,?|house,?|prison\\.?\"?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Then, on the road to Damascus, a city in Syria, a light from heaven stopped him. The risen Jesus.",
+   "clip": "damascus_road"
+  },
+  {
+   "who": "friend",
+   "say": "Saul became Paul, who wrote much of the New Testament. 1 Timothy 1, verse 15:",
+   "clip": "paul_old_writes",
+   "show": [
+    {
+     "pill": "1 TIMOTHY · A LETTER FROM PAUL",
+     "bg": "#3f6aa0",
+     "on": "timothy"
+    }
+   ]
+  },
+  {
+   "who": "friend",
+   "say": "\"Christ Jesus came into the world to save sinners, of whom I am chief.\"",
+   "clip": "paul_old_writes",
+   "scroll": {
+    "text": "\"…Christ Jesus came into the world to save sinners, of whom I am chief.\"",
+    "ref": "1 TIMOTHY 1:15 NKJV",
+    "hot": "^(save|sinners,?|chief\\.?\"?)$"
+   }
+  },
+  {
+   "who": "skep",
+   "say": "Okay. But what about me?",
+   "clip": "stage_skeptic"
+  },
+  {
+   "who": "friend",
+   "say": "John, one of Jesus' twelve disciples, wrote in his first letter, 1 John 1, verse 9:",
+   "clip": "stage_both2"
+  },
+  {
+   "who": "friend",
+   "say": "\"If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness.\"",
+   "clip": "confess_night",
+   "scroll": {
+    "text": "\"If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness.\"",
+    "ref": "1 JOHN 1:9 NKJV",
+    "hot": "^(confess|forgive|cleanse|all)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "All. Not because sin is small. Because Jesus paid for it on the cross, and rose again.",
+   "clip": "risen_morning",
+   "jesus": true
+  },
+  {
+   "who": "skep",
+   "say": "Hm.",
+   "clip": "outro",
+   "hm": true
+  },
+  {
+   "who": "friend",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "Can God Really Forgive Anything? The Man Who Hunted Christians #shorts",
+  "yt_desc": "\"God forgives anything? Even that?\" Saul was a strict Pharisee, a zealous expert in Jewish law, who hunted the first Christians: \"As for Saul, he made havoc of the church, entering every house, and dragging off men and women, committing them to prison\" (Acts 8:3 NKJV).\n\nThen, on the road to Damascus, a light from heaven stopped him. It was the risen Jesus (Acts 9:3-5). Saul became Paul, who wrote much of the New Testament. Years later he wrote: \"This is a faithful saying and worthy of all acceptance, that Christ Jesus came into the world to save sinners, of whom I am chief\" (1 Timothy 1:15 NKJV).\n\nJohn, one of Jesus' twelve disciples, wrote: \"If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness\" (1 John 1:9 NKJV). All. Not because sin is small, but because Jesus paid for it on the cross, and rose again.\n\n📖 Read it yourself: Acts 8:1-3 · Acts 9:1-20 · 1 Timothy 1:12-16 · 1 John 1:9 (NKJV)\n\nWhat question should we answer next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #Forgiveness #Jesus #shorts",
+  "tiktok": "He hunted Christians house by house… and God chose him anyway 😮 Can God really forgive anything?\n\n📖 Acts 8:3 · 1 Timothy 1:15 · 1 John 1:9 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Forgiveness #Grace #ChristianTok #Jesus",
+  "instagram": "He hunted Christians. God chose him anyway. 🙏 Can God really forgive anything?\n\n📖 Acts 8:3 · 1 Timothy 1:15 · 1 John 1:9 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Forgiveness #Grace #Jesus #ChristianReels",
+  "pinned": "Next: \"God won't give you more than you can handle\"? The Bible never says that. Follow so you don't miss it 🙏",
+  "notes": "- Acts 8:3, 1 Timothy 1:15 and 1 John 1:9 checked on bible.com NKJV v114 (1 Dec 2026).\n- Saul a zealous expert in Jewish law (a strict Pharisee): Acts 22:3, 26:4-5, Philippians 3:5. 'House by house' = Acts 8:3 'entering every house'.\n- Damascus road: Acts 9:3-5 (a light from heaven; 'I am Jesus'). Damascus is in Syria (then the Roman province of Syria; today Syria's capital).\n- 'God chose him anyway': Acts 9:15 ('he is a chosen vessel of Mine').\n- Saul also called Paul: Acts 13:9. Paul wrote 13 of the 27 New Testament books (traditional attribution) = 'much of the New Testament'.\n- 1 John traditionally by John the apostle, one of the twelve.\n- Hook clip: no violence shown, only Saul with guards at a door at night.\n- Fact-checker 1 Dec: 3 fixes applied (scroll quote marks, 1 John line, 'teacher' -> 'expert in Jewish law'); PASS after fixes."
+ }
+}

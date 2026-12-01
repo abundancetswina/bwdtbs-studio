@@ -494,3 +494,6 @@ Object.assign(SCENES3, SCENES4);
 // true-3D scenes (three.js) live in Scenes3D.tsx
 import {SCENES3D} from './Scenes3D';
 Object.assign(SCENES3, SCENES3D);
+// q36-q38 scenes (1 Dec 2026) live in Scenes5.tsx
+import {SCENES5} from './Scenes5';
+Object.assign(SCENES3, SCENES5);

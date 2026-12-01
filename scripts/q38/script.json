@@ -1,0 +1,144 @@
+{
+ "id": "q38",
+ "slug": "Why_Are_There_Four_Gospels",
+ "name": "Why Are There Four Gospels?",
+ "format": "A",
+ "key": "E",
+ "style": "v2",
+ "title": {
+  "theme": "royal",
+  "top": 300,
+  "lines": [
+   {
+    "text": "WHY ARE THERE",
+    "size": 110
+   },
+   {
+    "text": "FOUR",
+    "color": "gold",
+    "size": 170
+   },
+   {
+    "text": "GOSPELS?",
+    "size": 130
+   }
+  ]
+ },
+ "keywords": [
+  "180",
+  "four",
+  "witnesses",
+  "matthew",
+  "mark",
+  "luke",
+  "john",
+  "doctor",
+  "orderly",
+  "cameras",
+  "rose",
+  "believe",
+  "life",
+  "jesus",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "friend",
+   "say": "Around AD 180, a bishop insisted: four Gospels. No more, no fewer.",
+   "clip": "bishop_lamp",
+   "show": [
+    {
+     "big": "AD 180:",
+     "size": 130
+    },
+    {
+     "big": "FOUR GOSPELS. NO MORE.",
+     "color": "gold",
+     "size": 66,
+     "on": "four"
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "Why four, though? Wouldn't one version be easier to trust?",
+   "clip": "stage_skeptic2"
+  },
+  {
+   "who": "friend",
+   "say": "In a courtroom, one witness is a claim. Four witnesses is evidence.",
+   "clip": "four_witnesses"
+  },
+  {
+   "who": "friend",
+   "say": "Matthew, a tax collector who followed Jesus. Mark, a companion of Peter. Luke, a doctor. And John, one of the twelve.",
+   "clip": "four_writers"
+  },
+  {
+   "who": "friend",
+   "say": "Luke explains his method. Luke 1, verse 3:",
+   "clip": "luke_listens"
+  },
+  {
+   "who": "friend",
+   "say": "\"It seemed good to me also, having had perfect understanding of all things from the very first, to write to you an orderly account.\"",
+   "clip": "luke_listens",
+   "scroll": {
+    "text": "\"it seemed good to me also, having had perfect understanding of all things from the very first, to write to you an orderly account…",
+    "ref": "LUKE 1:3 NKJV",
+    "hot": "^(perfect|understanding|first,?|orderly|account…?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Four angles, like four cameras. Details differ. The story holds: He lived, died, and rose.",
+   "clip": "four_angles"
+  },
+  {
+   "who": "skep",
+   "say": "So why did John write his?",
+   "clip": "stage_skeptic"
+  },
+  {
+   "who": "friend",
+   "say": "He tells us. John 20, verse 31:",
+   "clip": "stage_both2"
+  },
+  {
+   "who": "friend",
+   "say": "\"But these are written that you may believe that Jesus is the Christ, the Son of God, and that believing you may have life in His name.\"",
+   "clip": "john_sea",
+   "scroll": {
+    "text": "\"but these are written that you may believe that Jesus is the Christ, the Son of God, and that believing you may have life in His name.\"",
+    "ref": "JOHN 20:31 NKJV",
+    "hot": "^(believe|Christ,?|God,?|life|name\\.?\"?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Four Gospels, one goal: that you would meet Jesus, and live.",
+   "clip": "reader_jesus",
+   "jesus": true
+  },
+  {
+   "who": "skep",
+   "say": "Hm.",
+   "clip": "outro",
+   "hm": true
+  },
+  {
+   "who": "friend",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "Why Are There Four Gospels? #shorts",
+  "yt_desc": "\"Why four? Wouldn't one clean version be easier to trust?\" Around AD 180, Irenaeus, bishop of Lyon in Gaul (today's France), wrote that there are four Gospels, no more and no fewer.\n\nOne witness is a claim; several witnesses telling it their own way is evidence. Matthew, the tax collector who followed Jesus. Mark, a companion of Peter. Luke, a doctor. John, one of the twelve. Luke explains his method: \"it seemed good to me also, having had perfect understanding of all things from the very first, to write to you an orderly account…\" (Luke 1:3 NKJV). The details differ; the story holds: Jesus lived, died, and rose.\n\nJohn tells us why he wrote: \"but these are written that you may believe that Jesus is the Christ, the Son of God, and that believing you may have life in His name\" (John 20:31 NKJV). Four Gospels, one goal.\n\n📖 Read it yourself: Luke 1:1-4 · John 20:30-31 · Deuteronomy 19:15 (NKJV)\n\nWhat question should we answer next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #Gospels #Jesus #shorts",
+  "tiktok": "Why are there FOUR Gospels and not one? 🤔 The answer makes the story stronger, not weaker.\n\n📖 Luke 1:3 · John 20:31 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Gospel #BibleStudy #ChristianTok #Jesus",
+  "instagram": "Four Gospels. One goal. 📖 Why the Bible gives us four accounts of Jesus' life.\n\n📖 Luke 1:3 · John 20:31 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Gospel #BibleStudy #Jesus #ChristianReels",
+  "pinned": "What question should we answer next? Tell us below 👇",
+  "notes": "- Luke 1:3 and John 20:31 checked on bible.com NKJV v114 (1 Dec 2026). Luke 1:3 shown up to 'orderly account' (… for ', most excellent Theophilus,'). The verse starts lowercase 'it' on the scroll as in NKJV; John 20:31 starts lowercase 'but'.\n- Irenaeus, bishop of Lyon (Lugdunum, Gaul), Against Heresies 3.11.8 (c. AD 180): the Gospels can be neither more nor fewer than four. Paraphrased, not quoted.\n- Courtroom/witnesses idea: compare Deuteronomy 19:15 (two or three witnesses), referenced in the description only.\n- Matthew the tax collector: Matthew 9:9. Mark a companion of Peter: 1 Peter 5:13; early tradition (Papias, via Eusebius) links Mark's Gospel to Peter. Luke 'the beloved physician': Colossians 4:14. John one of the twelve: Matthew 10:2. Authorship as traditionally held.\n- 'He lived, died, and rose' is told in all four Gospels (Matthew 28, Mark 16, Luke 24, John 20).\n- Fact-checker 1 Dec: PASS."
+ }
+}

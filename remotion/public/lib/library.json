@@ -530,5 +530,145 @@
   "look": "3d",
   "amb": "birds",
   "made": "2026-11-29"
+ },
+ "saul_door": {
+  "frames": 240,
+  "desc": "Night street in Jerusalem: stern young Saul in a dark cloak points at a lamp-lit doorway while two temple guards with torches step up behind him; a frightened family looks out (Acts 8:3, Saul hunting Christians house by house; no violence)",
+  "look": "original",
+  "amb": "crickets",
+  "made": "2026-12-01"
+ },
+ "saul_street": {
+  "frames": 240,
+  "desc": "Morning Jerusalem street: Saul strides ahead holding an arrest letter while guards lead a man and a woman away down the stone street, neighbours watching from doorways (Acts 8:3, \"committing them to prison\"; no violence)",
+  "look": "original",
+  "amb": "crowd",
+  "made": "2026-12-01"
+ },
+ "damascus_road": {
+  "frames": 240,
+  "desc": "The desert road to Damascus at midday: a blinding light from heaven bursts over Saul, who has fallen to the ground shielding his eyes, his companions stunned behind him (Acts 9:3-4; Jesus only as light and voice)",
+  "look": "original",
+  "amb": "wind",
+  "made": "2026-12-01"
+ },
+ "paul_old_writes": {
+  "frames": 240,
+  "desc": "Years later: an older, grey-bearded Paul writes a letter on a scroll by oil-lamp light in a plain stone room, a small window of night sky behind him (1 Timothy 1:15, Paul writes \"of whom I am chief\")",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-01"
+ },
+ "confess_night": {
+  "frames": 240,
+  "desc": "A young man of today stands by his bed at night, eyes closed and hands folded, praying; warm light slowly fills the dark bedroom from the window (1 John 1:9, \"If we confess our sins, He is faithful and just to forgive\")",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-01"
+ },
+ "risen_morning": {
+  "frames": 240,
+  "desc": "Sunrise outside the empty tomb in a garden: the risen Jesus walks out into the light with open arms, the round stone rolled away behind Him, flowers and birds (Jesus paid for sin on the cross and rose again)",
+  "look": "original",
+  "amb": "birds",
+  "made": "2026-12-01"
+ },
+ "overwhelmed_night": {
+  "frames": 240,
+  "desc": "Late at night a young woman of today sits at her kitchen table under one lamp, head in her hands, surrounded by piles of bills, a laptop and a phone buzzing (feeling it is more than you can handle)",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-01"
+ },
+ "paul_dictates": {
+  "frames": 240,
+  "desc": "In a sunlit room in Ephesus, Paul walks and speaks with one hand raised while a young scribe at a desk writes his letter to the church in Corinth on a scroll (1 Corinthians, a letter from Paul)",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-01"
+ },
+ "fork_road": {
+  "frames": 240,
+  "desc": "A young man of today stands where a road splits at dusk: one way leads into dark, tangled shadows, the other is lit by warm golden light; he turns toward the light (temptation, and God making a way out)",
+  "look": "original",
+  "amb": "wind",
+  "made": "2026-12-01"
+ },
+ "door_light": {
+  "frames": 240,
+  "desc": "A dark stone room: a door swings open and warm light floods in, showing the way out; a young man looks up from the floor and starts to rise toward it (God \"will also make the way of escape\", 1 Corinthians 10:13)",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-01"
+ },
+ "paul_weary": {
+  "frames": 240,
+  "desc": "At dusk in the hills of Asia (western Turkey) Paul sits exhausted on a rock beside a dusty road, head bowed, while his companion Timothy rests a hand on his shoulder; dark clouds overhead (2 Corinthians 1:8, \"burdened beyond measure\")",
+  "look": "original",
+  "amb": "wind",
+  "made": "2026-12-01"
+ },
+ "jesus_calls": {
+  "frames": 240,
+  "desc": "On a hillside by Galilee at golden hour, Jesus stands with open arms as tired working people come up the path to Him: a farmer with a heavy basket, a mother with a child, an old man with a stick (Matthew 11:28, \"Come to Me, all you who labor and are heavy laden\")",
+  "look": "original",
+  "amb": "crowd",
+  "made": "2026-12-01"
+ },
+ "jesus_lifts": {
+  "frames": 240,
+  "desc": "On a road at sunrise a young man of today bent under a huge heavy sack stops as Jesus steps beside him and lifts the weight onto His own shoulders; the man straightens up and smiles (Jesus carried our heaviest load; you are not alone)",
+  "look": "original",
+  "amb": "birds",
+  "made": "2026-12-01"
+ },
+ "bishop_lamp": {
+  "frames": 240,
+  "desc": "Around AD 180 in Lyon, Gaul: the grey-bearded bishop Irenaeus writes by lamp-light at a desk on which lie exactly four scrolls; he looks up from his work (four Gospels, no more, no fewer)",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-01"
+ },
+ "four_witnesses": {
+  "frames": 240,
+  "desc": "An ancient courtyard court: an elder judge listens as four different witnesses stand in a row, each telling what they saw with their own gestures (several witnesses make the evidence strong, Deuteronomy 19:15)",
+  "look": "original",
+  "amb": "crowd",
+  "made": "2026-12-01"
+ },
+ "four_writers": {
+  "frames": 240,
+  "desc": "Four writers side by side, each at his own desk with a scroll: Matthew the former tax collector with a coin pouch, young Mark, Luke the doctor with a small medicine bag, and old John (the four Gospel writers)",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-01"
+ },
+ "luke_listens": {
+  "frames": 240,
+  "desc": "In a courtyard under an olive tree, Luke the doctor sits with a wax tablet taking careful notes while an older woman and an old fisherman tell him what they saw (Luke 1:1-3, Luke investigated from eyewitnesses and wrote an orderly account)",
+  "look": "original",
+  "amb": "birds",
+  "made": "2026-12-01"
+ },
+ "four_angles": {
+  "frames": 240,
+  "desc": "Jesus teaching on a green hill above the Sea of Galilee, seen from all sides: four followers watch from four different spots around Him (four angles on one story)",
+  "look": "original",
+  "amb": "crowd",
+  "made": "2026-12-01"
+ },
+ "john_sea": {
+  "frames": 240,
+  "desc": "An old, white-haired John sits on a terrace above the blue sea at sunset, finishing a scroll and looking up with a peaceful smile, sea birds in the sky (John 20:31, \"these are written that you may believe\")",
+  "look": "original",
+  "amb": "wind",
+  "made": "2026-12-01"
+ },
+ "reader_jesus": {
+  "frames": 240,
+  "desc": "A young woman of today sits on a hill at sunrise reading an open Bible; she looks up and smiles as Jesus sits down beside her in the warm light (four Gospels, one goal: that you would meet Jesus and live)",
+  "look": "original",
+  "amb": "birds",
+  "made": "2026-12-01"
  }
 }
