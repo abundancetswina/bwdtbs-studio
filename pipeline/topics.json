@@ -255,6 +255,153 @@
    "format": "A",
    "status": "done",
    "id": "q38"
+  },
+  {
+   "n": 39,
+   "title": "Did Jesus really rise from the dead?",
+   "format": "A",
+   "status": "queued",
+   "notes": "1 Corinthians 15:3-8 (over 500 witnesses), empty tomb (Matthew 28), the disciples' change"
+  },
+  {
+   "n": 40,
+   "title": "The Bible never says the wise men came to the manger",
+   "format": "B",
+   "status": "queued",
+   "notes": "Matthew 2:11 'when they had come into the house'; Luke 2 shepherds at the manger"
+  },
+  {
+   "n": 41,
+   "title": "Why did Jesus have to be born in Bethlehem?",
+   "format": "A",
+   "status": "queued",
+   "notes": "Micah 5:2; Luke 2:4; Bethlehem = city of David"
+  },
+  {
+   "n": 42,
+   "title": "Why did Jesus come at that moment in history?",
+   "format": "A",
+   "status": "queued",
+   "notes": "Galatians 4:4 'when the fullness of the time had come'; Roman roads and peace, Greek as a shared language (mainstream history)"
+  },
+  {
+   "n": 43,
+   "title": "The Bible never says \"God works in mysterious ways\"",
+   "format": "B",
+   "status": "queued",
+   "notes": "From William Cowper's 1773 hymn 'God moves in a mysterious way'; compare Isaiah 55:8-9, Romans 11:33"
+  },
+  {
+   "n": 44,
+   "title": "Why did Jesus wash His disciples' feet?",
+   "format": "A",
+   "status": "queued",
+   "notes": "John 13:1-17"
+  },
+  {
+   "n": 45,
+   "title": "Does God really hear my prayers?",
+   "format": "A",
+   "status": "queued",
+   "notes": "1 John 5:14-15; Psalm 34:17; Matthew 7:7-11"
+  },
+  {
+   "n": 46,
+   "title": "The Bible never says \"the lion shall lie down with the lamb\"",
+   "format": "B",
+   "status": "queued",
+   "notes": "Isaiah 11:6 says the wolf with the lamb, the leopard with the young goat"
+  },
+  {
+   "n": 47,
+   "title": "Why was Jesus baptized if He never sinned?",
+   "format": "A",
+   "status": "queued",
+   "notes": "Matthew 3:13-17 'to fulfill all righteousness'"
+  },
+  {
+   "n": 48,
+   "title": "Is it wrong to doubt?",
+   "format": "A",
+   "status": "queued",
+   "notes": "Mark 9:24 'help my unbelief'; John 20:24-29 Thomas; Jude 22"
+  },
+  {
+   "n": 49,
+   "title": "The Bible never says \"to thine own self be true\"",
+   "format": "B",
+   "status": "queued",
+   "notes": "Shakespeare, Hamlet (Polonius); compare Jeremiah 17:9, Proverbs 3:5-6"
+  },
+  {
+   "n": 50,
+   "title": "Why did God choose Mary?",
+   "format": "A",
+   "status": "queued",
+   "notes": "Luke 1:26-38, 'favored one' = grace; Luke 1:46-48"
+  },
+  {
+   "n": 51,
+   "title": "What does the Bible say about worry?",
+   "format": "A",
+   "status": "queued",
+   "notes": "Matthew 6:25-34; Philippians 4:6-7; 1 Peter 5:7"
+  },
+  {
+   "n": 52,
+   "title": "The Bible never says \"pride comes before a fall\"",
+   "format": "B",
+   "status": "queued",
+   "notes": "Proverbs 16:18 exact wording 'Pride goes before destruction, And a haughty spirit before a fall'"
+  },
+  {
+   "n": 53,
+   "title": "Can I really call God my Father?",
+   "format": "A",
+   "status": "queued",
+   "notes": "Romans 8:15 'Abba, Father'; Galatians 4:6; John 1:12"
+  },
+  {
+   "n": 54,
+   "title": "What is grace, really?",
+   "format": "A",
+   "status": "queued",
+   "notes": "Ephesians 2:8-9; Romans 5:8; Titus 2:11"
+  },
+  {
+   "n": 55,
+   "title": "The Bible never says \"love the sinner, hate the sin\"",
+   "format": "B",
+   "status": "queued",
+   "notes": "Popular form often traced to Augustine (Letter 211); compare Romans 5:8, Romans 12:9"
+  },
+  {
+   "n": 56,
+   "title": "Why did Jesus weep at Lazarus' tomb?",
+   "format": "A",
+   "status": "queued",
+   "notes": "John 11:32-44 (11:35 'Jesus wept')"
+  },
+  {
+   "n": 57,
+   "title": "Why is Jesus called the Lamb of God?",
+   "format": "A",
+   "status": "queued",
+   "notes": "John 1:29; Exodus 12 Passover lamb; 1 Peter 1:18-19"
+  },
+  {
+   "n": 58,
+   "title": "The Bible never says the angels sang at Jesus' birth",
+   "format": "B",
+   "status": "queued",
+   "notes": "Luke 2:13-14 'praising God and saying'"
+  },
+  {
+   "n": 59,
+   "title": "What did Jesus say happens after we die?",
+   "format": "A",
+   "status": "queued",
+   "notes": "John 11:25-26; Luke 23:43; John 14:2-3"
   }
  ]
 }
