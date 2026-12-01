@@ -5,7 +5,8 @@ Each role below is a step. The Fact-checker is a SEPARATE agent that has not see
 
 ## Series rules (every video, never break)
 - Every Bible quote is NKJV, word for word, inside quotation marks, shown on a scroll with its reference. Never paraphrase inside quote marks. A partial quote gets "…" on the scroll.
-- Confirmed history only. One idea per video. Respectful to everyone. Every video points to Jesus.
+- Confirmed history only. One idea per video.
+- Accuracy over controversy (Abundance, 1 Dec 2026): separate what Scripture states from interpretation. Never turn an absence into a denial (Luke 2:13 says the angels were 'saying' their praise; that doesn't prove they didn't sing). Myth videos only bust wording that is truly not in the Bible, and never call a biblical idea unbiblical because a popular phrase isn't a quote. Check each topic's notes in topics.json for accuracy cautions. Respectful to everyone. Every video points to Jesus.
 - Never depict God the Father (voice/light only). Satan never in human form. No graphic violence.
 - No season/episode numbers. No "Illustrative scene" labels. No ElevenLabs or Thomas Nelson lines in captions.
 - Format A (question): Hook (see below) → the Skeptic's question (beat 1 or 2; skip if the hook already is a sharp, specific skeptic line) → straight into the answer, NO "Fair question." filler (Abundance, 26 Nov 2026) → scroll(s) → twist → Jesus → Skeptic "Hm." → Friend "Follow so you don't miss the next one."
