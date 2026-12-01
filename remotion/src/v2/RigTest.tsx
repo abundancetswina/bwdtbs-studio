@@ -15,7 +15,7 @@ const W = 1080;
 
 const lerpPt = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
-const Lake: React.FC<{f: number}> = ({f}) => (
+export const Lake: React.FC<{f: number}> = ({f}) => (
   <g>
     <defs>
       <linearGradient id="t_sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5a6ab0" /><stop offset="0.55" stopColor="#f0a88a" /><stop offset="1" stopColor="#ffe2b0" /></linearGradient>

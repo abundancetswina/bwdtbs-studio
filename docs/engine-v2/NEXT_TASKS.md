@@ -1,8 +1,8 @@
 # Next tasks (highest priority first)
-1. Get Abundance's feedback on the RigTest video (style of the new rig, lip sync, kneel).
-2. True kneel pose (thighs angled forward, shins on the ground, tunic over the knees) and a sit pose.
-3. 3/4-view head and body variant (eyes/mouth shift, far arm partly hidden) for eyelines between characters.
-4. Hand shapes (open palm, point, fist, holding) instead of round mitts.
-5. Walk start with anticipation; run cycle.
-6. Rebuild the series' Skeptic and Friend on the new rig and test one stage beat with lip sync from real episode audio.
-7. Draft the JSON scene-direction format (Phase 5 groundwork) so scenes stop being hand-written.
+1. Close the look gap with Season 1/2: bigger, friendlier heads option (head ≈ 1/3.6 height), closer default camera, depth-of-field layers and richer ground detail around characters; rim light from the scene's sun.
+2. Listening/reaction layer: when one character speaks, others blink, nod, shift weight and look at the speaker automatically.
+3. Run with flight phase; fall + recover; carry (two-hand grip attachment points).
+4. Embrace v2 (bodies overlap correctly, heads to the side).
+5. Lip-sync test on rig v2 with audio (lab test `lipsync`).
+6. Water reflections and mantle/hem wind tied to a scene wind value.
+7. Then the 20–30 s Luke 5 demonstration (only when movement, acting and lighting reach 8/10).
