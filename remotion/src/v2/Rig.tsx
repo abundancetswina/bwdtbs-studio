@@ -135,7 +135,7 @@ export const Rig: React.FC<RigInput & {id: string; mouth?: Mouth; blink?: boolea
   const eye = (ex: number) => {
     const ry = hr * 0.15 * Math.max(0.08, 1 - lid), rx = hr * 0.105;
     const lx = pose.lookX * hr * 0.05, ly = pose.lookY * hr * 0.05;
-    return <g key={ex}>
+    return <g key={'eye' + ex}>
       <ellipse cx={ex + lx} cy={eyeY + ly + (hr * 0.15 - ry) * 0.7} rx={rx} ry={ry} fill={INK} />
       {lid < 0.6 && <circle cx={ex + lx + rx * 0.35} cy={eyeY + ly - ry * 0.4} r={rx * 0.3} fill="#fff" opacity={0.9} />}
     </g>;
@@ -144,7 +144,7 @@ export const Rig: React.FC<RigInput & {id: string; mouth?: Mouth; blink?: boolea
     const by = eyeY - hr * 0.3 - pose.brow * hr * 0.08;
     const inner = -pose.worry * hr * 0.09, outer = pose.worry * hr * 0.03;
     const xi = ex - side * hr * 0.14, xo = ex + side * hr * 0.16;
-    return <path key={ex} d={`M${xi} ${by + inner} Q${(xi + xo) / 2} ${by - hr * 0.04 + (inner + outer) / 2} ${xo} ${by + outer}`} stroke={c.brows} strokeWidth={8 * s} fill="none" strokeLinecap="round" />;
+    return <path key={'brow' + ex} d={`M${xi} ${by + inner} Q${(xi + xo) / 2} ${by - hr * 0.04 + (inner + outer) / 2} ${xo} ${by + outer}`} stroke={c.brows} strokeWidth={8 * s} fill="none" strokeLinecap="round" />;
   };
   const gid = `${id}_g`;
   const lit = light > 0 ? 1 : 0;

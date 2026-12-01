@@ -4,6 +4,7 @@ import {Quick} from './Quick';
 import {SceneAll} from './SceneAll';
 import {RigTest, RIGTEST_FRAMES} from './v2/RigTest';
 import {Lab} from './v2/Lab';
+import {Luke5, LUKE5_FRAMES} from './v2/Luke5';
 
 const fontHandle = delayRender('fonts');
 Promise.all([
@@ -18,4 +19,5 @@ export const Root: React.FC = () => (<>
     calculateMetadata={({props}: any) => ({durationInFrames: props.plan.total})} />
   <Composition id="RigTest" component={RigTest} durationInFrames={RIGTEST_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Lab" component={Lab as any} durationInFrames={150} fps={30} width={1080} height={1920} defaultProps={{test: 'turnaround'}} />
+  <Composition id="Luke5" component={Luke5} durationInFrames={LUKE5_FRAMES} fps={30} width={1080} height={1920} />
 </>);

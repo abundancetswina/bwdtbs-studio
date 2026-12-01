@@ -163,13 +163,80 @@ const MouthV2: React.FC<{m: Mouth; w: number; smile: number; lip: string}> = ({m
   }
 };
 
+// ---------------- light model ----------------
+// dx, dy: direction the key light comes FROM (screen space, -1..1). shadow: colour of the shade side (use the scene's
+// ambient/sky colour, not black, so characters sit inside the environment). rim: back/edge light colour.
+export type Light = {dx: number; dy: number; shadow: string; shadowO: number; rim: string; rimO: number; bounce: string; bounceO: number; soft: number; amb?: number};  // amb: how much the scene's ambient colour tints the whole character (night/lamp)
+export const LIGHTS: Record<string, Light> = {
+  dawn: {dx: -0.8, dy: -0.5, shadow: '#5a3a6a', shadowO: 0.42, rim: '#ffe2b0', rimO: 0.75, bounce: '#ffb070', bounceO: 0.18, soft: 1, amb: 0.1},
+  day: {dx: -0.6, dy: -0.8, shadow: '#3a4a7a', shadowO: 0.32, rim: '#ffffff', rimO: 0.55, bounce: '#e8d8a0', bounceO: 0.14, soft: 1},
+  night: {dx: 0.7, dy: -0.4, shadow: '#141a3a', shadowO: 0.55, rim: '#bcd0ff', rimO: 0.6, bounce: '#ff9a50', bounceO: 0.12, soft: 1, amb: 0.42},
+  lamp: {dx: 0.8, dy: 0.1, shadow: '#2a1a24', shadowO: 0.55, rim: '#ffc870', rimO: 0.8, bounce: '#ff9a50', bounceO: 0.15, soft: 0.8, amb: 0.3},
+  studio: {dx: -0.7, dy: -0.6, shadow: '#4a4058', shadowO: 0.35, rim: '#fff4e0', rimO: 0.6, bounce: '#e8dcc8', bounceO: 0.12, soft: 1},
+};
+// A filled shape with form shading: a soft core shadow on the side away from the light, a thin rim light on the lit
+// edge and a warm bounce from the ground. Built from the shape itself (shifted copies inside a clip), so it follows any pose.
+export const Shade: React.FC<{id: string; d: string; fill: string; L: Light; depth: number; sw: number; s: number; rim?: number; bounce?: boolean}> =
+  ({id, d, fill, L, depth, sw, s, rim = 1, bounce = true}) => {
+  const n = Math.hypot(L.dx, L.dy) || 1, ux = L.dx / n, uy = L.dy / n;
+  // masks/rects are sized to the shape's own bounding box: huge mask textures (×camera zoom) break Chromium's GPU raster
+  const nums = (d.match(/-?\d+(\.\d+)?(e-?\d+)?/g) ?? []).map(Number);
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (let i = 0; i + 1 < nums.length; i += 2) { x0 = Math.min(x0, nums[i]); x1 = Math.max(x1, nums[i]); y0 = Math.min(y0, nums[i + 1]); y1 = Math.max(y1, nums[i + 1]); }
+  const pad = depth * 1.5 + 30; const bx = x0 - pad, by = y0 - pad, bw = x1 - x0 + pad * 2, bh = y1 - y0 + pad * 2;
+  const big = <rect x={bx} y={by} width={bw} height={bh} />;
+  return <g>
+    <defs>
+      <clipPath id={id + 'c'}><path d={d} /></clipPath>
+      <mask id={id + 'm'} maskUnits="userSpaceOnUse" x={bx} y={by} width={bw} height={bh}>
+        <rect x={bx} y={by} width={bw} height={bh} fill="#fff" />
+        <path d={d} transform={`translate(${ux * depth} ${uy * depth})`} fill="#000" /></mask>
+      <mask id={id + 'n'} maskUnits="userSpaceOnUse" x={bx} y={by} width={bw} height={bh}>
+        <rect x={bx} y={by} width={bw} height={bh} fill="#fff" />
+        <path d={d} transform={`translate(${ux * depth * 0.55} ${uy * depth * 0.55})`} fill="#000" /></mask>
+      <mask id={id + 'r'} maskUnits="userSpaceOnUse" x={bx} y={by} width={bw} height={bh}>
+        <rect x={bx} y={by} width={bw} height={bh} fill="#fff" />
+        <path d={d} transform={`translate(${-ux * 6 * s * rim} ${-uy * 6 * s * rim})`} fill="#000" /></mask>
+      {bounce && <linearGradient id={id + 'g'} x1="0" y1="0" x2="0" y2="1"><stop offset="0.6" stopColor={L.bounce} stopOpacity={0} /><stop offset="1" stopColor={L.bounce} stopOpacity={L.bounceO} /></linearGradient>}
+    </defs>
+    <path d={d} fill={fill} />
+    <g clipPath={`url(#${id}c)`}>
+      {React.cloneElement(big, {fill: L.shadow, opacity: L.shadowO * 0.55, mask: `url(#${id}m)`})}
+      {React.cloneElement(big, {fill: L.shadow, opacity: L.shadowO * 0.55, mask: `url(#${id}n)`})}
+      {rim > 0 && React.cloneElement(big, {fill: L.rim, opacity: L.rimO, mask: `url(#${id}r)`})}
+      {bounce && <path d={d} fill={`url(#${id}g)`} />}
+    </g>
+    <path d={d} fill="none" stroke={INK} strokeWidth={sw} strokeLinejoin="round" />
+  </g>;
+};
+// cylinder shading for tubes (arms, legs, neck): a shade band away from the light and a rim stripe toward it
+const tubeShade = (pts: Pt[], w: number, L: Light) => {
+  const n = Math.hypot(L.dx, L.dy) || 1, ux = L.dx / n, uy = L.dy / n;
+  const off = (k: number) => 'M' + pts.map((p) => `${p[0] + ux * w * k} ${p[1] + uy * w * k}`).join(' L');
+  return <g>
+    <path d={off(-0.24)} stroke={L.shadow} strokeOpacity={L.shadowO} strokeWidth={w * 0.48} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    <path d={off(0.34)} stroke={L.rim} strokeOpacity={L.rimO * 0.8} strokeWidth={w * 0.14} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+  </g>;
+};
+
+const hex = (c: string) => { const n = parseInt(c.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+export const mix = (a: string, b: string, t: number) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+// tint a character's whole palette toward the scene ambient colour so it sits inside night / lamp-lit sets
+const tint = (c: Char2, L: Light): Char2 => { const k = L.amb ?? 0; if (!k) return c; const m = (x?: string) => (x && x.startsWith('#') ? mix(x, L.shadow, k) : x);
+  return {...c, skin: m(c.skin)!, skinShade: m(c.skinShade)!, hair: m(c.hair)!, beard: m(c.beard), brows: m(c.brows)!, robe: m(c.robe)!, robeShade: m(c.robeShade)!,
+    mantle: m(c.mantle), mantleShade: m(c.mantleShade), sash: m(c.sash), belt: m(c.belt), headcloth: m(c.headcloth), iris: m(c.iris)!}; };
+
 const shadeOf = (hex: string, k: number) => {
   const n = parseInt(hex.slice(1), 16), f = (v: number) => Math.max(0, Math.min(255, Math.round(v * k)));
   return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`;
 };
 
-export const Rig2: React.FC<In2 & {id: string; mouth?: Mouth; blink?: boolean; light?: number; carry?: React.ReactNode; carryBack?: React.ReactNode}> = (props) => {
-  const {c, s, pose, id, mouth = 'X', blink, ground, light = -0.7, wind = 0, t = 0} = props;
+export const Rig2: React.FC<In2 & {id: string; mouth?: Mouth; blink?: boolean; light?: number | Light; carry?: React.ReactNode; carryBack?: React.ReactNode}> = (props) => {
+  const {s, pose, id, mouth = 'X', blink, ground, wind = 0, t = 0} = props;
+  const Lt: Light = typeof props.light === 'object' ? props.light : {...LIGHTS.studio, dx: (props.light ?? -0.7) < 0 ? -0.7 : 0.7};
+  const c = tint(props.c, Lt);
+  const white = mix('#fbf8f2', Lt.shadow, (Lt.amb ?? 0) * 0.7);
+  const light = Lt.dx;
   const J = solve2(props);
   const {facing, front, side, back} = J;
   const hr = c.headR * s, lw = 9 * s;
@@ -199,9 +266,9 @@ export const Rig2: React.FC<In2 & {id: string; mouth?: Mouth; blink?: boolean; l
     const long = c.sleeve === 'long';
     const cuff: Pt = long ? lp(E, W, 0.6) : lp(S, E, 0.75);
     const dir = Math.atan2(W[1] - E[1], W[0] - E[0]) / R - 90;
-    return <g key={sd}>
-      {tube(long ? [cuff, W] : [cuff, E, W], lw * 1.3, c.skin)}
-      {tube(long ? [S, E, cuff] : [S, cuff], 26 * s, c.robe)}
+    return <g key={'arm' + sd}>
+      {tube(long ? [cuff, W] : [cuff, E, W], lw * 1.3, c.skin)}{tubeShade(long ? [cuff, W] : [cuff, E, W], lw * 1.3, Lt)}
+      {tube(long ? [S, E, cuff] : [S, cuff], 26 * s, c.robe)}{tubeShade(long ? [S, E, cuff] : [S, cuff], 26 * s, Lt)}
       {long && <ellipse cx={cuff[0]} cy={cuff[1]} rx={15 * s} ry={8 * s} fill={shadeOf(c.robe, 0.8)} stroke={INK} strokeWidth={4 * s} transform={`rotate(${dir} ${cuff[0]} ${cuff[1]})`} />}
       <Hand p={W} dir={dir} shape={A.hand ?? 'relax'} r={c.hand * s} skin={c.skin} shade={c.skinShade} flip={sd} />
     </g>;
@@ -211,8 +278,8 @@ export const Rig2: React.FC<In2 & {id: string; mouth?: Mouth; blink?: boolean; l
   const nearArms = side > 0.35 ? (far === 'L' ? armDraw(J.shR, J.elR, J.wrR, pose.armR, 1) : armDraw(J.shL, J.elL, J.wrL, pose.armL, -1))
     : <>{armDraw(J.shL, J.elL, J.wrL, pose.armL, -1)}{armDraw(J.shR, J.elR, J.wrR, pose.armR, 1)}</>;
   // ----- legs (lower legs + sandals, under the robe) -----
-  const legDraw = (K: Pt, F: Pt, sd: number) => <g key={sd}>
-    {tube([K, F], lw * 1.4, c.skin)}
+  const legDraw = (K: Pt, F: Pt, sd: number) => <g key={'leg' + sd}>
+    {tube([K, F], lw * 1.4, c.skin)}{tubeShade([K, F], lw * 1.4, Lt)}
     <path d={`M${F[0] - 14 * s + facing * side * 6 * s} ${F[1] + 2 * s} Q${F[0] + facing * side * 20 * s} ${F[1] - 10 * s} ${F[0] + 16 * s + facing * side * 18 * s} ${F[1] + 2 * s} Z`} fill="#6e4a2a" stroke={INK} strokeWidth={4 * s} />
   </g>;
   // ----- head -----
@@ -233,9 +300,9 @@ export const Rig2: React.FC<In2 & {id: string; mouth?: Mouth; blink?: boolean; l
     const ix = ex + (pose.lookX + hf * hyA * 0.4) * rx * 0.45, iy = eyeY + pose.lookY * ry * 0.4;
     const lidY = eyeY - ry + 2 * ry * Math.min(1, lid);
     const cid = gid('eye' + k);
-    return <g key={k}>
+    return <g key={'eye' + k}>
       <defs><clipPath id={cid}><ellipse cx={ex} cy={eyeY} rx={rx} ry={ry} /></clipPath></defs>
-      <ellipse cx={ex} cy={eyeY} rx={rx} ry={ry} fill="#fbf8f2" />
+      <ellipse cx={ex} cy={eyeY} rx={rx} ry={ry} fill={white} />
       <g clipPath={`url(#${cid})`}>
         <circle cx={ix} cy={iy} r={hr * 0.12} fill={c.iris} />
         <circle cx={ix} cy={iy} r={hr * 0.065} fill="#0e0a0c" />
@@ -283,7 +350,7 @@ export const Rig2: React.FC<In2 & {id: string; mouth?: Mouth; blink?: boolean; l
       <path d={mustache} fill={c.beard} stroke={INK} strokeWidth={3.5 * s} strokeLinejoin="round" /></g>;
   })();
   const ear = (k: number) => { if (c.headcloth || (c.hairStyle === 'long')) return null; const vis = k === -hf ? fsq * 0.6 + 0.4 : fsq; if (vis < 0.25) return null;
-    const ex = H[0] + k * hr * 0.95 * (0.3 + 0.7 * fsq) - fo * 0.4; return <ellipse key={k} cx={ex} cy={H[1] + hr * 0.12} rx={hr * 0.14 * vis} ry={hr * 0.22} fill={c.skinShade} stroke={INK} strokeWidth={4 * s} />; };
+    const ex = H[0] + k * hr * 0.95 * (0.3 + 0.7 * fsq) - fo * 0.4; return <ellipse key={'ear' + k} cx={ex} cy={H[1] + hr * 0.12} rx={hr * 0.14 * vis} ry={hr * 0.22} fill={c.skinShade} stroke={INK} strokeWidth={4 * s} />; };
   const nose = <path d={`M${H[0] + fo * 1.15} ${H[1] + hr * 0.12} Q${H[0] + fo * 1.15 + hf * hr * (0.12 + 0.18 * hyA)} ${H[1] + hr * 0.36} ${H[0] + fo * 1.1 - hf * hr * 0.04} ${H[1] + hr * 0.4}`} stroke={INK} strokeWidth={4 * s} fill={hyA > 0.5 ? c.skin : 'none'} strokeLinecap="round" strokeLinejoin="round" />;
   return (
     <g>
@@ -293,32 +360,39 @@ export const Rig2: React.FC<In2 & {id: string; mouth?: Mouth; blink?: boolean; l
         <linearGradient id={gid('m')} x1={litX} y1="0" x2={1 - litX} y2="0"><stop offset="0" stopColor={c.mantle ?? c.robe} /><stop offset="1" stopColor={c.mantleShade ?? c.robeShade} /></linearGradient>
       </defs>
       {/* contact shadows: under feet, under knees when kneeling, a soft body shadow */}
-      <ellipse cx={J.pelvis[0]} cy={ground + 3 * s} rx={c.hipW * s * 2.2} ry={14 * s} fill="#000" opacity={0.22} />
-      {[J.ftL, J.ftR, J.knL, J.knR].map((p, i) => { const h = ground - p[1]; return h < 30 * s ? <ellipse key={i} cx={p[0]} cy={ground + 1} rx={20 * s} ry={6 * s} fill="#000" opacity={0.3 * (1 - h / (30 * s))} /> : null; })}
+      <defs><radialGradient id={gid('gs')}><stop offset="0" stopColor={Lt.shadow} stopOpacity={0.55} /><stop offset="1" stopColor={Lt.shadow} stopOpacity={0} /></radialGradient></defs>
+      <ellipse cx={J.pelvis[0] - Lt.dx * 40 * s} cy={ground + 4 * s} rx={c.hipW * s * 3.4} ry={20 * s} fill={`url(#${gid('gs')})`} />
+      {[J.ftL, J.ftR, J.knL, J.knR].map((p, i) => { const h = ground - p[1]; return h < 30 * s ? <ellipse key={'cs' + i} cx={p[0]} cy={ground + 1} rx={20 * s} ry={6 * s} fill="#000" opacity={0.3 * (1 - h / (30 * s))} /> : null; })}
       {hairBack}
       {farArm}
       {back && c.mantle && <path d={bodice} fill={`url(#${gid('m')})`} />}
       {legDraw(J.knL, J.ftL, -1)}{legDraw(J.knR, J.ftR, 1)}
       {props.carryBack}
       {/* skirt */}
-      <path d={skirt} fill={`url(#${gid('r')})`} stroke={INK} strokeWidth={5 * s} strokeLinejoin="round" />
+      <Shade id={gid('sk')} d={skirt} fill={c.robe} L={Lt} depth={hw * 0.7} sw={5 * s} s={s} />
       {[0.3, 0.5, 0.7].map((k, i) => { const x0 = lerp(wL[0], wR[0], k), x1 = lerp(Math.min(hL[0], kOutL[0]) - flare, Math.max(hR[0], kOutR[0]) + flare, k) + sway;
         return <path key={i} d={`M${x0} ${wL[1] + 30 * s} Q${(x0 + x1) / 2 + sway * 0.5 + (i - 1) * 4 * s} ${(wL[1] + hL[1]) / 2} ${x1} ${Math.max(hL[1], hR[1]) - 4 * s}`} stroke={c.robeShade} strokeWidth={3.5 * s} fill="none" opacity={0.7} />; })}
       {/* bodice (rotated with the lean) */}
       <g transform={`rotate(${J.leanR} ${P[0]} ${P[1]})`}>
-        <path d={bodice} fill={`url(#${gid('r')})`} stroke={INK} strokeWidth={5 * s} strokeLinejoin="round" />
+        <Shade id={gid('bd')} d={bodice} fill={c.robe} L={{...Lt, dx: Lt.dx * Math.cos(J.leanR * R) + Lt.dy * Math.sin(J.leanR * R), dy: Lt.dy * Math.cos(J.leanR * R) - Lt.dx * Math.sin(J.leanR * R)}} depth={sw * 0.55} sw={5 * s} s={s} />
         {!back && <path d={`M${P[0] - sw * 0.35} ${P[1] - torH + 8 * s} Q${P[0] + side * facing * sw * 0.2} ${P[1] - torH + 40 * s} ${P[0] + sw * 0.35} ${P[1] - torH + 8 * s}`} stroke={c.robeShade} strokeWidth={4 * s} fill="none" />}
-        {c.mantle && !back && <path d={`M${P[0] - sw * 0.95} ${P[1] - torH + 20 * s} Q${P[0] - sw * 0.2} ${P[1] - torH * 0.4} ${P[0] + hw * 0.9} ${P[1] + 4 * s} L${P[0] + hw * 0.4} ${P[1] + 4 * s} Q${P[0] - sw * 0.4} ${P[1] - torH * 0.55} ${P[0] - sw * 0.55} ${P[1] - torH + 12 * s} Z`} fill={`url(#${gid('m')})`} stroke={INK} strokeWidth={4 * s} />}
+        {c.mantle && !back && <Shade id={gid('mt')} d={`M${P[0] - sw * 0.95} ${P[1] - torH + 20 * s} Q${P[0] - sw * 0.2} ${P[1] - torH * 0.4} ${P[0] + hw * 0.9} ${P[1] + 4 * s} L${P[0] + hw * 0.4} ${P[1] + 4 * s} Q${P[0] - sw * 0.4} ${P[1] - torH * 0.55} ${P[0] - sw * 0.55} ${P[1] - torH + 12 * s} Z`} fill={c.mantle} L={Lt} depth={sw * 0.35} sw={4 * s} s={s} />}
         {c.sash && !back && <path d={`M${P[0] - sw * 0.85} ${P[1] - torH + 26 * s} L${P[0] + hw * 0.95} ${P[1] - 6 * s} L${P[0] + hw * 0.95} ${P[1] + 12 * s} L${P[0] - sw * 0.85} ${P[1] - torH + 46 * s} Z`} fill={c.sash} stroke={INK} strokeWidth={4 * s} strokeLinejoin="round" />}
         {c.belt && <rect x={P[0] - hw} y={P[1] - 14 * s} width={hw * 2} height={14 * s} fill={c.belt} stroke={INK} strokeWidth={4 * s} />}
       </g>
-      {tube([J.neck, [H[0] - fo * 0.1, H[1] + hr * 0.75]], hr * 0.46, c.skinShade, INK, 4 * s)}
+      {tube([J.neck, [H[0] - fo * 0.1, H[1] + hr * 0.75]], hr * 0.46, c.skinShade, INK, 4 * s)}{tubeShade([J.neck, [H[0] - fo * 0.1, H[1] + hr * 0.75]], hr * 0.46, Lt)}
       {props.carry}
       {nearArms}
       {/* head */}
       <g transform={`rotate(${pose.headTilt + J.leanR * 0.4} ${H[0]} ${H[1] + hr})`}>
         {ear(-1)}{ear(1)}
-        <path d={headPath(H[0], H[1])} fill={`url(#${gid('h')})`} stroke={INK} strokeWidth={6 * s} />
+        <Shade id={gid('hd')} d={headPath(H[0], H[1])} fill={c.skin} L={Lt} depth={hr * 0.62} sw={6 * s} s={s} />
+        {/* ambient occlusion: hairline shadow on the forehead, eye sockets, under the nose */}
+        {!hBack && <g opacity={0.5}>
+          <ellipse cx={H[0] + fo * 0.9} cy={H[1] - hr * 0.42} rx={hr * 0.75} ry={hr * 0.14} fill={c.skinShade} opacity={0.5} />
+          <ellipse cx={H[0] + fo - eyeSep * fsq} cy={H[1] - hr * 0.08} rx={hr * 0.22} ry={hr * 0.1} fill={c.skinShade} opacity={0.45} />
+          <ellipse cx={H[0] + fo + eyeSep * fsq} cy={H[1] - hr * 0.08} rx={hr * 0.22} ry={hr * 0.1} fill={c.skinShade} opacity={0.45} />
+        </g>}
         {!hBack && <>
           <ellipse cx={H[0] - hf * hr * 0.4 + fo} cy={H[1] + hr * 0.42} rx={hr * 0.16} ry={hr * 0.09} fill="#e07a6a" opacity={0.18} />
           <g transform={`translate(${mouthPt[0]} ${mouthPt[1]}) scale(${0.75 + 0.25 * fsq} 1)`}><MouthV2 m={mouth} w={hr * 0.74} smile={pose.smile} lip="#8a3a3a" /></g>

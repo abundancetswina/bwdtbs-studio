@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {Rig2, Pose2, Mouth, HandShape, solve2, Hand} from './Rig2';
+import {Rig2, Pose2, Mouth, HandShape, solve2, Hand, LIGHTS} from './Rig2';
 import {JESUS2, PETER2, FACE} from './Chars2';
 import {P, track, blend, STAND, STAND_RELAXED, KNEEL_ONE, KNEEL, KNEEL_BOW, SIT, BOW, PRAY, OPEN_ARMS, POINT_R, TALK_GESTURE, REACH_R, RECOIL} from './Poses2';
 import {walk, blinkAt, breath, easeInOut, easeBack} from './Motion';
@@ -9,7 +9,7 @@ import {Lake} from './RigTest';
 // Animation testing laboratory (Engine 2.0). One composition, `test` prop picks the test:
 // turnaround | poses | faces | mouths | hands | walk | run | kneel | sit | turn | interact | light
 // Each test isolates one system so it can be checked without rendering an episode.
-export const LAB_TESTS = ['scene', 'turnaround', 'poses', 'faces', 'mouths', 'hands', 'walk', 'run', 'kneel', 'sit', 'turn', 'interact', 'light'];
+export const LAB_TESTS = ['scene', 'proportions', 'turnaround', 'poses', 'faces', 'mouths', 'hands', 'walk', 'run', 'kneel', 'sit', 'turn', 'interact', 'light'];
 
 const Studio: React.FC<{ground: number; night?: boolean; label: string}> = ({ground, night, label}) => (
   <g>
@@ -110,16 +110,30 @@ export const Lab: React.FC<{test: string}> = ({test}) => {
   } else if (test === 'scene') {
     // the new cast inside a painted set (look check against Season 1/2)
     const pPose = P({...KNEEL, yaw: -0.6, ...FACE.wonder, nod: -10, lookY: -0.6, lookX: -0.5, armL: {a: 22, b: 60, hand: 'open'}, armR: {a: 22, b: 60, hand: 'open'}});
-    const pIn = {c: PETER2, x: 700, ground: 1520, s: 1.3, pose: pPose, breathe: breath(f, 3)};
+    const pIn = {c: PETER2, x: 720, ground: 1520, s: 1.3, pose: pPose, breathe: breath(f, 3)};
     const pJ = solve2(pIn);
     const jPose = P({yaw: 0.55, ...FACE.compassion, lookY: 0.5, nod: 8, armR: {a: 0, b: 0, hand: 'open', target: [pJ.shL[0] + 6, pJ.shL[1] + 4]}, armL: {a: 14, b: 40, hand: 'relax'}});
-    body = <g><Lake f={f} /><Rig2 id="sp" {...pIn} light={-1} t={f} wind={0.3} /><Rig2 id="sj" c={JESUS2} x={420} ground={1500} s={1.3} pose={jPose} light={-1} breathe={br} t={f} wind={0.3} />
+    body = <g><Lake f={f} /><Rig2 id="sp" {...pIn} light={LIGHTS.dawn} t={f} wind={0.3} /><Rig2 id="sj" c={JESUS2} x={420} ground={1500} s={1.3} pose={jPose} light={LIGHTS.dawn} breathe={br} t={f} wind={0.3} />
       <rect width={1080} height={1920} fill="#ff9a50" opacity={0.06} /></g>;
   } else if (test === 'light') {
-    body = <g>{[-1, 1].map((l, i) => <Rig2 key={i} id={'l' + i} c={JESUS2} x={300 + i * 480} ground={G} s={1.0} pose={P({yaw: 0.4 - i * 0.8, ...FACE.peace})} light={l} t={f} />)}</g>;
+    // the same pose under each scene light preset (reference comparison)
+    const names = ['studio', 'day', 'dawn', 'lamp', 'night'];
+    const bg: Record<string, string> = {studio: '#c9c2b8', day: '#9ac0e0', dawn: '#e8a888', lamp: '#3a2418', night: '#1c2448'};
+    body = <g>{names.map((n, i) => { const x = 120 + (i % 3) * 420, g = 860 + Math.floor(i / 3) * 820;
+      return <g key={n}><rect x={x - 170} y={g - 700} width={340} height={760} rx={18} fill={bg[n]} />
+        <Rig2 id={'lt' + i} c={i % 2 ? PETER2 : JESUS2} x={x} ground={g} s={1.0} pose={P({yaw: 0.35, ...FACE.peace})} light={LIGHTS[n]} t={f} />
+        <Label x={x} y={g + 45} t={n} /></g>; })}</g>;
+  } else if (test === 'proportions') {
+    // height chart: head share of total height per character
+    body = <g>{[JESUS2, PETER2].map((c, i) => { const x = 330 + i * 420, g = 1500, sc = 1.6;
+      const j = solve2({c, x, ground: g, s: sc, pose: P({yaw: 0.2})});
+      const top = j.head[1] - c.headR * sc * 1.2, chin = j.head[1] + c.headR * sc * 1.02, h = g - top;
+      return <g key={i}><Rig2 id={'pr' + i} c={c} x={x} ground={g} s={sc} pose={P({yaw: 0.2})} light={LIGHTS.studio} t={f} />
+        <path d={`M${x + 190} ${top} L${x + 190} ${g} M${x + 175} ${top} L${x + 205} ${top} M${x + 175} ${chin} L${x + 205} ${chin} M${x + 175} ${g} L${x + 205} ${g}`} stroke="#3a3030" strokeWidth={4} />
+        <Label x={x} y={g + 60} t={`${c.name}: head ${Math.round(((chin - top) / h) * 100)}% of height`} /></g>; })}</g>;
   }
   return <AbsoluteFill style={{background: '#000'}}><svg width={1080} height={1920} viewBox="0 0 1080 1920">
-    <Studio ground={test === 'turnaround' || test === 'poses' || test === 'faces' || test === 'mouths' || test === 'hands' ? 3000 : G} label={test} night={test === 'light'} />
+    <Studio ground={test === 'turnaround' || test === 'proportions' || test === 'poses' || test === 'faces' || test === 'mouths' || test === 'hands' ? 3000 : G} label={test} night={false} />
     {test === 'turnaround' && <><rect x={-500} y={1000} width={2100} height={8} fill="#b8ad98" /><rect x={-500} y={1620} width={2100} height={8} fill="#b8ad98" /></>}
     {body}
   </svg></AbsoluteFill>;
