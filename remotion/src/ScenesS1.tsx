@@ -58,8 +58,8 @@ export const SCENES_S1: Record<string, Sc> = {
   s1test_hill: {frames: 240, amb: 'crowd', desc: 'TEST (cast-s1): Jesus teaching on a green hill above the lake at morning, a listener close in the foreground', render: (f) =>
     <World f={f} sky={{top: '#8fb2dc', mid: '#d6e2e6', horizon: '#f4ecd2', sun: [6, 7, -22], sunColor: '#fff0cc', sunI: 2.6, amb: 1.15, fog: [20, 95]}} s1
       shot={{from: [0.25, 1.25, 8.6], to: [0.05, 1.22, 7.6], look: [0, 1.05, 0], fov: 34}}
-      grade="radial-gradient(ellipse at 50% 30%, rgba(255,245,210,0.35) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.3) 100%)"
-      front={<AbsoluteFill style={{pointerEvents: 'none'}}><div style={{position: 'absolute', left: 540 - 300, top: 560 - 300, width: 600, height: 600, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,246,200,0.55) 0%, rgba(255,236,180,0.22) 30%, rgba(255,236,180,0) 65%)', mixBlendMode: 'screen'}} /></AbsoluteFill>}
+      grade="radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.32) 100%)"
+      front={<AbsoluteFill style={{pointerEvents: 'none'}}><div style={{position: 'absolute', left: 540 - 210, top: 190 - 210, width: 420, height: 420, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,248,215,0.7) 0%, rgba(255,236,180,0.25) 28%, rgba(255,236,180,0) 62%)', mixBlendMode: 'screen'}} /></AbsoluteFill>}
       cast={[
         {who: 'jesus', p: [0, 0, 0], arms: 'wave', talk: true, seed: 1},
         {who: 'peter', p: [0.62, 0, 5.4], arms: 'down', expr: 'calm', flip: true, seed: 3},
