@@ -1,0 +1,141 @@
+{
+ "id": "q41",
+ "slug": "Why_Was_Jesus_Born_In_Bethlehem",
+ "name": "Why Was Jesus Born in Bethlehem?",
+ "format": "A",
+ "key": "A",
+ "style": "v2",
+ "title": {
+  "theme": "sunset",
+  "top": 300,
+  "lines": [
+   {
+    "text": "WHY",
+    "size": 130
+   },
+   {
+    "text": "BETHLEHEM?",
+    "color": "gold",
+    "size": 140
+   }
+  ]
+ },
+ "keywords": [
+  "700",
+  "micah",
+  "bethlehem",
+  "david",
+  "nazareth",
+  "emperor",
+  "bread",
+  "life",
+  "promises",
+  "jesus",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "friend",
+   "say": "A Roman emperor signs one order. And a seven-hundred-year-old prophecy comes true.",
+   "clip": "augustus_decree",
+   "show": [
+    {
+     "big": "ONE ORDER.",
+     "size": 130
+    },
+    {
+     "big": "700-YEAR-OLD PROPHECY",
+     "color": "gold",
+     "size": 72,
+     "on": "prophecy"
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "Wait. Why does it matter where He was born?",
+   "clip": "stage_skeptic"
+  },
+  {
+   "who": "friend",
+   "say": "Because seven hundred years earlier, the prophet Micah named the town. Micah 5, verse 2:",
+   "clip": "micah_prophet"
+  },
+  {
+   "who": "friend",
+   "say": "\"But you, Bethlehem Ephrathah, though you are little among the thousands of Judah, yet out of you shall come forth to Me the One to be Ruler in Israel.\"",
+   "clip": "micah_prophet",
+   "scroll": {
+    "text": "“But you, Bethlehem Ephrathah, Though you are little among the thousands of Judah, Yet out of you shall come forth to Me The One to be Ruler in Israel…",
+    "ref": "MICAH 5:2 NKJV",
+    "hot": "^(Bethlehem|Ephrathah,?|little|Ruler|Israel…?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Tiny Bethlehem was King David's hometown. And God promised a King from David's family.",
+   "clip": "young_david_bethlehem"
+  },
+  {
+   "who": "friend",
+   "say": "Problem: Mary and Joseph lived in Nazareth, days away to the north.",
+   "clip": "nazareth_home"
+  },
+  {
+   "who": "friend",
+   "say": "Then Caesar Augustus ordered a registration, everyone to his own town. So Joseph, from David's family, took Mary to Bethlehem.",
+   "clip": "road_to_bethlehem"
+  },
+  {
+   "who": "skep",
+   "say": "So an emperor's paperwork fulfilled a prophecy?",
+   "clip": "stage_skeptic2"
+  },
+  {
+   "who": "friend",
+   "say": "Without knowing it. And Bethlehem means house of bread.",
+   "clip": "bread_oven"
+  },
+  {
+   "who": "friend",
+   "say": "Years later Jesus said, John 6, verse 35:",
+   "clip": "jesus_bread"
+  },
+  {
+   "who": "friend",
+   "say": "\"I am the bread of life.\"",
+   "clip": "jesus_bread",
+   "scroll": {
+    "text": "“I am the bread of life…",
+    "ref": "JOHN 6:35 NKJV",
+    "hot": "^(bread|life…?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "The Bread of Life, born in the House of Bread. God keeps His promises.",
+   "clip": "bethlehem_birth_night",
+   "jesus": true
+  },
+  {
+   "who": "skep",
+   "say": "Hm.",
+   "clip": "outro",
+   "hm": true
+  },
+  {
+   "who": "friend",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "Why Was Jesus Born in Bethlehem? #shorts",
+  "yt_desc": "A Roman emperor signs one order, and a prophecy about 700 years old comes true.\n\nThe prophet Micah (8th century BC) named the town: \"But you, Bethlehem Ephrathah, Though you are little among the thousands of Judah, Yet out of you shall come forth to Me The One to be Ruler in Israel…\" (Micah 5:2 NKJV).\n\nTiny Bethlehem was King David's hometown (1 Samuel 16-17), and God promised a King from David's family (2 Samuel 7:12-16). But Mary and Joseph lived in Nazareth in Galilee, days away to the north. Then Caesar Augustus ordered a registration, everyone to his own town, and Joseph, of the house and lineage of David, went to Bethlehem with Mary (Luke 2:1-5).\n\nAnd Bethlehem means \"house of bread\". Years later Jesus said, \"I am the bread of life…\" (John 6:35 NKJV). The Bread of Life, born in the House of Bread. God keeps His promises.\n\n📖 Read it yourself: Micah 5:2 · Luke 2:1-7 · Matthew 2:4-6 · John 6:35 (NKJV)\n\nWhat question should we answer next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #Bethlehem #Advent #shorts",
+  "tiktok": "Why Bethlehem? A 700-year-old prophecy + a Roman emperor's paperwork 🤯\n\n📖 Micah 5:2 · Luke 2:4 · John 6:35 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Bethlehem #ChristmasStory #Advent #Jesus",
+  "instagram": "The Bread of Life, born in the House of Bread 🍞✨ Why Jesus was born in Bethlehem.\n\n📖 Micah 5:2 · Luke 2:4 · John 6:35 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Bethlehem #Advent #Jesus #ChristianReels",
+  "pinned": "What question should we answer next? Tell us below 👇",
+  "notes": "- Micah 5:2 and John 6:35 checked on bible.com NKJV v114 (2 Dec 2026). Micah 5:2 is poetry in NKJV, so the scroll keeps NKJV capitals (Though / Yet / The); shown to 'Ruler in Israel' with … (verse continues 'Whose goings forth are from of old, From everlasting.'). Spoken lowercase is fine. John 6:35 shown as 'I am the bread of life…' (opens 'And Jesus said to them,').\n- Micah prophesied in the late 8th century BC (Micah 1:1: days of Jotham, Ahaz, Hezekiah) = about 700 years before Jesus.\n- Bethlehem David's hometown: 1 Samuel 16:1, 17:12. Promise of a king from David's line: 2 Samuel 7:12-16. Joseph 'of the house and lineage of David' went from Nazareth to Bethlehem with Mary: Luke 2:4-5 (paraphrased, not quoted). Decree of Caesar Augustus: Luke 2:1. No claim about Quirinius dating or a donkey.\n- Bethlehem = Hebrew Beit Lechem, 'house of bread' (standard meaning).\n- 'Days away': Nazareth to Bethlehem is roughly 130-150 km, several days on foot.\n- Fact-checker 2 Dec: PASS (all quotes match NKJV v114); caption ellipsis added for John 6:35."
+ }
+}

@@ -19,11 +19,11 @@ Object.assign(LOOKS, {
 });
 
 // ---------- shared sets ----------
-const NightSky: React.FC<{f: number; id: string; moon?: boolean}> = ({f, id, moon = true}) => <>
+export const NightSky: React.FC<{f: number; id: string; moon?: boolean}> = ({f, id, moon = true}) => <>
   <SkyG id={id} c={['#0e1430', '#1e2a5a', '#3a4a7a']} /><Stars f={f} n={140} maxY={1100} />
   {moon && <Sun id={id + 'm'} x={1150} y={420} r={260} c="#dfe8ff" />}
 </>;
-const Room: React.FC<{f: number; id: string; children?: React.ReactNode}> = ({f, id, children}) => <>
+export const Room: React.FC<{f: number; id: string; children?: React.ReactNode}> = ({f, id, children}) => <>
   <defs>{grad(id, [[0, '#4a3424'], [0.6, '#6e4c32'], [1, '#3a281c']])}{grad(id + 'fl', [[0, '#7a5a3e'], [1, '#3e2c1e']])}</defs>
   <rect x={-400} y={-200} width={WORLD + 800} height={H + 400} fill={`url(#${id})`} />
   {Array.from({length: 10}).map((_, i) => <rect key={i} x={-300 + i * 220} y={300 + (i % 2) * 40} width={160} height={70} fill="#000" opacity={0.08} />)}
@@ -32,7 +32,7 @@ const Room: React.FC<{f: number; id: string; children?: React.ReactNode}> = ({f,
   {children}
   <Torch x={200} y={1000} f={f} id={id + 't1'} /><Torch x={1300} y={1000} f={f + 40} id={id + 't2'} />
 </>;
-const TombSet: React.FC<{f: number; id: string; open?: boolean}> = ({f, id, open = true}) => <>
+export const TombSet: React.FC<{f: number; id: string; open?: boolean}> = ({f, id, open = true}) => <>
   <SkyG id={id} c={['#6a7ab8', '#f2b48a', '#ffe0a8']} /><Sun id={id + 'sun'} x={300} y={900} r={600} />
   <Ridge id={id + 'r'} y={1080} amp={200} seed={8} c="#8a9a6a" c2="#b8b08a" /><Fog id={id + 'f'} y={1080} c="#ffe8c8" o={0.6} />
   <defs>{grad(id + 'rk', [[0, '#c9a47a'], [1, '#7a5a3e']])}</defs>
@@ -42,7 +42,7 @@ const TombSet: React.FC<{f: number; id: string; open?: boolean}> = ({f, id, open
   <Field id={id + 'g'} y={1300} c="#8aa05a" c2="#5a6a3a" spots="#e8d070" />
 </>;
 
-const crowd = (n: number, y0: number, seed: number, s0 = 0.5) => Array.from({length: n}).map((_, i) => {
+export const crowd = (n: number, y0: number, seed: number, s0 = 0.5) => Array.from({length: n}).map((_, i) => {
   const looks = ['peter', 'andrew', 'mary', 'joseph', 'shepherd', 'sarah', 'traveler', 'elder', 'fam1', 'fam3', 'fam4', 'woman2', 'thomas'];
   const row = Math.floor(i / 7), x = 80 + ((i % 7) * 200 + rnd(i + seed) * 90 + row * 70) % 1400;
   return {who: looks[(i * 5 + seed) % looks.length], x, g: y0 + row * 90, s: s0 + row * 0.12, seed: i};
@@ -497,3 +497,6 @@ Object.assign(SCENES3, SCENES3D);
 // q36-q38 scenes (1 Dec 2026) live in Scenes5.tsx
 import {SCENES5} from './Scenes5';
 Object.assign(SCENES3, SCENES5);
+
+import {SCENES6} from './Scenes6';
+Object.assign(SCENES3, SCENES6);

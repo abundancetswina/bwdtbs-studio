@@ -1,0 +1,147 @@
+{
+ "id": "q39",
+ "slug": "Did_Jesus_Really_Rise",
+ "name": "Did Jesus Really Rise From the Dead?",
+ "format": "A",
+ "key": "D",
+ "style": "v2",
+ "title": {
+  "theme": "dawn",
+  "top": 300,
+  "kicker": "500 WITNESSES",
+  "lines": [
+   {
+    "text": "DID JESUS",
+    "size": 120
+   },
+   {
+    "text": "REALLY",
+    "color": "gold",
+    "size": 150
+   },
+   {
+    "text": "RISE?",
+    "size": 160
+   }
+  ]
+ },
+ "keywords": [
+  "500",
+  "once",
+  "alive",
+  "locked",
+  "afraid",
+  "jailed",
+  "saw",
+  "resurrection",
+  "life",
+  "live",
+  "jesus",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "friend",
+   "say": "Paul says over five hundred people saw Jesus alive. At once.",
+   "clip": "crowd_sees_risen",
+   "show": [
+    {
+     "big": "500+ SAW HIM",
+     "size": 120
+    },
+    {
+     "big": "ALIVE.",
+     "color": "gold",
+     "size": 150,
+     "on": "alive."
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "Dead men stay dead. Maybe they just wanted it to be true?",
+   "clip": "stage_skeptic"
+  },
+  {
+   "who": "friend",
+   "say": "Around AD 55, Paul, an early church leader, wrote this. First Corinthians 15, verse 6:",
+   "clip": "paul_writes_corinth"
+  },
+  {
+   "who": "friend",
+   "say": "\"After that He was seen by over five hundred brethren at once, of whom the greater part remain to the present, but some have fallen asleep.\"",
+   "clip": "paul_writes_corinth",
+   "scroll": {
+    "text": "“After that He was seen by over five hundred brethren at once, of whom the greater part remain to the present, but some have fallen asleep.”",
+    "ref": "1 CORINTHIANS 15:6 NKJV",
+    "hot": "^(seen|five|hundred|once,?|remain)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Most were still alive. Go ask them.",
+   "clip": "old_witness_tells"
+  },
+  {
+   "who": "friend",
+   "say": "The strangest proof is the disciples. After the cross, they hid behind locked doors, afraid.",
+   "clip": "locked_room"
+  },
+  {
+   "who": "friend",
+   "say": "Weeks later, Peter preached in Jerusalem, the city where Jesus was crucified: God raised Him.",
+   "clip": "peter_preaches"
+  },
+  {
+   "who": "friend",
+   "say": "Jailed and beaten, they kept saying it.",
+   "clip": "apostles_jail"
+  },
+  {
+   "who": "skep",
+   "say": "So what changed them?",
+   "clip": "stage_skeptic2"
+  },
+  {
+   "who": "friend",
+   "say": "They saw Him. Jesus told His friend Martha, John 11, verse 25:",
+   "clip": "martha_jesus"
+  },
+  {
+   "who": "friend",
+   "say": "\"I am the resurrection and the life. He who believes in Me, though he may die, he shall live.\"",
+   "clip": "martha_jesus",
+   "scroll": {
+    "text": "“I am the resurrection and the life. He who believes in Me, though he may die, he shall live.”",
+    "ref": "JOHN 11:25 NKJV",
+    "hot": "^(resurrection|life\\.?|believes|live\\.?”?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "If the tomb is empty, death doesn't get the last word.",
+   "clip": "tomb_inside_light",
+   "jesus": true
+  },
+  {
+   "who": "skep",
+   "say": "Hm.",
+   "clip": "outro",
+   "hm": true
+  },
+  {
+   "who": "friend",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "Did Jesus Really Rise From the Dead? #shorts",
+  "yt_desc": "\"Dead men stay dead. Maybe they just wanted it to be true?\" Around AD 55, Paul, an early church leader, wrote to the believers in Corinth, Greece: \"After that He was seen by over five hundred brethren at once, of whom the greater part remain to the present, but some have fallen asleep\" (1 Corinthians 15:6 NKJV). In other words: most of the witnesses were still alive. Go ask them.\n\nThe strangest evidence is the disciples. After the cross they hid behind locked doors, afraid (John 20:19). Weeks later Peter preached in Jerusalem, the city where Jesus was crucified, that God raised Him (Acts 2). Jailed and beaten, they kept saying it (Acts 5).\n\nJesus told Martha: \"I am the resurrection and the life. He who believes in Me, though he may die, he shall live\" (John 11:25 NKJV). If the tomb is empty, death doesn't get the last word.\n\n📖 Read it yourself: 1 Corinthians 15:3-8 · John 20:19 · Acts 2:22-24 · Acts 5:17-42 · John 11:25 (NKJV)\n\nWhat question should we answer next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #Resurrection #Jesus #shorts",
+  "tiktok": "Over 500 people saw Him alive. At once. 🤯 Here's what Paul wrote — and what changed the disciples.\n\n📖 1 Corinthians 15:6 · John 11:25 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Resurrection #Jesus #ChristianTok #Apologetics",
+  "instagram": "Go ask them — most are still alive. 📖 Why the resurrection of Jesus isn't just a nice story.\n\n📖 1 Corinthians 15:6 · John 11:25 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Resurrection #Jesus #Apologetics #ChristianReels",
+  "pinned": "Next: Did the wise men really come to the manger? 👀",
+  "notes": "- 1 Corinthians 15:6, John 11:25 (and 11:25-26 context), checked on bible.com NKJV v114 (2 Dec 2026). John 11:25 quoted from 'I am the resurrection' (the verse opens 'Jesus said to her,').\n- 1 Corinthians dated c. AD 53-55 by mainstream scholarship (written from Ephesus, 1 Cor 16:8); 'Around AD 55' used.\n- Disciples behind shut doors 'for fear of the Jews': John 20:19. Peter's Pentecost sermon in Jerusalem, 'whom God raised up': Acts 2:24, 32 (about seven weeks after Passover = 'weeks later'). Apostles jailed (Acts 5:18) and beaten (Acts 5:40), kept teaching (Acts 5:42).\n- 'They saw Him' is the New Testament's own explanation (1 Cor 15:5-8; Acts 1:3). Presented as the Bible's claim.\n- Fact-checker 2 Dec: PASS (all quotes match NKJV v114); applied optional fixes (Instagram quote marks removed; 'the city where Jesus was crucified')."
+ }
+}

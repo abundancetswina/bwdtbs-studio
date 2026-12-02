@@ -51,7 +51,7 @@ const TitleCard: React.FC<{title: any}> = ({title}) => {
         {title.lines.map((l: any, i: number) => <Outlined key={i} size={l.size || 130} color={colorOf(l.color)} stroke={20} style={{marginBottom: 10}}>{l.text}</Outlined>)}
       </Center>
       {title.crossed && <div style={{position: 'absolute', left: 340, top: 860, width: 400, height: 400}}>
-        <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Outlined size={300} stroke={18}>{title.crossed}</Outlined></div>
+        <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Outlined size={Math.min(300, Math.round(1150 / Math.max(1, String(title.crossed).length)))} stroke={18}>{title.crossed}</Outlined></div>
         <RedX size={380} />
       </div>}
       <Tag />

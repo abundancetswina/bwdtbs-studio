@@ -670,5 +670,173 @@
   "look": "original",
   "amb": "birds",
   "made": "2026-12-01"
+ },
+ "crowd_sees_risen": {
+  "frames": 240,
+  "desc": "A green hillside in Galilee at morning: a large crowd of men, women and children stand amazed, some pointing and raising their hands, as the risen Jesus stands on a rise above them in soft light (1 Corinthians 15:6, seen by over 500 at once)",
+  "look": "original",
+  "amb": "crowd",
+  "made": "2026-12-02"
+ },
+ "paul_writes_corinth": {
+  "frames": 240,
+  "desc": "Around AD 55: Paul, bearded, writes a letter by lamplight at a wooden desk; through the window a harbour town and ships at dusk (Paul writes to the church in Corinth, Greece)",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-02"
+ },
+ "old_witness_tells": {
+  "frames": 240,
+  "desc": "A village courtyard under a fig tree: an old grey-bearded man points to the hills and tells eagerly what he saw, while young listeners lean in, amazed (most of the 500 witnesses were still alive: go ask them)",
+  "look": "original",
+  "amb": "birds",
+  "made": "2026-12-02"
+ },
+ "locked_room": {
+  "frames": 240,
+  "desc": "Night in a dim upper room in Jerusalem: the frightened disciples huddle together by one small lamp, the wooden door barred shut, one peering anxiously at the door (John 20:19, doors shut for fear)",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-02"
+ },
+ "peter_preaches": {
+  "frames": 240,
+  "desc": "Jerusalem in bright daylight: Peter stands on the temple steps with one hand raised, boldly speaking to a large crowd from many nations, the temple behind him (Acts 2, Peter preaches that God raised Jesus)",
+  "look": "original",
+  "amb": "crowd",
+  "made": "2026-12-02"
+ },
+ "apostles_jail": {
+  "frames": 240,
+  "desc": "A stone prison cell at night: Peter and John sit calmly behind iron bars, praying with faces lifted, moonlight falling through a high window (Acts 5, the apostles jailed yet unafraid; no violence shown)",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-02"
+ },
+ "martha_jesus": {
+  "frames": 240,
+  "desc": "On a dusty road outside the village of Bethany, Martha, grieving, stands before Jesus, who speaks to her gently with an open hand; olive trees and the village behind (John 11:25, \"I am the resurrection and the life\")",
+  "look": "original",
+  "amb": "wind",
+  "made": "2026-12-02"
+ },
+ "tomb_inside_light": {
+  "frames": 240,
+  "desc": "Inside the empty rock tomb looking out: folded linen cloths lie on the stone shelf while bright sunrise light pours in through the open doorway, the stone rolled aside (the empty tomb: death does not get the last word)",
+  "look": "original",
+  "amb": "birds",
+  "made": "2026-12-02"
+ },
+ "nativity_table": {
+  "frames": 240,
+  "desc": "A cosy living room of today at Christmas: a toy nativity set on a table, with little shepherds, three little wise men and a baby in the manger all together under a wooden stable roof, fairy lights glowing (the popular picture of the wise men at the manger)",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-02"
+ },
+ "shepherds_manger": {
+  "frames": 240,
+  "desc": "Night in a simple stable in Bethlehem: Mary and Joseph beside the baby Jesus lying in a manger, as two breathless shepherds with staffs hurry in through the doorway and kneel, an ox nearby (Luke 2:16, the shepherds came with haste)",
+  "look": "original",
+  "amb": "crickets",
+  "made": "2026-12-02"
+ },
+ "magi_camels_night": {
+  "frames": 240,
+  "desc": "Night in the desert: three wise men from the East ride camels in a line over the dunes, following one bright star toward the distant hills (Matthew 2, the magi follow the star)",
+  "look": "original",
+  "amb": "wind",
+  "made": "2026-12-02"
+ },
+ "magi_house": {
+  "frames": 240,
+  "desc": "Inside a simple stone house in Bethlehem: the young child Jesus (a toddler) stands at Mary's knee while the kneeling wise men bow down and worship Him, offering gifts; warm window light (Matthew 2:11, \"into the house… the young Child\")",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-02"
+ },
+ "bethlehem_house_day": {
+  "frames": 240,
+  "desc": "Daytime outside a plain flat-roofed house in the little town of Bethlehem: three camels with colourful rugs wait at the door, a palm tree beside it (Matthew says the wise men came to a house)",
+  "look": "original",
+  "amb": "birds",
+  "made": "2026-12-02"
+ },
+ "three_gifts": {
+  "frames": 240,
+  "desc": "Close-up on a rich cloth: three gifts glowing in lamplight, an open gold chest with coins, a smoking incense burner of frankincense, and a small alabaster jar of myrrh (Matthew 2:11, gold, frankincense, and myrrh)",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-02"
+ },
+ "medieval_crib": {
+  "frames": 240,
+  "desc": "A snowy medieval village square at night: villagers with candles gather around a living nativity scene set up by the church, with a manger, Mary and Joseph, shepherds and kings together (nativity scenes since the Middle Ages put both stories in one picture)",
+  "look": "original",
+  "amb": "crowd",
+  "made": "2026-12-02"
+ },
+ "all_come_jesus": {
+  "frames": 240,
+  "desc": "Golden sunrise on a hill: Jesus stands with open arms as all kinds of people come to Him from both sides: a shepherd with his staff, a richly dressed wise man, and people of today in hoodies and work clothes (shepherds and scholars, and anyone who comes, find Him)",
+  "look": "original",
+  "amb": "birds",
+  "made": "2026-12-02"
+ },
+ "augustus_decree": {
+  "frames": 240,
+  "desc": "A marble hall in Rome: Emperor Caesar Augustus in a purple toga presses his seal onto a scroll decree at a marble table, a scribe beside him, red banners and columns behind (Luke 2:1, the decree from Caesar Augustus)",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-02"
+ },
+ "micah_prophet": {
+  "frames": 240,
+  "desc": "At dusk on a hilltop in Judah, about 700 BC: the old prophet Micah with his staff points down toward a tiny village of a few houses in the valley below (Micah 5:2, little Bethlehem named)",
+  "look": "original",
+  "amb": "wind",
+  "made": "2026-12-02"
+ },
+ "young_david_bethlehem": {
+  "frames": 240,
+  "desc": "The hills outside Bethlehem long ago: young David, a red-haired shepherd boy, sits on a rock playing a small harp among his sheep, the little town on the ridge behind him (Bethlehem, hometown of King David)",
+  "look": "original",
+  "amb": "birds",
+  "made": "2026-12-02"
+ },
+ "nazareth_home": {
+  "frames": 240,
+  "desc": "Nazareth in the green hills of Galilee, far north: Mary, expecting a baby, and Joseph the carpenter stand outside their small stone house, Joseph holding a tool, a workbench beside them (Mary and Joseph lived in Nazareth)",
+  "look": "original",
+  "amb": "birds",
+  "made": "2026-12-02"
+ },
+ "road_to_bethlehem": {
+  "frames": 240,
+  "desc": "A long dusty road winding south through the hills: Joseph walks with his staff and bundle beside Mary, expecting her baby, other travellers on the road ahead, Bethlehem small on a far ridge (Luke 2:4, Joseph went up from Nazareth to Bethlehem)",
+  "look": "original",
+  "amb": "wind",
+  "made": "2026-12-02"
+ },
+ "bread_oven": {
+  "frames": 240,
+  "desc": "Morning in a Bethlehem courtyard: a woman baker pulls round flat loaves from a domed clay oven glowing with fire, a basket full of fresh bread beside her, a child reaching for a loaf (Bethlehem means \"house of bread\")",
+  "look": "original",
+  "amb": "birds",
+  "made": "2026-12-02"
+ },
+ "jesus_bread": {
+  "frames": 240,
+  "desc": "On a grassy slope by the Sea of Galilee, Jesus holds up a loaf of bread and speaks to the crowd sitting on the grass, baskets of bread nearby (John 6:35, \"I am the bread of life\")",
+  "look": "original",
+  "amb": "crowd",
+  "made": "2026-12-02"
+ },
+ "bethlehem_birth_night": {
+  "frames": 240,
+  "desc": "Little Bethlehem at night seen from the hills: the town asleep, one small stable glowing warm with lamplight at its edge and a bright star high above, shepherds' fire on the hill (the Bread of Life born in the House of Bread)",
+  "look": "original",
+  "amb": "crickets",
+  "made": "2026-12-02"
  }
 }

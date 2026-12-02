@@ -1,0 +1,127 @@
+{
+ "id": "q40",
+ "slug": "Wise_Men_Never_At_The_Manger",
+ "name": "The Bible Never Says the Wise Men Came to the Manger",
+ "format": "B",
+ "key": "G",
+ "style": "v2",
+ "title": {
+  "theme": "night",
+  "top": 300,
+  "kicker": "THE BIBLE NEVER SAYS",
+  "lines": [
+   {
+    "text": "THE WISE MEN",
+    "size": 120
+   },
+   {
+    "text": "CAME TO THE",
+    "size": 100
+   },
+   {
+    "text": "MANGER",
+    "color": "gold",
+    "size": 160
+   }
+  ],
+  "crossed": "MANGER"
+ },
+ "keywords": [
+  "never",
+  "manger",
+  "shepherds",
+  "house",
+  "young",
+  "child",
+  "three",
+  "gifts",
+  "gold",
+  "frankincense",
+  "myrrh",
+  "jesus",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "narr",
+   "say": "The Bible never says the wise men came to the manger.",
+   "clip": "nativity_table",
+   "myth": "THE WISE MEN AT THE MANGER"
+  },
+  {
+   "who": "narr",
+   "say": "So where were they?",
+   "clip": "nativity_table"
+  },
+  {
+   "who": "narr",
+   "say": "Luke's Gospel, one of four accounts of Jesus' life, says who came to the manger: shepherds. Luke 2, verse 16:",
+   "clip": "shepherds_manger"
+  },
+  {
+   "who": "narr",
+   "say": "\"And they came with haste and found Mary and Joseph, and the Babe lying in a manger.\"",
+   "clip": "shepherds_manger",
+   "scroll": {
+    "text": "“And they came with haste and found Mary and Joseph, and the Babe lying in a manger.”",
+    "ref": "LUKE 2:16 NKJV",
+    "hot": "^(haste|Babe|manger\\.?”?)$"
+   }
+  },
+  {
+   "who": "narr",
+   "say": "The wise men, scholars from the East, are in Matthew's Gospel. They follow a star to Bethlehem.",
+   "clip": "magi_camels_night"
+  },
+  {
+   "who": "narr",
+   "say": "Matthew 2, verse 11:",
+   "clip": "magi_house"
+  },
+  {
+   "who": "narr",
+   "say": "\"And when they had come into the house, they saw the young Child with Mary His mother, and fell down and worshiped Him.\"",
+   "clip": "magi_house",
+   "scroll": {
+    "text": "“And when they had come into the house, they saw the young Child with Mary His mother, and fell down and worshiped Him…",
+    "ref": "MATTHEW 2:11 NKJV",
+    "hot": "^(house,?|young|Child|worshiped)$"
+   }
+  },
+  {
+   "who": "narr",
+   "say": "Notice: a house. A young Child. No manger in Matthew's story.",
+   "clip": "bethlehem_house_day"
+  },
+  {
+   "who": "narr",
+   "say": "And the Bible never says three wise men. It names three gifts: gold, frankincense, and myrrh.",
+   "clip": "three_gifts"
+  },
+  {
+   "who": "narr",
+   "say": "Nativity scenes, popular since the Middle Ages, simply put both stories in one picture.",
+   "clip": "medieval_crib"
+  },
+  {
+   "who": "narr",
+   "say": "But both did the same thing. Poor shepherds and rich scholars came looking for Jesus, and found Him. Anyone who comes still does.",
+   "clip": "all_come_jesus",
+   "jesus": true
+  },
+  {
+   "who": "narr",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "The Bible Never Says the Wise Men Came to the Manger #shorts",
+  "yt_desc": "Every nativity set has them: shepherds and three wise men around the manger. But the Bible tells two different moments.\n\nLuke's Gospel says the shepherds came to the manger: \"And they came with haste and found Mary and Joseph, and the Babe lying in a manger\" (Luke 2:16 NKJV).\n\nThe wise men (magi, scholars from the East) are in Matthew's Gospel. They reach Bethlehem, and the star goes before them: \"And when they had come into the house, they saw the young Child with Mary His mother, and fell down and worshiped Him…\" (Matthew 2:11 NKJV). A house and a young Child. Matthew never mentions a manger. And the Bible never says how many wise men there were: it names three gifts, gold, frankincense, and myrrh.\n\nNativity scenes, popular since the Middle Ages, put both stories in one picture. But both groups did the same thing: poor shepherds and rich scholars came looking for Jesus and found Him.\n\n📖 Read it yourself: Luke 2:8-20 · Matthew 2:1-12 (NKJV)\n\nWhat question should we answer next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #Nativity #ChristmasStory #shorts",
+  "tiktok": "Your nativity set might be mixing up two stories 👀 The Bible never says the wise men came to the manger.\n\n📖 Luke 2:16 · Matthew 2:11 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Nativity #ChristmasStory #Advent #Bible",
+  "instagram": "Shepherds at the manger. Wise men at a house. 📖 Two moments, one Savior.\n\n📖 Luke 2:16 · Matthew 2:11 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Nativity #ChristmasStory #Advent #ChristianReels",
+  "pinned": "Next: Why did Jesus have to be born in Bethlehem? 🌟",
+  "notes": "- Luke 2:16 and Matthew 2:11 checked on bible.com NKJV v114 (2 Dec 2026). Matthew 2:11 shown to 'worshiped Him' with … (verse continues 'And when they had opened their treasures, they presented gifts to Him: gold, frankincense, and myrrh.').\n- Accuracy (topics.json): we say the Bible doesn't place the magi at the manger; we make NO claim about the exact date or the child's age. 'Young Child' (Matthew) vs 'Babe' (Luke) quoted as written.\n- Number of magi not given in Matthew 2; three gifts named in 2:11. Tradition of three comes from the gifts.\n- Nativity scenes: Francis of Assisi's living nativity at Greccio (1223) is commonly credited with popularising them; we only say 'popular since the Middle Ages'.\n- Fact-checker 2 Dec: fix applied (YouTube title now 'The Bible Never Says…' instead of implying it didn't happen); quotes PASS. Star line softened: Matthew 2:8-9, Herod sends them to Bethlehem and the star goes before them."
+ }
+}

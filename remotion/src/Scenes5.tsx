@@ -27,8 +27,8 @@ Object.assign(LOOKS, {
 });
 
 // ---------- sets ----------
-const Night: React.FC<{f: number; id: string}> = ({f, id}) => <><SkyG id={id} c={['#0c1230', '#1c2856', '#34447a']} /><Stars f={f} n={120} maxY={1000} /></>;
-const Interior: React.FC<{id: string; c?: [string, string, string]; win?: 'night' | 'day' | 'none'}> = ({id, c = ['#4a3424', '#6e4c32', '#3a281c'], win = 'night'}) => <>
+export const Night: React.FC<{f: number; id: string}> = ({f, id}) => <><SkyG id={id} c={['#0c1230', '#1c2856', '#34447a']} /><Stars f={f} n={120} maxY={1000} /></>;
+export const Interior: React.FC<{id: string; c?: [string, string, string]; win?: 'night' | 'day' | 'none'}> = ({id, c = ['#4a3424', '#6e4c32', '#3a281c'], win = 'night'}) => <>
   <defs>{grad(id, [[0, c[0]], [0.6, c[1]], [1, c[2]]])}{grad(id + 'fl', [[0, '#7a5a3e'], [1, '#3e2c1e']])}</defs>
   <rect x={-400} y={-200} width={WORLD + 800} height={H + 400} fill={`url(#${id})`} />
   {Array.from({length: 12}).map((_, i) => <rect key={i} x={-300 + i * 190} y={260 + (i % 3) * 60} width={150} height={64} fill="#000" opacity={0.07} />)}
@@ -36,12 +36,12 @@ const Interior: React.FC<{id: string; c?: [string, string, string]; win?: 'night
     <rect x={980} y={460} width={240} height={300} rx={110} fill="none" stroke="#2a1a10" strokeWidth={18} /></>}
   <rect x={-400} y={1300} width={WORLD + 800} height={900} fill={`url(#${id}fl)`} />
 </>;
-const LampGlow: React.FC<{x: number; y: number; f: number; id: string; r?: number; o?: number}> = ({x, y, f, id, r = 700, o = 0.6}) => <>
+export const LampGlow: React.FC<{x: number; y: number; f: number; id: string; r?: number; o?: number}> = ({x, y, f, id, r = 700, o = 0.6}) => <>
   <defs>{rgrad(id, [[0, '#ffc870', o], [0.4, '#ff9a3a', o * 0.35], [1, '#ff9a3a', 0]])}</defs>
   <circle cx={x} cy={y} r={r * (1 + Math.sin(f / 3) * 0.02)} fill={`url(#${id})`} />
 </>;
 // writing desk with a scroll being written and an oil lamp
-const Desk: React.FC<{f: number; x: number; y: number; w?: number; lamp?: boolean}> = ({f, x, y, w = 760, lamp = true}) => <g>
+export const Desk: React.FC<{f: number; x: number; y: number; w?: number; lamp?: boolean}> = ({f, x, y, w = 760, lamp = true}) => <g>
   <rect x={x} y={y} width={w} height={50} fill="#8a5a30" />
   <rect x={x} y={y + 40} width={w} height={14} fill="#5a3a20" />
   <rect x={x + 40} y={y + 50} width={36} height={240} fill="#6e4424" /><rect x={x + w - 76} y={y + 50} width={36} height={240} fill="#6e4424" />
@@ -50,11 +50,11 @@ const Desk: React.FC<{f: number; x: number; y: number; w?: number; lamp?: boolea
   <circle cx={x + 180} cy={y - 14} r={24} fill="#e0cfa8" /><circle cx={x + 480} cy={y - 14} r={24} fill="#e0cfa8" />
   {lamp && <Lamp x={x + w - 160} y={y + 4} f={f} />}
 </g>;
-const Quill: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => {
+export const Quill: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => {
   const wx = x + Math.sin(f / 4) * 14;
   return <path d={`M${wx} ${y} L${wx + 46} ${y - 96}`} stroke="#f4ecd8" strokeWidth={7} strokeLinecap="round" />;
 };
-const Street: React.FC<{f: number; id: string; lit?: boolean}> = ({f, id, lit = true}) => <>
+export const Street: React.FC<{f: number; id: string; lit?: boolean}> = ({f, id, lit = true}) => <>
   {[0, 1, 2, 3, 4].map((i) => <House key={i} id={`${id}h${i}`} x={-200 + i * 380} y={1300} w={330} h={420 + (i % 2) * 120} c="#6a5a78" c2="#3e3450" lit={lit && i % 2 === 0} />)}
   <rect x={-400} y={1290} width={WORLD + 800} height={900} fill="#3a3448" />
   {Array.from({length: 40}).map((_, i) => <ellipse key={i} cx={rnd(i * 3) * 1800 - 200} cy={1320 + rnd(i * 7) * 600} rx={30 + rnd(i) * 30} ry={8} fill="#000" opacity={0.12} />)}

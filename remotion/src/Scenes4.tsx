@@ -19,7 +19,7 @@ Object.assign(LOOKS, {
 });
 
 // ---------- small props ----------
-const Bird: React.FC<{x: number; y: number; f: number; s?: number; c?: string; seed?: number}> = ({x, y, f, s = 1, c = '#3a3040', seed = 0}) => {
+export const Bird: React.FC<{x: number; y: number; f: number; s?: number; c?: string; seed?: number}> = ({x, y, f, s = 1, c = '#3a3040', seed = 0}) => {
   const w = Math.sin(f / 3 + seed) * 18;
   return <path transform={`translate(${x} ${y}) scale(${s})`} d={`M-40 ${-w} Q-20 ${-10 - w * 0.3} 0 0 Q20 ${-10 - w * 0.3} 40 ${-w}`} stroke={c} strokeWidth={6} fill="none" strokeLinecap="round" />;
 };
@@ -39,7 +39,7 @@ const FruitTree: React.FC<{x: number; y: number; s?: number; f: number; id: stri
     </g>
   </g>;
 };
-const Ox: React.FC<{x: number; y: number; s?: number; f: number; flip?: boolean; c?: string}> = ({x, y, s = 1, f, flip, c = '#8a6a4a'}) => {
+export const Ox: React.FC<{x: number; y: number; s?: number; f: number; flip?: boolean; c?: string}> = ({x, y, s = 1, f, flip, c = '#8a6a4a'}) => {
   const chew = Math.sin(f / 5) * 4;
   return <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
     {[-80, -40, 50, 90].map((lx, i) => <rect key={i} x={lx} y={-40} width={22} height={110} rx={8} fill="#4a3424" />)}
@@ -52,7 +52,7 @@ const Ox: React.FC<{x: number; y: number; s?: number; f: number; flip?: boolean;
     </g>
   </g>;
 };
-const Donkey: React.FC<{x: number; y: number; s?: number; f: number; flip?: boolean}> = ({x, y, s = 1, f, flip}) => {
+export const Donkey: React.FC<{x: number; y: number; s?: number; f: number; flip?: boolean}> = ({x, y, s = 1, f, flip}) => {
   const ear = Math.sin(f / 9) * 6;
   return <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
     {[-60, -30, 40, 70].map((lx, i) => <rect key={i} x={lx} y={-30} width={16} height={100} rx={6} fill="#5a5054" />)}
@@ -65,7 +65,7 @@ const Donkey: React.FC<{x: number; y: number; s?: number; f: number; flip?: bool
     </g>
   </g>;
 };
-const Trough: React.FC<{x: number; y: number; s?: number; baby?: boolean; f?: number}> = ({x, y, s = 1, baby, f = 0}) => (
+export const Trough: React.FC<{x: number; y: number; s?: number; baby?: boolean; f?: number}> = ({x, y, s = 1, baby, f = 0}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M-160 -40 L-130 60 M160 -40 L130 60 M-130 60 L-150 110 M130 60 L150 110" stroke="#4a3020" strokeWidth={18} strokeLinecap="round" />
     <path d="M-190 -60 L190 -60 L150 50 L-150 50 Z" fill="#8a5a34" stroke="#3a2414" strokeWidth={6} />
@@ -88,7 +88,7 @@ const Galaxy: React.FC<{x: number; y: number; f: number; r: number; o?: number}>
     })}
   </g>
 );
-const Pot: React.FC<{x: number; y: number; s?: number; h?: number; c?: string}> = ({x, y, s = 1, h = 1, c = '#b8683a'}) => (
+export const Pot: React.FC<{x: number; y: number; s?: number; h?: number; c?: string}> = ({x, y, s = 1, h = 1, c = '#b8683a'}) => (
   <g transform={`translate(${x} ${y}) scale(${s} ${s * h})`}>
     <path d="M-50 0 Q-80 -60 -40 -110 L-30 -130 L30 -130 L40 -110 Q80 -60 50 0 Z" fill={c} stroke="#5a2e18" strokeWidth={4} />
     <path d="M-30 -130 L30 -130" stroke="#d88a5a" strokeWidth={8} /><path d="M-44 -70 Q0 -60 44 -70" stroke="#e8a070" strokeWidth={4} fill="none" opacity={0.6} />
@@ -110,11 +110,11 @@ const Stone: React.FC<{id: string; c?: string; c2?: string}> = ({id, c = '#8a7a6
 </>;
 const Glow: React.FC<{children: React.ReactNode; c?: string; b?: number}> = ({children, c = 'rgba(255,240,200,0.85)', b = 1}) =>
   <div style={{position: 'absolute', inset: 0, filter: `brightness(${b}) drop-shadow(0 0 38px ${c})`}}>{children}</div>;
-const Arch: React.FC<{x: number; y: number; w: number; h: number; c?: string}> = ({x, y, w, h, c = '#1e1a24'}) =>
+export const Arch: React.FC<{x: number; y: number; w: number; h: number; c?: string}> = ({x, y, w, h, c = '#1e1a24'}) =>
   <path d={`M${x} ${y} L${x} ${y - h + w / 2} A${w / 2} ${w / 2} 0 0 1 ${x + w} ${y - h + w / 2} L${x + w} ${y} Z`} fill={c} />;
 
 // ---------- shared sets ----------
-const Stable: React.FC<{f: number; id: string}> = ({f, id}) => <>
+export const Stable: React.FC<{f: number; id: string}> = ({f, id}) => <>
   <defs>{grad(id, [[0, '#1e1420'], [0.6, '#3a2618'], [1, '#2a1c12']])}</defs>
   <rect x={-400} y={-200} width={WORLD + 800} height={H + 400} fill={`url(#${id})`} />
   {Array.from({length: 7}).map((_, i) => <rect key={i} x={-300 + i * 300} y={-200} width={40} height={1500} fill="#2a1a10" opacity={0.7} />)}
