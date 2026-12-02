@@ -500,3 +500,6 @@ Object.assign(SCENES3, SCENES5);
 
 import {SCENES6} from './Scenes6';
 Object.assign(SCENES3, SCENES6);
+
+import {SCENES_S1} from './ScenesS1';
+Object.assign(SCENES3, SCENES_S1);

@@ -4,6 +4,7 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {Toon} from './Toon';
+import {S1Toon, S1CAST} from './S1Cast';
 import {LOOKS} from './Scenes';
 
 // TRUE 3D scene kit (29 Nov 2026, Abundance: "too cartoonish... I want the characters and the surroundings 3-D",
@@ -71,7 +72,7 @@ const ShadowProxy: React.FC<{a: Actor}> = ({a}) => {
     <mesh position={[0, 1.42, 0]} castShadow><sphereGeometry args={[0.36, 16, 12]} /><meshBasicMaterial colorWrite={false} depthWrite={false} /></mesh>
   </group>;
 };
-const Actors: React.FC<{f: number; shot: Shot; cast: Actor[]; w: number; hgt: number; tint: string}> = ({f, shot, cast, w, hgt, tint}) => {
+const Actors: React.FC<{f: number; shot: Shot; cast: Actor[]; w: number; hgt: number; tint: string; s1?: boolean}> = ({f, shot, cast, w, hgt, tint, s1}) => {
   const {pos, look, fov} = camAt(f, shot);
   const cam = new THREE.PerspectiveCamera(fov, w / hgt, 0.1, 400); cam.position.set(...pos); cam.lookAt(...look); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
   const scr = (v: V3) => { const q = new THREE.Vector3(...v).project(cam); return {x: (q.x + 1) / 2 * w, y: (1 - q.y) / 2 * hgt, z: q.z}; };
@@ -79,7 +80,8 @@ const Actors: React.FC<{f: number; shot: Shot; cast: Actor[]; w: number; hgt: nu
     return {a, i, x: ft.x, y: ft.y, s: Math.max(0.05, (ft.y - hd.y) / 474), d, ok: ft.z < 1}; }).filter((o) => o.ok).sort((m, n) => n.d - m.d);
   return <AbsoluteFill style={{pointerEvents: 'none'}}>{items.map(({a, i, x, y, s}) =>
     <div key={i} style={{position: 'absolute', inset: 0, filter: `${tint} brightness(${a.light ?? 1})`}}>
-      <Toon look={LOOKS[a.who]} x={x - 150 * s} y={y - 474 * s} scale={s} expr={a.talk ? 'talk' : a.expr} arms={a.arms} flip={a.flip} seed={a.seed ?? i} baby={a.baby} tilt={a.tilt} />
+      {s1 ? <S1Toon look={S1CAST[a.who]} x={x - 150 * s} y={y - 474 * s} scale={s} expr={a.talk ? 'talk' : a.expr} arms={a.arms} flip={a.flip} seed={a.seed ?? i} baby={a.baby} tilt={a.tilt} />
+        : <Toon look={LOOKS[a.who]} x={x - 150 * s} y={y - 474 * s} scale={s} expr={a.talk ? 'talk' : a.expr} arms={a.arms} flip={a.flip} seed={a.seed ?? i} baby={a.baby} tilt={a.tilt} />}
     </div>)}</AbsoluteFill>;
 };
 
@@ -94,7 +96,7 @@ export const SKIES: Record<string, Sky> = {
   interior: {top: '#2a1c14', mid: '#3a281c', horizon: '#4a3424', sun: [4, 9, 6], sunColor: '#ffc880', sunI: 1.6, amb: 0.6, fog: [14, 50]},
 };
 
-export const World: React.FC<{f: number; shot: Shot; sky?: keyof typeof SKIES | Sky; stars?: boolean; children?: React.ReactNode; grade?: string; dust?: boolean; cast?: Actor[]; tint?: string; clouds?: boolean; front?: React.ReactNode}> = ({f, shot, sky = 'day', stars, children, grade, dust = true, cast = [], tint, clouds, front}) => {
+export const World: React.FC<{f: number; shot: Shot; sky?: keyof typeof SKIES | Sky; stars?: boolean; children?: React.ReactNode; grade?: string; dust?: boolean; cast?: Actor[]; tint?: string; clouds?: boolean; front?: React.ReactNode; s1?: boolean}> = ({f, shot, sky = 'day', stars, children, grade, dust = true, cast = [], tint, clouds, front, s1}) => {
   const {width, height} = useVideoConfig();
   const S = typeof sky === 'string' ? SKIES[sky] : sky;
   return <AbsoluteFill style={{background: `linear-gradient(180deg, ${S.top} 0%, ${S.mid} 45%, ${S.horizon} 70%)`}}>
@@ -111,7 +113,7 @@ export const World: React.FC<{f: number; shot: Shot; sky?: keyof typeof SKIES | 
       {children}
       {cast.map((a, i) => <ShadowProxy key={i} a={a} />)}
     </ThreeCanvas>
-    <Actors f={f} shot={shot} cast={cast} w={width} hgt={height} tint={tint ?? (S.night ? 'saturate(0.85) brightness(0.78)' : 'saturate(1.02)')} />
+    <Actors s1={s1} f={f} shot={shot} cast={cast} w={width} hgt={height} tint={tint ?? (S.night ? 'saturate(0.85) brightness(0.78)' : 'saturate(1.02)')} />
     {front}
     {dust && <AbsoluteFill style={{pointerEvents: 'none'}}>{Array.from({length: 26}).map((_, i) => { const x = (rnd(i) * 1080 + f * (0.3 + rnd(i * 2) * 0.8)) % 1080; const y = 300 + rnd(i * 7) * 1300 + Math.sin(f / 25 + i) * 20;
       return <div key={i} style={{position: 'absolute', left: x, top: y, width: 4 + rnd(i * 3) * 6, height: 4 + rnd(i * 3) * 6, borderRadius: 9, background: S.night ? '#dde4ff' : '#fff1c8', opacity: 0.18 + 0.2 * Math.sin(f / 18 + i), filter: 'blur(1px)'}} />; })}</AbsoluteFill>}
