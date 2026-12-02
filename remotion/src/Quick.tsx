@@ -27,6 +27,13 @@ const RedX: React.FC<{size: number}> = ({size}) => (
     {[[14, 14, 86, 86], [86, 14, 14, 86]].map(([a, b, c, d], i) => <g key={i}><line x1={a} y1={b} x2={c} y2={d} stroke={INK} strokeWidth={15} strokeLinecap="round" /><line x1={a} y1={b} x2={c} y2={d} stroke={RED} strokeWidth={8} strokeLinecap="round" /></g>)}
   </svg>
 );
+// red X in its own round badge, placed above the myth words so it never covers them (2 Dec 2026)
+const XBadge: React.FC<{size: number}> = ({size}) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" style={{display: 'block', filter: 'drop-shadow(0 6px 0 rgba(0,0,0,0.3))'}}>
+    <circle cx={50} cy={50} r={45} fill="#fff" stroke={INK} strokeWidth={7} />
+    {[[30, 30, 70, 70], [70, 30, 30, 70]].map(([a, b, c, d], i) => <g key={i}><line x1={a} y1={b} x2={c} y2={d} stroke={INK} strokeWidth={16} strokeLinecap="round" /><line x1={a} y1={b} x2={c} y2={d} stroke={RED} strokeWidth={9} strokeLinecap="round" /></g>)}
+  </svg>
+);
 const Tag: React.FC = () => (
   <div style={{position: 'absolute', bottom: 150, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
     <div style={{background: 'rgba(0,0,0,0.55)', border: `4px solid ${GOLD}`, borderRadius: 40, padding: '10px 30px', fontFamily: 'Poppins', fontSize: 34, color: '#fff', letterSpacing: 1}}>BUT WHAT DOES THE BIBLE SAY?</div>
@@ -50,9 +57,9 @@ const TitleCard: React.FC<{title: any}> = ({title}) => {
         {title.kicker && <Outlined size={64} stroke={12} style={{marginBottom: 18}}>{title.kicker}</Outlined>}
         {title.lines.map((l: any, i: number) => <Outlined key={i} size={l.size || 130} color={colorOf(l.color)} stroke={20} style={{marginBottom: 10}}>{l.text}</Outlined>)}
       </Center>
-      {title.crossed && <div style={{position: 'absolute', left: 340, top: 860, width: 400, height: 400}}>
-        <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Outlined size={Math.min(300, Math.round(1150 / Math.max(1, String(title.crossed).length)))} stroke={18}>{title.crossed}</Outlined></div>
-        <RedX size={380} />
+      {title.crossed && <div style={{position: 'absolute', left: 0, right: 0, top: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 28}}>
+        <XBadge size={170} />
+        <Outlined size={Math.min(170, Math.round(900 / Math.max(1, String(title.crossed).length)))} stroke={16}>{title.crossed}</Outlined>
       </div>}
       <Tag />
     </AbsoluteFill>
@@ -212,8 +219,9 @@ const Overlay: React.FC<{it: Item}> = ({it}) => {
   if (it.kind === 'pill') return <AbsoluteFill style={{opacity: fade}}><Center top={it.top} k={k}><Pill text={it.text} bg={it.bg} size={it.size} /></Center></AbsoluteFill>;
   if (it.kind === 'big') return <AbsoluteFill style={{opacity: fade}}><Center top={it.top} k={k}><Outlined size={it.size} color={it.color} stroke={18}>{it.text}</Outlined></Center></AbsoluteFill>;
   if (it.kind === 'myth') return <AbsoluteFill style={{opacity: fade}}><Center top={200} k={k}>
-    <Outlined size={56} stroke={12}>THE BIBLE NEVER SAYS</Outlined>
-    <div style={{position: 'relative', marginTop: 14, padding: '0 30px'}}><Outlined size={fitBig(it.text)} color={GOLD} stroke={18}>{it.text}</Outlined><RedX size={260} /></div>
+    <XBadge size={150} />
+    <Outlined size={56} stroke={12} style={{marginTop: 14}}>THE BIBLE NEVER SAYS</Outlined>
+    <div style={{marginTop: 14, padding: '0 30px'}}><Outlined size={fitBig(it.text)} color={GOLD} stroke={18}>{it.text}</Outlined></div>
   </Center></AbsoluteFill>;
   return null;
 };

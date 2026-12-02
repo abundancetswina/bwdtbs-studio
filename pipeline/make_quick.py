@@ -19,6 +19,7 @@ REMOTION = os.environ.get("REMOTION_DIR", os.path.join(os.path.dirname(HERE), "r
 import glob
 CHROME = os.environ.get("CHROME") or (sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux64/chrome")) or [""])[-1]
 SR = 48000; FPS = 30
+MIN_SCROLL = 90  # frames: every scroll stays at least 3 s on screen
 TEMPO = {"skep": 1.0, "friend": 1.08, "narr": 1.08}
 FILES = {"skep": "skep.mp3", "friend": "friend.mp3", "narr": "narr.mp3"}
 GOLD = "#ffcc4a"; COLORS = {"gold": GOLD, "white": "#fff", "red": "#ff6b5e"}
@@ -150,7 +151,12 @@ def main():
             # one time per displayed word (spread over spoken words)
             dw = text.split(); times = [wf[min(len(wf) - 1, int(k * len(wf) / len(dw)))] for k in range(len(dw))]
             ref_at = a + 10  # reference shows big from the start of the scroll (viewer feedback 23 Nov 2026)
-            items.append({"kind": "scroll", "start": max(a, a + 2), "end": z - 2, "top": 170, "text": text, "times": times,
+            # at least 3 s on screen (2 Dec 2026): hold over the following beat(s), but never into the next
+            # scroll, the "Hm." beat or the Follow card
+            nxt = [bstart[j] for j in range(i + 1, len(beats)) if beats[j].get("scroll") or beats[j].get("hm") or beats[j].get("end")]
+            hard = (nxt[0] - 4) if nxt else total - 1
+            s_end = min(max(z - 2, a + 2 + MIN_SCROLL), hard)
+            items.append({"kind": "scroll", "start": max(a, a + 2), "end": s_end, "top": 170, "text": text, "times": times,
                           "ref": sc["ref"], "refAt": ref_at, "size": size, "hot": sc.get("hot", "^$")})
             scroll_starts.append(a)
             if b.get("pill"):  # small label above the scroll is not used; scroll owns the top
