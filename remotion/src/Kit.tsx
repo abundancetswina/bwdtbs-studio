@@ -12,13 +12,14 @@ import {LOOKS, WORLD, H, rnd, clamp} from './Scenes';
 // far and near layers, soft cast shadows, haze, volumetric light, warm grade.
 // Keep faces/action between y=650 and y=1450 (top = scrolls/titles, bottom = captions).
 
-export type Cam = {from: number; to: number; push?: [number, number]; rise?: number};
+export type Cam = {from: number; to: number; push?: [number, number]; rise?: number; keys?: [number, number][]; y0?: number}; // y0: static vertical framing offset (negative = frame lower, less sky) // keys: [frame, x] camera track (overrides from/to)
 
 // depth layer: k = parallax (0 far .. 1 subject .. 1.4 foreground), blur in px
 export const D: React.FC<{f: number; cam: Cam; k: number; blur?: number; o?: number; children: React.ReactNode}> = ({f, cam, k, blur = 0, o = 1, children}) => {
   const p = interpolate(f, [0, 300], [0, 1], {...clamp, easing: Easing.inOut(Easing.sin)});
-  const x = -(cam.from + (cam.to - cam.from) * p) * k;
-  const y = (cam.rise ?? 0) * p * k;
+  const cx = cam.keys ? interpolate(f, cam.keys.map((q) => q[0]), cam.keys.map((q) => q[1]), {...clamp, easing: Easing.inOut(Easing.sin)}) : cam.from + (cam.to - cam.from) * p;
+  const x = -cx * k;
+  const y = ((cam.y0 ?? 0) + (cam.rise ?? 0) * p) * k;
   const [s0, s1] = cam.push ?? [1, 1.07];
   const s = 1 + (s0 - 1 + (s1 - s0) * p) * (0.4 + k * 0.6);
   const fb = blur >= 8;  // only near-foreground layers are blurred (far depth comes from haze; blur there is too slow to render)

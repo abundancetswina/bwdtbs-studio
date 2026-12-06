@@ -508,3 +508,7 @@ Object.assign(SCENES3, SCENES7);
 // 7 Dec 2026: robes-style test scenes + Judea town kit
 import {SCENES_J} from './SetJudea';
 Object.assign(SCENES3, SCENES_J);
+
+// 7 Dec 2026: KA engine lab scenes
+import {LAB} from './ka/Lab';
+Object.assign(SCENES3, LAB);
