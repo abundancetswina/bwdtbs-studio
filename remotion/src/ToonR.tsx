@@ -85,7 +85,7 @@ export const ToonR: React.FC<{
     const d = expr === 'skeptic' ? ['M100 96 L136 104', 'M164 100 L200 88']
       : expr === 'wow' ? ['M102 92 Q118 84 134 90', 'M166 90 Q182 84 198 92']
         : expr === 'joy' ? ['M102 98 Q118 90 134 96', 'M166 96 Q182 90 198 98']
-          : ['M102 96 L134 102', 'M166 102 L198 96'];
+          : expr === 'talk' || talking ? ['M102 100 L134 98', 'M166 98 L198 100'] : ['M102 100 Q118 94 134 98', 'M166 98 Q182 94 198 100'];
     return <g stroke={browC === INK2 ? INK2 : shade(browC, -0.2)} strokeWidth={8} strokeLinecap="round" fill="none">{d.map((p) => <path key={p} d={p} />)}</g>;
   };
 
@@ -94,7 +94,7 @@ export const ToonR: React.FC<{
       <defs>
         <clipPath id={`${id}_rc`}><path d={robePath} /></clipPath>
         <clipPath id={`${id}_hc`}><circle cx={150} cy={118} r={84} /></clipPath>
-        <linearGradient id={`${id}_lg`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0.16" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /><stop offset="0.62" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.22" /></linearGradient>
+        <linearGradient id={`${id}_lg`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0.16" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /><stop offset="0.62" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.32" /></linearGradient>
       </defs>
       {look.wings && [1, -1].map((s) => (
         <g key={s} transform={`translate(150 300) scale(${s} 1) rotate(${-8 + Math.sin(f / 5) * 9}) translate(-150 -300)`}>
@@ -134,7 +134,7 @@ export const ToonR: React.FC<{
       <g transform={`rotate(${tilt + sway * 1.2} 150 200)`}>
         <circle cx={150} cy={118} r={84} fill={skin} stroke={INK2} strokeWidth={7} />
         <g clipPath={`url(#${id}_hc)`}>
-          <path d="M196 30 Q260 118 196 210 L260 210 L260 30 Z" fill={sk2} opacity={0.55} />
+          <path d="M190 30 Q252 118 190 210 L260 210 L260 30 Z" fill={sk2} opacity={0.75} />
           <ellipse cx={104} cy={146} rx={15} ry={9} fill="#e86a6a" opacity={0.32} />
           <ellipse cx={196} cy={146} rx={15} ry={9} fill="#e86a6a" opacity={0.32} />
         </g>

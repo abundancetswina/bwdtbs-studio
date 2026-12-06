@@ -167,6 +167,7 @@ export const Fig: React.FC<{who: string; x: number; ground: number; s?: number; 
   ({who, x, ground, s = 1.1, expr, arms, flip, seed = 0, talk, baby, tilt, dim = 0, helmet}) => (
   <>
     <S><ellipse cx={x} cy={ground + 6} rx={120 * s} ry={22 * s} fill="#000" opacity={0.3} style={{filter: 'blur(10px)'}} /></S>
+    {USE_ROBES && <S><ellipse cx={x + 110 * s} cy={ground + 10} rx={170 * s} ry={20 * s} fill="#2a1a10" opacity={0.18} style={{filter: 'blur(6px)'}} transform={`rotate(-4 ${x} ${ground})`} /></S>}
     <div style={{position: 'absolute', inset: 0, filter: `drop-shadow(0 ${14 * s}px ${16 * s}px rgba(0,0,0,0.32))${dim ? ` brightness(${1 - dim})` : ''}`}}>
       <TOON look={LOOKS[who]} x={x - 150 * s} y={ground - 474 * s} scale={s} expr={talk ? 'talk' : expr} arms={arms} flip={flip} seed={seed} baby={baby} tilt={tilt} />
       {helmet && <S><g transform={`translate(${x} ${ground - 474 * s + 140 * s + Math.sin((0 + seed * 20) / 11) * 4 * s}) rotate(${tilt ?? 0}) scale(${s})`}>

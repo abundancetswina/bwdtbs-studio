@@ -1,4 +1,5 @@
 import React from 'react';
+import {interpolate} from 'remotion';
 import {D, S, SkyG, Sun, Ridge, Fog, Dust, Fig, walk, Look3D, Cam, grad} from './Kit';
 import {LOOKS, Palm, Olive, WORLD, H} from './Scenes';
 
@@ -21,12 +22,13 @@ export const HouseBox: React.FC<{x: number; y: number; w: number; h: number; d?:
   return <g>
     <defs>{grad(id + 'f', [[0, '#fff2d6'], [0.7, c], [1, '#d8bf94']])}{grad(id + 's', [[0, '#b0906a'], [1, '#8a6c4c']])}</defs>
     {shadow > 0 && <path d={`M${x + w} ${y} L${x + w + d} ${y - rise} L${x + w + d + 150 * shadow} ${y + 10} L${x + w + 70 * shadow} ${y + 40} Z`} fill="#4a2e1c" opacity={0.34} />}
+    {shadow < 0 && <path d={`M${x} ${y} L${x + w} ${y} L${x + w - 260 * shadow} ${y + 90} L${x - 260 * shadow * 0.2} ${y + 110} Z`} fill="#4a2e1c" opacity={0.3} />}
     <path d={`M${x + w} ${top} L${x + w + d} ${top - rise} L${x + w + d} ${y - rise} L${x + w} ${y} Z`} fill={`url(#${id}s)`} stroke="#6a5038" strokeWidth={3} />
     <path d={`M${x} ${top} L${x + d} ${top - rise} L${x + w + d} ${top - rise} L${x + w} ${top} Z`} fill="#f8eed8" stroke="#8a7050" strokeWidth={3} />
     <rect x={x} y={top} width={w} height={h} fill={`url(#${id}f)`} stroke="#8a7050" strokeWidth={3} />
     <rect x={x - 6} y={top - 16} width={w + 12} height={18} fill="#f4e6c8" stroke="#8a7050" strokeWidth={3} />
     {beams && Array.from({length: Math.max(2, Math.floor(w / 70))}).map((_, i) => <rect key={i} x={x + 24 + i * 70} y={top + 14} width={16} height={34} fill="#2a7a7a" stroke="#1a4a4a" strokeWidth={2} />)}
-    {door && <><path d={`M${x + w * 0.38} ${y} L${x + w * 0.38} ${y - h * 0.42} Q${x + w * 0.5} ${y - h * 0.55} ${x + w * 0.62} ${y - h * 0.42} L${x + w * 0.62} ${y} Z`} fill="#5a3a22" stroke="#3a2414" strokeWidth={4} />
+    {door && <><path d={`M${x + w * 0.3} ${y - h * 0.58} L${x + w * 0.7} ${y - h * 0.58} L${x + w * 0.76} ${y - h * 0.46} L${x + w * 0.24} ${y - h * 0.46} Z`} fill="#2e8a80" stroke="#1a4a4a" strokeWidth={3} />{[0, 1, 2, 3].map((k) => <path key={k} d={`M${x + w * (0.26 + k * 0.16)} ${y - h * 0.46} l${w * 0.08} 0`} stroke="#f4ecd8" strokeWidth={6} />)}<path d={`M${x + w * 0.26} ${y - h * 0.44} L${x + w * 0.74} ${y - h * 0.44} L${x + w * 0.8} ${y - h * 0.3} L${x + w * 0.32} ${y - h * 0.3} Z`} fill="#4a2e1c" opacity={0.18} /><path d={`M${x + w * 0.38} ${y} L${x + w * 0.38} ${y - h * 0.42} Q${x + w * 0.5} ${y - h * 0.55} ${x + w * 0.62} ${y - h * 0.42} L${x + w * 0.62} ${y} Z`} fill="#5a3a22" stroke="#3a2414" strokeWidth={4} />
       <rect x={x + w * 0.38 - 8} y={y - 10} width={w * 0.24 + 16} height={10} fill="#d8c8a8" /></>}
     {Array.from({length: win}).map((_, i) => { const wx = x + (win === 1 ? w * 0.72 : w * (0.16 + i * 0.6)); return <g key={i}>
       <rect x={wx} y={top + h * 0.3} width={w * 0.16} height={h * 0.18} fill="#3a2a22" stroke="#6a5038" strokeWidth={3} />
@@ -63,6 +65,29 @@ export const SCENES_J: Record<string, {frames: number; desc: string; amb: string
       </D>
       <D f={f} cam={cam} k={0.6}><S><Dust f={f} n={30} /></S></D>
       <Look3D lx={15} ly={18} kc="rgba(255,236,190,0.45)" warm={0.07} vig={0.42} />
+    </>;
+  }},
+  v3_sunset_walkaway: {frames: 240, amb: 'wind', desc: 'TEST (7 Dec 2026, new look): late afternoon in a Judean village street, long golden light; the rich young ruler walks away down the road, head bowed and sad, while Jesus watches him go with love and the disciples stand behind', render: (f) => {
+    const cam: Cam = {from: 300, to: 200, push: [1.08, 1.0]};
+    return <>
+      <D f={f} cam={cam} k={0.05}><S><SkyG id="sw_sk" c={['#4a5aa8', '#e89a78', '#ffd8a0']} /><Sun id="sw_su" x={1250} y={820} r={520} c="#ffd8a0" /></S></D>
+      <D f={f} cam={cam} k={0.25} blur={2}><S><Ridge id="sw_r" y={1080} amp={110} seed={22} c="#a8806a" c2="#d8a888" /><Fog id="sw_f" y={1070} c="#ffe0c0" o={0.5} /></S></D>
+      <D f={f} cam={cam} k={0.5}><S>
+        <rect x={-400} y={1150} width={WORLD + 800} height={900} fill="#d8a878" />
+        <HouseBox id="sw_h1" x={-200} y={1200} w={420} h={400} d={90} c="#e8c8a0" shadow={-1} />
+        <HouseBox id="sw_h2" x={1180} y={1180} w={340} h={320} d={70} c="#e8c8a0" win={0} shadow={-1} />
+        <Olive x={980} y={1170} s={0.9} />
+        <path d="M300 2200 L640 1150 L860 1150 L1400 2200 Z" fill="#ecc090" opacity={0.6} />
+      </S>
+        <Fig who="ruler" x={walk(f, 760, 820)} ground={interpolate(f, [0, 240], [1300, 1250])} s={interpolate(f, [0, 240], [0.62, 0.52])} arms="down" expr="sleep" seed={2} tilt={10} />
+      </D>
+      <D f={f} cam={cam} k={0.9}>
+        <Fig who="peter_r" x={1100} ground={1690} s={0.95} arms="hold" expr="wow" seed={3} flip />
+        <Fig who="john_y" x={1280} ground={1710} s={0.9} arms="down" expr="sleep" seed={5} flip />
+        <Fig who="jesus" x={430} ground={1760} s={1.2} arms="down" expr="smile" seed={1} />
+      </D>
+      <D f={f} cam={cam} k={0.6}><S><Dust f={f} n={30} c="#ffe0b0" /></S></D>
+      <Look3D lx={85} ly={45} kc="rgba(255,190,130,0.5)" warm={0.1} vig={0.5} />
     </>;
   }},
   v3_cast_lineup: {frames: 240, amb: 'room', desc: 'TEST: the cast in the new robes style, side by side', render: (f) => {
