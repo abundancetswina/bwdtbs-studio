@@ -1,6 +1,10 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, Easing} from 'remotion';
 import {Toon, INK} from './Toon';
+import {ToonR} from './ToonR';
+// 7 Dec 2026 (Abundance): new scenes use the robes cast style (ToonR). Set false to draw the older Toon look.
+export const USE_ROBES = true;
+const TOON: any = USE_ROBES ? ToonR : Toon;
 import {LOOKS, WORLD, H, rnd, clamp} from './Scenes';
 
 // 3D-look scene kit (28 Nov 2026, Abundance: "generate new scenes that match the script").
@@ -164,7 +168,7 @@ export const Fig: React.FC<{who: string; x: number; ground: number; s?: number; 
   <>
     <S><ellipse cx={x} cy={ground + 6} rx={120 * s} ry={22 * s} fill="#000" opacity={0.3} style={{filter: 'blur(10px)'}} /></S>
     <div style={{position: 'absolute', inset: 0, filter: `drop-shadow(0 ${14 * s}px ${16 * s}px rgba(0,0,0,0.32))${dim ? ` brightness(${1 - dim})` : ''}`}}>
-      <Toon look={LOOKS[who]} x={x - 150 * s} y={ground - 474 * s} scale={s} expr={talk ? 'talk' : expr} arms={arms} flip={flip} seed={seed} baby={baby} tilt={tilt} />
+      <TOON look={LOOKS[who]} x={x - 150 * s} y={ground - 474 * s} scale={s} expr={talk ? 'talk' : expr} arms={arms} flip={flip} seed={seed} baby={baby} tilt={tilt} />
       {helmet && <S><g transform={`translate(${x} ${ground - 474 * s + 140 * s + Math.sin((0 + seed * 20) / 11) * 4 * s}) rotate(${tilt ?? 0}) scale(${s})`}>
         <path d="M-112 -10 A112 112 0 0 1 112 -10 L112 10 L-112 10 Z" fill="#b8a060" stroke={INK} strokeWidth={6} />
         <path d="M-10 -120 Q0 -190 90 -170 Q40 -140 10 -110 Z" fill="#b8322f" stroke={INK} strokeWidth={5} />

@@ -504,3 +504,7 @@ Object.assign(SCENES3, SCENES6);
 // 6 Dec 2026: q43-q45 scenes
 import {SCENES7} from './Scenes7';
 Object.assign(SCENES3, SCENES7);
+
+// 7 Dec 2026: robes-style test scenes + Judea town kit
+import {SCENES_J} from './SetJudea';
+Object.assign(SCENES3, SCENES_J);
