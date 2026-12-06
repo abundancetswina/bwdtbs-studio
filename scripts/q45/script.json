@@ -1,0 +1,142 @@
+{
+ "id": "q45",
+ "slug": "Does_God_Really_Hear_My_Prayers",
+ "name": "Does God Really Hear My Prayers?",
+ "format": "A",
+ "key": "A",
+ "style": "v2",
+ "title": {
+  "theme": "dawn",
+  "top": 300,
+  "lines": [
+   {
+    "text": "DOES GOD",
+    "size": 120
+   },
+   {
+    "text": "HEAR ME?",
+    "color": "gold",
+    "size": 150
+   }
+  ]
+ },
+ "keywords": [
+  "hannah",
+  "silent",
+  "drunk",
+  "heard",
+  "samuel",
+  "david",
+  "hears",
+  "father",
+  "good",
+  "ask",
+  "jesus",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "friend",
+   "say": "A woman prays so hard, the priest thinks she's drunk.",
+   "clip": "hannah_prays_shiloh",
+   "show": [
+    {
+     "big": "SHE PRAYS SO HARD…",
+     "size": 96
+    },
+    {
+     "big": "THE PRIEST THINKS SHE'S DRUNK",
+     "color": "gold",
+     "size": 80,
+     "on": "drunk"
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "Okay, but does God actually hear me? It feels like talking to the ceiling.",
+   "clip": "stage_skeptic"
+  },
+  {
+   "who": "friend",
+   "say": "Hannah, in ancient Israel, longs for a child. At God's house in Shiloh, she prays. First Samuel 1, verse 13:",
+   "clip": "hannah_alone_weeps"
+  },
+  {
+   "who": "friend",
+   "say": "\"Now Hannah spoke in her heart; only her lips moved, but her voice was not heard. Therefore Eli thought she was drunk.\"",
+   "clip": "eli_watches_doorpost",
+   "scroll": {
+    "text": "“Now Hannah spoke in her heart; only her lips moved, but her voice was not heard. Therefore Eli thought she was drunk.",
+    "ref": "1 SAMUEL 1:13 NKJV",
+    "hot": "^(heart;?|lips|heard\\.?|drunk\\.?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Nobody heard her. But God did. Later, she holds her baby boy, Samuel.",
+   "clip": "hannah_baby_samuel"
+  },
+  {
+   "who": "friend",
+   "say": "David, later Israel's king, wrote it this way. Psalm 34, verse 17:",
+   "clip": "david_wilderness_walk"
+  },
+  {
+   "who": "friend",
+   "say": "\"The righteous cry out, and the LORD hears, and delivers them out of all their troubles.\"",
+   "clip": "david_psalm_night",
+   "scroll": {
+    "text": "The righteous cry out, and the LORD hears, And delivers them out of all their troubles.",
+    "ref": "PSALM 34:17 NKJV",
+    "hot": "^(cry|LORD|hears,?|delivers)$"
+   }
+  },
+  {
+   "who": "skep",
+   "say": "Even my small stuff?",
+   "clip": "stage_skeptic2"
+  },
+  {
+   "who": "friend",
+   "say": "Jesus said, Matthew 7, verse 11:",
+   "clip": "father_gives_bread"
+  },
+  {
+   "who": "friend",
+   "say": "\"How much more will your Father who is in heaven give good things to those who ask Him!\"",
+   "clip": "father_gives_bread",
+   "scroll": {
+    "text": "“…how much more will your Father who is in heaven give good things to those who ask Him!",
+    "ref": "MATTHEW 7:11 NKJV",
+    "hot": "^(Father|good|ask|Him!?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Not always the answer we expect. But He hears, like a good Father. And through Jesus, you can come to Him anytime.",
+   "clip": "modern_prayer_bedside",
+   "jesus": true
+  },
+  {
+   "who": "skep",
+   "say": "Hm.",
+   "clip": "outro",
+   "hm": true
+  },
+  {
+   "who": "friend",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "Does God Really Hear My Prayers? #shorts",
+  "yt_desc": "A woman prays so hard, the priest thinks she's drunk.\n\nHannah, in ancient Israel, longs for a child. At the house of the LORD in Shiloh she prays silently: \"Now Hannah spoke in her heart; only her lips moved, but her voice was not heard. Therefore Eli thought she was drunk.\" (1 Samuel 1:13 NKJV). Nobody heard her, but God did. Later she holds her son, Samuel (1 Samuel 1:20, 27).\n\nDavid wrote: \"The righteous cry out, and the LORD hears, And delivers them out of all their troubles.\" (Psalm 34:17 NKJV). And Jesus said: \"…how much more will your Father who is in heaven give good things to those who ask Him!\" (Matthew 7:11 NKJV).\n\nNot always the answer we expect. But He hears, like a good Father. And through Jesus, you can come to Him anytime.\n\n📖 Read it yourself: 1 Samuel 1:9-20 · Psalm 34:17 · Matthew 7:7-11 · 1 John 5:14-15 (NKJV)\n\nWhat question should we answer next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #Prayer #Jesus #shorts",
+  "tiktok": "She prayed so hard the priest thought she was drunk 😳 Does God really hear us?\n\n📖 1 Samuel 1:13 · Psalm 34:17 · Matthew 7:11 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Prayer #Pray #Jesus #ChristianTikTok",
+  "instagram": "No one heard her prayer. But God did 🙏 Hannah's story, and what Jesus said about prayer.\n\n📖 1 Samuel 1:13 · Psalm 34:17 · Matthew 7:11 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Prayer #Faith #Jesus #ChristianReels",
+  "pinned": "What question should we answer next? Tell us below 👇",
+  "notes": "- 1 Samuel 1:13 NKJV (bible.com v114, read 6 Dec 2026) quoted whole verse. Hannah childless: 1:2, 1:5-6. Shiloh, 'the tabernacle (temple) of the LORD': 1:3, 1:9. Eli sat by the doorpost: 1:9. Samuel born 'in the process of time': 1:20 (so 'Later', not a set time).\n- Psalm 34 title attributes it to David. Psalm 34:17 NKJV poetry: scroll keeps 'And'; LORD in caps as NKJV prints it. No outer quote marks needed on the scroll since the verse is not speech (kept plain).\n- Matthew 7:11 NKJV begins 'If you then, being evil, know how to give good gifts to your children,' so the scroll opens with … and lowercase 'how'.\n- 'Through Jesus, you can come to Him anytime': Hebrews 4:14-16, John 14:6 (teaching, not quoted).\n- Fact-checker (separate agent) 6 Dec 2026: PASS; applied optional precision: 'David, later Israel's king' (Psalm 34 heading is before he was king).\n- Voices: Kokoro (am_puck / am_fenrir); ElevenLabs had 576 credits left, under the ~1,200 needed."
+ }
+}

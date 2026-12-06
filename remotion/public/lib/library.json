@@ -838,5 +838,180 @@
   "look": "original",
   "amb": "crickets",
   "made": "2026-12-02"
+ },
+ "bench_comfort_modern": {
+  "frames": 240,
+  "desc": "A city park of today at golden dusk: two friends sit on a bench, a young man in a hoodie looks down troubled while a young woman beside him shrugs gently as if offering a stock answer; autumn trees, street lamps coming on (people say \"God works in mysterious ways\")",
+  "look": "original",
+  "amb": "wind",
+  "made": "2026-12-06"
+ },
+ "cowper_writes": {
+  "frames": 240,
+  "desc": "England, 1773: the poet William Cowper, white-haired in a dark coat, writes a poem with a quill by candlelight at a wooden desk in a cosy cottage room; snow falls past the window, books on the shelf (William Cowper writes \"God moves in a mysterious way\")",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-06"
+ },
+ "village_church_hymn": {
+  "frames": 240,
+  "desc": "Inside a small English village church of the 1700s, morning light through tall windows: the villagers stand in wooden pews holding hymn books and singing together, a clerk leading at the front (the poem becomes a well-loved hymn)",
+  "look": "original",
+  "amb": "crowd",
+  "made": "2026-12-06"
+ },
+ "isaiah_night_sky": {
+  "frames": 240,
+  "desc": "Night on a rocky hill above Jerusalem, about 700 BC: the prophet Isaiah, bearded with a staff, stands looking up in awe at a vast starry sky and the Milky Way, the walled city small below (Through the prophet Isaiah, God says His ways are higher)",
+  "look": "original",
+  "amb": "crickets",
+  "made": "2026-12-06"
+ },
+ "heavens_over_earth": {
+  "frames": 240,
+  "desc": "An immense dawn sky towering over the earth: layers of mountains, a winding river and fields far below, clouds and the last stars high above, with one tiny traveller on a ridge to show the scale (as the heavens are higher than the earth)",
+  "look": "original",
+  "amb": "wind",
+  "made": "2026-12-06"
+ },
+ "paul_wonder_night": {
+  "frames": 240,
+  "desc": "Late at night on a flat rooftop in a Roman city, Paul, bearded, stands beside his writing table with an unrolled letter and lifts both hands toward the starry sky in wonder and praise, an oil lamp burning (Romans 11:33, \"Oh, the depth of the riches…\")",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-06"
+ },
+ "jesus_philip_supper": {
+  "frames": 240,
+  "desc": "A lamp-lit upper room at supper: Philip, a disciple with a short beard, asks a question with open hands, and Jesus, seated at the low table, turns to him and gently places a hand on His own chest as He answers; other disciples listen (John 14:9, \"He who has seen Me has seen the Father\")",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-06"
+ },
+ "jesus_sunrise_people": {
+  "frames": 240,
+  "desc": "Sunrise on a quiet road outside a village: Jesus walks toward the camera with a warm smile, beckoning, as people of today and of long ago turn and follow Him, light breaking over the hills (Want to know what God is like? Look at Jesus.)",
+  "look": "original",
+  "amb": "birds",
+  "made": "2026-12-06"
+ },
+ "upper_room_towel": {
+  "frames": 240,
+  "desc": "Night in the lamp-lit upper room in Jerusalem: the disciples recline at the long low supper table while Jesus rises from His place and takes up a white towel, the disciples turning in surprise (John 13:4, He rose from supper and took a towel)",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-06"
+ },
+ "dusty_sandals_road": {
+  "frames": 240,
+  "desc": "A hot, dusty road into Jerusalem in Jesus' day: travellers in sandals trudge along with bundles, dust puffing up at every step, a donkey and the city wall ahead (people walked dusty roads in sandals)",
+  "look": "original",
+  "amb": "wind",
+  "made": "2026-12-06"
+ },
+ "basin_water_pour": {
+  "frames": 240,
+  "desc": "Close-up in the lamp-lit upper room: Jesus kneels on the floor with the towel tied at His waist, pouring water from a clay jug into a wide basin, ripples catching the lamplight, a disciple's sandals set aside (John 13:5, He poured water into a basin)",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-06"
+ },
+ "peter_refuses_wash": {
+  "frames": 240,
+  "desc": "In the upper room, Peter, the bold fisherman with a dark beard, sits on a bench and throws up his hands in protest, while Jesus kneels before him with the basin and towel, looking up at him calmly and kindly (John 13:8, \"If I do not wash you, you have no part with Me\")",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-06"
+ },
+ "jesus_teaches_table": {
+  "frames": 240,
+  "desc": "Back at the supper table in the lamp-lit upper room, Jesus, seated in the middle with the towel laid beside Him, speaks earnestly to the disciples gathered close around Him, one hand open toward them (John 13:14, \"you also ought to wash one another's feet\")",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-06"
+ },
+ "modern_serving_neighbor": {
+  "frames": 240,
+  "desc": "A street of today on a sunny morning: a young man in a hoodie carries heavy grocery bags up the steps for an elderly neighbour with grey hair, who smiles gratefully; a girl nearby waters the old lady's plants (serving the people nobody notices)",
+  "look": "original",
+  "amb": "birds",
+  "made": "2026-12-06"
+ },
+ "jesus_kneels_close": {
+  "frames": 240,
+  "desc": "Close, warm shot in the upper room: Jesus kneels with the towel over His arm and looks up with a gentle smile, soft light glowing around Him in the lamp-lit room, the basin at His side (the King of heaven took the servant's towel and knelt first)",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-06"
+ },
+ "hannah_prays_shiloh": {
+  "frames": 240,
+  "desc": "Evening at the house of the LORD in Shiloh, ancient Israel: a woman, Hannah, stands with eyes closed and hands lifted, praying silently with only her lips moving, while the old priest Eli sits on a seat by the doorpost frowning at her (1 Samuel 1:13, Eli thought she was drunk)",
+  "look": "original",
+  "amb": "wind",
+  "made": "2026-12-06"
+ },
+ "hannah_alone_weeps": {
+  "frames": 240,
+  "desc": "Dusk outside a family house in ancient Israel: Hannah sits alone on a low wall, head bowed and weeping, an untouched bowl of food beside her, while children's toys and another family's laughter glow from a lit doorway behind (Hannah longs for a child)",
+  "look": "original",
+  "amb": "crickets",
+  "made": "2026-12-06"
+ },
+ "eli_watches_doorpost": {
+  "frames": 240,
+  "desc": "Closer view at Shiloh: the old grey-bearded priest Eli leans forward on his seat by the doorpost of the tabernacle, squinting suspiciously, while in the foreground Hannah prays with her lips moving silently, hands pressed to her heart (only her lips moved, but her voice was not heard)",
+  "look": "original",
+  "amb": "wind",
+  "made": "2026-12-06"
+ },
+ "hannah_baby_samuel": {
+  "frames": 240,
+  "desc": "Bright morning in the courtyard of a home in ancient Israel: Hannah, radiant with joy, holds her newborn son Samuel wrapped in cloth and lifts her face to the sky in thanks, birds flying, a fig tree and her husband smiling nearby (Hannah holds her baby boy, Samuel)",
+  "look": "original",
+  "amb": "birds",
+  "made": "2026-12-06"
+ },
+ "david_psalm_night": {
+  "frames": 240,
+  "desc": "Night in a rocky cave hideout in the wilderness of Judah: young David, red-bearded, not yet king, sits by a small fire with his harp in his lap and writes a song on a scroll, stars visible through the cave mouth (David wrote Psalm 34:17, \"the LORD hears\")",
+  "look": "original",
+  "amb": "crickets",
+  "made": "2026-12-06"
+ },
+ "father_gives_bread": {
+  "frames": 240,
+  "desc": "On a hillside in Galilee, Jesus teaches the crowd; in the foreground a father kneels and hands a warm loaf of bread to his eager little son, both smiling, as Jesus points to them (Matthew 7:11, how much more will your Father in heaven give good things)",
+  "look": "original",
+  "amb": "crowd",
+  "made": "2026-12-06"
+ },
+ "modern_prayer_bedside": {
+  "frames": 240,
+  "desc": "A small bedroom of today at night: a young woman in a hoodie stands by her bed with hands folded and eyes closed, praying; her phone lies face-down, moonlight through the window and a soft warm glow slowly fills the room around her (He hears; through Jesus you can come to Him anytime)",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-06"
+ },
+ "paul_letters_table": {
+  "frames": 240,
+  "desc": "Daytime in a simple room: Paul, bearded, hands a sealed rolled letter to a young messenger with a travel bag, more letters stacked on the table and a map of the Mediterranean on the wall (Paul, who wrote much of the New Testament)",
+  "look": "original",
+  "amb": "room",
+  "made": "2026-12-06"
+ },
+ "calvary_distant": {
+  "frames": 240,
+  "desc": "Seen from far away at a dark, cloudy dusk: a bare hill outside the walls of Jerusalem with three empty wooden crosses standing against the sky, a thin break of light in the clouds (the next day He would give His life; no figures, no violence)",
+  "look": "original",
+  "amb": "wind",
+  "made": "2026-12-06"
+ },
+ "david_wilderness_walk": {
+  "frames": 240,
+  "desc": "Dusk in the rocky wilderness of Judah: young David, red-bearded and not yet king, walks with his staff and harp slung on his back among the cliffs, looking up at the first evening star (David, later Israel's king, wrote Psalm 34)",
+  "look": "original",
+  "amb": "wind",
+  "made": "2026-12-06"
  }
 }

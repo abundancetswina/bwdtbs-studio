@@ -500,3 +500,7 @@ Object.assign(SCENES3, SCENES5);
 
 import {SCENES6} from './Scenes6';
 Object.assign(SCENES3, SCENES6);
+
+// 6 Dec 2026: q43-q45 scenes
+import {SCENES7} from './Scenes7';
+Object.assign(SCENES3, SCENES7);

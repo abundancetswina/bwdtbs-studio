@@ -1,0 +1,146 @@
+{
+ "id": "q44",
+ "slug": "Why_Did_Jesus_Wash_Feet",
+ "name": "Why Did Jesus Wash His Disciples' Feet?",
+ "format": "A",
+ "key": "E",
+ "style": "v2",
+ "title": {
+  "theme": "night",
+  "top": 300,
+  "lines": [
+   {
+    "text": "WHY DID JESUS",
+    "size": 110
+   },
+   {
+    "text": "WASH FEET?",
+    "color": "gold",
+    "size": 140
+   }
+  ]
+ },
+ "keywords": [
+  "towel",
+  "servant",
+  "feet",
+  "peter",
+  "part",
+  "lord",
+  "teacher",
+  "example",
+  "serve",
+  "jesus",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "friend",
+   "say": "The night before the cross, Jesus gets up from dinner and grabs a towel.",
+   "clip": "upper_room_towel",
+   "show": [
+    {
+     "big": "THE NIGHT BEFORE THE CROSS",
+     "size": 84
+    },
+    {
+     "big": "HE GRABS A TOWEL",
+     "color": "gold",
+     "size": 96,
+     "on": "towel"
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "Wait. Why would the leader wash everyone's feet?",
+   "clip": "stage_skeptic"
+  },
+  {
+   "who": "friend",
+   "say": "In Jesus' day, people walked dusty roads in sandals. Washing feet was a servant's job.",
+   "clip": "dusty_sandals_road"
+  },
+  {
+   "who": "friend",
+   "say": "John, who was in the room, tells it. John 13, verse 5:",
+   "clip": "basin_water_pour"
+  },
+  {
+   "who": "friend",
+   "say": "\"He poured water into a basin and began to wash the disciples' feet.\"",
+   "clip": "basin_water_pour",
+   "scroll": {
+    "text": "“…He poured water into a basin and began to wash the disciples’ feet…",
+    "ref": "JOHN 13:5 NKJV",
+    "hot": "^(water|basin|wash|feet…?)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Peter, the bold fisherman, protests. Never! And Jesus answers, John 13, verse 8:",
+   "clip": "peter_refuses_wash"
+  },
+  {
+   "who": "friend",
+   "say": "\"If I do not wash you, you have no part with Me.\"",
+   "clip": "peter_refuses_wash",
+   "scroll": {
+    "text": "“…If I do not wash you, you have no part with Me.”",
+    "ref": "JOHN 13:8 NKJV",
+    "hot": "^(wash|part|Me\\.?”?)$"
+   }
+  },
+  {
+   "who": "skep",
+   "say": "So it's about more than clean feet?",
+   "clip": "stage_skeptic2"
+  },
+  {
+   "who": "friend",
+   "say": "Much more. The next day He'd give His life to wash away sin. Then He sits down and says, John 13, verse 14:",
+   "clip": "calvary_distant"
+  },
+  {
+   "who": "friend",
+   "say": "\"If I then, your Lord and Teacher, have washed your feet, you also ought to wash one another's feet.\"",
+   "clip": "jesus_teaches_table",
+   "scroll": {
+    "text": "“If I then, your Lord and Teacher, have washed your feet, you also ought to wash one another’s feet.",
+    "ref": "JOHN 13:14 NKJV",
+    "hot": "^(Lord|Teacher,?|washed|one|another’s)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Today that looks like serving the people nobody notices.",
+   "clip": "modern_serving_neighbor"
+  },
+  {
+   "who": "friend",
+   "say": "The King of heaven took the servant's towel. He knelt first, for us.",
+   "clip": "jesus_kneels_close",
+   "jesus": true
+  },
+  {
+   "who": "skep",
+   "say": "Hm.",
+   "clip": "outro",
+   "hm": true
+  },
+  {
+   "who": "friend",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "Why Did Jesus Wash His Disciples' Feet? #shorts",
+  "yt_desc": "The night before the cross, Jesus gets up from supper and takes a towel (John 13:4).\n\nIn Jesus' day people walked dusty roads in sandals, and washing feet was a servant's job. John, who was there, writes: \"…He poured water into a basin and began to wash the disciples' feet…\" (John 13:5 NKJV). Peter refuses, and Jesus answers: \"…If I do not wash you, you have no part with Me.\" (John 13:8 NKJV).\n\nIt was about more than clean feet: the next day He would give His life to wash away sin. Then He sat down again and said: \"If I then, your Lord and Teacher, have washed your feet, you also ought to wash one another's feet.\" (John 13:14 NKJV). The King of heaven took the servant's towel. He knelt first, for us.\n\n📖 Read it yourself: John 13:1-17 · Mark 10:45 (NKJV)\n\nWhat question should we answer next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #Jesus #Servant #shorts",
+  "tiktok": "The night before the cross, Jesus grabbed a towel 🫶 Why would the King wash feet?\n\n📖 John 13:5 · John 13:8 · John 13:14 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Jesus #BibleStory #ServeOthers #ChristianTikTok",
+  "instagram": "The King of heaven took the servant's towel 🫶 Why Jesus washed His disciples' feet.\n\n📖 John 13:5 · John 13:8 · John 13:14 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Jesus #BibleStory #Servant #ChristianReels",
+  "pinned": "What question should we answer next? Tell us below 👇",
+  "notes": "- John 13:5 NKJV begins 'After that, He poured water…' and continues '…and to wipe them with the towel…' so the scroll shows the middle with … both sides. John 13:8 begins 'Peter said to Him, \"You shall never wash my feet!\" Jesus answered him,' so the scroll opens with …; Peter's words are paraphrased in speech ('Never!') with no quote marks on screen. John 13:14 is complete (NKJV opens a quote that runs on into 13:15, so no closing mark).\n- John 13:1-2: before the Passover, during supper, the night Judas betrays Him = the night before the crucifixion. John 13:12: He took His garments and sat down again, then taught.\n- The author of John's Gospel is traditionally John (John 21:24 'the disciple who testifies'); 'Jesus' friend John, who was in the room' follows that tradition (John 13:23 the beloved disciple at the table).\n- Foot washing as a servant's task: 1 Samuel 25:41; standard background.\n- 'wash away sin' = Christian teaching (Revelation 1:5 'washed us from our sins in His own blood' NKJV); presented as the meaning, not as a quote.\n- Fact-checker (separate agent) 6 Dec 2026: PASS after fix: beat 5 now names John 13, verse 8 and says Peter 'protests' (13:8 records his words only).\n- Voices: Kokoro (am_puck / am_fenrir); ElevenLabs had 576 credits left, under the ~1,200 needed."
+ }
+}

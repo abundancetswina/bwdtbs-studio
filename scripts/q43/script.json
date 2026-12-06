@@ -1,0 +1,133 @@
+{
+ "id": "q43",
+ "slug": "God_Works_In_Mysterious_Ways",
+ "name": "The Bible Never Says \"God Works in Mysterious Ways\"",
+ "format": "B",
+ "key": "D",
+ "style": "v2",
+ "title": {
+  "theme": "royal",
+  "top": 300,
+  "kicker": "THE BIBLE NEVER SAYS",
+  "lines": [
+   {
+    "text": "GOD WORKS IN",
+    "size": 110
+   },
+   {
+    "text": "MYSTERIOUS",
+    "color": "gold",
+    "size": 140
+   },
+   {
+    "text": "WAYS",
+    "size": 130
+   }
+  ],
+  "crossed": "MYSTERIOUS WAYS"
+ },
+ "keywords": [
+  "never",
+  "poem",
+  "1773",
+  "cowper",
+  "hymn",
+  "isaiah",
+  "higher",
+  "heavens",
+  "paul",
+  "depth",
+  "wisdom",
+  "jesus",
+  "father",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "narr",
+   "say": "The Bible never says, God works in mysterious ways.",
+   "clip": "bench_comfort_modern",
+   "myth": "GOD WORKS IN MYSTERIOUS WAYS"
+  },
+  {
+   "who": "narr",
+   "say": "So who wrote it?",
+   "clip": "bench_comfort_modern"
+  },
+  {
+   "who": "narr",
+   "say": "In 1773, English poet William Cowper wrote: God moves in a mysterious way, His wonders to perform.",
+   "clip": "cowper_writes"
+  },
+  {
+   "who": "narr",
+   "say": "It became a hymn, and people shortened it into a saying.",
+   "clip": "village_church_hymn"
+  },
+  {
+   "who": "narr",
+   "say": "The twist? The idea is biblical. Through the prophet Isaiah, God says, Isaiah 55, verse 9:",
+   "clip": "isaiah_night_sky"
+  },
+  {
+   "who": "narr",
+   "say": "\"For as the heavens are higher than the earth, so are My ways higher than your ways, and My thoughts than your thoughts.\"",
+   "clip": "heavens_over_earth",
+   "scroll": {
+    "text": "“For as the heavens are higher than the earth, So are My ways higher than your ways, And My thoughts than your thoughts.",
+    "ref": "ISAIAH 55:9 NKJV",
+    "hot": "^(heavens|higher|ways,?|thoughts\\.?)$"
+   }
+  },
+  {
+   "who": "narr",
+   "say": "Paul, who wrote much of the New Testament, agreed. Romans 11, verse 33:",
+   "clip": "paul_letters_table"
+  },
+  {
+   "who": "narr",
+   "say": "\"Oh, the depth of the riches both of the wisdom and knowledge of God!\"",
+   "clip": "paul_wonder_night",
+   "scroll": {
+    "text": "“Oh, the depth of the riches both of the wisdom and knowledge of God!…",
+    "ref": "ROMANS 11:33 NKJV",
+    "hot": "^(depth|riches|wisdom|knowledge)$"
+   }
+  },
+  {
+   "who": "narr",
+   "say": "But God didn't stay hidden. Jesus told His disciple Philip, John 14, verse 9:",
+   "clip": "jesus_philip_supper"
+  },
+  {
+   "who": "narr",
+   "say": "\"He who has seen Me has seen the Father.\"",
+   "clip": "jesus_philip_supper",
+   "scroll": {
+    "text": "“…He who has seen Me has seen the Father…",
+    "ref": "JOHN 14:9 NKJV",
+    "hot": "^(seen|Me|Father…?)$"
+   }
+  },
+  {
+   "who": "narr",
+   "say": "Want to know what God is like? Look at Jesus.",
+   "clip": "jesus_sunrise_people",
+   "jesus": true
+  },
+  {
+   "who": "narr",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "The Bible Never Says \"God Works in Mysterious Ways\" #shorts",
+  "yt_desc": "\"God works in mysterious ways\" sounds like a Bible verse, but it isn't one. It comes from a poem the English poet William Cowper wrote in 1773, which begins \"God moves in a mysterious way, His wonders to perform\". It became a well-loved hymn, and over time the line was shortened into a saying.\n\nBut the idea behind it IS biblical. Through the prophet Isaiah, God says: \"For as the heavens are higher than the earth, So are My ways higher than your ways, And My thoughts than your thoughts.\" (Isaiah 55:9 NKJV). And Paul wrote: \"Oh, the depth of the riches both of the wisdom and knowledge of God!…\" (Romans 11:33 NKJV).\n\nGod is far beyond us, but He didn't stay hidden. Jesus said: \"…He who has seen Me has seen the Father…\" (John 14:9 NKJV). Want to know what God is like? Look at Jesus.\n\n📖 Read it yourself: Isaiah 55:8-9 · Romans 11:33 · John 14:9 (NKJV)\n\nWhat question should we answer next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #BibleMyths #Jesus #shorts",
+  "tiktok": "Not a Bible verse 👀 \"God works in mysterious ways\" comes from a poem written in 1773. But the idea behind it? That's in Isaiah.\n\n📖 Isaiah 55:9 · Romans 11:33 · John 14:9 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #BibleMyths #Bible #Jesus #ChristianTikTok",
+  "instagram": "\"God works in mysterious ways\" isn't in the Bible… but what Isaiah 55:9 says is even better ✨ And Jesus shows us what God is like.\n\n📖 Isaiah 55:9 · Romans 11:33 · John 14:9 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #BibleMyths #Bible #Jesus #ChristianReels",
+  "pinned": "What question should we answer next? Tell us below 👇",
+  "notes": "- Cowper: poem written 1773 ('Light Shining out of Darkness'), first published 1774 (Newton's Twenty Six Letters), in Olney Hymns 1779 (Wikipedia; hymnologyarchive.com). Spoken: 'In 1773, William Cowper wrote a poem' = accurate. Cowper's line is public domain; spoken without quote marks.\n- Accuracy (topics.json): the wording isn't Scripture, but the idea that God's ways are higher IS biblical (Isaiah 55:8-9); the script says exactly that.\n- Isaiah 55:9 NKJV is poetry: scroll keeps NKJV capitals (So / And); whole verse; NKJV opens a quote in 55:9 that runs on into the next verses, so no closing mark. Romans 11:33 shown to the first sentence with … John 14:9 shown as the middle of the verse with … both sides.\n- Verse texts from NKJV pages (Blue Letter Bible, Biblia, BibleStudyTools; bible.com blocked from the workspace).\n- Fact-checker (separate agent) 6 Dec 2026: PASS.\n- Voices: Kokoro (am_puck / am_fenrir); ElevenLabs had 576 credits left, under the ~1,200 needed."
+ }
+}
