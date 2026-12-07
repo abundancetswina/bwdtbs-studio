@@ -512,3 +512,7 @@ Object.assign(SCENES3, SCENES_J);
 // 7 Dec 2026: KA engine lab scenes
 import {LAB} from './ka/Lab';
 Object.assign(SCENES3, LAB);
+
+// 7 Dec 2026: KA v3 (3D toon actors) proof scenes
+import {PROOF3} from './ka3/Proof3';
+Object.assign(SCENES3, PROOF3);

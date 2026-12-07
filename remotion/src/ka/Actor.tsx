@@ -30,9 +30,9 @@ export const KCAST: Record<string, Cast> = {
 };
 
 export type Emo = 'neutral' | 'compassion' | 'joy' | 'sad' | 'surprised' | 'confident' | 'anxious' | 'stern' | 'love';
-type EP = {bi: number; bo: number; lid: number; low: number; mouth: string; gx: number; gy: number; smile: number};
+export type EP = {bi: number; bo: number; lid: number; low: number; mouth: string; gx: number; gy: number; smile: number};
 // bi/bo = inner/outer brow raise (px, + = up); lid = upper lid closed 0..1; low = lower lid (squint) 0..1
-const EMO: Record<Emo, EP> = {
+export const EMO: Record<Emo, EP> = {
   neutral: {bi: 0, bo: 0, lid: 0.06, low: 0, mouth: 'flat', gx: 0, gy: 0, smile: 0},
   compassion: {bi: 8, bo: -1, lid: 0.12, low: 0.22, mouth: 'soft', gx: 0, gy: 0.1, smile: 0.55},
   love: {bi: 9, bo: -3, lid: 0.12, low: 0.32, mouth: 'soft', gx: 0, gy: 0, smile: 0.7},

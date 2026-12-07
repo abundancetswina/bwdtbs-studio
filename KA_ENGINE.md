@@ -1,41 +1,59 @@
-# KA engine v2 (test branch `robes-look`, 7 Dec 2026)
+# KA engine (test branch `robes-look`; production `main` untouched)
 
-Status: **test only, not approved.** Production (`main`) and Version 1 (`ToonR` robes test, commit 5406bcc) are untouched.
+## Versions
+| Version | What | Status |
+|---|---|---|
+| v1 | `ToonR` robes look (SVG) | Rejected by Abundance |
+| v2 | `ka/` SVG engine: articulated 2D actor, light presets, lit SVG world | Scored 602, rejected |
+| v3 | `ka3/` 3D hybrid: Three.js world (Kit3D) + 3D toon actors with drawn faces (`Actor3`) | Current test, awaiting review |
 
-## What exists
-- `remotion/src/ka/Actor.tsx`: character engine.
-  - Arms and legs move by forward kinematics (shoulder/elbow/hand, hip/knee/foot), with automatic ground contact.
-  - Poses: stand, walk, run, kneel and sit, with blending between two poses (for example run into kneel).
-  - The upper body leans while the feet stay planted. The robe hem follows the knees and sways in the wind.
-  - Bodies vary: belly, flare, stoop, sleeves, head shape and jaw.
-  - Eyes have gaze control plus upper and lower lids. Emotions are blendable: neutral, compassion, love, joy, sad, surprised, confident, anxious and stern. There are 7 mouth shapes plus talk.
-  - Lighting on characters: key, shadow-side and rim light, plus contact and cast shadows.
-- `remotion/src/ka/Light.tsx`: presets for day, sunset, night, indoor, fire and storm. Each preset sets the sky, the light direction, the key/ambient/rim colours, shadow colour, length and opacity, the atmospheric colour and the grade.
-- `remotion/src/ka/World.tsx`: environment pieces, all lit by the preset.
-  - Sky with drifting clouds, mountains with atmospheric perspective, ground with stones and a road.
-  - Houses: plaster texture and cracks, stone base, parapet, beams with shadows, roof clutter (jars, baskets, laundry), stairs, striped awnings, doors and lattice windows. Shadows fall according to the light.
-  - Olive tree with lit and shaded leaf clusters, palm, well, market stall, pecking chickens.
-  - Frame grade: contrast, saturation, exposure, tint and vignette.
-- `remotion/src/Kit.tsx` camera: added `keys` (tracking camera keyframes) and `y0` (vertical framing). Both are optional, so old scenes are unchanged.
-- Lab scenes (`remotion/src/ka/Lab.tsx`): ka_lineup, ka_jesus_faces, ka_day_street, ka_sunset_street, ka_run_kneel and ka_love_close.
+## Architecture recommendation (7 Dec 2026, after the reference analysis)
+The reference shows a real perspective camera (continuous crane from street to overhead), real cast shadows and characters turning in 3D. Layered SVG cannot do this. So:
+1. **Chosen now:** a 3D world plus 3D toon characters with 2D drawn faces, rendered by Three.js inside Remotion.
+   - Real camera moves, shadow maps, fog and profile/back views.
+   - Captions, audio and editing stay in the existing Remotion and ffmpeg pipeline.
+   - Render cost: about 1 minute per 100 frames at 1080x1920 with software GL (`--gl=swangle`, concurrency 1). No paid APIs.
+2. **Next for environment richness** (the biggest remaining gap):
+   - Painted or procedural textures on all surfaces.
+   - Modelled props (doors, steps, window frames, roof beams).
+   - Instanced crowds and vegetation.
+   - Blender-made glTF assets would help, but Blender is not available in this workspace, so procedural Three.js geometry and textures are used for now.
+3. **Rejected:** SVG-only (flat parallax, no real camera). Canvas 2D (same limits). Fully realistic 3D (against the stylised identity, and too slow on CPU).
 
-## Measured (540x960 frames, luminance 0-1)
-| frame | bright | contrast (std) | saturation | shadow <0.3 | black <0.08 | edge density |
-|---|---|---|---|---|---|---|
-| old series (martha_jesus) | 0.598 | 0.185 | 0.280 | 6.1% | 1.4% | 2.2% |
-| robes v1 (rejected) | 0.590 | 0.191 | 0.366 | 8.5% | 1.2% | 5.4% |
-| KA v2 daylight | 0.625 | 0.186 | 0.436 | 8.8% | 1.5% | 7.1% |
-| KA v2 close two-shot | 0.592 | 0.209 | 0.459 | 12.5% | 3.5% | 6.6% |
-| KA v2 sunset | 0.473 | 0.177 | 0.534 | 10.9% | 2.4% | 6.6% |
+## v3 parts
+- `remotion/src/ka3/Actor3.tsx`: rigged 3D toon actor.
+  - Hips, knees and feet with ground contact; shoulders, elbows and hands.
+  - Poses: run, walk, kneel, sit, with blending.
+  - Canvas face: gaze, lids, brows, 8 mouths, beard, blendable emotions.
+  - Cel ramp plus inverted-hull ink outline.
+- `remotion/src/ka3/Proof3.tsx`: village set and the 5 proof shots (p3_open, p3_run, p3_love, p3_fade, p3_away), with DAY and SUNSET presets and a measured grade.
+- `remotion/src/Kit3D.tsx`: world, sky, shadows, fog, camera rig, houses and props (from the 29 Nov 3D kit).
+- `ka_docs/`: reference analysis and the studio guides.
 
-Compared with the old series look, saturation is up by about 55% and detail (edge density) is about 3x. Contrast has barely moved, and deep blacks are still only 1.5–3.5% of the frame. That is the next lighting fix.
+## Measured: reference vs proofs (10 fps, whole clip)
+| Metric | Reference | v2 | v3 |
+|---|---|---|---|
+| Brightness | 0.471 | 0.564 | 0.449 |
+| Contrast | 0.185 | 0.188 | 0.253 |
+| Black floor (5th percentile) | 0.208 | 0.166 | 0.073 |
+| Saturation | 0.449 | 0.476 | 0.482 |
+| Pure black | 3.8% | 2.2% | 7.4% |
+| Edge density (detail) | 8.4% | 8.4% | 5.5% |
+| Optical flow (px/frame) | 3.40 | 0.67 | 3.30 |
+| Near-still frames | 4.0% | 15.8% | 0.6% |
+| Frames with camera motion | 44% | 0.7% | 43% |
 
-## Known defects (next loop)
-1. The kneeling robe reads as a mound, and the hands-together pose is unclear.
-2. There is no back or profile view, so "walked away" shows his face instead of his back.
-3. Hands are mittens.
-4. Daylight contrast is flat because of the large bright sky, and blacks are too few.
-5. The camera has no depth of field on the subject, and there are no over-the-shoulder or low-angle presets yet.
-6. There is no voice-over, so caption timing is hand-placed.
-7. The sound is procedural placeholder.
-8. Ricks Clips reference frames have not been analysed, because the workspace cannot reach YouTube.
+## Kingdom Quality Index v3 (honest; target 950 with no category below 90)
+| Category | Score | Evidence or reason |
+|---|---|---|
+| Biblical accuracy | 85 | Narration follows the approved script and Mark 10:17–22; the full episode is not reviewed |
+| Character design | 62 | Readable but chunky and plastic; mitten hands; less elegant than the reference silhouettes |
+| Character animation | 70 | Real run, kneel and walk-away (back view); arms stiff; no fingers |
+| Facial expressions | 66 | Joy → sad and neutral → love transitions work; the face shadow split is harsh |
+| Environment design | 55 | Blocky boxes; detail (edges) 5.5% vs 8.4%; not painterly |
+| Lighting and shadows | 72 | Real shadow maps; day and sunset measured near the reference; black floor still low |
+| Colour and contrast | 70 | Brightness and saturation match; contrast high; black floor low |
+| Cinematography | 70 | Tracking, two-shot, over-the-shoulder, close-up, crane; no depth of field yet |
+| Audio and captions | 58 | Kokoro narration; word captions aligned by silence and syllables (no speech-to-text); procedural sound effects |
+| Storytelling and engagement | 62 | Six beats in 15.8 s; no demonstration objects yet (fields, houses, gold) |
+| **Total** | **670** | Up from 602 |

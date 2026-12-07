@@ -8,20 +8,20 @@ type Sc = {frames: number; desc: string; amb: string; render: (f: number) => Rea
 type V3 = [number, number, number];
 
 const std = (c: string, x: any = {}) => <meshStandardMaterial color={c} roughness={0.85} {...x} />;
-const Barrel: React.FC<{p: V3; s?: number}> = ({p, s = 1}) => (
+export const Barrel: React.FC<{p: V3; s?: number}> = ({p, s = 1}) => (
   <group position={p} scale={s}><mesh position={[0, 0.45, 0]} castShadow receiveShadow><cylinderGeometry args={[0.32, 0.32, 0.9, 18]} /><meshStandardMaterial map={tex('wood', 1)} color="#d8a878" /></mesh>
     {[0.15, 0.75].map((y) => <mesh key={y} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.33, 0.02, 6, 24]} />{std('#4a4a50', {metalness: 0.5})}</mesh>)}</group>
 );
-const Jar: React.FC<{p: V3; s?: number; c?: string}> = ({p, s = 1, c = '#b8683a'}) => (
+export const Jar: React.FC<{p: V3; s?: number; c?: string}> = ({p, s = 1, c = '#b8683a'}) => (
   <mesh position={[p[0], p[1] + 0.3 * s, p[2]]} scale={[s, s * 1.2, s]} castShadow><sphereGeometry args={[0.25, 16, 12]} />{std(c, {roughness: 0.6})}</mesh>
 );
-const Awning: React.FC<{p: V3; w?: number; c?: string; c2?: string; rot?: number}> = ({p, w = 2.4, c = '#c0532e', c2 = '#f2e6c8', rot = 0}) => (
+export const Awning: React.FC<{p: V3; w?: number; c?: string; c2?: string; rot?: number}> = ({p, w = 2.4, c = '#c0532e', c2 = '#f2e6c8', rot = 0}) => (
   <group position={p} rotation={[0, rot, 0]}>
     {Array.from({length: 6}).map((_, i) => <mesh key={i} position={[-w / 2 + (i + 0.5) * w / 6, 2.2, 0.6]} rotation={[0.45, 0, 0]} castShadow><boxGeometry args={[w / 6, 0.03, 1.3]} />{std(i % 2 ? c2 : c)}</mesh>)}
     {[-w / 2, w / 2].map((x) => <mesh key={x} position={[x, 1.05, 1.1]} castShadow><cylinderGeometry args={[0.04, 0.04, 2.1, 6]} />{std('#5a3a22')}</mesh>)}
   </group>
 );
-const Stall: React.FC<{p: V3; rot?: number}> = ({p, rot = 0}) => (
+export const Stall: React.FC<{p: V3; rot?: number}> = ({p, rot = 0}) => (
   <group position={p} rotation={[0, rot, 0]}><Awning p={[0, 0, 0]} />
     <mesh position={[0, 0.5, 0.7]} castShadow receiveShadow><boxGeometry args={[2.3, 1.0, 0.8]} /><meshStandardMaterial map={tex('wood', 1)} color="#c8946a" /></mesh>
     {Array.from({length: 18}).map((_, i) => <mesh key={i} position={[-1 + (i % 9) * 0.25, 1.08, 0.5 + Math.floor(i / 9) * 0.3]} castShadow><sphereGeometry args={[0.09, 10, 8]} />{std(['#e8a040', '#7a3a7a', '#d83a3a', '#a0c050'][i % 4], {roughness: 0.5})}</mesh>)}
