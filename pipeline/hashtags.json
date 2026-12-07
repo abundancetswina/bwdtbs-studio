@@ -1,0 +1,19 @@
+{
+ "updated": "2026-12-07",
+ "note": "Refreshed every Monday by the Trends agent. Always include #ButWhatDoesTheBibleSay. TikTok <=5 tags, Instagram <=5, YouTube 3 in the description plus #shorts. Mix 1-2 broad + 1-2 topic tags.",
+ "always": "#ButWhatDoesTheBibleSay",
+ "tiktok": {"broad": ["#Bible", "#Jesus", "#ChristianTikTok", "#FaithTok"]},
+ "instagram": {"broad": ["#Bible", "#Jesus", "#ChristianReels", "#BibleVerse"]},
+ "youtube": {"broad": ["#Jesus", "#Bible"], "end": "#shorts"},
+ "topic": {
+  "myth": ["#BibleMyths"],
+  "baptism": ["#Baptism"],
+  "doubt": ["#Faith", "#Doubt"],
+  "prayer": ["#Prayer"],
+  "christmas": ["#Christmas", "#Advent"],
+  "resurrection": ["#Resurrection"],
+  "prophecy": ["#Prophecy"],
+  "gospel": ["#Gospel"]
+ },
+ "sources": ["https://virlo.ai/data/hashtags/faith", "https://www.flick.social/learn/hashtags/bible", "https://iqhashtags.com/hashtags/hashtag/christiantiktok"]
+}

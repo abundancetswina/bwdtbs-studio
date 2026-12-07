@@ -1,0 +1,137 @@
+{
+ "id": "q46",
+ "slug": "Lion_Lie_Down_With_The_Lamb",
+ "name": "The Bible Never Says \"The Lion Shall Lie Down With the Lamb\"",
+ "format": "B",
+ "key": "A",
+ "style": "v2",
+ "title": {
+  "theme": "dawn",
+  "top": 300,
+  "kicker": "THE BIBLE NEVER SAYS",
+  "lines": [
+   {
+    "text": "THE LION SHALL",
+    "size": 112
+   },
+   {
+    "text": "LIE DOWN WITH",
+    "size": 112
+   },
+   {
+    "text": "THE LAMB",
+    "color": "gold",
+    "size": 140
+   }
+  ],
+  "crossed": "LION + LAMB"
+ },
+ "keywords": [
+  "never",
+  "lion",
+  "lamb",
+  "wolf",
+  "isaiah",
+  "king",
+  "peace",
+  "revelation",
+  "judah",
+  "jesus",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "narr",
+   "say": "The Bible never says the lion will lie down with the lamb.",
+   "clip": "reader_jesus",
+   "myth": "THE LION SHALL LIE DOWN WITH THE LAMB"
+  },
+  {
+   "who": "narr",
+   "say": "So where did the lion go?",
+   "clip": "reader_jesus"
+  },
+  {
+   "who": "narr",
+   "say": "Seven centuries before Jesus, the prophet Isaiah described the peace of a coming King. Isaiah 11, verse 6:",
+   "clip": "isaiah_night_sky"
+  },
+  {
+   "who": "narr",
+   "say": "\"The wolf also shall dwell with the lamb, the leopard shall lie down with the young goat, the calf and the young lion and the fatling together; and a little child shall lead them.\"",
+   "clip": "all_things",
+   "scroll": {
+    "text": "“The wolf also shall dwell with the lamb, The leopard shall lie down with the young goat, The calf and the young lion and the fatling together; And a little child shall lead them.",
+    "ref": "ISAIAH 11:6 NKJV",
+    "hot": "^(wolf|lamb,?|leopard|lion|child)$"
+   }
+  },
+  {
+   "who": "narr",
+   "say": "It's the wolf with the lamb. The young lion is with the calf.",
+   "clip": "meadow",
+   "show": [
+    {
+     "pill": "WOLF + LAMB",
+     "bg": "#2e8a56",
+     "on": "wolf"
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "say": "Over time, many people blended the two into one easy line.",
+   "clip": "heavens_over_earth"
+  },
+  {
+   "who": "narr",
+   "say": "And the twist? In Revelation, the Bible's last book, John hears this. Chapter 5, verse 5:",
+   "clip": "john_sea"
+  },
+  {
+   "who": "narr",
+   "say": "\"Behold, the Lion of the tribe of Judah.\"",
+   "clip": "john_sea",
+   "scroll": {
+    "text": "“…Behold, the Lion of the tribe of Judah…",
+    "ref": "REVELATION 5:5 NKJV",
+    "hot": "^(Lion|Judah…?)$"
+   }
+  },
+  {
+   "who": "narr",
+   "say": "Then he looks. Verse 6:",
+   "clip": "cross_hill"
+  },
+  {
+   "who": "narr",
+   "say": "\"Stood a Lamb as though it had been slain.\"",
+   "clip": "cross_hill",
+   "scroll": {
+    "text": "“…stood a Lamb as though it had been slain…",
+    "ref": "REVELATION 5:6 NKJV",
+    "hot": "^(Lamb|slain…?)$"
+   }
+  },
+  {
+   "who": "narr",
+   "say": "The Lion and the Lamb are one person: Jesus. The King who brings Isaiah's peace.",
+   "clip": "jesus_dawn",
+   "jesus": true
+  },
+  {
+   "who": "narr",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "The Bible Never Says \"The Lion Shall Lie Down With the Lamb\" #shorts",
+  "yt_desc": "\"The lion shall lie down with the lamb\" is one of the best-known Bible pictures, but those words aren't in the Bible. Isaiah 11:6 says: \"The wolf also shall dwell with the lamb, The leopard shall lie down with the young goat, The calf and the young lion and the fatling together; And a little child shall lead them.\" (NKJV). The wolf is with the lamb; the young lion is with the calf. Over time, many people have blended the two into one easy line.\n\nThe twist: in Revelation 5, John hears \"…Behold, the Lion of the tribe of Judah…\" (5:5) and then sees a Lamb \"…as though it had been slain…\" (5:6). The Lion and the Lamb are one person: Jesus, the King who brings Isaiah's peace.\n\n📖 Read it yourself: Isaiah 11:1-9 · Revelation 5:5-6 (NKJV)\n\nWhat question should we answer next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #BibleMyths #Jesus #shorts",
+  "tiktok": "Not in the Bible 👀 Isaiah 11:6 says the WOLF dwells with the lamb. So where's the lion? 🦁🐑 The answer points to Jesus.\n\n📖 Isaiah 11:6 · Revelation 5:5-6 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #BibleMyths #Bible #Jesus #ChristianTikTok",
+  "instagram": "\"The lion shall lie down with the lamb\" isn't a Bible verse… but the real Lion and Lamb are even better 🦁🐑 Revelation 5 shows they're one person: Jesus.\n\n📖 Isaiah 11:6 · Revelation 5:5-6 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #BibleMyths #Bible #Jesus #ChristianReels",
+  "pinned": "Next: Why was Jesus baptized if He never sinned? Follow so you don't miss it 🙏",
+  "notes": "- Isaiah 11:6 NKJV whole verse (bible.com 114 search result text, 7 Dec 2026). Poetry: scroll keeps NKJV capitals; NKJV shows an opening quote mark, no closing mark in this verse.\n- Accuracy (topics.json): presented as a common mix-up, not a gotcha. A lion is in the passage (11:6 young lion with the calf; 11:7 lion eats straw), so the script says 'the young lion is with the calf' and never says there is no lion.\n- 'Seven centuries before Jesus': Isaiah's ministry c. 740-700 BC. 'Coming King': Isaiah 11:1-5 (Rod from the stem of Jesse).\n- Revelation 5:5 quoted from 'Behold' to 'Judah' with …; 5:6 middle of verse with … both sides (bible.com 114).\n- Lion and Lamb = Jesus: Revelation 5:5-6 (the Lion who prevailed is seen as the Lamb), standard Christian reading.\n- Voices: Kokoro (am_fenrir narrator); ElevenLabs had 523 credits left.\n- Fact-checker (separate agent) 7 Dec 2026: PASS after 1 fix (merge wording softened: origin of the phrase isn't documented)."
+ }
+}

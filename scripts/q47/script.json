@@ -1,0 +1,169 @@
+{
+ "id": "q47",
+ "slug": "Why_Was_Jesus_Baptized",
+ "name": "Why Was Jesus Baptized If He Never Sinned?",
+ "format": "A",
+ "key": "E",
+ "style": "v2",
+ "title": {
+  "theme": "sunset",
+  "top": 320,
+  "lines": [
+   {
+    "text": "WHY WAS JESUS",
+    "size": 118
+   },
+   {
+    "text": "BAPTIZED",
+    "color": "gold",
+    "size": 150
+   },
+   {
+    "text": "IF HE NEVER SINNED?",
+    "size": 92
+   }
+  ]
+ },
+ "keywords": [
+  "baptize",
+  "baptized",
+  "sinners",
+  "sin",
+  "jordan",
+  "john",
+  "righteousness",
+  "beloved",
+  "son",
+  "cross",
+  "jesus",
+  "follow",
+  "baptism"
+ ],
+ "beats": [
+  {
+   "who": "friend",
+   "say": "At the Jordan River, a fiery preacher tries to stop one man's baptism.",
+   "clip": "jordan_john",
+   "show": [
+    {
+     "big": "HE TRIED TO STOP",
+     "size": 110
+    },
+    {
+     "big": "JESUS' BAPTISM",
+     "color": "gold",
+     "size": 104,
+     "on": "stop"
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "Wait. Baptism is for sinners. If Jesus never sinned, why do it?",
+   "clip": "stage_skeptic"
+  },
+  {
+   "who": "friend",
+   "say": "The preacher is John the Baptist. People come confessing sins. Then Jesus steps in line.",
+   "clip": "dusty_sandals_road"
+  },
+  {
+   "who": "friend",
+   "say": "John tried to stop Him. Matthew 3, verse 14:",
+   "clip": "jordan_john"
+  },
+  {
+   "who": "friend",
+   "say": "\"I need to be baptized by You, and are You coming to me?\"",
+   "clip": "jordan_john",
+   "scroll": {
+    "text": "“I need to be baptized by You, and are You coming to me?”",
+    "ref": "MATTHEW 3:14 NKJV",
+    "hot": "^(baptized|You,?|me\\?”)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Jesus answered, verse 15:",
+   "clip": "stage_both2"
+  },
+  {
+   "who": "friend",
+   "say": "\"Permit it to be so now, for thus it is fitting for us to fulfill all righteousness.\"",
+   "clip": "stage_both2",
+   "scroll": {
+    "text": "“Permit it to be so now, for thus it is fitting for us to fulfill all righteousness.”",
+    "ref": "MATTHEW 3:15 NKJV",
+    "hot": "^(fulfill|all|righteousness\\.”)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "He had no sin to confess. This was about doing everything God asked.",
+   "clip": "jesus_village",
+   "show": [
+    {
+     "pill": "NO SIN TO CONFESS",
+     "bg": "#c0532e",
+     "on": "sin"
+    }
+   ]
+  },
+  {
+   "who": "friend",
+   "say": "Then a voice from heaven, verse 17:",
+   "clip": "heavens_over_earth"
+  },
+  {
+   "who": "friend",
+   "say": "\"This is My beloved Son, in whom I am well pleased.\"",
+   "clip": "heavens_over_earth",
+   "scroll": {
+    "text": "“This is My beloved Son, in whom I am well pleased.”",
+    "ref": "MATTHEW 3:17 NKJV",
+    "hot": "^(beloved|Son,?|pleased\\.”)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Paul, an early church leader, wrote, Second Corinthians 5, verse 21:",
+   "clip": "paul_writes"
+  },
+  {
+   "who": "friend",
+   "say": "\"For He made Him who knew no sin to be sin for us, that we might become the righteousness of God in Him.\"",
+   "clip": "cross_hill",
+   "scroll": {
+    "text": "“For He made Him who knew no sin to be sin for us, that we might become the righteousness of God in Him.”",
+    "ref": "2 CORINTHIANS 5:21 NKJV",
+    "hot": "^(sin|us,?|righteousness)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "At the river, He stood with sinners. At the cross, He took our place.",
+   "clip": "jesus_calls",
+   "jesus": true
+  },
+  {
+   "who": "skep",
+   "say": "Hm.",
+   "clip": "outro",
+   "hm": true
+  },
+  {
+   "who": "friend",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "Why Was Jesus Baptized If He Never Sinned? #shorts",
+  "yt_desc": "Baptism is for sinners, so why was Jesus baptized? At the Jordan River, John the Baptist tried to stop Him: \"I need to be baptized by You, and are You coming to me?\" (Matthew 3:14). Jesus answered: \"Permit it to be so now, for thus it is fitting for us to fulfill all righteousness.\" (Matthew 3:15). He had no sin to confess; this was about doing everything God asked. Then a voice from heaven said: \"This is My beloved Son, in whom I am well pleased.\" (Matthew 3:17).\n\nPaul wrote: \"For He made Him who knew no sin to be sin for us, that we might become the righteousness of God in Him.\" (2 Corinthians 5:21). At the river, He stood with sinners. At the cross, He took our place.\n\n📖 Read it yourself: Matthew 3:13-17 · 2 Corinthians 5:21 (NKJV)\n\nWhat question should we answer next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #Baptism #Jesus #shorts",
+  "tiktok": "John the Baptist tried to STOP Jesus from being baptized 😳 Why would the sinless One get in line with sinners?\n\n📖 Matthew 3:14-17 · 2 Corinthians 5:21 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Baptism #Bible #Jesus #ChristianTikTok",
+  "instagram": "At the river, He stood with sinners. At the cross, He took our place. 🌊✝️ Why Jesus was baptized, though He never sinned.\n\n📖 Matthew 3:14-17 · 2 Corinthians 5:21 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Baptism #Bible #Jesus #ChristianReels",
+  "pinned": "Next: Is it wrong to doubt? Follow so you don't miss it 🙏",
+  "notes": "- Matthew 3:14 quoted speech only (verse opens 'And John tried to prevent Him, saying,'); 3:15 speech only (verse opens 'But Jesus answered and said to him,' and ends 'Then he allowed Him.'); 3:17 speech only (verse opens 'And suddenly a voice came from heaven, saying,'). Each is John's/Jesus'/the voice's complete quoted sentence, so no ellipsis inside the quote marks. All from bible.com 114 search result text, 7 Dec 2026.\n- People confessing sins: Matthew 3:5-6. Jesus sinless: Hebrews 4:15, 2 Corinthians 5:21.\n- 'This was about doing everything God asked' = plain sense of 'fulfill all righteousness' (do all that is right before God). 'At the river, He stood with sinners' = widely held Christian reading; stated as the video's conclusion, not as a quote.\n- God the Father: voice only; scene is sky/light (heavens_over_earth), never a figure.\n- Voices: Kokoro (am_puck / am_fenrir); ElevenLabs had 523 credits left.\n- Fact-checker (separate agent) 7 Dec 2026: PASS after 1 fix (hook said John 'refuses'; Matthew 3:14-15 says he tried to prevent Him, then allowed Him; dropped 'Israel's')."
+ }
+}

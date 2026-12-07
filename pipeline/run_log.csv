@@ -1,0 +1,2 @@
+date,model,run_minutes,videos_made,voices,qa_issues_first_render,rerenders,failed_renders,factcheck_fixes,posts_scheduled,posts_drafted,failed_posts,buffer_places_free_before,elevenlabs_chars_left,notes
+2026-12-07,claude-opus-5-5,40,2,kokoro x2,2,1,0,2,6,0,0,10,523,"q46 lion/lamb myth + q47 Jesus baptized; reused library scenes (no new scenes); q46 cover crossed text changed to LION + LAMB (cover still only); q47 hook 2nd line re-timed (1 re-render); YouTube at 12:15/16:15 for 24h limit; Monday review: schedule kept, hashtags.json created"
