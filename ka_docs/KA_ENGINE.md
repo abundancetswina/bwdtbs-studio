@@ -5,7 +5,8 @@
 |---|---|---|
 | v1 | `ToonR` robes look (SVG) | Rejected by Abundance |
 | v2 | `ka/` SVG engine: articulated 2D actor, light presets, lit SVG world | Scored 602, rejected |
-| v3 | `ka3/` 3D hybrid: Three.js world (Kit3D) + 3D toon actors with drawn faces (`Actor3`) | Current test, awaiting review |
+| v3 | `ka3/` 3D hybrid: Three.js world (Kit3D) + 3D toon actors with drawn faces (`Actor3`) | Scored 670; superseded by v4 |
+| v4 | `ka4/` on top of v3: detailed Judean set (`KHouse`, `Olive`, `Cypress`, wall, birds), lens depth of field + bloom (`ka4/Post.tsx`), softer skin shading, real hands, narration-timed edit with captions, badges and mixed sound (`ka_docs/v4/finish.py`) | Current test, awaiting Abundance's review (8 Dec) |
 
 ## Architecture recommendation (7 Dec 2026, after the reference analysis)
 The reference shows a real perspective camera (continuous crane from street to overhead), real cast shadows and characters turning in 3D. Layered SVG cannot do this. So:

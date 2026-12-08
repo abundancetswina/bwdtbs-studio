@@ -5,7 +5,8 @@
 |---|---|---|
 | v1 | `ToonR` robes look (SVG) | Rejected by Abundance |
 | v2 | `ka/` SVG engine: articulated 2D actor, light presets, lit SVG world | Scored 602, rejected |
-| v3 | `ka3/` 3D hybrid: Three.js world (Kit3D) + 3D toon actors with drawn faces (`Actor3`) | Current test, awaiting review |
+| v3 | `ka3/` 3D hybrid: Three.js world (Kit3D) + 3D toon actors with drawn faces (`Actor3`) | Scored 670; superseded by v4 |
+| v4 | `ka4/` on top of v3: detailed Judean set (`KHouse`, `Olive`, `Cypress`, wall, birds), lens depth of field + bloom (`ka4/Post.tsx`), softer skin shading, real hands, narration-timed edit with captions, badges and mixed sound (`ka_docs/v4/finish.py`) | Current test, awaiting Abundance's review (8 Dec) |
 
 ## Architecture recommendation (7 Dec 2026, after the reference analysis)
 The reference shows a real perspective camera (continuous crane from street to overhead), real cast shadows and characters turning in 3D. Layered SVG cannot do this. So:
@@ -57,3 +58,57 @@ The reference shows a real perspective camera (continuous crane from street to o
 | Audio and captions | 58 | Kokoro narration; word captions aligned by silence and syllables (no speech-to-text); procedural sound effects |
 | Storytelling and engagement | 62 | Six beats in 15.8 s; no demonstration objects yet (fields, houses, gold) |
 | **Total** | **670** | Up from 602 |
+
+## v4 (8 Dec 2026)
+Note: the reference footage was not attached in the 8 Dec session, so v4 is compared against the stored 7 Dec reference measurements (`ka_docs/reference_metrics_10fps.json`), measured the same way with `ka_docs/measure_video.py`. No reference numbers were re-measured or invented.
+
+### What changed
+- **Set:** `KHouse` (door frames, lintels, protruding roof beams, parapets, outside stairs, cloth over parapets, window grilles, potted plants, dirt splash band), olive trees, cypresses, a distant town wall and gate tower, grass tufts, birds.
+- **Lens:** `ka4/Post.tsx` adds real depth of field (BokehPass, focus = distance to the subject) and soft bloom, with the sky drawn into the scene so post-processing keeps it.
+- **Characters (`Actor3`):** smooth skin ramp (no hard light bands across faces), skin no longer receives hard cast shadows, slimmer limbs, flared sleeves, hands with palm, fingers and thumb, robe-covered thighs (kneeling no longer shows legs through the hem).
+- **Edit:** six shots timed to the narration phrases (`ka_docs/v4/segs.json`): crane-down opening → run with anticipation lean and kneel (dust burst on impact) → over-the-shoulder question (ruler talks) → low close-up of Jesus' love (Mark 10:21) → reaction (smile drains) → sunset walk-away with crane-up.
+- **Sound:** Kokoro narrator (am_fenrir) and the ruler's own voice (am_puck) for his NKJV question; synthesized pad music, breeze, birds, crowd murmur, running and walking footsteps, a knee thump, transition whooshes; ducking; loudness normalised to -14 LUFS.
+- **Captions:** 1–3 words per cue, timed from the real phrase timings (words within a phrase by syllables), key words in gold, the ruler's question in quotation marks, a scripture badge (MARK 10:17 / 10:21 / 10:22) above the caption.
+
+### Measured (10 fps, `measure_video.py`)
+| Metric | Reference | v3 | v4 |
+|---|---|---|---|
+| Brightness | 0.471 | 0.449 | 0.411 |
+| Contrast | 0.185 | 0.253 | 0.210 |
+| Black floor (5th pct) | 0.208 | 0.073 | 0.109 |
+| Saturation | 0.449 | 0.482 | 0.508 |
+| Pure black | 3.8% | 7.4% | 4.9% |
+| Edge density | 8.4% | 5.5% | 5.2% |
+| Optical flow px/frame | 3.40 | 3.30 | 3.31 |
+| Near-still frames | 4.0% | 0.6% | 0.0% |
+| Camera-motion frames | 44% | 43% | 37% |
+| Shot length | 3.75 s | — | 2.5 s (6 beats in 15 s, as briefed) |
+
+### Kingdom Quality Index v4 (honest; target 950, no category below 90)
+| Category | v3 | v4 | Evidence / what holds it back |
+|---|---|---|---|
+| Biblical accuracy | 85 | 88 | Quotes checked word for word on bible.com NKJV (Mark 10:17, 10:21, 10:22), references on screen. "Young ruler" combines Mark with Luke 18:18 / Matthew 19:20 (traditional title) |
+| Character design | 62 | 64 | Softer faces, real hands, robes cover the thighs. Still chunky and plastic; Jesus' hair reads like a helmet; heads too round and uniform |
+| Character animation | 70 | 70 | Anticipation lean before the kneel, talking, smile-to-sad. Arms still stiff, hands don't articulate, no secondary cloth motion |
+| Facial expressions | 66 | 70 | No harsh face split; the reaction shot reads clearly. Mouth shapes are generic, not lip-synced |
+| Environment design | 55 | 62 | Doors, beams, stairs, cloth, plants, olive trees, wall, birds. Edge density still 5.2% vs 8.4%: surfaces too clean, not painterly |
+| Lighting and shadows | 72 | 74 | Depth of field, bloom, warm rim on the love shot. Black floor 0.109 vs 0.208 |
+| Colour and contrast | 70 | 70 | Contrast and pure black now near the reference; brightness low (0.41) and saturation high (0.51) |
+| Cinematography | 70 | 76 | Crane-down opening, tracking run, over-the-shoulder, low close-up with real focus fall-off, crane-up ending |
+| Audio and captions | 58 | 66 | Two voices, timed captions, sound effects, music, -14 LUFS. Kokoro voices sound synthetic; word timing within phrases is estimated |
+| Storytelling and engagement | 62 | 68 | All six briefed beats in 15 s, scripture badges. No hook text in frame 0, no demonstration object |
+| **Total** | **670** | **708** | |
+
+### Remaining defects (honest)
+1. Characters still look like rounded plastic toys; the biggest gap to the reference and to 950.
+2. Environment lacks painted texture and clutter (edges 5.2% vs 8.4%).
+3. Brightness low and saturation high in the sunset half; black floor too low.
+4. Hands are blocks, arms swing from the shoulder only.
+5. No real lip-sync, voices are synthetic.
+6. Render cost: ~1.5 s per frame on CPU (450 frames ≈ 11 min); a 60 s episode ≈ 45–50 min per render.
+
+### Next highest-value steps
+1. A character redesign pass (taller bodies, more elegant heads with individual shapes, hair modelled as layered locks, cloth folds) — needs Abundance's approval of a new cast sheet first.
+2. Painted textures (hand-painted plaster/stone/wood canvases with grime and edge wear) and set clutter.
+3. Grade: lift the black floor (fill light + LUT) and pull saturation to ~0.45.
+4. A hook frame: big hook words on frame 0, and one demonstration object per idea.

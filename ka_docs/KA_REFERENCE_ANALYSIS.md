@@ -80,3 +80,6 @@ Brightness changes from scene to scene. Day exteriors run 0.51–0.64, night and
 8. **Simple, readable silhouettes** with big props.
 9. **Varied shots.** Overhead, wide, symmetrical, close and insert, cut about every 3–4 s.
 10. **Pace.** Narration runs at about 150–170 words a minute with one-word captions changing in rhythm.
+
+## 8 Dec 2026 note
+The reference clip was not re-attached in the 8 Dec session (no file in uploads, Drive or the repo), so it could not be re-opened. v4 was compared against the stored 7 Dec measurements above, using `ka_docs/measure_video.py`, which applies the same method (10 fps at 288x512, same metrics, Farneback flow). Attach the clip again if a fresh frame-by-frame pass is wanted (e.g. hands and walk cycles at full frame rate).

@@ -31,3 +31,10 @@ Component: `remotion/src/ka3/Actor3.tsx` (3D). The 2D fallback is `ka/Actor.tsx`
 - No cloth simulation.
 - Walk and run have no foot-contact IK on slopes.
 - Head turns are not yet driven automatically by gaze targets.
+
+## v4 additions (8 Dec 2026)
+- Skin uses a smooth ramp (LinearFilter, 188→255) and does not receive hard cast shadows → no light bands across faces in close-ups.
+- Limbs slimmer; sleeves flare at the cuff; hands = palm + finger block + thumb.
+- Thighs are robe-coloured (covered by the robe), and the hem widens when kneeling, so legs never poke through.
+- Anticipation: a backward lean (`lean`) 10 frames before the kneel, then forward as the knees land; a dust burst on impact.
+- Talking: `talk` animates the mouth only while that character's line plays (phrase timings from segs.json).

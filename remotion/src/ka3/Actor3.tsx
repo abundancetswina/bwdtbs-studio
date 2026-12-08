@@ -25,20 +25,20 @@ export const CAST3K: Record<string, C3> = {
 };
 
 const INK = '#1c1418';
-let RAMP: THREE.DataTexture | null = null;
-const ramp = () => {
-  if (RAMP) return RAMP;
-  const d = new Uint8Array([120, 120, 120, 255, 195, 195, 195, 255, 255, 255, 255, 255]);
-  RAMP = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); RAMP.minFilter = RAMP.magFilter = THREE.NearestFilter; RAMP.needsUpdate = true; return RAMP;
-};
-export const Toon: React.FC<{c: string; side?: THREE.Side}> = ({c, side}) => <meshToonMaterial color={c} gradientMap={ramp()} side={side} />;
+// v4 (8 Dec 2026): softer 4-step ramps; skin gets the softest ramp so faces never split half-dark
+const RAMPS: Record<string, THREE.DataTexture> = {};
+const mk = (k: string, v: number[], smooth = false) => { if (RAMPS[k]) return RAMPS[k]; const d = new Uint8Array(v.flatMap((x) => [x, x, x, 255]));
+  const t = new THREE.DataTexture(d, v.length, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = smooth ? THREE.LinearFilter : THREE.NearestFilter; t.needsUpdate = true; return (RAMPS[k] = t); };
+const ramp = () => mk('cloth', [138, 182, 222, 255]);
+const rampSkin = () => mk('skin', [188, 214, 236, 250, 255], true); // smooth: no hard bands across faces
+export const Toon: React.FC<{c: string; side?: THREE.Side; skin?: boolean}> = ({c, side, skin}) => <meshToonMaterial color={c} gradientMap={skin ? rampSkin() : ramp()} side={side} />;
 const InkM = () => <meshBasicMaterial color={INK} side={THREE.BackSide} />;
 
 // mesh + inverted-hull outline
-const M: React.FC<{g: React.ReactNode; c: string; p?: V3; r?: V3; s?: V3 | number; ink?: number; shadow?: boolean}> = ({g, c, p, r, s, ink = 1.06, shadow = true}) => {
+const M: React.FC<{g: React.ReactNode; c: string; p?: V3; r?: V3; s?: V3 | number; ink?: number; shadow?: boolean; skin?: boolean}> = ({g, c, p, r, s, ink = 1.06, shadow = true, skin}) => {
   const sc = typeof s === 'number' ? [s, s, s] as V3 : s ?? [1, 1, 1];
   return <group position={p} rotation={r}>
-    <mesh scale={sc} castShadow={shadow} receiveShadow>{g}<Toon c={c} /></mesh>
+    <mesh scale={sc} castShadow={shadow} receiveShadow={!skin}>{g}<Toon c={c} skin={skin} /></mesh>
     {ink > 0 && <mesh scale={sc.map((v) => v * ink) as V3}>{g}<InkM /></mesh>}
   </group>;
 };
@@ -96,7 +96,7 @@ const FaceDecal: React.FC<{c: C3; R: number; f: number; emo: Emo; emo2?: Emo; mi
   const talkO = talk ? 0.3 + 0.7 * Math.abs(Math.sin(f * 0.9)) * (0.5 + 0.5 * Math.abs(Math.sin(f * 0.27))) : 0;
   drawFace(canvas.getContext('2d')!, c, e, talkO, gaze ?? [e.gx, e.gy], blink ? 1 : e.lid);
   tex.needsUpdate = true;
-  return <mesh><sphereGeometry args={[R * 1.004, 40, 30, Math.PI / 2 - 1.15, 2.3, 0.45, 2.05]} /><meshToonMaterial map={tex} transparent gradientMap={ramp()} depthWrite={false} polygonOffset polygonOffsetFactor={-2} /></mesh>;
+  return <mesh><sphereGeometry args={[R * 1.004, 40, 30, Math.PI / 2 - 1.15, 2.3, 0.45, 2.05]} /><meshToonMaterial map={tex} transparent gradientMap={rampSkin()} depthWrite={false} polygonOffset polygonOffsetFactor={-2} /></mesh>;
 };
 
 export type Pose3 = 'stand' | 'walk' | 'run' | 'kneel' | 'sit';
@@ -125,7 +125,7 @@ export const Actor3: React.FC<{who: string; p: V3; rot?: number; f: number; pose
   const torso = 0.46, sh = 0.19 * Wd, R = 0.25 * (c.head ?? 1);
   const cur = pt > 0.5 ? pose2 : pose;
   const skirtL = cur === 'run' ? 0.3 : cur === 'kneel' ? hipY - 0.02 : cur === 'sit' ? 0.38 : hipY - 0.05;
-  const hem = 0.27 * Wd + (c.flare ?? 0) * 0.08 + (cur === 'kneel' ? 0.08 : 0);
+  const hem = 0.27 * Wd + (c.flare ?? 0) * 0.08 + (cur === 'kneel' ? 0.16 : 0);
   const sway = Math.sin(f / 9) * 0.015 * wind;
   const skirt = useMemo(() => lathe(([[0.0, 0], [0.19 * Wd + (c.belly ?? 0) * 0.05, 0], [0.21 * Wd + (c.belly ?? 0) * 0.05, -0.1], [hem * 0.92, -skirtL * 0.7], [hem, -skirtL], [hem - 0.01, -skirtL - 0.015], [0, -skirtL - 0.015]] as [number, number][]).reverse()), [Wd, hem, skirtL, c.belly]);
   const upper = useMemo(() => lathe([[0, 0], [0.19 * Wd + (c.belly ?? 0) * 0.06, 0], [0.205 * Wd + (c.belly ?? 0) * 0.07, 0.16], [0.2 * Wd, 0.32], [sh, torso - 0.04], [0.11, torso + 0.02], [0.07, torso + 0.05], [0, torso + 0.05]]), [Wd, sh, c.belly]);
@@ -142,10 +142,10 @@ export const Actor3: React.FC<{who: string; p: V3; rot?: number; f: number; pose
     {/* legs */}
     {legs.map(([a, k], i) => { const d = i === 0 ? 1 : -1;
       return <group key={i} position={[d * 0.085 * Wd, hipY, 0]} rotation={[-a, 0, 0]}>
-        <M g={<capsuleGeometry args={[0.055, T1 - 0.06, 4, 10]} />} c={shadeHex(c.skin, 0.9)} p={[0, -T1 / 2, 0]} ink={1.25} />
+        <M g={<capsuleGeometry args={[0.07, T1 - 0.05, 4, 10]} />} c={shadeHex(c.under ?? c.robe, 0.92)} p={[0, -T1 / 2, 0]} ink={1.12} />
         <group position={[0, -T1, 0]} rotation={[k, 0, 0]}>
-          <M g={<capsuleGeometry args={[0.05, T2 - 0.06, 4, 10]} />} c={shadeHex(c.skin, 0.9)} p={[0, -T2 / 2, 0]} ink={1.25} />
-          <group position={[0, -T2, 0]} rotation={[a - k, 0, 0]}><M g={<boxGeometry args={[0.1, 0.06, 0.2]} />} c="#5a3420" p={[0, -0.01, 0.05]} ink={1.12} /></group>
+          <M g={<capsuleGeometry args={[0.038, T2 - 0.05, 4, 10]} />} c={shadeHex(c.skin, 0.9)} p={[0, -T2 / 2, 0]} ink={1.2} skin />
+          <group position={[0, -T2, 0]} rotation={[a - k, 0, 0]}><M g={<boxGeometry args={[0.085, 0.045, 0.19]} />} c="#5a3420" p={[0, -0.01, 0.05]} ink={1.1} /></group>
         </group>
       </group>; })}
     {/* skirt hangs from the hips; front swings with the knees */}
@@ -162,18 +162,23 @@ export const Actor3: React.FC<{who: string; p: V3; rot?: number; f: number; pose
       {/* arms */}
       {armP.map(([out, fw, el], i) => { const d = i === 0 ? -1 : 1;
         return <group key={i} position={[d * sh, torso - 0.07, 0]} rotation={[-fw, 0, d * out]}>
-          <M g={<capsuleGeometry args={[0.062, 0.2, 4, 10]} />} c={robeC} p={[0, -0.13, 0]} ink={1.2} />
+          <M g={<cylinderGeometry args={[0.05, 0.068, 0.27, 12]} />} c={robeC} p={[0, -0.13, 0]} ink={1.12} />
           <group position={[0, -0.26, 0]} rotation={[-el, 0, 0]}>
-            <M g={<capsuleGeometry args={[0.05, 0.17, 4, 10]} />} c={shadeHex(c.skin, 0.95)} p={[0, -0.11, 0]} ink={1.22} />
-            <M g={<sphereGeometry args={[0.058, 14, 10]} />} c={c.skin} p={[0, -0.25, 0.01]} s={[0.85, 1, 0.65]} ink={1.12} />
+            <M g={<cylinderGeometry args={[0.062, 0.075, 0.09, 12]} />} c={robeC} p={[0, -0.02, 0]} ink={1.1} />
+            <M g={<capsuleGeometry args={[0.034, 0.15, 4, 10]} />} c={shadeHex(c.skin, 0.95)} p={[0, -0.12, 0]} ink={1.18} skin />
+            <group position={[0, -0.245, 0.005]}>
+              <M g={<boxGeometry args={[0.075, 0.085, 0.032]} />} c={c.skin} s={1} ink={1.14} skin />
+              <M g={<capsuleGeometry args={[0.016, 0.06, 3, 8]} />} c={c.skin} p={[0, -0.065, 0.004]} s={[2.1, 1, 1]} ink={1.14} skin />
+              <M g={<capsuleGeometry args={[0.014, 0.035, 3, 8]} />} c={c.skin} p={[d * -0.045, -0.01, 0.018]} r={[0.5, 0, d * 0.7]} ink={1.16} skin />
+            </group>
           </group>
         </group>; })}
       {/* head */}
       <group position={[0, torso + 0.05 + R * 0.95, 0]} rotation={[headPitch + Math.sin(f / 33) * 0.03, headYaw + Math.sin(f / 47) * 0.05, Math.sin(f / 29) * 0.03]}>
         {c.hairStyle === 'long' && <M g={<sphereGeometry args={[R * 1.03, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.75]} />} c={c.hair!} p={[0, -0.04, -0.035]} s={[1.08, 1.18, 0.98]} ink={1.03} />}
-        <M g={<sphereGeometry args={[R, 36, 28]} />} c={c.skin} s={[1, 1.06, 0.96]} ink={1.04} />
+        <M g={<sphereGeometry args={[R, 36, 28]} />} c={c.skin} s={[1, 1.06, 0.96]} ink={1.028} skin />
         <group scale={[1, 1.06, 0.96]}><FaceDecal c={c} R={R} f={f} emo={emo} emo2={emo2} mixT={mixT} talk={talk} gaze={gaze} id={id} /></group>
-        {[-1, 1].map((d) => !c.wrap && !c.veil && c.hairStyle !== 'long' && <M key={d} g={<sphereGeometry args={[R * 0.2, 12, 10]} />} c={c.skin} p={[d * R * 0.98, -0.01, 0]} s={[0.55, 1, 0.8]} ink={1.12} />)}
+        {[-1, 1].map((d) => !c.wrap && !c.veil && c.hairStyle !== 'long' && <M key={d} g={<sphereGeometry args={[R * 0.2, 12, 10]} />} c={c.skin} p={[d * R * 0.98, -0.01, 0]} s={[0.55, 1, 0.8]} ink={1.1} skin />)}
         {c.beard && <M g={<sphereGeometry args={[R * 0.6, 20, 14]} />} c={c.beard} p={[0, -R * (c.beardStyle === 'long' ? 0.72 : 0.62), R * 0.02]} s={[1.0, c.beardStyle === 'long' ? 1.05 : 0.75, 0.75]} ink={1.04} />}
         {c.hair && c.hairStyle !== 'long' && !c.wrap && <M g={<sphereGeometry args={[R * 1.035, 28, 18, 0, Math.PI * 2, 0, Math.PI * (c.hairStyle === 'curly' ? 0.42 : 0.38)]} />} c={c.hair} p={[0, 0.01, -0.02]} r={[-0.42, 0, 0]} ink={1.03} />}
         {c.hairStyle === 'long' && <M g={<sphereGeometry args={[R * 1.04, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.36]} />} c={c.hair!} p={[0, 0.01, -0.01]} r={[-0.35, 0, 0]} ink={1.03} />}

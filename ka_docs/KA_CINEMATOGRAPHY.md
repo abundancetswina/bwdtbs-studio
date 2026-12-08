@@ -19,3 +19,14 @@ A real perspective camera (`Shot` in Kit3D: from/to position, look/lookTo, fov, 
 - Let emotional beats run 2.5–3.5 s.
 - The camera never passes through geometry. Check stills at the first, middle and last frame of every shot (the v3 lab caught three collisions this way).
 - First frame: subject plus caption plus motion already in progress.
+
+## v4 shot grammar (8 Dec 2026, Rich Young Ruler proof)
+| Beat | Shot | Move |
+|---|---|---|
+| Opening | High wide over rooftops | Crane down to the subject (ease in-out, 1.5 s) |
+| Action (run) | Low tracking at hip height | Track, then ease into a two-shot as the action lands |
+| Dialogue | Over the listener's shoulder, f 40 | Slow push-in; shallow focus on the speaker |
+| Emotion (love) | Low close-up past a blurred foreground shoulder, f 32 | Slow push-in, warm rim light |
+| Reaction | Tight close-up, f 30 | Small push-in while the expression changes |
+| Ending | Wide, sunset, long shadows | Crane up and back |
+Rule learned: check the first, middle and last camera position of every shot against every actor (v4's first ending render put the camera inside John's head).

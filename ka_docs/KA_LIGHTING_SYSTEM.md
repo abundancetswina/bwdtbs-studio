@@ -32,3 +32,8 @@ Saturation should be 0.35–0.60, and warmer for sunset or fire scenes (R−B +0
 - Shadows must agree with the sun direction for every object, characters included.
 - Night scenes need a practical light (candle, lamp, fire, moon) on each face.
 - Change the light preset when the story's time or mood changes (a time-lapse is allowed).
+
+## v4 additions (8 Dec 2026)
+- `ka4/Post.tsx`: lens depth of field (BokehPass; focus = camera-to-subject distance; aperture 0.0025 wide shots, 0.006–0.009 close-ups; maxblur 0.012–0.016) and bloom (0.12–0.45; low on white robes, which blow out above ~0.2). With Post the sky gradient must be passed in (`sky=[top, mid, horizon]`), because the composer cannot see the CSS sky.
+- Presets in `ka4/Proof4.tsx`: DAY (amb 1.55), GOLD (morning/love shot, amb 1.45), SUNSET (amb 1.2). Frame grade: day `brightness(1.1) contrast(0.88) saturate(0.9)`, sunset `brightness(1.32) contrast(0.9) saturate(0.86)`.
+- Measured v4: contrast 0.210 and pure black 4.9% (near the reference); black floor 0.109 and brightness 0.411 still low → next step is more fill/sky light, not more contrast.
