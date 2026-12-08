@@ -29,13 +29,10 @@ Each role below is a step. The Fact-checker is a SEPARATE agent that has not see
   - ElevenLabs when credits allow (cost + 300 spare): Skeptic = Chad (wiy1Gg8ir59Wz8fJAOFD), Friend/narrator = Jerry B. (zDBYcuJrpuZ6YQ7AgRUw), model eleven_v4, generations_count 1. A 50–60 s video costs about 900 credits.
   - Otherwise the free Kokoro voices (Abundance's pick, 24 Nov 2026): Skeptic = am_puck, Friend/narrator = am_fenrir, made by `python3 pipeline/kokoro_voice.py scripts/qNN` (no credits, no Drive step). Credits never limit the number of videos: the day always gets its full 3.
 
-## TRUE-3D NEW SCENES FOR EVERY VIDEO (Abundance, 8 Dec 2026 — overrides the 7 Dec "reuse the library" rule below)
-"Next run please do it with a new one and new scene... the 3-D type, the newest one." From the 9 Dec run on, every video gets NEW scenes in the true-3D look: the series 2D characters standing in lit three.js worlds (remotion/src/Kit3D.tsx World/Ground/House/Wall/Lamp/Glow etc., scenes written in remotion/src/Scenes3D.tsx; examples t3_village, t3_stable, t3_nazareth, t3_annunciation; 10 s sample approved 8 Dec: t3_nazareth + t3_annunciation).
-- One new scene per story/explanation beat that shows exactly what the line says; stage_* and outro may still be reused (the show's set). Don't reuse old non-stage clips.
-- Each scene 150-240 frames. Check a still first (`npx remotion still src/index.ts Scene out.png --props='{"name":"<name>"}' --frame=75 --gl=angle --browser-executable=/opt/pw-browsers/chromium-*/chrome-linux64/chrome`): nothing floating, nobody cut off, camera not too close (fov ~40-42, camera ~7-9 m back), no giant Glow discs (Glow r <= 1). Then render one at a time with --concurrency=1 --gl=angle (~1.5-2 min per 150 frames) to public/lib, add to library.json with "look": "true3d", "amb", "desc", "made".
-- Budget: ~6-8 new scenes per video (~15 min of renders per video on top of make_quick).
+## DAILY VIDEOS STAY ON THE APPROVED VISUAL SYSTEM (Abundance, 8 Dec 2026)
+The daily videos keep the library-reuse system below until Abundance personally approves an upgraded engine. The t3_* ("true3d") clips in library.json are experiments: never use them in daily videos. Engine experiments happen on the robes-look test branch only.
 
-## (Superseded 8 Dec 2026) SCENES: REUSE THE LIBRARY (Abundance, 7 Dec 2026 — overrides the 30 Nov "new scenes every video" rule below)
+## SCENES: REUSE THE LIBRARY (Abundance, 7 Dec 2026 — overrides the 30 Nov "new scenes every video" rule below)
 Reuse the existing scenes in public/lib (library.json) to save usage; build a new scene only when a topic truly cannot be told with what exists, and say why in the report. Abundance chose this knowing it means a mixed look (original + 3D clips) and some repeats. Still never use a misleading scene.
 
 ## (Superseded 7 Dec 2026) NEW SCENES IN THE ORIGINAL LOOK, EVERY VIDEO (Abundance, 30 Nov 2026 — overrides the 29 Nov "original clips only, just recycle" rule and every older look rule below)
