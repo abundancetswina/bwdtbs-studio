@@ -19,3 +19,7 @@
 
 ## Measuring a render
 `python3 ka_docs/measure_video.py <video.mp4>` measures any render exactly like the reference (10 fps, 288x512, same metrics). Compare with `ka_docs/reference_metrics_10fps.json`.
+
+| v5 episode (8 Dec) | 696 / 656 | Full 60 s Rich Young Ruler; two independent agent reviews (first cut / final cut). Production standard is 950 |
+
+**Rule:** every score comes from a separate reviewer agent that did not make the video. It gets the video, the line timings and the reference measurements, never the author's notes.

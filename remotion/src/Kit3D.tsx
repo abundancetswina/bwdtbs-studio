@@ -107,7 +107,7 @@ export const World: React.FC<{f: number; shot: Shot; sky?: keyof typeof SKIES | 
       <fog attach="fog" args={[S.horizon, S.fog?.[0] ?? 30, S.fog?.[1] ?? 110]} />
       <hemisphereLight args={[S.mid, S.night ? '#1a1a2a' : '#6a5a40', S.amb ?? 1]} />
       <directionalLight position={S.sun ?? [10, 16, 8]} intensity={S.sunI ?? 2.4} color={S.sunColor ?? '#fff1d6'} castShadow
-        shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-22} shadow-camera-right={22} shadow-camera-top={22} shadow-camera-bottom={-22} shadow-camera-far={80} shadow-bias={-0.0004} shadow-radius={4} />
+        shadow-mapSize-width={(globalThis as any).KAQ?.shadow ?? 2048} shadow-mapSize-height={(globalThis as any).KAQ?.shadow ?? 2048} shadow-camera-left={-22} shadow-camera-right={22} shadow-camera-top={22} shadow-camera-bottom={-22} shadow-camera-far={80} shadow-bias={-0.0004} shadow-radius={4} />
       {children}
       {cast.map((a, i) => <ShadowProxy key={i} a={a} />)}
     </ThreeCanvas>

@@ -23,3 +23,14 @@ Warm, sunlit biblical villages built as real 3D sets. The cast are stylised 3D t
 ## Do / don't
 - **Do:** long sun shadows, practical light sources at night, one clear subject per shot, a gesture on key words.
 - **Don't:** a flat, evenly lit frame; static held poses longer than 1.5 s; copied characters, branding or scenes from the reference.
+
+## v5 identity (8 Dec 2026): what makes a Kingdom Animations frame recognisable
+- **Characters:** 3D toon bodies with hand-drawn faces, a thin dark ink outline, and soft (never banded) skin light.
+  - Each person has their own head shape (`hx`/`hy`), colour story and silhouette prop (Jesus: blue mantle; the ruler: gold collar, circlet and rings; Peter: blue robe, cream headwrap, dark beard; the beggar: bowl).
+  - Jesus: white tunic, blue mantle, shoulder-length centre-parted dark hair, short full beard, warm calm face. Never caricatured.
+- **Worlds:** painterly Judean villages: hand-brushed plaster with grime at the base, roof beams, cloth, plants, olive trees, distant walls, life in the background (hens, walkers, smoke, birds).
+- **Light tells the story:** DAY for the encounter, GOLD for love and teaching, SUNSET for the application and the ending.
+- **Lens:** shallow focus on close-ups, deep focus on wides, soft bloom at sunset.
+- **Type:** Poppins Bold captions, white with a dark outline, gold key words, Scripture in quotation marks, a cream scripture badge, a dark question card with a gold first line, and a gold Follow card.
+- **Every episode** opens with a 2-line hook title on frame 0 and closes on Jesus' face, followed by a reflective question.
+- Cast sheet: `ka_docs/v5/KA_cast_sheet_v5.jpg`; expressions: `ka_docs/v5/KA_expressions_v5.jpg`.

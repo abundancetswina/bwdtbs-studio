@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""KA v5 finishing: sound design + music + voice mix (-14 LUFS), burned captions, scripture badges, hook title,
+reflective-question card and Follow card on top of the rendered episode.
+Usage: v5_finish.py <raw.mp4> <voice dir: voice.wav, segs.json> <episode.ts> <finish.json> <out.mp4>
+finish.json: {"hook": [[line, color], ...], "hook_until": s, "badges": [[start, end, "MARK 10:17"], ...], "gold": [words],
+              "question": [start, end, "TEXT"], "follow": start, "music": [[t, [midi notes]], ...], "night_from": s,
+              "sfx": {"run": [t0, t1], "thump": t, "walk": [[t0, t1, gain]], "coins": [t, ...]}}"""
+import sys, os, re, json, subprocess, numpy as np, soundfile as sf
+from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pipeline', 'vendor_audio'))
+import sfx_gen as S
+from dsp import SR, lp
+
+RAW, VD, EPTS, CFG, OUT = sys.argv[1:6]
+C = json.load(open(CFG)); segs = json.load(open(f'{VD}/segs.json'))
+FPS, W, H = 30, 1080, 1920
+frames = [int(x) for x in re.findall(r"id: '\w+', frames: (\d+)", open(EPTS).read())]
+cuts = np.cumsum([0] + frames) / FPS; DUR = cuts[-1]
+FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'remotion', 'public', 'Poppins-Bold.ttf')
+LORA = os.path.join(os.path.dirname(FONT), 'Lora-Variable.ttf')
+
+# ---------------- sound ----------------
+N = int(DUR * SR) + SR; mix = np.zeros((2, N)); r = np.random.default_rng(11)
+def place(x, t, g=1.0):
+    i = int(t * SR); x = np.atleast_2d(x)
+    if x.shape[0] == 1: x = np.vstack([x, x])
+    n = min(x.shape[1], N - i)
+    if n > 0 and i >= 0: mix[:, i:i + n] += x[:, :n] * g
+midi = lambda m: 440 * 2 ** ((m - 69) / 12)
+def pad(notes, dur):
+    t = np.arange(int(dur * SR)) / SR
+    y = sum(np.sin(2 * np.pi * midi(m) * t * (1 + d)) * (0.6 if m > 66 else 1) for m in notes for d in (-0.003, 0, 0.003)) / (3 * len(notes))
+    y += 0.25 * sum(np.sin(4 * np.pi * midi(m) * t) for m in notes[:2]) / 2
+    return lp(y, 2400, 2) * np.minimum(1, t / 1.0) * np.minimum(1, (dur - t) / 1.4)
+mus = C['music']
+for i, (t0, notes) in enumerate(mus):
+    t1 = mus[i + 1][0] if i + 1 < len(mus) else DUR
+    place(pad(notes, t1 - t0 + 1.2), t0, 0.2)
+nf = C.get('night_from', DUR)
+place(S.breeze(DUR, r, level=0.7), 0, 0.45)
+place(S.bird_chirps(nf, r, density=0.55), 0, 0.3)
+if nf < DUR: place(S.crickets(DUR - nf, r), nf, 0.22)
+place(S.babble(min(14, DUR), r, base=150, scale=1.0), 0, 0.05)
+sx = C.get('sfx', {})
+if 'run' in sx:
+    for t in np.arange(sx['run'][0], sx['run'][1], 0.165): place(S.stroll_step(r, scuff=0.8), t, 0.5)
+if 'thump' in sx: place(S.push_thump(r), sx['thump'], 0.9)
+for t0, t1, g in sx.get('walk', []):
+    for t in np.arange(t0, t1, 0.52): place(S.stroll_step(r, scuff=1.0), t, g)
+for t in sx.get('coins', []):
+    for k in range(4): place(S.clink(r, dur=0.12, bright=1.2), t + k * 0.07 + r.uniform(0, 0.03), 0.18)
+for c in cuts[1:-1]: place(S.whoosh(0.45, r, peak=0.22), c - 0.22, 0.14)
+voice, vsr = sf.read(f'{VD}/voice.wav'); voice = np.interp(np.arange(int(len(voice) * SR / vsr)) / SR, np.arange(len(voice)) / vsr, voice)
+vv = np.zeros(N); vv[:min(N, len(voice))] = voice[:N]
+env = np.convolve((np.abs(vv) > 0.02).astype(float), np.ones(int(0.3 * SR)) / (0.3 * SR), 'same')
+mix *= 1 - 0.4 * np.clip(env * 3, 0, 1); mix += np.vstack([vv, vv])
+mix = mix[:, :int(DUR * SR)]; mix /= np.abs(mix).max() * 1.05
+tmp = OUT + '.mix.wav'; sf.write(tmp, mix.T, SR)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', '48000', tmp + '.ln.wav'], check=True)
+
+# ---------------- captions ----------------
+syl = lambda w: max(1, len(re.findall(r'[aeiouy]+', w.lower().strip('.,?!:;"'))))
+cues = []
+for s in segs:
+    words = s['text'].split(); tot = sum(syl(w) for w in words); t = s['start']; span = s['end'] - s['start']; q = s['who'] != 'narr'
+    ch, cur = [], []
+    for w in words:
+        cur.append(w)
+        if len(cur) == 3 or w[-1] in ',.?!:;': ch.append(cur); cur = []
+    if cur: ch.append(cur)
+    for k, c in enumerate(ch):
+        d = span * sum(syl(w) for w in c) / tot; ws = [w.upper() for w in c]
+        if q and k == 0: ws[0] = '“' + ws[0]
+        if q and k == len(ch) - 1: ws[-1] = ws[-1] + '”'
+        cues.append((t, t + d, ws, s['who'])); t += d
+GOLD = set(w.upper() for w in C.get('gold', []))
+fc = {}
+def font(n, f=FONT): return fc.setdefault((n, f), ImageFont.truetype(f, n))
+def text_c(d, y, txt, size, fill, stroke=9, x=None):
+    f = font(size); w = d.textlength(txt, font=f)
+    while w > W - 110 and size > 40: size -= 4; f = font(size); w = d.textlength(txt, font=f)
+    d.text(((W - w) / 2 if x is None else x, y), txt, font=f, fill=fill, stroke_width=stroke, stroke_fill='#120c10')
+SPK = {'jesus': '#fff3d6', 'ruler': '#ffffff', 'peter': '#ffffff', 'narr': '#ffffff'}
+def draw(im, t):
+    d = ImageDraw.Draw(im)
+    if t < C.get('hook_until', 0):  # hook title from frame 0
+        for i, (line, col, at) in enumerate(C['hook']):
+            if t >= at: k = min(1, (t - at) / 0.15); text_c(d, 300 + i * 130, line, int(112 * (0.85 + 0.15 * k)), col, 11)
+    qs, qe, qt = C.get('question', [0, 0, ''])
+    if qs <= t < qe:
+        a = min(1, (t - qs) / 0.3, (qe - t) / 0.3); ov = Image.new('RGBA', im.size); od = ImageDraw.Draw(ov)
+        lines = qt.split('|'); hh = 120 * len(lines) + 60
+        od.rounded_rectangle([70, 230, W - 70, 230 + hh], 46, fill=(20, 12, 18, int(170 * a)))
+        for i, ln in enumerate(lines):
+            sz = 92; f = font(sz); w = od.textlength(ln, font=f)
+            while w > W - 200: sz -= 4; f = font(sz); w = od.textlength(ln, font=f)
+            od.text(((W - w) / 2, 255 + i * 120), ln, font=f, fill=(255, 207, 74, int(255 * a)) if i == 0 else (255, 255, 255, int(255 * a)))
+        im.alpha_composite(ov); d = ImageDraw.Draw(im)
+    fs = C.get('follow', DUR)
+    if t >= fs:
+        a = min(1, (t - fs) / 0.4); ov = Image.new('RGBA', im.size); od = ImageDraw.Draw(ov)
+        od.rounded_rectangle([150, 260, W - 150, 470], 50, fill=(255, 201, 64, int(240 * a)))
+        f = font(104); w = od.textlength('FOLLOW', font=f); od.text(((W - w) / 2, 268), 'FOLLOW', font=f, fill=(30, 18, 12, int(255 * a)))
+        f = font(40); s2 = C.get('follow_sub', 'for the next Bible story'); w = od.textlength(s2, font=f); od.text(((W - w) / 2, 400), s2, font=f, fill=(30, 18, 12, int(255 * a)))
+        im.alpha_composite(ov); d = ImageDraw.Draw(im)
+    for a0, b0, ref in C.get('badges', []):
+        if a0 <= t < b0:
+            al = min(1, (t - a0) / 0.2, (b0 - t) / 0.2); ov = Image.new('RGBA', im.size); od = ImageDraw.Draw(ov); f = font(46)
+            tw = od.textlength(ref, font=f); x0 = (W - tw) / 2 - 34; y0 = 1250
+            od.rounded_rectangle([x0, y0, x0 + tw + 68, y0 + 84], 42, fill=(250, 238, 210, int(235 * al)), outline=(120, 80, 30, int(255 * al)), width=5)
+            od.text((x0 + 34, y0 + 12), ref, font=f, fill=(90, 50, 20, int(255 * al))); im.alpha_composite(ov); d = ImageDraw.Draw(im)
+    for a0, b0, ws, who in cues:
+        if a0 <= t < b0:
+            k = min(1, (t - a0) / 0.12); f = font(int(86 * (0.84 + 0.16 * k)))
+            sp = d.textlength(' ', font=f); wl = [d.textlength(w, font=f) for w in ws]; x = (W - sum(wl) - sp * (len(ws) - 1)) / 2
+            for w, l in zip(ws, wl):
+                d.text((x, 1360), w, font=f, fill='#ffcf4a' if w.strip('“”.,?!:;') in GOLD else SPK[who], stroke_width=9, stroke_fill='#120c10'); x += l + sp
+    return im
+
+dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', RAW, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', tmp + '.ln.wav',
+                        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
+i = 0
+while True:
+    b = dec.stdout.read(W * H * 3)
+    if len(b) < W * H * 3: break
+    enc.stdin.write(draw(Image.frombuffer('RGB', (W, H), b).convert('RGBA'), i / FPS).convert('RGB').tobytes()); i += 1
+enc.stdin.close(); enc.wait(); os.remove(tmp); os.remove(tmp + '.ln.wav'); print('frames', i, 'dur', round(DUR, 2))

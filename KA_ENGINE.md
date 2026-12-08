@@ -112,3 +112,45 @@ Note: the reference footage was not attached in the 8 Dec session, so v4 is comp
 2. Painted textures (hand-painted plaster/stone/wood canvases with grime and edge wear) and set clutter.
 3. Grade: lift the black floor (fill light + LUT) and pull saturation to ~0.45.
 4. A hook frame: big hook words on frame 0, and one demonstration object per idea.
+
+## v5 (8 Dec 2026): production engine + full 60 s episode
+- **Engine:** `remotion/src/ka5/`. Redesigned cast rig `Actor5`, painterly sets `Sets.tsx`, data-driven episodes `Engine.tsx` + `episodes/<id>.ts`, cast sheet `CastSheet.tsx`. Tools: `ka_docs/v5_voice.py`, `v5_mouth.py`, `v5_finish.py`, `measure_video.py`. Workflow: `ka_docs/KA_PRODUCTION_SYSTEM.md`.
+- **Episode:** The Rich Young Ruler, 57.7 s, 19 shots, four cast voices, NKJV Mark 10:17, 21, 22, 23, 26, 27. Render 2,537 s (42 min) for 1,730 frames on the 2-core machine, plus ~80 s finishing.
+
+### Measured (10 fps, same method as the reference)
+| Metric | Reference | v4 (15 s) | v5 final (60 s) |
+|---|---|---|---|
+| Brightness | 0.471 | 0.411 | 0.465 |
+| Contrast | 0.185 | 0.210 | 0.218 |
+| Black floor | 0.208 | 0.109 | 0.117 |
+| Saturation | 0.449 | 0.508 | 0.470 |
+| Edge density | 8.4% | 5.2% | 5.8% |
+| Optical flow | 3.40 | 3.31 | 2.10 |
+| Camera-motion frames | 44% | 37% | 29.5% |
+| Loudness | — | -14 | -14.5 LUFS |
+
+### Kingdom Quality Index: two independent reviews (separate agents that did not make the video)
+| Category | Review 1 (first cut) | Review 2 (final cut, stricter reviewer) |
+|---|---|---|
+| Biblical accuracy | 84 | 80 |
+| Character design | 66 | 64 |
+| Character animation | 58 | 50 |
+| Facial expressions | 64 | 60 |
+| Environment design | 70 | 66 |
+| Lighting and shadows | 70 | 70 |
+| Colour and contrast | 72 | 72 |
+| Cinematography | 60 | 55 |
+| Audio and captions | 80 | 74 |
+| Storytelling and engagement | 72 | 65 |
+| **Total** | **696** | **656** |
+Honest reading: the full 60 s episode sits around 650–700. It is not yet the 950 production standard.
+
+### Remaining defects (review 2), to fix next
+1. **Continuity:** a gold ring/pouch reads as passing between the ruler and Jesus around 12 s; the ruler's circlet reads as a halo → replace it with a jewelled turban.
+2. **Expression timing:** the ruler grins with eyes closed around 25 s, right before "he was sad"; Jesus' eyes are closed at 6.2 s; "loved him" needs a stronger warm look.
+3. **Mark 10:26** is said by the disciples as a group → show 3–4 distinct disciples together; stop Peter looking like the market vendors.
+4. **Framing:** 20–21 s centres on the beggar's pots without the speaker; 31–34 s cuts Jesus off and centres a fruit seller; 6.2 s clips Jesus.
+5. **Animation:** held poses and T-pose-like straight arms (15–21, 44–47, 51–56 s). Gestures need to land on key words.
+6. **Camera motion:** 29.5% of frames vs 44% in the reference; add an establishing crane or reveal.
+7. **Safe zones:** the hook title sits on the ruler's head (1–4 s); the FOLLOW banner covers Jesus' head (54–56 s).
+8. Hands are still mittens; the ruler's ear is a flat disc.

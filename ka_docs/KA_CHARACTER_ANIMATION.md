@@ -38,3 +38,12 @@ Component: `remotion/src/ka3/Actor3.tsx` (3D). The 2D fallback is `ka/Actor.tsx`
 - Thighs are robe-coloured (covered by the robe), and the hem widens when kneeling, so legs never poke through.
 - Anticipation: a backward lean (`lean`) 10 frames before the kneel, then forward as the knees land; a dust burst on impact.
 - Talking: `talk` animates the mouth only while that character's line plays (phrase timings from segs.json).
+
+## v5 (8 Dec 2026): `ka5/Actor5.tsx`
+- **Proportions:** a longer torso (0.5), a smaller head (R 0.228 × per-character `hx`/`hy`), a visible neck and taller characters (`h` 1.0–1.1).
+- **Hair:** long hair is modelled as a back shell plus side and back locks with a centre-parted crown, so the face is never wrapped like a helmet. Hair caps and wraps sit slightly larger than the head (no z-fighting).
+- **Robes:** lathe robes have procedural folds that deepen toward the hem. The gold hem ring hides when kneeling.
+- **Props in hand:** pouch, bowl, staff. Rings for the ruler.
+- **Arms:** added `offer` (palm out, invitation), `point` and `clutch`. `armBlend` mixes between two arm poses.
+- **Talking:** driven by the real audio (`v5_mouth.py`): the mouth opens with loudness and the head nods slightly while speaking.
+- **Rule from the v5 review:** put gestures on the key words (e.g. "sell" → offer, "give" → open, "poor" → point), and make the face match the line (sober on warnings, astonished on questions).

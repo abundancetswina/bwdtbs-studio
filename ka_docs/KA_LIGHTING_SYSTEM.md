@@ -37,3 +37,11 @@ Saturation should be 0.35–0.60, and warmer for sunset or fire scenes (R−B +0
 - `ka4/Post.tsx`: lens depth of field (BokehPass; focus = camera-to-subject distance; aperture 0.0025 wide shots, 0.006–0.009 close-ups; maxblur 0.012–0.016) and bloom (0.12–0.45; low on white robes, which blow out above ~0.2). With Post the sky gradient must be passed in (`sky=[top, mid, horizon]`), because the composer cannot see the CSS sky.
 - Presets in `ka4/Proof4.tsx`: DAY (amb 1.55), GOLD (morning/love shot, amb 1.45), SUNSET (amb 1.2). Frame grade: day `brightness(1.1) contrast(0.88) saturate(0.9)`, sunset `brightness(1.32) contrast(0.9) saturate(0.86)`.
 - Measured v4: contrast 0.210 and pure black 4.9% (near the reference); black floor 0.109 and brightness 0.411 still low → next step is more fill/sky light, not more contrast.
+
+## v5 presets (`ka5/Engine.tsx` LIGHT)
+| Preset | Use | Fill (hemisphere) | Frame grade |
+|---|---|---|---|
+| DAY | encounter, action | 1.95 | brightness 1.17, contrast 0.84, saturate 0.84 |
+| GOLD | love, teaching, warm close-ups | 1.85 | same as DAY |
+| SUNSET | application, ending, sorrow | 1.6 | brightness 1.45, contrast 0.84, saturate 0.8 |
+The v5 first cut measured a black floor of 0.105 vs 0.21 in the reference, so v5 final lifts the fill and brightness. Post (depth of field + bloom) only runs on shots with `focus` set.
