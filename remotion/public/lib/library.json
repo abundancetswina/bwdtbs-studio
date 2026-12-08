@@ -1020,5 +1020,19 @@
   "made": "2026-12-08",
   "desc": "London, about 1600: a performance of Shakespeare's play Hamlet on the wooden stage of an open-air theatre; the old royal adviser Polonius, grey-bearded in a dark robe, points as he gives parting advice to his son Laertes, who stands ready to travel with a bag; red curtain and timber galleries behind, audience heads in the foreground (Polonius: \"to thine own self be true\")",
   "frames": 240
+ },
+ "t3_nazareth": {
+  "frames": 150,
+  "look": "true3d",
+  "amb": "birds",
+  "made": "2026-12-08",
+  "desc": "Nazareth, a small village in the green hills of Galilee, early morning (3D street, series characters): young Mary walks home along the path carrying a water jar, neighbours at their doors, hills behind"
+ },
+ "t3_annunciation": {
+  "frames": 150,
+  "look": "true3d",
+  "amb": "room",
+  "made": "2026-12-08",
+  "desc": "Inside a simple stone house in Nazareth: the angel Gabriel stands in warm light and greets young Mary, who looks up in wonder from her stool (Luke 1:26-38; 3D room, series characters)"
  }
 }

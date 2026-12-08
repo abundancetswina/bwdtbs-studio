@@ -1,6 +1,6 @@
 import React from 'react';
 import * as THREE from 'three';
-import {World, Ground, Path, Tree, Palm, Rock, Hill, Mountain, House, Wall, Box, Lamp, Sheep, Animal, Trough, lerp3, tex, rnd} from './Kit3D';
+import {World, Ground, Path, Tree, Palm, Rock, Hill, Mountain, House, Wall, Box, Lamp, Sheep, Animal, Trough, Glow, lerp3, tex, rnd} from './Kit3D';
 
 // Series look (Abundance, 29 Nov 2026): the SAME flat series characters (Toon) standing in rich, lit 3D worlds with
 // real perspective, cast shadows, haze and smooth camera moves (like S1E5 and the blacksmith reference).
@@ -43,6 +43,40 @@ const Banner: React.FC<{p: V3; c?: string; f: number}> = ({p, c = '#b8322f', f})
 );
 
 export const SCENES3D: Record<string, Sc> = {
+  t3_nazareth: {frames: 150, amb: 'birds', desc: 'Nazareth, a small village in the green hills of Galilee, early morning (3D street, series characters): young Mary walks home along the path carrying a water jar, neighbours at their doors, hills behind', render: (f) =>
+    <World f={f} sky="golden" clouds shot={{from: [-1.8, 1.9, 8.2], to: [-0.4, 1.7, 6.2], look: [0, 1.1, -2], lookTo: [0.3, 1.1, -1.4], fov: 40}}
+      cast={[
+        {who: 'mary', p: lerp3(f, [-0.6, 0, -2.6], [0.2, 0, -0.6], 150), h: 1.6, arms: 'hold', expr: 'smile', seed: 2},
+        {who: 'sarah', p: [-2.2, 0, -1.4], arms: 'wave', expr: 'joy', seed: 5},
+        {who: 'elder', p: [2.0, 0, -3.2], arms: 'down', expr: 'smile', flip: true, seed: 6},
+        {who: 'fam1', p: [1.5, 0, 0.8], h: 1.15, arms: 'up', expr: 'joy', flip: true, seed: 7},
+      ]}>
+      <Ground kind="grass" />
+      <Path from={[0, 0, 14]} to={[0, 0, -40]} w={2.8} kind="dirt" />
+      {[-1, 1].map((d) => [0, 1, 2, 3].map((i) => <House key={`${d}${i}`} p={[d * (4.0 + (i % 2) * 0.6), 0, -2 - i * 4.5]} w={3.0} d={3.2} h={2.4 + ((i + (d > 0 ? 1 : 0)) % 2) * 0.8} rot={d * Math.PI / 2} roof="flat" c={['#ecd8b2', '#e4cca4', '#f0e0c4'][i % 3]} />))}
+      {[[-2.8, 0, 1.4], [2.9, 0, -1.6]].map((p, i) => <Jar key={i} p={p as V3} c={i ? '#c88a5a' : '#a85a30'} />)}
+      <Tree p={[-3.2, 0, 3.6]} s={1.1} f={f} /><Tree p={[3.6, 0, -9]} s={1.3} f={f} seed={4} /><Palm p={[-4.5, 0, -12]} f={f} />
+      <Tufts c={[-2.6, 0, 3]} r={2} /><Flowers c={[2.6, 0, 2.6]} r={1.4} n={30} />
+      <Hill p={[-24, -3, -60]} r={30} h={13} c="#8aa86a" /><Hill p={[18, -4, -70]} r={32} h={15} c="#7a9a62" /><Hill p={[0, -6, -95]} r={42} h={18} c="#9aa88a" />
+      <Sheep p={[2.4, 0, 3.4]} f={f} rot={-0.5} s={0.75} />
+    </World>},
+  t3_annunciation: {frames: 150, amb: 'room', desc: 'Inside a simple stone house in Nazareth: the angel Gabriel stands in warm light and greets young Mary, who looks up in wonder from her stool (Luke 1:26-38; 3D room, series characters)', render: (f) =>
+    <World f={f} sky="dusk" shot={{from: [0.4, 1.8, 8.6], to: [0.1, 1.65, 7.0], look: [0, 1.15, -0.6], fov: 42}} tint="saturate(0.95) brightness(0.95)"
+      cast={[
+        {who: 'mary', p: [-0.75, 0, 0.1], h: 1.55, arms: 'hold', expr: 'wow', seed: 1},
+        {who: 'angel', p: [1.0, 0, -0.6], h: 1.95, arms: 'open', expr: 'smile', flip: true, seed: 3, light: 1.15},
+      ]}>
+      <Ground kind="stone" rep={20} />
+      <Wall p={[0, 0, -2.4]} w={9} h={3.4} kind="plaster" c="#e8d4b0" />
+      <Wall p={[-3.8, 0, 0]} w={7} h={3.4} rot={Math.PI / 2} kind="stone" c="#b8a890" />
+      <Box p={[-1.6, 2.1, -2.12]} s={[0.9, 0.7, 0.08]} c="#6a8ab8" emissive="#3a4a6a" />
+      <Box p={[0, 3.45, 4]} s={[12, 0.15, 14]} c="#4a3020" />
+      <Glow p={[1.0, 1.4, -1.2]} r={0.9} c="#fff4d0" o={0.35} />
+      <pointLight position={[1.0, 1.6, 0.2]} intensity={4 + Math.sin(f / 9) * 0.4} distance={6} color="#fff0c8" />
+      <Lamp p={[-2.6, 1.2, -1.9]} f={f} i={2.5} d={6} />
+      <Jar p={[-2.4, 0, 0.6]} c="#a85a30" /><Jar p={[-2.8, 0, 0.1]} s={0.8} c="#c88a5a" />
+      <Box p={[2.8, 0.4, -1.6]} s={[1.2, 0.8, 0.7]} kind="wood" c="#8a6040" />
+    </World>},
   t3_village: {frames: 240, amb: 'crowd', desc: 'Jesus walks into a village street at golden hour (3D street, series characters), villagers turn to Him, a child runs to meet Him', render: (f) =>
     <World f={f} sky="golden" clouds shot={{from: [2.2, 2.2, 8.5], to: [0.6, 1.8, 6.4], look: [0, 1.2, -2], lookTo: [0, 1.2, -1.2], fov: 40}}
       cast={[
