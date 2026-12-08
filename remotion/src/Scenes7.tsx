@@ -19,6 +19,8 @@ Object.assign(LOOKS, {
   eli: {tunic: '#e8e0cc', toga: '#3f5a8a', skin: '#b07a50', beard: '#e8e2d6', brows: '#e8e2d6', headcloth: '#f4ecd8', band: '#3f5a8a'},
   david_young: {tunic: '#7a5a2a', toga: '#3f6a5a', skin: '#c08a5e', hair: '#b5602c', beard: '#b5602c', shortBeard: true},
   dad: {tunic: '#5a7a3a', skin: '#8a5a3c', hair: '#1e1410', beard: '#1e1410', shortBeard: true},
+  polonius: {tunic: '#2a2440', toga: '#6a2a3a', skin: '#f0c8a8', hair: '#e0dcd4', beard: '#e8e4dc', brows: '#d0c8bc'},
+  laertes: {tunic: '#3a5a8a', toga: '#7a5a3a', skin: '#e8b890', hair: '#7a4a24'},
   elkanah: {tunic: '#6a4a7a', toga: '#c9a46a', skin: '#a8744e', hair: '#2a1a10', beard: '#2a1a10', shortBeard: true},
 });
 
@@ -80,6 +82,29 @@ export const SCENES7: Record<string, Sc> = {
       <D f={f} cam={cam} k={1.35} blur={12}><S>{[0, 1, 2, 3].map((i) => <ellipse key={i} cx={100 + i * 420} cy={1980} rx={160} ry={50} fill={['#c8603a', '#e09a3a'][i % 2]} />)}</S></D>
       <D f={f} cam={cam} k={0.6}><S>{Array.from({length: 10}).map((_, i) => <ellipse key={i} cx={(rnd(i) * 1600 + f * 1.5) % 1700 - 100} cy={(rnd(i * 7) * 900 + f * (2 + rnd(i))) % 1500 + 300} rx={12} ry={7} fill="#d8803a" opacity={0.8} />)}<Dust f={f} n={18} /></S></D>
       <Look3D lx={80} ly={45} kc="rgba(255,190,130,0.4)" />
+    </>;
+  }},
+  polonius_advice: {frames: 240, amb: 'crowd', desc: 'London, about 1600: a performance of Shakespeare\'s play Hamlet on the wooden stage of an open-air theatre; the old royal adviser Polonius, grey-bearded in a dark robe, raises a finger as he gives parting advice to his son Laertes, who stands ready to travel with a bag; red curtain and timber galleries behind, audience heads in the foreground (Polonius: "to thine own self be true")', render: (f) => {
+    const cam: Cam = {from: 200, to: 260, push: [1.02, 1.12]};
+    return <>
+      <D f={f} cam={cam} k={0.08}><S><SkyG id="pa_s" c={['#7ab0e0', '#b8d4ec', '#f4e8d0']} /></S></D>
+      <D f={f} cam={cam} k={0.3} blur={3}><S>
+        {[0, 1, 2].map((i) => <g key={i}><rect x={-400} y={300 + i * 260} width={WORLD + 800} height={30} fill="#5a3a22" /><rect x={-400} y={330 + i * 260} width={WORLD + 800} height={230} fill={['#e8dcc4', '#e0d2b8', '#d8c8ac'][i]} />
+          {Array.from({length: 14}).map((_, j) => <rect key={j} x={-400 + j * 160} y={330 + i * 260} width={18} height={230} fill="#6a4428" />)}
+          {Array.from({length: 20}).map((_, j) => <circle key={'h' + j} cx={-380 + j * 110 + rnd(i * 31 + j) * 40} cy={500 + i * 260} r={26} fill={['#6a4a3a', '#3a2a22', '#8a6a4a'][(i + j) % 3]} />)}</g>)}
+        <rect x={240} y={700} width={1120} height={560} fill="#8a1e2a" />{Array.from({length: 9}).map((_, i) => <rect key={i} x={260 + i * 124} y={700} width={20} height={560} fill="#6a1420" opacity={0.7} />)}
+        <rect x={200} y={660} width={1200} height={60} fill="#c9a04a" /><rect x={200} y={660} width={60} height={640} fill="#b08a3a" /><rect x={1340} y={660} width={60} height={640} fill="#b08a3a" />
+        <Beams x={300} y={200} f={f} dir={60} spread={30} n={6} o={0.14} /></S></D>
+      <D f={f} cam={cam} k={0.7}><S><rect x={-400} y={1260} width={WORLD + 800} height={120} fill="#a8783e" /><rect x={-400} y={1380} width={WORLD + 800} height={900} fill="#6a4424" /><rect x={-400} y={1640} width={WORLD + 800} height={700} fill="#4a3a2a" />
+        {Array.from({length: 16}).map((_, i) => <rect key={i} x={-400 + i * 140} y={1260} width={6} height={120} fill="#7a5428" />)}</S></D>
+      <D f={f} cam={cam} k={0.9}>
+        <Fig who="polonius" x={520} ground={1340} s={1.2} arms="point" expr="talk" seed={4} />
+        <Fig who="laertes" x={1000} ground={1340} s={1.15} arms="hold" expr="smile" flip seed={7} />
+        <S><rect x={1080} y={1200} width={120} height={110} rx={20} fill="#7a5a32" /><rect x={1110} y={1180} width={60} height={30} rx={10} fill="none" stroke="#5a3a1a" strokeWidth={10} /></S>
+      </D>
+      <D f={f} cam={cam} k={1.35} blur={12}><S>{Array.from({length: 9}).map((_, i) => <ellipse key={i} cx={-100 + i * 230} cy={1880 + (i % 2) * 50} rx={130} ry={160} fill={['#2a1e18', '#3a2a20', '#1e1612'][i % 3]} />)}</S></D>
+      <D f={f} cam={cam} k={0.6}><S><Dust f={f} n={22} /></S></D>
+      <Look3D lx={30} ly={20} kc="rgba(255,210,150,0.35)" />
     </>;
   }},
   cowper_writes: {frames: 240, amb: 'room', desc: 'England, 1773: the poet William Cowper, white-haired in a dark coat, writes a poem with a quill by candlelight at a wooden desk in a cosy cottage room; snow falls past the window, books on the shelf (William Cowper writes "God moves in a mysterious way")', render: (f) => {

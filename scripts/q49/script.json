@@ -1,0 +1,139 @@
+{
+ "id": "q49",
+ "slug": "To_Thine_Own_Self_Be_True",
+ "name": "The Bible Never Says \"To Thine Own Self Be True\"",
+ "format": "B",
+ "key": "G",
+ "style": "v2",
+ "title": {
+  "theme": "royal",
+  "top": 300,
+  "kicker": "THE BIBLE NEVER SAYS",
+  "lines": [
+   {
+    "text": "TO THINE",
+    "size": 124
+   },
+   {
+    "text": "OWN SELF",
+    "size": 124
+   },
+   {
+    "text": "BE TRUE",
+    "color": "gold",
+    "size": 150
+   }
+  ],
+  "crossed": "THINE OWN SELF"
+ },
+ "keywords": [
+  "never",
+  "shakespeare",
+  "hamlet",
+  "polonius",
+  "heart",
+  "deceitful",
+  "trust",
+  "lord",
+  "paths",
+  "truth",
+  "jesus",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "narr",
+   "say": "The Bible never says, to thine own self be true.",
+   "clip": "monk_latin",
+   "myth": "TO THINE OWN SELF BE TRUE"
+  },
+  {
+   "who": "narr",
+   "say": "It sounds like old Bible English. So who said it?",
+   "clip": "monk_latin"
+  },
+  {
+   "who": "narr",
+   "say": "Shakespeare did, around 1600, in his play Hamlet. A long-winded royal adviser, Polonius, gives his son parting advice.",
+   "clip": "polonius_advice",
+   "show": [
+    {
+     "pill": "SHAKESPEARE · HAMLET",
+     "bg": "#6a2a3a",
+     "on": "Shakespeare"
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "say": "Today it's often used to mean: follow your heart.",
+   "clip": "bench_comfort_modern"
+  },
+  {
+   "who": "narr",
+   "say": "But the prophet Jeremiah, six centuries before Jesus, warned. Jeremiah 17, verse 9:",
+   "clip": "fork_road"
+  },
+  {
+   "who": "narr",
+   "say": "\"The heart is deceitful above all things, and desperately wicked; who can know it?\"",
+   "clip": "fork_road",
+   "scroll": {
+    "text": "“The heart is deceitful above all things, And desperately wicked; Who can know it?",
+    "ref": "JEREMIAH 17:9 NKJV",
+    "hot": "^(heart|deceitful|wicked;|know)$"
+   }
+  },
+  {
+   "who": "narr",
+   "say": "The Bible values honesty, but it never makes your heart the final judge. Proverbs 3, verses 5 and 6:",
+   "clip": "endless_sea"
+  },
+  {
+   "who": "narr",
+   "say": "\"Trust in the LORD with all your heart, and lean not on your own understanding; in all your ways acknowledge Him, and He shall direct your paths.\"",
+   "clip": "path_dawn",
+   "scroll": {
+    "text": "“Trust in the LORD with all your heart, And lean not on your own understanding; In all your ways acknowledge Him, And He shall direct your paths.”",
+    "ref": "PROVERBS 3:5-6 NKJV",
+    "hot": "^(“Trust|LORD|heart,|paths\\.”)$"
+   }
+  },
+  {
+   "who": "narr",
+   "say": "So where is truth found? Jesus said, John 14, verse 6:",
+   "clip": "jesus_calls"
+  },
+  {
+   "who": "narr",
+   "say": "\"I am the way, the truth, and the life.\"",
+   "clip": "jesus_calls",
+   "jesus": true,
+   "scroll": {
+    "text": "“I am the way, the truth, and the life. …",
+    "ref": "JOHN 14:6 NKJV",
+    "hot": "^(way,|truth,|life\\.)$"
+   }
+  },
+  {
+   "who": "narr",
+   "say": "Don't just look inside. Look to Him.",
+   "clip": "jesus_sunrise_people",
+   "jesus": true
+  },
+  {
+   "who": "narr",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "The Bible Never Says \"To Thine Own Self Be True\" #shorts",
+  "yt_desc": "\"To thine own self be true\" sounds like old Bible English, but it isn't in the Bible. It comes from Shakespeare's play Hamlet (written around 1600), where the royal adviser Polonius gives his son Laertes parting advice. Today it's often used to mean \"follow your heart.\"\n\nThe Bible values honesty, but it never makes your own heart the final judge. Jeremiah 17:9: \"The heart is deceitful above all things, And desperately wicked; Who can know it?\" Proverbs 3:5-6: \"Trust in the LORD with all your heart, And lean not on your own understanding; In all your ways acknowledge Him, And He shall direct your paths.\" (NKJV)\n\nJesus said: \"I am the way, the truth, and the life. …\" (John 14:6). Don't just look inside. Look to Him.\n\n📖 Read it yourself: Jeremiah 17:9 · Proverbs 3:5-6 · John 14:6 (NKJV)\n\nWhat question should we answer next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #BibleMyths #Jesus #shorts",
+  "tiktok": "\"To thine own self be true\" isn't in the Bible 👀 It's Shakespeare! So what DOES the Bible say about following your heart? 🤔\n\n📖 Jeremiah 17:9 · Proverbs 3:5-6 · John 14:6 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #BibleMyths #Bible #Jesus #ChristianTikTok",
+  "instagram": "Not a Bible verse: \"To thine own self be true\" is from Shakespeare's Hamlet 🎭 The Bible points somewhere better: \"Trust in the LORD with all your heart…\" (Proverbs 3:5).\n\n📖 Jeremiah 17:9 · Proverbs 3:5-6 · John 14:6 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #BibleMyths #Bible #Jesus #ChristianReels",
+  "pinned": "Next: Why did God choose Mary? Follow so you don't miss it 🙏",
+  "notes": "- Source of the line: Shakespeare, Hamlet Act 1 Scene 3, Polonius' parting advice to his son Laertes; play written c. 1599-1601 ('around 1600'). Polonius is the king's chief counsellor ('royal adviser'). Per topics.json caution, the video does not say what Shakespeare meant spiritually; it says how the line is OFTEN USED today.\n- Accuracy: the video does not call honesty unbiblical ('The Bible values honesty').\n- Jeremiah's ministry c. 627-580s BC ('six centuries before Jesus').\n- NKJV checked on bible.com (version 114), 8 Dec 2026: Jeremiah 17:9, Proverbs 3:5-6 (poetry capitals kept on scroll; NKJV prints opening quote mark on Jer 17:9 as speech of the LORD), John 14:6 (first sentence only, … after).\n- New scene polonius_advice (no library scene showed Shakespeare's Hamlet; nothing else would fit without misleading).\n- Voices: Kokoro (ElevenLabs had 523 credits left).\n- Fact-checker (separate agent) 8 Dec 2026: PASS after 3 fixes (Proverbs scroll quotation marks; John 14:6 full stop in yt_desc; partial-quote … in Instagram caption)."
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "id": "q48",
+ "slug": "Is_It_Wrong_To_Doubt",
+ "name": "Is It Wrong to Doubt?",
+ "format": "A",
+ "key": "D",
+ "style": "v2",
+ "title": {
+  "theme": "night",
+  "top": 320,
+  "lines": [
+   {
+    "text": "IS IT WRONG",
+    "size": 124
+   },
+   {
+    "text": "TO DOUBT?",
+    "color": "gold",
+    "size": 150
+   }
+  ]
+ },
+ "keywords": [
+  "doubt",
+  "doubting",
+  "thomas",
+  "believe",
+  "unbelief",
+  "unbelieving",
+  "believing",
+  "hands",
+  "lord",
+  "god",
+  "blessed",
+  "jesus",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "friend",
+   "say": "One of Jesus' closest friends refused to believe He'd risen.",
+   "clip": "thomas_doubt",
+   "show": [
+    {
+     "big": "HE REFUSED",
+     "size": 124
+    },
+    {
+     "big": "TO BELIEVE",
+     "color": "gold",
+     "size": 124,
+     "on": "believe"
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "So is doubting a sin? Should I just stop asking questions?",
+   "clip": "stage_skeptic"
+  },
+  {
+   "who": "friend",
+   "say": "Stay for what Jesus did. That friend was Thomas, one of the twelve disciples. The others told him they had seen Jesus alive.",
+   "clip": "locked_room"
+  },
+  {
+   "who": "friend",
+   "say": "John 20, verse 25. Thomas said:",
+   "clip": "stage_both"
+  },
+  {
+   "who": "friend",
+   "say": "\"Unless I see in His hands the print of the nails, I will not believe.\"",
+   "clip": "stage_both",
+   "scroll": {
+    "text": "“…Unless I see in His hands the print of the nails … I will not believe.”",
+    "ref": "JOHN 20:25 NKJV",
+    "hot": "^(see|hands|nails|believe\\.”)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Eight days later, Jesus came back and spoke straight to Thomas. Verse 27:",
+   "clip": "room_jesus"
+  },
+  {
+   "who": "friend",
+   "say": "\"Reach your finger here, and look at My hands. Do not be unbelieving, but believing.\"",
+   "clip": "room_jesus",
+   "scroll": {
+    "text": "“Reach your finger here, and look at My hands; … Do not be unbelieving, but believing.”",
+    "ref": "JOHN 20:27 NKJV",
+    "hot": "^(finger|hands;|unbelieving,|believing\\.”)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Thomas answered, verse 28:",
+   "clip": "thomas_worship"
+  },
+  {
+   "who": "friend",
+   "say": "\"My Lord and my God!\"",
+   "clip": "thomas_worship",
+   "scroll": {
+    "text": "“My Lord and my God!”",
+    "ref": "JOHN 20:28 NKJV",
+    "hot": "^(Lord|God!”)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "He's not alone. In Mark's Gospel, chapter 9, a desperate father begs Jesus to heal his son. Verse 24:",
+   "clip": "stage_both2"
+  },
+  {
+   "who": "friend",
+   "say": "\"Lord, I believe; help my unbelief!\"",
+   "clip": "stage_both2",
+   "scroll": {
+    "text": "“Lord, I believe; help my unbelief!”",
+    "ref": "MARK 9:24 NKJV",
+    "hot": "^(believe;|help|unbelief!”)$"
+   },
+   "show": [
+    {
+     "pill": "HE BROUGHT HIS DOUBT TO JESUS",
+     "bg": "#2e6a8a",
+     "on": "help"
+    }
+   ]
+  },
+  {
+   "who": "friend",
+   "say": "Jesus didn't push the doubter away. He met him. And then He spoke about us. John 20, verse 29:",
+   "clip": "path_dawn"
+  },
+  {
+   "who": "friend",
+   "say": "\"Blessed are those who have not seen and yet have believed.\"",
+   "clip": "jesus_near",
+   "jesus": true,
+   "scroll": {
+    "text": "“…Blessed are those who have not seen and yet have believed.”",
+    "ref": "JOHN 20:29 NKJV",
+    "hot": "^(Blessed|seen|believed\\.”)$"
+   }
+  },
+  {
+   "who": "skep",
+   "say": "Hm.",
+   "clip": "outro",
+   "hm": true
+  },
+  {
+   "who": "friend",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "Is It Wrong to Doubt? What Jesus Did With Thomas #shorts",
+  "yt_desc": "Thomas, one of Jesus' twelve disciples, refused to believe the others when they said Jesus had risen: \"…Unless I see in His hands the print of the nails … I will not believe.\" (John 20:25 NKJV).\n\nEight days later Jesus came back and spoke straight to him: \"Reach your finger here, and look at My hands; … Do not be unbelieving, but believing.\" (John 20:27). Thomas answered, \"My Lord and my God!\" (John 20:28). In Mark 9, a desperate father cried out, \"Lord, I believe; help my unbelief!\" (Mark 9:24), and Jesus healed his son.\n\nJesus didn't push the doubter away; He met him. Then He said: \"…Blessed are those who have not seen and yet have believed.\" (John 20:29). Bring your questions to Him.\n\n📖 Read it yourself: John 20:24-29 · Mark 9:14-27 (NKJV)\n\nWhat question should we answer next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #Faith #Jesus #shorts",
+  "tiktok": "Is doubting a sin? 🤔 Thomas said he wouldn't believe until he saw the nail prints. Watch what Jesus did next 🙌\n\n📖 John 20:25-29 · Mark 9:24 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Doubt #Faith #Bible #Jesus",
+  "instagram": "\"Lord, I believe; help my unbelief!\" 🙏 Doubting Thomas, a desperate father, and a Jesus who didn't push them away. Bring Him your questions.\n\n📖 John 20:25-29 · Mark 9:24 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Doubt #Faith #Bible #ChristianReels",
+  "pinned": "Next: The Bible never says \"to thine own self be true\" — so who did? Follow so you don't miss it 🙏",
+  "notes": "- NKJV checked on bible.com (version 114), 8 Dec 2026: John 20:25, 27, 28, 29 (JHN.20.24-25 and JHN.20.27-29 pages); Mark 9:24 (MRK.9.23-24 search text).\n- John 20:25 and 20:27 are spoken with the middle omitted; the scroll shows … for each omission. 20:25 and 20:29 begin mid-verse (… at start).\n- 'Eight days later' = John 20:26 'after eight days'. 'Spoke straight to Thomas' = 20:26-27 (greets all with 'Peace to you!', then 'Then He said to Thomas').\n- Mark 9:17-27: father brings his son with a spirit; Jesus heals the boy (9:25-27).\n- 'He spoke about us' = 20:29 blessing on those who have not seen; standard reading that it includes later believers (cf. 20:30-31).\n- Accuracy: the video does not say doubt is never a problem (Jesus says 'Do not be unbelieving'); it says Jesus met the doubter and brought him to faith.\n- Voices: Kokoro (ElevenLabs had 523 credits left).\n- Fact-checker (separate agent) 8 Dec 2026: PASS, no fixes."
+ }
+}

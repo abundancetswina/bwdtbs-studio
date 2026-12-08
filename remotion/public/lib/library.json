@@ -1013,5 +1013,12 @@
   "look": "original",
   "amb": "wind",
   "made": "2026-12-06"
+ },
+ "polonius_advice": {
+  "look": "original",
+  "amb": "crowd",
+  "made": "2026-12-08",
+  "desc": "London, about 1600: a performance of Shakespeare's play Hamlet on the wooden stage of an open-air theatre; the old royal adviser Polonius, grey-bearded in a dark robe, points as he gives parting advice to his son Laertes, who stands ready to travel with a bag; red curtain and timber galleries behind, audience heads in the foreground (Polonius: \"to thine own self be true\")",
+  "frames": 240
  }
 }
