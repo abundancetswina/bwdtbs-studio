@@ -1,0 +1,162 @@
+{
+ "id": "q51",
+ "slug": "What_Does_The_Bible_Say_About_Worry",
+ "name": "What Does the Bible Say About Worry?",
+ "format": "A",
+ "key": "D",
+ "style": "v2",
+ "title": {
+  "theme": "night",
+  "top": 320,
+  "lines": [
+   {
+    "text": "WHAT ABOUT",
+    "size": 124
+   },
+   {
+    "text": "WORRY?",
+    "color": "gold",
+    "size": 150
+   }
+  ]
+ },
+ "keywords": [
+  "anxious",
+  "worry",
+  "worrying",
+  "prayer",
+  "peace",
+  "guard",
+  "birds",
+  "value",
+  "care",
+  "cares",
+  "chains",
+  "jesus",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "friend",
+   "say": "The man who wrote 'Be anxious for nothing' wrote it in chains.",
+   "clip": "paul_writes",
+   "show": [
+    {
+     "big": "HE WROTE IT",
+     "size": 124
+    },
+    {
+     "big": "IN CHAINS",
+     "color": "gold",
+     "size": 140,
+     "on": "chains"
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "Easy for him to say. How do I just stop worrying?",
+   "clip": "stage_skeptic"
+  },
+  {
+   "who": "friend",
+   "say": "That man was Paul, an early Christian leader, writing to friends in Philippi, in Greece. Philippians 4, verse 6:",
+   "clip": "paul_letters_table"
+  },
+  {
+   "who": "friend",
+   "say": "\"Be anxious for nothing, but in everything by prayer and supplication, with thanksgiving, let your requests be made known to God.\"",
+   "clip": "overwhelmed_night",
+   "scroll": {
+    "text": "“Be anxious for nothing, but in everything by prayer and supplication, with thanksgiving, let your requests be made known to God;”",
+    "ref": "PHILIPPIANS 4:6 NKJV",
+    "hot": "^(anxious|nothing,|prayer|thanksgiving,|God;”)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Not 'pretend you're fine.' Hand it to God. Verse 7 says what comes back:",
+   "clip": "modern_prayer_bedside",
+   "show": [
+    {
+     "pill": "HAND IT TO GOD",
+     "bg": "#2e6a8a",
+     "on": "hand"
+    }
+   ]
+  },
+  {
+   "who": "friend",
+   "say": "\"And the peace of God, which surpasses all understanding, will guard your hearts and minds through Christ Jesus.\"",
+   "clip": "modern_prayer_bedside",
+   "scroll": {
+    "text": "“and the peace of God, which surpasses all understanding, will guard your hearts and minds through Christ Jesus.”",
+    "ref": "PHILIPPIANS 4:7 NKJV",
+    "hot": "^(peace|guard|hearts|minds|Jesus\\.”)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Jesus said it first, on a hillside in Galilee, pointing at the birds. Matthew 6, verse 26:",
+   "clip": "jesus_crowd"
+  },
+  {
+   "who": "friend",
+   "say": "\"Your heavenly Father feeds them. Are you not of more value than they?\"",
+   "clip": "all_things",
+   "scroll": {
+    "text": "“…your heavenly Father feeds them. Are you not of more value than they?”",
+    "ref": "MATTHEW 6:26 NKJV",
+    "hot": "^(Father|feeds|value)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Peter the fisherman, who once sank in fear, wrote First Peter 5, verse 7:",
+   "clip": "galilee_boat"
+  },
+  {
+   "who": "friend",
+   "say": "\"Casting all your care upon Him, for He cares for you.\"",
+   "clip": "jesus_lifts",
+   "scroll": {
+    "text": "“casting all your care upon Him, for He cares for you.”",
+    "ref": "1 PETER 5:7 NKJV",
+    "hot": "^(care|Him,|cares)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Worry says you carry it alone. Jesus says, give it to Me.",
+   "clip": "jesus_near",
+   "jesus": true,
+   "show": [
+    {
+     "pill": "YOU'RE NOT ALONE",
+     "bg": "#c0532e",
+     "on": "Jesus"
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "Hm.",
+   "clip": "outro",
+   "hm": true
+  },
+  {
+   "who": "friend",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "What Does the Bible Say About Worry? Written in Chains #shorts",
+  "yt_desc": "The man who wrote \"Be anxious for nothing\" wrote it in chains. Paul, an early Christian leader, wrote to friends in Philippi while imprisoned (Philippians 1:13): \"Be anxious for nothing, but in everything by prayer and supplication, with thanksgiving, let your requests be made known to God; and the peace of God, which surpasses all understanding, will guard your hearts and minds through Christ Jesus.\" (Philippians 4:6-7 NKJV).\n\nJesus pointed at the birds: \"…your heavenly Father feeds them. Are you not of more value than they?\" (Matthew 6:26). And Peter wrote: \"casting all your care upon Him, for He cares for you.\" (1 Peter 5:7). Worry says you carry it alone. Jesus says, give it to Me.\n\n📖 Read it yourself: Philippians 4:4-9 · Matthew 6:25-34 · 1 Peter 5:6-7 (NKJV)\n\nWhat question should we answer next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #Anxiety #Jesus #shorts",
+  "tiktok": "\"Be anxious for nothing\" was written by a man in chains ⛓️ Here's what he actually meant.\n\n📖 Philippians 4:6-7 · Matthew 6:26 · 1 Peter 5:7 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Anxiety #Worry #Bible #Jesus",
+  "instagram": "Worry says you carry it alone. Jesus says, give it to Me. 🙏\n\n📖 Philippians 4:6-7 · Matthew 6:26 · 1 Peter 5:7 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Anxiety #Worry #BibleVerse #Jesus",
+  "pinned": "Next question coming tomorrow. Follow so you don't miss it 🙏",
+  "notes": "- NKJV checked on bible.com (version 114), 9 Dec 2026: Philippians 4:6-7 (PHP.4.6-7), Matthew 6:26 (MAT.6.26-27), 1 Peter 5:7 (1PE.5.7-8).\n- Philippians 4:6 ends with ';' in NKJV (the sentence continues into v7); spoken as a full stop, scroll keeps ';'. Verse 7 begins lowercase 'and'. 1 Peter 5:7 begins lowercase 'casting' (scroll keeps it).\n- Matthew 6:26 quoted from 'your heavenly Father feeds them' (the verse begins 'Look at the birds of the air, for they neither sow nor reap nor gather into barns; yet'), scroll starts with ….\n- 'Wrote it in chains': Philippians 1:7, 13, 14 ('my chains'); Paul wrote Philippians while imprisoned (place debated: Rome, Ephesus or Caesarea; not stated in the video).\n- Philippi was a city in Macedonia, in today's northern Greece (Acts 16:12).\n- 'Peter once sank in fear on the water': Matthew 14:29-30 ('he was afraid; and beginning to sink'). 1 Peter traditionally attributed to the apostle Peter (1 Peter 1:1).\n- Jesus pointing at birds: Sermon on the Mount, Matthew 5:1 'went up on a mountain' in Galilee (Matthew 4:23-25).\n- 'Give it to Me' paraphrases Matthew 11:28 ('Come to Me, all you who labor and are heavy laden') without quote marks.\n- Accuracy: the video does not claim anxiety is a sin or that prayer replaces medical help; it presents Paul's instruction to bring worries to God in prayer.\n- Voices: Kokoro (ElevenLabs had 523 credits left).\n- Fact-checker (separate agent) 9 Dec 2026: PASS, no fixes."
+ }
+}

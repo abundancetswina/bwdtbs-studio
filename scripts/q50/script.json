@@ -1,0 +1,167 @@
+{
+ "id": "q50",
+ "slug": "Why_Did_God_Choose_Mary",
+ "name": "Why Did God Choose Mary?",
+ "format": "A",
+ "key": "G",
+ "style": "v2",
+ "title": {
+  "theme": "dawn",
+  "top": 320,
+  "lines": [
+   {
+    "text": "WHY DID GOD",
+    "size": 124
+   },
+   {
+    "text": "CHOOSE MARY?",
+    "color": "gold",
+    "size": 140
+   }
+  ]
+ },
+ "keywords": [
+  "mary",
+  "favored",
+  "favor",
+  "grace",
+  "gift",
+  "trust",
+  "trusted",
+  "savior",
+  "maidservant",
+  "jesus",
+  "saves",
+  "lord",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "friend",
+   "say": "Of every woman who ever lived, God chose her. Why?",
+   "clip": "house_child",
+   "show": [
+    {
+     "big": "GOD CHOSE HER.",
+     "size": 100
+    },
+    {
+     "big": "WHY?",
+     "color": "gold",
+     "size": 150,
+     "on": "why"
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "Right. What made Mary so special? Did she earn it?",
+   "clip": "stage_skeptic"
+  },
+  {
+   "who": "friend",
+   "say": "Her own words answer that. Mary lived in Nazareth, a small village in Galilee, engaged to Joseph.",
+   "clip": "nazareth_home"
+  },
+  {
+   "who": "friend",
+   "say": "God sent the angel Gabriel. Luke 1, verse 28:",
+   "clip": "heavens_over_earth"
+  },
+  {
+   "who": "friend",
+   "say": "\"Rejoice, highly favored one, the Lord is with you; blessed are you among women!\"",
+   "clip": "heavens_over_earth",
+   "scroll": {
+    "text": "“…Rejoice, highly favored one, the Lord is with you; blessed are you among women!”",
+    "ref": "LUKE 1:28 NKJV",
+    "hot": "^(Rejoice,|favored|Lord|blessed)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "In Greek, 'favored' is built on the word for grace. A gift. Verse 30:",
+   "clip": "stage_both",
+   "show": [
+    {
+     "pill": "FAVOR = GRACE",
+     "bg": "#2e8a56",
+     "on": "grace"
+    }
+   ]
+  },
+  {
+   "who": "friend",
+   "say": "\"Do not be afraid, Mary, for you have found favor with God.\"",
+   "clip": "stage_both",
+   "scroll": {
+    "text": "“Do not be afraid, Mary, for you have found favor with God.”",
+    "ref": "LUKE 1:30 NKJV",
+    "hot": "^(afraid,|favor|God\\.”)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "She didn't earn it. She trusted it. Verse 38:",
+   "clip": "stage_both2"
+  },
+  {
+   "who": "friend",
+   "say": "\"Behold the maidservant of the Lord! Let it be to me according to your word.\"",
+   "clip": "stage_both2",
+   "scroll": {
+    "text": "“Behold the maidservant of the Lord! Let it be to me according to your word.”",
+    "ref": "LUKE 1:38 NKJV",
+    "hot": "^(maidservant|Lord!|word\\.”)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Later she sang, verses 47 and 48:",
+   "clip": "manger"
+  },
+  {
+   "who": "friend",
+   "say": "\"My spirit has rejoiced in God my Savior. For He has regarded the lowly state of His maidservant.\"",
+   "clip": "manger",
+   "scroll": {
+    "text": "“And my spirit has rejoiced in God my Savior. For He has regarded the lowly state of His maidservant…”",
+    "ref": "LUKE 1:47–48 NKJV",
+    "hot": "^(rejoiced|Savior\\.|lowly)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Mary needed a Savior too. And the baby she carried was Him. His name, Jesus, means 'the Lord saves.'",
+   "clip": "jesus_dawn",
+   "jesus": true,
+   "show": [
+    {
+     "pill": "JESUS = THE LORD SAVES",
+     "bg": "#c0532e",
+     "on": "means"
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "Hm.",
+   "clip": "outro",
+   "hm": true
+  },
+  {
+   "who": "friend",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "Why Did God Choose Mary? Her Own Answer #shorts",
+  "yt_desc": "Of every woman who ever lived, God chose Mary of Nazareth to be the mother of Jesus. Why? The angel Gabriel greeted her: \"…Rejoice, highly favored one, the Lord is with you; blessed are you among women!\" (Luke 1:28 NKJV). In Greek, \"highly favored\" is built on the word for grace: a gift, not a reward. \"Do not be afraid, Mary, for you have found favor with God.\" (Luke 1:30).\n\nMary answered with trust: \"Behold the maidservant of the Lord! Let it be to me according to your word.\" (Luke 1:38). Later she sang: \"And my spirit has rejoiced in God my Savior. For He has regarded the lowly state of His maidservant…\" (Luke 1:47-48). The baby she carried was that Savior. His name, Jesus, means \"the Lord saves.\"\n\n📖 Read it yourself: Luke 1:26-38, 46-55 (NKJV)\n\nWhat question should we answer next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #Christmas #Jesus #shorts",
+  "tiktok": "Why did God choose Mary? 🤔 Her own words answer it.\n\n📖 Luke 1:28, 30, 38, 47-48 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Mary #Christmas #Bible #Jesus",
+  "instagram": "\"Highly favored\" means grace: a gift, not a reward. Mary trusted it, and called God her Savior. 🙏\n\n📖 Luke 1:28, 30, 38, 47-48 (NKJV)\nWhat should we answer next? 👇\n\n#ButWhatDoesTheBibleSay #Mary #Christmas #Bible #ChristianReels",
+  "pinned": "Next: What does the Bible say about worry? Follow so you don't miss it 🙏",
+  "notes": "- NKJV checked on bible.com (version 114), 9 Dec 2026, page LUK.1.26-38,46-55: Luke 1:28, 30, 38, 47, 48.\n- 1:28 begins mid-verse ('And having come in, the angel said to her,') so the scroll starts with …; 1:47 spoken without its opening 'And' (scroll shows the full verse); 1:48 continues ('For behold, henceforth all generations will call me blessed.') so the scroll ends with ….\n- 'Highly favored' = Greek kecharitomene, from charitoo, built on charis (grace); 'favor' in 1:30 = charis. Wording kept as 'built on the word for grace', not a claim about any church's doctrine of Mary.\n- Nazareth in Galilee and betrothal to Joseph: Luke 1:26-27. Gabriel sent by God: 1:26.\n- Jesus (Hebrew Yeshua/Yehoshua) = 'the LORD saves'; cf. Matthew 1:21 'for He will save His people from their sins'. 'Mary needed a Savior too' rests on her own words in Luke 1:47.\n- No annunciation scene exists in the approved library (t3_annunciation is excluded), so the angel's greeting plays over a dawn sky and the stage; no angel is shown.\n- Voices: Kokoro (ElevenLabs had 523 credits left).\n- Fact-checker (separate agent) 9 Dec 2026: PASS, no fixes."
+ }
+}
