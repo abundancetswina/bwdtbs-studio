@@ -360,17 +360,19 @@
    "n": 60,
    "title": "Genesis: In the Beginning",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "lane": "series",
-   "notes": "Genesis 1:1; John 1:1-3. Fact hook: mainstream cosmology holds that the universe had a beginning (Big Bang, ~13.8 billion years ago) - state it as science, never 'the Bible predicted the Big Bang'. Point to Jesus via John 1:3."
+   "notes": "Genesis 1:1; John 1:1-3. Fact hook: mainstream cosmology holds that the universe had a beginning (Big Bang, ~13.8 billion years ago) - state it as science, never 'the Bible predicted the Big Bang'. Point to Jesus via John 1:3.",
+   "done": "2026-12-10"
   },
   {
    "n": 52,
    "title": "Is \"pride comes before a fall\" in the Bible?",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "notes": "Proverbs 16:18 'Pride goes before destruction, And a haughty spirit before a fall.' The saying is a close, shortened paraphrase: present what the verse actually says, not a myth bust.",
-   "lane": "question"
+   "lane": "question",
+   "done": "2026-12-10"
   },
   {
    "n": 61,

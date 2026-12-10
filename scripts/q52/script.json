@@ -1,0 +1,156 @@
+{
+ "id": "q52",
+ "slug": "Is_Pride_Comes_Before_A_Fall_In_The_Bible",
+ "name": "Is \"Pride Comes Before a Fall\" in the Bible?",
+ "format": "A",
+ "key": "E",
+ "style": "v2",
+ "title": {
+  "theme": "sunset",
+  "top": 300,
+  "kicker": "IS IT IN THE BIBLE?",
+  "lines": [
+   {
+    "text": "PRIDE COMES",
+    "size": 116
+   },
+   {
+    "text": "BEFORE A FALL",
+    "color": "gold",
+    "size": 116
+   }
+  ]
+ },
+ "keywords": [
+  "pride",
+  "destruction",
+  "haughty",
+  "fall",
+  "proud",
+  "humble",
+  "grace",
+  "humbled",
+  "lifted",
+  "jesus",
+  "follow"
+ ],
+ "beats": [
+  {
+   "who": "friend",
+   "say": "\"Pride comes before a fall.\" It's in the Bible. Well, almost.",
+   "clip": "damascus_road",
+   "show": [
+    {
+     "big": "PRIDE COMES",
+     "size": 110
+    },
+    {
+     "big": "BEFORE A FALL?",
+     "color": "gold",
+     "size": 104,
+     "on": "fall."
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "Almost? So what does the verse actually say?",
+   "clip": "stage_skeptic"
+  },
+  {
+   "who": "friend",
+   "say": "It's in Proverbs, a book of wise sayings, many from King Solomon. Proverbs 16, verse 18:",
+   "clip": "temple_moriah"
+  },
+  {
+   "who": "friend",
+   "say": "\"Pride goes before destruction, And a haughty spirit before a fall.\"",
+   "clip": "saul_street",
+   "scroll": {
+    "text": "“Pride goes before destruction, And a haughty spirit before a fall.”",
+    "ref": "PROVERBS 16:18 NKJV",
+    "hot": "^(Pride|destruction,|haughty|fall\\.”)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "And the first line is stronger: destruction. Haughty means looking down on others.",
+   "clip": "saul_street",
+   "show": [
+    {
+     "pill": "NOT A STUMBLE: DESTRUCTION",
+     "bg": "#a33a2a",
+     "on": "destruction."
+    }
+   ]
+  },
+  {
+   "who": "friend",
+   "say": "Saul, later the apostle Paul, was like that, hunting Jesus' followers, until a light from heaven left him on the ground near Damascus.",
+   "clip": "damascus_road"
+  },
+  {
+   "who": "friend",
+   "say": "The flip side? James, a leader of the first church, wrote James 4, verse 6:",
+   "clip": "peter_preaches"
+  },
+  {
+   "who": "friend",
+   "say": "\"God resists the proud, But gives grace to the humble.\"",
+   "clip": "jesus_washes",
+   "scroll": {
+    "text": "“…God resists the proud, But gives grace to the humble.”",
+    "ref": "JAMES 4:6 NKJV",
+    "hot": "^(resists|proud,|grace|humble\\.”)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Jesus went all the way down. Paul's letter to the Philippians, chapter 2, verse 8:",
+   "clip": "cross_carry"
+  },
+  {
+   "who": "friend",
+   "say": "\"He humbled Himself and became obedient to the point of death, even the death of the cross.\"",
+   "clip": "cross_hill",
+   "scroll": {
+    "text": "“…He humbled Himself and became obedient to the point of death, even the death of the cross.”",
+    "ref": "PHILIPPIANS 2:8 NKJV",
+    "hot": "^(humbled|obedient|death,|cross\\.”)$"
+   }
+  },
+  {
+   "who": "friend",
+   "say": "Pride falls. Jesus went low, and God lifted Him high. Humble yourself, and He'll lift you too.",
+   "clip": "risen_morning",
+   "jesus": true,
+   "show": [
+    {
+     "pill": "GOD LIFTS THE HUMBLE",
+     "bg": "#c0532e",
+     "on": "lifted"
+    }
+   ]
+  },
+  {
+   "who": "skep",
+   "say": "Hm.",
+   "clip": "outro",
+   "hm": true
+  },
+  {
+   "who": "friend",
+   "say": "Follow so you don't miss the next one.",
+   "clip": "outro",
+   "end": true
+  }
+ ],
+ "post": {
+  "yt_title": "Is \"Pride Comes Before a Fall\" in the Bible? Almost #shorts",
+  "yt_desc": "\"Pride comes before a fall\" is a shortened version of a real verse. Proverbs, a book of wise sayings, many from King Solomon, says: \"Pride goes before destruction, And a haughty spirit before a fall.\" (Proverbs 16:18 NKJV). The first line is stronger: destruction.\n\nThe flip side: \"God resists the proud, But gives grace to the humble.\" (James 4:6). And Jesus went all the way down: \"He humbled Himself and became obedient to the point of death, even the death of the cross.\" (Philippians 2:8). Then God highly exalted Him (Philippians 2:9), and James 4:10 says: \"Humble yourselves in the sight of the Lord, and He will lift you up.\"\n\n📖 Read it yourself: Proverbs 16:18 · James 4:6-10 · Philippians 2:5-11 (NKJV)\n\nWhat saying should we check next? Tell us below 👇\n\n#ButWhatDoesTheBibleSay #Pride #Bible #shorts",
+  "tiktok": "\"Pride comes before a fall\" is almost a Bible verse. The real one is stronger 👀\n\n📖 Proverbs 16:18 · James 4:6 · Philippians 2:8 (NKJV)\nWhat saying should we check next? 👇\n\n#ButWhatDoesTheBibleSay #Pride #Humility #Bible #Jesus",
+  "instagram": "Pride ends in a fall. But Jesus went low, and God lifted Him high. 🙏\n\n📖 Proverbs 16:18 · James 4:6 · Philippians 2:8 (NKJV)\nWhat saying should we check next? 👇\n\n#ButWhatDoesTheBibleSay #Pride #Humility #BibleVerse #Jesus",
+  "pinned": "Next question coming tomorrow. Follow so you don't miss it 🙏",
+  "notes": "- NKJV checked on bible.com (version 114), 10 Dec 2026: Proverbs 16:18 (PRO.16.18), James 4:6 and 4:10 (JAS.4.6,10), Philippians 2:8-9 (PHP.2.8-11).\n- Not a myth bust (topics.json note): the saying is a close, shortened paraphrase of Proverbs 16:18; the video presents what the verse actually says.\n- Proverbs: Proverbs 1:1 and 10:1 'The proverbs of Solomon'; 16:18 sits in the Solomon collection (10:1-22:16). 'Many from King Solomon' because parts are credited to others (22:17, 30:1, 31:1). Solomon built the first temple in Jerusalem (1 Kings 6).\n- James 4:6 begins 'But He gives more grace. Therefore He says:' (scroll starts with …; James quotes Proverbs 3:34). James 'a leader of the first church in Jerusalem': Acts 15:13, Galatians 2:9; the letter is traditionally attributed to James the brother of the Lord.\n- Saul: Acts 9:1 'still breathing threats and murder against the disciples of the Lord'; Acts 9:3-4 a light from heaven, 'he fell to the ground'. Paul later called himself 'a blasphemer, a persecutor, and an insolent man' (1 Timothy 1:13), so 'like that' describes his own later self-assessment.\n- Philippians 2:8 begins 'And being found in appearance as a man,' (scroll starts with …). 'God lifted Him high': Philippians 2:9 'God also has highly exalted Him'. 'He'll lift you too': James 4:10 'Humble yourselves in the sight of the Lord, and He will lift you up' (paraphrase, no quote marks).\n- Library scenes only (no new scenes). Voices: Kokoro (ElevenLabs had 523 credits left).\n- Fact-checker (separate agent) 10 Dec 2026: 3 fixes (conditional 'Humble yourself' from James 4:10; Saul introduced as later the apostle Paul, near Damascus; Philippians named as Paul's letter); then PASS."
+ }
+}
