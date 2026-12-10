@@ -504,3 +504,17 @@ Object.assign(SCENES3, SCENES6);
 // 6 Dec 2026: q43-q45 scenes
 import {SCENES7} from './Scenes7';
 Object.assign(SCENES3, SCENES7);
+
+// 7 Dec 2026: robes-style test scenes + Judea town kit
+import {SCENES_J} from './SetJudea';
+Object.assign(SCENES3, SCENES_J);
+
+// 7 Dec 2026: KA engine lab scenes
+import {LAB} from './ka/Lab';
+Object.assign(SCENES3, LAB);
+
+// 7 Dec 2026: KA v3 (3D toon actors) proof scenes
+import {PROOF3} from './ka3/Proof3';
+Object.assign(SCENES3, PROOF3);
+import {PROOF4} from './ka4/Proof4';
+Object.assign(SCENES3, PROOF4);

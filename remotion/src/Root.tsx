@@ -2,6 +2,10 @@ import React from 'react';
 import {Composition, continueRender, delayRender, staticFile} from 'remotion';
 import {Quick} from './Quick';
 import {SceneAll} from './SceneAll';
+import {EpisodeView, total} from './ka5/Engine';
+import {RYR} from './ka5/episodes/ryr';
+import {CastSheet} from './ka5/CastSheet';
+const EPS: Record<string, any> = {ryr: RYR};
 
 const fontHandle = delayRender('fonts');
 Promise.all([
@@ -14,4 +18,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Quick" component={Quick as any} durationInFrames={900} fps={30} width={1080} height={1920}
     defaultProps={{plan: {id: 'x', total: 900, titleEnd: 36, title: {lines: []}, segs: [], cuts: [], items: [], cues: [], keywords: [], audio: '', format: 'A'}}}
     calculateMetadata={({props}: any) => ({durationInFrames: props.plan.total})} />
+  <Composition id="Episode" component={((p: any) => { (globalThis as any).KAQ = p.q ?? {}; return <EpisodeView ep={EPS[p.ep]} />; }) as any} durationInFrames={total(RYR)} fps={30} width={1080} height={1920}
+    defaultProps={{ep: 'ryr'}} calculateMetadata={({props}: any) => ({durationInFrames: total(EPS[props.ep])})} />
+  <Composition id="CastSheet" component={CastSheet as any} durationInFrames={1} fps={30} width={2400} height={1350} defaultProps={{who: 'jesus', mode: 'turn'}} />
 </>);
