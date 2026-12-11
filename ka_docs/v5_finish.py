@@ -33,7 +33,18 @@ def pad(notes, dur):
     y += 0.25 * sum(np.sin(4 * np.pi * midi(m) * t) for m in notes[:2]) / 2
     return lp(y, 2400, 2) * np.minimum(1, t / 1.0) * np.minimum(1, (dur - t) / 1.4)
 mus = C['music']
-for i, (t0, notes) in enumerate(mus):
+# Music bed (Abundance, 11 Dec 2026): "Resolutions" by Scott Buckley, soft under the voice, replaces the synth pad.
+# Credit in every caption: Music: "Resolutions" by Scott Buckley (scottbuckley.com.au), CC BY 4.0.
+TRACK = os.path.join(os.path.dirname(FONT), 'music', 'resolutions_scott_buckley.mp3')
+use_track = C.get('music_track', True) and os.path.exists(TRACK)
+if use_track:
+    tw = OUT + '.track.wav'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(C.get('music_offset', 0)), '-i', TRACK, '-t', str(DUR + 1), '-ac', '2', '-ar', str(SR), tw], check=True)
+    tr, _ = sf.read(tw); os.remove(tw); tr = tr.T[:, :N]
+    vtmp, vsr0 = sf.read(f'{VD}/voice.wav'); vr = np.sqrt(np.mean(vtmp[np.abs(vtmp) > 0.02] ** 2))
+    tr = tr / (np.sqrt(np.mean(tr ** 2)) + 1e-9) * vr * C.get('music_level', 0.15)
+    tt = np.arange(tr.shape[1]) / SR; tr *= np.minimum(1, tt / 0.4) * np.clip((DUR - tt) / 2.0, 0, 1)
+    mix[:, :tr.shape[1]] += tr
+for i, (t0, notes) in enumerate([] if use_track else mus):
     t1 = mus[i + 1][0] if i + 1 < len(mus) else DUR
     place(pad(notes, t1 - t0 + 1.2), t0, 0.2)
 nf = C.get('night_from', DUR)
