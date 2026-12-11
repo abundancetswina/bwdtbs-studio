@@ -33,12 +33,17 @@ def pad(notes, dur):
     y += 0.25 * sum(np.sin(4 * np.pi * midi(m) * t) for m in notes[:2]) / 2
     return lp(y, 2400, 2) * np.minimum(1, t / 1.0) * np.minimum(1, (dur - t) / 1.4)
 mus = C['music']
-# Music bed (Abundance, 11 Dec 2026): "Resolutions" by Scott Buckley, soft under the voice, replaces the synth pad.
-# Credit in every caption: Music: "Resolutions" by Scott Buckley (scottbuckley.com.au), CC BY 4.0.
-TRACK = os.path.join(os.path.dirname(FONT), 'music', 'resolutions_scott_buckley.mp3')
-use_track = C.get('music_track', True) and os.path.exists(TRACK)
+# Music bed (Abundance, 11 Dec 2026): a CC BY track by Scott Buckley chosen to match the episode's mood, soft under the
+# voice; it replaces the synth pad. finish.json "mood" picks it (or "music_track" names a file in remotion/public/music).
+# Credit in every caption: Music: "<title>" by Scott Buckley (scottbuckley.com.au), CC BY 4.0.
+MUSIC = {'hopeful': ('resolutions_scott_buckley.mp3', 70, 'Resolutions'), 'bittersweet': ('this_too_shall_pass_scott_buckley.mp3', 40, 'This Too Shall Pass')}
+mfile, moff, mtitle = MUSIC.get(C.get('mood', 'hopeful'), MUSIC['hopeful'])
+if isinstance(C.get('music_track'), str): mfile = C['music_track']
+TRACK = os.path.join(os.path.dirname(FONT), 'music', mfile)
+use_track = C.get('music_track', True) is not False and os.path.exists(TRACK)
 if use_track:
-    tw = OUT + '.track.wav'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(C.get('music_offset', 0)), '-i', TRACK, '-t', str(DUR + 1), '-ac', '2', '-ar', str(SR), tw], check=True)
+    print('music:', mfile, 'from', C.get('music_offset', moff), 's')
+    tw = OUT + '.track.wav'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(C.get('music_offset', moff)), '-i', TRACK, '-t', str(DUR + 1), '-ac', '2', '-ar', str(SR), tw], check=True)
     tr, _ = sf.read(tw); os.remove(tw); tr = tr.T[:, :N]
     vtmp, vsr0 = sf.read(f'{VD}/voice.wav'); vr = np.sqrt(np.mean(vtmp[np.abs(vtmp) > 0.02] ** 2))
     tr = tr / (np.sqrt(np.mean(tr ** 2)) + 1e-9) * vr * C.get('music_level', 0.15)
