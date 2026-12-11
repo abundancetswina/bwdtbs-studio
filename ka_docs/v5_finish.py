@@ -46,7 +46,7 @@ if use_track:
     tw = OUT + '.track.wav'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(C.get('music_offset', moff)), '-i', TRACK, '-t', str(DUR + 1), '-ac', '2', '-ar', str(SR), tw], check=True)
     tr, _ = sf.read(tw); os.remove(tw); tr = tr.T[:, :N]
     vtmp, vsr0 = sf.read(f'{VD}/voice.wav'); vr = np.sqrt(np.mean(vtmp[np.abs(vtmp) > 0.02] ** 2))
-    tr = tr / (np.sqrt(np.mean(tr ** 2)) + 1e-9) * vr * C.get('music_level', 0.15)
+    tr = tr / (np.sqrt(np.mean(tr ** 2)) + 1e-9) * vr * C.get('music_level', 0.7)
     tt = np.arange(tr.shape[1]) / SR; tr *= np.minimum(1, tt / 0.4) * np.clip((DUR - tt) / 2.0, 0, 1)
     mix[:, :tr.shape[1]] += tr
 for i, (t0, notes) in enumerate([] if use_track else mus):

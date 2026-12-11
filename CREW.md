@@ -45,7 +45,7 @@ Two videos a day, two lanes. pipeline/topics.json alternates them (each topic ha
 - Fallback: if an episode cannot be rendered or fails QA after its one re-render, make that video with the library pipeline (make_quick.py) so the day still posts, and report it.
 
 ## MUSIC BED + CREDIT (Abundance, 11 Dec 2026: "add this to the episodes in background, obviously soft, and credit the author" / "the background matching with the mood")
-- Every KA v5 episode gets a Scott Buckley track (CC BY 4.0) as its music bed, soft under the voice, chosen to MATCH THE MOOD of that video. Set "mood" in <id>_finish.json; ka_docs/v5_finish.py picks the track (it replaces the old synth chord pad; level `music_level` 0.15 of the voice, ducked under speech, fades in/out):
+- Every KA v5 episode gets a Scott Buckley track (CC BY 4.0) as its music bed, soft under the voice, chosen to MATCH THE MOOD of that video. Set "mood" in <id>_finish.json; ka_docs/v5_finish.py picks the track (it replaces the old synth chord pad; level `music_level` 0.7 (measured: music sits about 7-9 dB under the voice, clearly audible on a phone; 0.15 was inaudible), ducked under speech, fades in/out):
   - "hopeful": "Resolutions" (remotion/public/music/resolutions_scott_buckley.mp3, starts at 70 s): creation, God's love, joy, Jesus welcoming, answered prayer, promises, most question videos.
   - "bittersweet": "This Too Shall Pass" (this_too_shall_pass_scott_buckley.mp3, starts at 40 s): the fall, sin and its cost, Cain and Abel, the flood, suffering, doubt, grief, the cross before the resurrection, someone walking away.
   - `music_offset` (seconds) can start elsewhere in the track; `music_track` can name another file in remotion/public/music (Abundance may add more Scott Buckley tracks there).
