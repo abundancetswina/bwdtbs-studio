@@ -378,17 +378,19 @@
    "n": 61,
    "title": "Genesis: Made in God's Image",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "lane": "series",
-   "notes": "Genesis 1:26-27; 1:31 'very good'. Every person carries God's image; point to Jesus, 'the image of the invisible God' (Colossians 1:15)."
+   "notes": "Genesis 1:26-27; 1:31 'very good'. Every person carries God's image; point to Jesus, 'the image of the invisible God' (Colossians 1:15).",
+   "done": "2026-12-11"
   },
   {
    "n": 53,
    "title": "Can I really call God my Father?",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "notes": "Romans 8:15 'Abba, Father'; Galatians 4:6; John 1:12",
-   "lane": "question"
+   "lane": "question",
+   "done": "2026-12-11"
   },
   {
    "n": 62,

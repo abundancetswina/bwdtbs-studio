@@ -129,3 +129,45 @@ export const Villa: React.FC<{f: number}> = ({f}) => <>
   {Array.from({length: 18}).map((_, i) => <mesh key={i} position={[-19.35 + (i % 5) * 0.12, 0.47 + Math.floor(i / 5) * 0.05, -0.68 + (i % 3) * 0.1]}><cylinderGeometry args={[0.05, 0.05, 0.02, 12]} /><meshStandardMaterial color="#ffd040" metalness={0.85} roughness={0.25} emissive="#7a5a00" emissiveIntensity={0.6 + 0.4 * Math.sin(f / 6 + i)} /></mesh>)}
   <mesh position={[-22.6, 0.35, -1.2]} castShadow><cylinderGeometry args={[0.28, 0.22, 0.7, 14]} /><meshStandardMaterial color="#3f6aa0" roughness={0.5} /></mesh>
 </>;
+
+// ---------- Eden (11 Dec 2026, for the Genesis series): lush garden, river, fruit trees, flowers, animals, butterflies.
+// God the Father is never shown: `glow` (0..1) only brings in soft beams of light from above.
+const FruitTree: React.FC<{p: V3; s?: number; f: number; seed?: number; fruit?: string}> = ({p, s = 1, f, seed = 0, fruit = '#d8402a'}) => (
+  <group position={p} scale={s} rotation={[0, seed, Math.sin(f / 50 + seed) * 0.012]}>
+    <mesh position={[0, 0.9, 0]} castShadow><cylinderGeometry args={[0.1, 0.2, 1.8, 8]} />{std('#6a4a32', {flatShading: true})}</mesh>
+    {Array.from({length: 12}).map((_, i) => { const a = rnd(i * 5 + seed) * 6.28, r = 0.3 + rnd(i + seed * 3) * 0.7;
+      return <mesh key={i} position={[Math.cos(a) * r, 2.1 + rnd(i * 7 + seed) * 0.8 + Math.sin(f / 24 + i) * 0.015, Math.sin(a) * r]} castShadow receiveShadow scale={[1, 0.75, 1]}><icosahedronGeometry args={[0.55 + rnd(i * 11 + seed) * 0.2, 1]} />{std(['#4f9a3a', '#5fae44', '#3f8a32'][i % 3], {flatShading: true})}</mesh>; })}
+    {Array.from({length: 14}).map((_, i) => { const a = rnd(i * 13 + seed) * 6.28, r = 0.75 + rnd(i * 3 + seed) * 0.35;
+      return <mesh key={'f' + i} position={[Math.cos(a) * r, 1.8 + rnd(i * 17 + seed) * 1.0, Math.sin(a) * r]}><sphereGeometry args={[0.09, 10, 8]} /><meshStandardMaterial color={fruit} roughness={0.4} emissive={fruit} emissiveIntensity={0.15} /></mesh>; })}
+  </group>
+);
+const Flowers: React.FC<{x0: number; x1: number; z0: number; z1: number; n?: number; seed?: number; f: number}> = ({x0, x1, z0, z1, n = 90, seed = 0, f}) => <>
+  {Array.from({length: n}).map((_, i) => { const x = x0 + rnd(i + seed) * (x1 - x0), z = z0 + rnd(i * 3 + seed) * (z1 - z0), h = 0.18 + rnd(i * 7 + seed) * 0.16;
+    return <group key={i} position={[x, 0, z]} rotation={[0, 0, Math.sin(f / 16 + i) * 0.08]}>
+      <mesh position={[0, h / 2, 0]}><cylinderGeometry args={[0.012, 0.012, h, 4]} />{std('#4a8a30')}</mesh>
+      <mesh position={[0, h, 0]}><sphereGeometry args={[0.055, 8, 6]} /><meshStandardMaterial color={['#f4f0f8', '#f2c840', '#e8708a', '#b088e0', '#f09040'][i % 5]} roughness={0.6} /></mesh>
+    </group>; })}
+</>;
+const Butterflies: React.FC<{f: number; c: V3}> = ({f, c}) => <>
+  {Array.from({length: 7}).map((_, i) => { const t = f / 40 + i * 0.9, fl = Math.sin(f * 0.9 + i) * 0.9;
+    return <group key={i} position={[c[0] + Math.sin(t * 0.7 + i) * (2 + i * 0.4), c[1] + 0.6 + Math.sin(t * 1.3 + i) * 0.35, c[2] + Math.cos(t * 0.5 + i * 2) * (1.5 + i * 0.3)]} rotation={[0, t, 0]}>
+      {[-1, 1].map((s) => <mesh key={s} position={[s * 0.05, 0, 0]} rotation={[0, 0, s * fl]}><planeGeometry args={[0.1, 0.08]} /><meshBasicMaterial color={['#f2c840', '#f4f0f8', '#7ab0f0', '#f09040'][i % 4]} side={THREE.DoubleSide} /></mesh>)}</group>; })}
+</>;
+export const Eden: React.FC<{f: number; glow?: number}> = ({f, glow = 0}) => <>
+  <Ground kind="grass" size={240} rep={50} color="#c8f0a8" />
+  <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.025, -3.4]} receiveShadow><planeGeometry args={[140, 2.8]} /><meshStandardMaterial color="#58a8cc" roughness={0.12} metalness={0.15} emissive="#1e5a7a" emissiveIntensity={0.35} /></mesh>
+  {Array.from({length: 26}).map((_, i) => <mesh key={'r' + i} rotation={[-Math.PI / 2, 0, 0]} position={[-30 + ((i * 2.7 + f * 0.03) % 60), 0.03, -3.4 + (rnd(i) - 0.5) * 2.2]}><planeGeometry args={[0.7, 0.04]} /><meshBasicMaterial color="#e8f8ff" transparent opacity={0.55} /></mesh>)}
+  {[-14, -8.5, -3, 3.5, 9, 15].map((x, i) => <FruitTree key={i} p={[x, 0, -7 - (i % 2) * 2.5]} s={1.05 + rnd(i) * 0.35} f={f} seed={i} fruit={['#d8402a', '#f0a020', '#c83060'][i % 3]} />)}
+  {[-12, -7, 6.5, 12].map((x, i) => <FruitTree key={'n' + i} p={[x, 0, 8 + (i % 2) * 1.5]} s={1.1} f={f} seed={10 + i} />)}
+  <Palm p={[-18, 0, -1.5]} f={f} s={1.3} /><Palm p={[19, 0, -2]} f={f} seed={3} s={1.2} /><Palm p={[-6.5, 0, -12]} f={f} seed={5} s={1.4} />
+  <Olive p={[5.5, 0, -1.9]} s={0.9} f={f} seed={2} /><Olive p={[-9.5, 0, 1.8]} s={1.0} f={f} seed={6} />
+  {[-22, -13, 11, 23].map((x, i) => <Cypress key={i} p={[x, 0, -16 - (i % 2) * 3]} s={1.1} f={f} />)}
+  <Flowers x0={-16} x1={16} z0={-1.6} z1={4} f={f} n={140} /><Flowers x0={-16} x1={16} z0={-6} z1={-5} f={f} n={60} seed={7} />
+  <Tufts x0={-25} x1={25} z={-1.9} n={80} f={f} /><Tufts x0={-25} x1={25} z={-4.9} n={80} seed={4} f={f} />
+  <Animal p={[-4.2, 0, -5.6]} f={f} kind="ox" rot={0.7} s={1.0} /><Animal p={[7.2, 0, -5.2]} f={f} kind="donkey" rot={-0.9} s={0.95} />
+  <Butterflies f={f} c={[0, 0, 1]} />
+  <Hill p={[-28, -3, -55]} r={32} h={14} c="#a8d088" /><Hill p={[22, -4, -62]} r={36} h={16} c="#98c080" /><Hill p={[-2, -6, -90]} r={46} h={20} c="#a0b8a0" />
+  <Birds f={f} y={8} />
+  {glow > 0 && [[-3, -9], [0.5, -7.5], [4, -10]].map(([x, z], i) => <mesh key={'g' + i} position={[x, 7, z]} rotation={[0, 0, (i - 1) * 0.12]}>
+    <cylinderGeometry args={[0.8 + i * 0.2, 2.6 + i * 0.4, 16, 24, 1, true]} /><meshBasicMaterial color="#fff2c8" transparent opacity={glow * (0.16 + 0.04 * Math.sin(f / 20 + i))} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>)}
+</>;

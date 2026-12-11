@@ -6,7 +6,7 @@
 | Part | File | What it gives you |
 |---|---|---|
 | Cast rig + characters | `remotion/src/ka5/Actor5.tsx` (`CAST5`) | Jesus, ruler, Peter, John, James, Andrew, servant, villager, village woman, beggar, elder, child. Poses (stand, walk, run, kneel, sit with blending); arms (down, open, pray, reach, bless, heart, gesture, offer, point, clutch, plus blending); emotions (neutral, compassion, love, joy, sad, surprised, confident, anxious, stern, plus blending); props (pouch, bowl, staff); audio-driven talking and nods. Add a character = one line in `CAST5`. |
-| Sets | `ka5/Sets.tsx` | `Village5`: painterly houses, olive trees, wall, cypresses, hens, smoke, birds, villagers walking, cloth and plant motion. `Villa`. Painted textures are generated once and cached (`paint()`). |
+| Sets | `ka5/Sets.tsx` | `Village5`: painterly houses, olive trees, wall, cypresses, hens, smoke, birds, villagers walking, cloth and plant motion. `Villa`. `Eden` (added 11 Dec 2026 for Genesis: grass, river, fruit trees, flowers, ox and donkey, butterflies; `glow` on a shot brings in soft beams of light for God, never a figure; select with `set: 'eden'`). Painted textures are generated once and cached (`paint()`). |
 | Light presets + grade | `ka5/Engine.tsx` (`LIGHT`) | DAY, GOLD, SUNSET (sky, sun, fill, fog, frame grade), tuned against the reference measurements |
 | Lens | `ka4/Post.tsx` | Depth of field + bloom, switched on per shot with `focus` |
 | Episode engine | `ka5/Engine.tsx` | An episode is data (`Shot[]`). Every value can be keyframed (`[[frame, value], ...]`). One `Episode` composition renders the whole film in one pass. |

@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Sequence, interpolate, Easing, useCurrentFrame} from 'remotion';
 import {World, Sky} from '../Kit3D';
 import {Actor5, Arm3, Pose3, Emo} from './Actor5';
-import {Village5, Villa} from './Sets';
+import {Village5, Villa, Eden} from './Sets';
 import {Post} from '../ka4/Post';
 
 // KA v5 production engine (8 Dec 2026). A daily episode is DATA: a list of shots (camera keys, light preset, set,
@@ -35,7 +35,7 @@ const VIG = 'radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(14,8,22
 export type Act = {who: string; p: KF<V3>; rot?: KF<number>; pose?: Pose3; pose2?: Pose3; poseT?: KF<number>; arms?: KF<Arm3>; armTo?: Arm3; armT?: KF<number>;
   emo?: Emo; emo2?: Emo; mix?: KF<number>; gaze?: KF<[number, number]>; headPitch?: KF<number>; headYaw?: KF<number>; lean?: KF<number>;
   talk?: boolean; holds?: 'pouch' | 'bowl' | 'staff'; s?: number; fo?: number; id?: string};
-export type Shot = {id: string; frames: number; light: keyof typeof LIGHT; set?: 'village' | 'villa'; dusk?: boolean; life?: boolean;
+export type Shot = {id: string; frames: number; light: keyof typeof LIGHT; set?: 'village' | 'villa' | 'eden'; glow?: KF<number>; dusk?: boolean; life?: boolean;
   cam: {pos: KF<V3>; look: KF<V3>; fov?: KF<number>}; cast: Act[]; focus?: KF<V3> | null; ap?: number; blur?: number; bloom?: number;
   dust?: {who: number; until: number}; burst?: {at: number; p: V3}; desc?: string};
 export type Mouth = Record<string, number[]>;
@@ -53,7 +53,7 @@ export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mout
   const shot = {from: pos, to: pos, look, fov, frames: 1};
   const focus = s.focus === null ? null : kf(s.focus ?? undefined, f);
   return <AbsoluteFill style={{filter: L.grade}}><World f={f} shot={shot} sky={L.sky} clouds grade={VIG}>
-    {s.set !== 'villa' || true ? <Village5 f={f + start} dusk={s.dusk} life={s.life} /> : null}
+    {s.set === 'eden' ? <Eden f={f + start} glow={kf(s.glow, f) ?? 0} /> : <Village5 f={f + start} dusk={s.dusk} life={s.life} />}
     {s.set === 'villa' && <Villa f={f} />}
     {s.cast.map((a, i) => {
       const ff = f + (a.fo ?? 0);

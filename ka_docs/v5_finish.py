@@ -80,7 +80,7 @@ def text_c(d, y, txt, size, fill, stroke=9, x=None):
     f = font(size); w = d.textlength(txt, font=f)
     while w > W - 110 and size > 40: size -= 4; f = font(size); w = d.textlength(txt, font=f)
     d.text(((W - w) / 2 if x is None else x, y), txt, font=f, fill=fill, stroke_width=stroke, stroke_fill='#120c10')
-SPK = {'jesus': '#fff3d6', 'ruler': '#ffffff', 'peter': '#ffffff', 'narr': '#ffffff'}
+SPK = {'jesus': '#fff3d6', 'ruler': '#ffffff', 'peter': '#ffffff', 'andrew': '#ffffff', 'narr': '#ffffff'}
 def draw(im, t):
     d = ImageDraw.Draw(im)
     if t < C.get('hook_until', 0):  # hook title from frame 0

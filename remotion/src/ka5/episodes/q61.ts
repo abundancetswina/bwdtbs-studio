@@ -1,0 +1,77 @@
+import {Episode, Shot, Act, V3} from '../Engine';
+import mouth from './q61_mouth.json';
+
+// Genesis: Made in God's Image (Genesis 1:26-27, 31; Colossians 1:15), 52.7 s. Timings fit q61_segs.json (30 fps).
+// Eden shots show creation (no people; God only as light). Village shots show "every face": people of all ages.
+const PI = Math.PI;
+const J: V3 = [1.3, 0, 0.1];
+const BEG: V3 = [-1.4, 0, -1.2];
+const jesus = (o: Partial<Act> = {}): Act => ({who: 'jesus', p: J, rot: -0.74, emo: 'compassion', gaze: [0, 0], headPitch: 0, ...o});
+
+const shots: Shot[] = [
+  {id: 's01_eden', frames: 81, light: 'GOLD', set: 'eden', desc: 'Hook: low glide over flowers toward the river and fruit trees of Eden (day six)',
+    cam: {pos: [[0, [0.4, 0.5, 9.5]], [81, [0.1, 1.3, 5.8]]], look: [[0, [0, 1.2, -6]], [81, [0, 1.6, -7]]], fov: 44}, cast: [], focus: null},
+  {id: 's02_animals', frames: 79, light: 'DAY', set: 'eden', desc: 'An ox and a donkey graze by the river; butterflies; "and animals"',
+    cam: {pos: [[0, [0.6, 1.6, 1.6]], [79, [-0.2, 1.5, 0.9]]], look: [[0, [-3.4, 0.7, -5.4]], [79, [-3.9, 0.7, -5.6]]], fov: 44}, cast: [], focus: [-4.2, 0.7, -5.6], ap: 0.003},
+  {id: 's03_light', frames: 131, light: 'GOLD', set: 'eden', glow: [[0, 0], [70, 1]], desc: 'Soft beams of light come down over the garden (God shown only as light)',
+    cam: {pos: [[0, [0, 1.1, 6.5]], [131, [0, 0.9, 4.6]]], look: [[0, [0, 1.6, -8]], [131, [0, 4.2, -8]]], fov: 44}, cast: [], focus: null},
+  {id: 's04_image', frames: 133, light: 'GOLD', set: 'eden', glow: 0.35, desc: '"Let Us make man in Our image": slow crane up toward the light over the river',
+    cam: {pos: [[0, [1.6, 0.7, 5.0]], [133, [0.6, 2.2, 3.0]]], look: [[0, [0.2, 2.2, -9]], [133, [0.2, 3.6, -9]]], fov: 42}, cast: [], focus: null, bloom: 0.3},
+  {id: 's05_people', frames: 75, light: 'DAY', life: false, desc: '"Not the stars. Not the lions. People.": villagers turn to look at us',
+    cam: {pos: [[0, [0.35, 1.35, 4.8]], [75, [0.35, 1.3, 4.3]]], look: [0.35, 1.15, -0.6], fov: 40},
+    cast: [{who: 'villager', p: [-0.25, 0, -0.6], rot: [[0, -1.2], [30, 0.1]], emo: 'neutral', emo2: 'joy', mix: [[30, 0], [70, 1]]},
+      {who: 'villwoman', p: [0.4, 0, -0.9], rot: [[0, 1.3], [40, -0.05]], emo: 'neutral', emo2: 'joy', mix: [[35, 0], [72, 1]]},
+      {who: 'child', p: [0.95, 0, -0.35], rot: [[0, 1.6], [24, -0.2]], emo: 'joy'}],
+    focus: [0.5, 1.3, -0.6], ap: 0.002},
+  {id: 's06_malefemale', frames: 131, light: 'GOLD', life: false, desc: 'Verse 27 "male and female He created them": a man and a woman side by side, slow push in',
+    cam: {pos: [[0, [0.35, 1.45, 3.2]], [131, [0.35, 1.5, 2.4]]], look: [0.35, 1.45, -0.4], fov: 38},
+    cast: [{who: 'villager', p: [0, 0, -0.4], rot: 0.25, emo: 'joy', gaze: [0.1, 0], arms: 'down'}, {who: 'villwoman', p: [0.72, 0, -0.45], rot: -0.25, emo: 'joy', gaze: [-0.1, 0], arms: 'heart'}],
+    focus: [0.35, 1.45, -0.4], ap: 0.004},
+  {id: 's07_ages', frames: 129, light: 'GOLD', life: false, desc: 'Crane up: a family and an old man together, every age',
+    cam: {pos: [[0, [0.7, 0.8, 4.2]], [129, [0.7, 2.2, 5.0]]], look: [[0, [0.65, 1.0, -0.5]], [129, [0.65, 0.9, -0.5]]], fov: 46},
+    cast: [{who: 'villager', p: [-0.2, 0, -0.4], rot: 0.2, emo: 'joy'}, {who: 'child', p: [0.4, 0, -0.1], rot: 0, emo: 'joy', arms: 'open'},
+      {who: 'villwoman', p: [0.95, 0, -0.45], rot: -0.2, emo: 'joy'}, {who: 'elder', p: [1.5, 0, -0.9], rot: -0.4, emo: 'love', holds: 'staff', arms: 'offer'}],
+    focus: null},
+  {id: 's08_street', frames: 87, light: 'DAY', life: false, desc: '"Every face you pass today": people walking past each other on the village road',
+    cam: {pos: [[0, [-0.3, 1.5, 5.6]], [87, [0.3, 1.5, 5.3]]], look: [[0, [-0.2, 1.1, 0]], [87, [0.2, 1.1, 0]]], fov: 46},
+    cast: [{who: 'villager', p: [[0, [-2.3, 0, -0.2]], [87, [0.2, 0, -0.2]]], rot: PI / 2, pose: 'walk', emo: 'neutral'},
+      {who: 'villwoman', p: [[0, [1.9, 0, 0.9]], [87, [-0.6, 0, 0.9]]], rot: -PI / 2, pose: 'walk', emo: 'neutral', holds: 'bowl'},
+      {who: 'servant', p: [[0, [-0.6, 0, -0.9]], [87, [1.6, 0, -0.9]]], rot: PI / 2, pose: 'walk', emo: 'neutral', fo: 11}],
+    focus: null},
+  {id: 's09_faces', frames: 92, light: 'DAY', life: false, desc: '"The beggar. The child. The old man. You.": pan across three faces',
+    cam: {pos: [[0, [-0.95, 1.05, 1.6]], [28, [-0.9, 1.05, 1.55]], [36, [0.0, 1.15, 1.6]], [48, [0.05, 1.15, 1.55]], [56, [1.0, 1.35, 1.6]], [92, [1.0, 1.4, 1.25]]], look: [[0, [-1.0, 0.75, -1.2]], [28, [-0.95, 0.75, -1.2]], [36, [0.0, 0.95, -1.0]], [48, [0.05, 0.95, -1.0]], [56, [1.0, 1.45, -1.1]], [92, [1.0, 1.5, -1.1]]], fov: 40},
+    cast: [{who: 'beggar', p: [-1.0, 0, -1.2], rot: 0.3, pose: 'sit', holds: 'bowl', arms: 'reach', emo: 'sad', gaze: [0.2, -0.2]},
+      {who: 'child', p: [0.0, 0, -1.0], rot: 0, emo: 'joy'}, {who: 'elder', p: [1.0, 0, -1.1], rot: -0.25, emo: 'love', holds: 'staff', arms: 'offer'}],
+    focus: null},
+  {id: 's10_verygood', frames: 166, light: 'SUNSET', set: 'eden', glow: 0.6, desc: 'Verse 31 "very good": Eden at sunset, crane high over the garden',
+    cam: {pos: [[0, [0, 1.3, 8.5]], [166, [0, 6.5, 13]]], look: [[0, [0, 1.4, -5]], [166, [0, 0.6, -6]]], fov: 44}, cast: [], focus: null, bloom: 0.3},
+  {id: 's11_jesuswalk', frames: 93, light: 'GOLD', life: false, desc: 'Colossians 1:15: Jesus walks along the road with Peter and John',
+    cam: {pos: [[0, [-0.4, 1.45, 2.7]], [93, [-0.8, 1.5, 2.3]]], look: [[0, [2.6, 1.35, 0.4]], [93, [1.1, 1.45, 0.4]]], fov: 40},
+    cast: [{who: 'jesus', p: [[0, [3.1, 0, 0.4]], [93, [1.2, 0, 0.4]]], rot: -PI / 2, pose: 'walk', emo: 'compassion'},
+      {who: 'peter', p: [[0, [4.4, 0, -0.2]], [93, [2.5, 0, -0.2]]], rot: -PI / 2, pose: 'walk', emo: 'neutral', fo: 9},
+      {who: 'john', p: [[0, [4.5, 0, 1.0]], [93, [2.6, 0, 1.0]]], rot: -PI / 2, pose: 'walk', emo: 'joy', fo: 4}],
+    focus: [[0, [3.1, 1.5, 0.4]], [93, [1.2, 1.5, 0.4]]], ap: 0.003},
+  {id: 's12_image', frames: 103, light: 'GOLD', life: false, desc: '"He is the image of the invisible God": close on Jesus, slow push in',
+    cam: {pos: [[0, [1.55, 1.55, 2.7]], [103, [1.35, 1.62, 2.0]]], look: [1.05, 1.62, 0.4], fov: 34},
+    cast: [{who: 'jesus', p: [1.05, 0, 0.4], rot: 0.25, emo: 'compassion', emo2: 'love', mix: [[10, 0], [80, 1]], gaze: [0, 0], arms: [[0, 'down'], [50, 'heart']]}],
+    focus: [1.05, 1.62, 0.4], ap: 0.008, blur: 0.016, bloom: 0.16},
+  {id: 's13_stops', frames: 108, light: 'DAY', life: false, desc: 'People walk past a beggar; Jesus stops, turns to him and kneels',
+    cam: {pos: [[0, [0.6, 1.35, 3.8]], [108, [0.2, 1.25, 3.2]]], look: [[0, [-0.2, 0.9, -0.6]], [108, [-0.9, 0.8, -0.8]]], fov: 42},
+    cast: [{who: 'beggar', p: BEG, rot: [[0, 0.3], [70, 0.85]], pose: 'sit', holds: 'bowl', arms: 'reach', emo: 'sad', emo2: 'surprised', mix: [[55, 0], [85, 1]], gaze: [0.4, -0.3]},
+      {who: 'villwoman', p: [[0, [0.8, 0, 1.2]], [108, [-2.6, 0, 1.2]]], rot: -PI / 2, pose: 'walk', emo: 'neutral'},
+      {who: 'servant', p: [[0, [-3.4, 0, 0.6]], [108, [-0.4, 0, 0.6]]], rot: PI / 2, pose: 'walk', emo: 'neutral', fo: 5},
+      {who: 'jesus', p: [[0, [2.0, 0, -0.1]], [52, [-0.45, 0, -0.5]]], rot: [[0, -PI / 2], [48, -PI / 2], [68, -2.29]], pose: 'walk', pose2: 'kneel', poseT: [[48, 0], [56, 0.5], [88, 1]],
+        arms: [[0, 'down'], [86, 'offer']], emo: 'compassion', headPitch: [[60, 0], [90, 0.15]]}],
+    focus: null},
+  {id: 's14_question', frames: 62, light: 'SUNSET', dusk: true, life: false, desc: '"Who will you see differently today?": over Jesus\' shoulder, the beggar looks up and smiles',
+    cam: {pos: [[0, [-0.6, 1.0, 0.95]], [62, [-0.7, 1.0, 0.8]]], look: [-1.4, 0.8, -1.2], fov: 34},
+    cast: [{who: 'beggar', p: BEG, rot: 0.85, pose: 'sit', holds: 'bowl', arms: 'reach', emo: 'surprised', emo2: 'joy', mix: [[5, 0], [40, 1]], gaze: [0.2, -0.45], headPitch: -0.15},
+      {who: 'jesus', p: [-0.45, 0, -0.5], rot: -2.29, pose: 'kneel', arms: 'offer', emo: 'love', headPitch: 0.15}],
+    focus: [-1.4, 0.85, -1.2], ap: 0.006, bloom: 0.25},
+  {id: 's15_end', frames: 110, light: 'SUNSET', dusk: true, life: false, desc: 'Closing image: Jesus at sunset, open arms, slow push in (Follow card added in finishing)',
+    cam: {pos: [[0, [-0.4, 1.55, 2.2]], [110, [0.05, 1.62, 1.55]]], look: [[0, [1.3, 1.5, 0.1]], [110, [1.3, 1.64, 0.1]]], fov: 36},
+    cast: [jesus({arms: [[0, 'open'], [70, 'offer']], emo: 'love'})],
+    focus: [1.3, 1.62, 0.1], ap: 0.008, bloom: 0.32},
+];
+
+export const Q61: Episode = {id: 'q61', shots, mouth: mouth as any};

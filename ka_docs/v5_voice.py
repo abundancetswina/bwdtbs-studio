@@ -3,7 +3,7 @@
 Usage: v5_voice.py <lines.json> <outdir>   lines = [{"who","text","gap"?}]"""
 import os, sys, json, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
-VOICE = {'narr': ('am_fenrir', 1.0), 'ruler': ('am_puck', 1.0), 'jesus': ('am_michael', 0.94), 'peter': ('am_echo', 1.02)}
+VOICE = {'narr': ('am_fenrir', 1.0), 'ruler': ('am_puck', 1.0), 'jesus': ('am_michael', 0.94), 'peter': ('am_echo', 1.02), 'andrew': ('am_liam', 1.0)}
 D = os.path.expanduser('~/.cache/kokoro'); k = Kokoro(D + '/kokoro-v1.0.onnx', D + '/voices-v1.0.bin')
 L = json.load(open(sys.argv[1])); out = sys.argv[2]; sr = 24000; t = 0.25; parts = [np.zeros(int(sr * 0.25))]; segs = []
 for ln in L:

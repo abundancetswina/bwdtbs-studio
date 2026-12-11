@@ -4,8 +4,10 @@ import {Quick} from './Quick';
 import {SceneAll} from './SceneAll';
 import {EpisodeView, total} from './ka5/Engine';
 import {RYR} from './ka5/episodes/ryr';
+import {Q61} from './ka5/episodes/q61';
+import {Q53} from './ka5/episodes/q53';
 import {CastSheet} from './ka5/CastSheet';
-const EPS: Record<string, any> = {ryr: RYR};
+const EPS: Record<string, any> = {ryr: RYR, q61: Q61, q53: Q53};
 
 const fontHandle = delayRender('fonts');
 Promise.all([
