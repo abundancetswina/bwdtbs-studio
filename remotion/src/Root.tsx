@@ -8,8 +8,9 @@ import {Q61} from './ka5/episodes/q61';
 import {Q53} from './ka5/episodes/q53';
 import {Q62} from './ka5/episodes/q62';
 import {Q84} from './ka5/episodes/q84';
+import {LF01} from './ka5/episodes/lf01';
 import {CastSheet} from './ka5/CastSheet';
-const EPS: Record<string, any> = {ryr: RYR, q61: Q61, q53: Q53, q62: Q62, q84: Q84};
+const EPS: Record<string, any> = {ryr: RYR, q61: Q61, q53: Q53, q62: Q62, q84: Q84, lf01: LF01};
 
 const fontHandle = delayRender('fonts');
 Promise.all([
@@ -24,5 +25,8 @@ export const Root: React.FC = () => (<>
     calculateMetadata={({props}: any) => ({durationInFrames: props.plan.total})} />
   <Composition id="Episode" component={((p: any) => { (globalThis as any).KAQ = p.q ?? {}; return <EpisodeView ep={EPS[p.ep]} />; }) as any} durationInFrames={total(RYR)} fps={30} width={1080} height={1920}
     defaultProps={{ep: 'ryr'}} calculateMetadata={({props}: any) => ({durationInFrames: total(EPS[props.ep])})} />
+  {/* EpisodeWide (12 Dec 2026): the same KA v5 engine in 16:9 1920x1080 for long-form YouTube episodes */}
+  <Composition id="EpisodeWide" component={((p: any) => { (globalThis as any).KAQ = p.q ?? {}; return <EpisodeView ep={EPS[p.ep]} />; }) as any} durationInFrames={total(RYR)} fps={30} width={1920} height={1080}
+    defaultProps={{ep: 'lf01'}} calculateMetadata={({props}: any) => ({durationInFrames: total(EPS[props.ep])})} />
   <Composition id="CastSheet" component={CastSheet as any} durationInFrames={1} fps={30} width={2400} height={1350} defaultProps={{who: 'jesus', mode: 'turn'}} />
 </>);

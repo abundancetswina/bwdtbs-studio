@@ -3,11 +3,13 @@
 Usage: v5_voice.py <lines.json> <outdir>   lines = [{"who","text","gap"?}]"""
 import os, sys, json, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
-VOICE = {'narr': ('am_fenrir', 1.0), 'ruler': ('am_puck', 1.0), 'jesus': ('am_michael', 0.94), 'peter': ('am_echo', 1.02), 'andrew': ('am_liam', 1.0), 'philip': ('am_eric', 1.0)}
+VOICE = {'narr': ('am_fenrir', 1.0), 'ruler': ('am_puck', 1.0), 'jesus': ('am_michael', 0.94), 'peter': ('am_echo', 1.02), 'andrew': ('am_liam', 1.0), 'philip': ('am_eric', 1.0),
+         # long-form (12 Dec 2026): women and the angel
+         'mara': ('af_heart', 0.96), 'ruth': ('af_bella', 0.97), 'angel': ('am_onyx', 0.9)}
 D = os.path.expanduser('~/.cache/kokoro'); k = Kokoro(D + '/kokoro-v1.0.onnx', D + '/voices-v1.0.bin')
 L = json.load(open(sys.argv[1])); out = sys.argv[2]; sr = 24000; t = 0.25; parts = [np.zeros(int(sr * 0.25))]; segs = []
 for ln in L:
-    v, sp = VOICE[ln['who']]; a, sr = k.create(ln['text'], voice=v, speed=sp, lang='en-us')
+    v, sp = VOICE[ln['who']]; a, sr = k.create(ln['text'].replace('LORD', 'Lord'), voice=v, speed=sp, lang='en-us')
     nz = np.where(np.abs(a) > 0.01)[0]; a = a[max(0, nz[0] - 200):nz[-1] + 600]
     segs.append({**ln, 'start': round(t, 3), 'end': round(t + len(a) / sr, 3)}); parts.append(a); t += len(a) / sr
     g = ln.get('gap', 0.32); parts.append(np.zeros(int(sr * g))); t += g

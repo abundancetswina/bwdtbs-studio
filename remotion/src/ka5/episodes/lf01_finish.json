@@ -1,0 +1,302 @@
+{
+ "title": [
+  "WHY DON'T I FEEL GOD?",
+  "An animated Bible story"
+ ],
+ "title_until": 6.5,
+ "chapters": [
+  [
+   60.288000000000004,
+   "CHAPTER 1",
+   "The silence"
+  ],
+  [
+   191.719,
+   "CHAPTER 2",
+   "Under the broom tree"
+  ],
+  [
+   365.534,
+   "CHAPTER 3",
+   "Something steadier"
+  ],
+  [
+   556.726,
+   "FOR TODAY",
+   "Three small steps"
+  ],
+  [
+   610.019,
+   "A PRAYER",
+   "For the quiet days"
+  ]
+ ],
+ "badges": [
+  [
+   132.00400000000002,
+   144.039,
+   "HEBREWS 13:5"
+  ],
+  [
+   225.489,
+   238.084,
+   "1 KINGS 19:1-4"
+  ],
+  [
+   238.084,
+   247.683,
+   "1 KINGS 19:5"
+  ],
+  [
+   247.683,
+   263.983,
+   "1 KINGS 19:6-8"
+  ],
+  [
+   263.983,
+   286.476,
+   "1 KINGS 19:9-18"
+  ],
+  [
+   386.99,
+   401.08,
+   "PSALM 34:18"
+  ],
+  [
+   414.423,
+   440.485,
+   "2 CORINTHIANS 5:7"
+  ],
+  [
+   451.082,
+   465.298,
+   "ROMANS 8:34"
+  ],
+  [
+   465.298,
+   482.557,
+   "ROMANS 8:31-39"
+  ],
+  [
+   529.001,
+   544.056,
+   "LAMENTATIONS 3:22-23"
+  ]
+ ],
+ "cards": [
+  [
+   562.39,
+   575.7909999999999,
+   "1",
+   "PRAY HONESTLY",
+   "Psalm 34:18"
+  ],
+  [
+   575.991,
+   587.103,
+   "2",
+   "HOLD ON TO ONE PROMISE",
+   "Hebrews 13:5"
+  ],
+  [
+   587.303,
+   602.1869999999999,
+   "3",
+   "TAKE ONE FAITHFUL STEP",
+   "2 Corinthians 5:7"
+  ]
+ ],
+ "question": [
+  658.404,
+  665.404,
+  "WHAT PROMISE WILL YOU RETURN TO|WHEN YOUR FEELINGS CHANGE?"
+ ],
+ "subscribe": 665.904,
+ "music": [
+  {
+   "file": "this_too_shall_pass_scott_buckley.mp3",
+   "offset": 40,
+   "from": 0,
+   "to": 451.082
+  },
+  {
+   "file": "resolutions_scott_buckley.mp3",
+   "offset": 20,
+   "from": 451.082,
+   "to": 669.85
+  }
+ ],
+ "music_level": 0.55,
+ "amb": [
+  [
+   0,
+   61.088,
+   "room"
+  ],
+  [
+   61.088,
+   75.899,
+   "market"
+  ],
+  [
+   75.899,
+   178.513,
+   "day"
+  ],
+  [
+   178.513,
+   192.519,
+   "room"
+  ],
+  [
+   192.519,
+   203.274,
+   "market"
+  ],
+  [
+   203.274,
+   206.42,
+   "room"
+  ],
+  [
+   206.42,
+   225.489,
+   "night"
+  ],
+  [
+   225.489,
+   263.983,
+   "day"
+  ],
+  [
+   263.983,
+   268.483,
+   "wind"
+  ],
+  [
+   268.483,
+   287.026,
+   "day"
+  ],
+  [
+   287.026,
+   353.028,
+   "night"
+  ],
+  [
+   353.028,
+   366.334,
+   "room"
+  ],
+  [
+   366.334,
+   506.235,
+   "day"
+  ],
+  [
+   506.235,
+   524.001,
+   "market"
+  ],
+  [
+   524.001,
+   557.526,
+   "room"
+  ],
+  [
+   557.526,
+   610.819,
+   "day"
+  ],
+  [
+   610.819,
+   655.904,
+   "room"
+  ],
+  [
+   655.904,
+   669.85,
+   "day"
+  ]
+ ],
+ "walk": [
+  [
+   61.088,
+   66.088,
+   0.22
+  ],
+  [
+   75.899,
+   82.518,
+   0.22
+  ],
+  [
+   225.489,
+   231.489,
+   0.22
+  ],
+  [
+   258.683,
+   263.983,
+   0.18
+  ],
+  [
+   366.334,
+   370.834,
+   0.2
+  ],
+  [
+   465.298,
+   471.298,
+   0.2
+  ],
+  [
+   506.235,
+   516.086,
+   0.22
+  ],
+  [
+   518.001,
+   524.001,
+   0.22
+  ],
+  [
+   587.303,
+   594.803,
+   0.2
+  ],
+  [
+   655.904,
+   669.85,
+   0.18
+  ]
+ ],
+ "gold": [
+  "GOD",
+  "GOD?",
+  "GOD.",
+  "GOD'S",
+  "JESUS",
+  "JESUS.",
+  "JESUS'",
+  "FAITHFULNESS.",
+  "FAITHFULNESS",
+  "NEVER",
+  "FORSAKE",
+  "NEAR",
+  "FAITH,",
+  "FAITH",
+  "PROMISE",
+  "PROMISE.",
+  "LORD",
+  "LORD\u2019S",
+  "MERCIES",
+  "TRUST",
+  "ALIVE,",
+  "ROSE",
+  "LOVE",
+  "HONESTLY.",
+  "ELIJAH",
+  "ALONE,"
+ ]
+}

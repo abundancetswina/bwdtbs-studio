@@ -171,3 +171,86 @@ export const Eden: React.FC<{f: number; glow?: number}> = ({f, glow = 0}) => <>
   {glow > 0 && [[-3, -9], [0.5, -7.5], [4, -10]].map(([x, z], i) => <mesh key={'g' + i} position={[x, 7, z]} rotation={[0, 0, (i - 1) * 0.12]}>
     <cylinderGeometry args={[0.8 + i * 0.2, 2.6 + i * 0.4, 16, 24, 1, true]} /><meshBasicMaterial color="#fff2c8" transparent opacity={glow * (0.16 + 0.04 * Math.sin(f / 20 + i))} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>)}
 </>;
+
+// ---------- long-form sets (12 Dec 2026, lf01 "Why Don't I Feel God?") ----------
+// Mara's one-room house, open on the camera side (+z): plaster walls, a window with a rattling shutter, sleeping mat,
+// low table with a book (her Bible) and a clay lamp that throws warm flickering light. Night: moonlight through the window.
+export const Room: React.FC<{f: number; night?: boolean; lamp?: number}> = ({f, night, lamp = 1}) => {
+  const fl = 1 + 0.08 * Math.sin(f / 3.1) + 0.05 * Math.sin(f / 1.7 + 1);
+  return <>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[60, 60]} />{pm('ground', '#b49670', 31, [14, 14])}</mesh>
+    <mesh position={[0, 1.6, -2.6]} castShadow receiveShadow><boxGeometry args={[8.5, 3.2, 0.25]} />{pm('plaster', '#e2cba4', 32, [2.8, 1.1])}</mesh>
+    {[-1, 1].map((d) => <mesh key={d} position={[d * 4.1, 1.6, 0.4]} castShadow receiveShadow><boxGeometry args={[0.25, 3.2, 6.2]} />{pm('plaster', '#dcc49c', 33 + d, [2, 1.1])}</mesh>)}
+    <group position={[1.7, 1.75, -2.46]}>
+      <mesh><planeGeometry args={[0.95, 0.85]} /><meshStandardMaterial color={night ? '#1e2a52' : '#ffe6b0'} emissive={night ? '#34468a' : '#ffd890'} emissiveIntensity={night ? 0.7 : 1.1} /></mesh>
+      {[[0, 0.47, 1.1, 0.09], [0, -0.47, 1.1, 0.09], [-0.52, 0, 0.09, 1.0], [0.52, 0, 0.09, 1.0]].map(([x, y, w, h], i) => <mesh key={i} position={[x, y, 0.05]} castShadow><boxGeometry args={[w, h, 0.1]} />{pm('wood', '#6a4628', 35)}</mesh>)}
+      <group position={[0.52, 0, 0.1]} rotation={[0, -0.5 - 0.18 * Math.sin(f / 21) * Math.sin(f / 9), 0]}><mesh position={[0.24, 0, 0]} castShadow><boxGeometry args={[0.48, 0.86, 0.04]} />{pm('wood', '#7a5636', 36)}</mesh></group>
+    </group>
+    <mesh position={[1.7, 1.0, -1.6]} rotation={[0.55, 0, 0]}><cylinderGeometry args={[0.45, 1.1, 2.6, 16, 1, true]} /><meshBasicMaterial color={night ? '#9fb4ff' : '#fff0c8'} transparent opacity={night ? 0.07 : 0.1} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>
+    <mesh position={[-1.7, 0.09, -1.55]} castShadow receiveShadow><boxGeometry args={[2.1, 0.18, 1.05]} />{pm('cloth', '#8a6a4a', 37)}</mesh>
+    <mesh position={[-1.45, 0.22, -1.55]} castShadow><boxGeometry args={[1.5, 0.08, 1.0]} />{pm('cloth', '#4a5a8a', 38)}</mesh>
+    <mesh position={[-2.45, 0.26, -1.55]} castShadow scale={[1, 0.5, 1.4]}><sphereGeometry args={[0.24, 14, 10]} />{std('#e8dcc0')}</mesh>
+    <mesh position={[1.25, 0.18, -1.75]} castShadow receiveShadow><boxGeometry args={[1.0, 0.36, 0.62]} />{pm('wood', '#7a5432', 39)}</mesh>
+    <mesh position={[1.05, 0.39, -1.75]} castShadow rotation={[0, 0.2, 0]}><boxGeometry args={[0.34, 0.07, 0.26]} />{std('#6a2418')}</mesh>
+    <mesh position={[1.62, 0.41, -1.7]} castShadow scale={[1.3, 0.55, 1]}><sphereGeometry args={[0.09, 12, 8]} />{std('#a8603a')}</mesh>
+    <mesh position={[1.7, 0.5 + 0.01 * Math.sin(f / 2), -1.7]} scale={[1, 1.5 * fl, 1]}><sphereGeometry args={[0.035, 10, 8]} /><meshBasicMaterial color="#ffd070" /></mesh>
+    <pointLight position={[1.7, 0.85, -1.35]} color="#ffa850" intensity={lamp * (night ? 7 : 2.5) * fl} distance={10} decay={1.6} />
+    {[[-3.6, 0, -2.1], [-3.3, 0, -2.2], [3.5, 0, -2.0]].map((p, i) => <Jar key={i} p={p as V3} s={1.1} c={i % 2 ? '#c88a5a' : '#a85a30'} />)}
+    <mesh position={[-3.0, 1.7, -2.44]} rotation={[0.04 * Math.sin(f / 30), 0, 0]} castShadow><boxGeometry args={[1.1, 1.3, 0.03]} />{std('#a8442e')}</mesh>
+  </>;
+};
+
+// wilderness beyond Beersheba (broom tree near the origin) and Horeb, the mountain of God, with its cave (around x = 60).
+// fx: 'wind' (streaks, swaying), 'quake' (falling pebbles; the engine shakes the camera), 'fire' (flames at a distance).
+// God is never shown as a figure: `glow` only brings soft light, as in Eden.
+const Rock: React.FC<{p: V3; s: V3; c: string; seed?: number}> = ({p, s, c, seed = 0}) => <mesh position={p} scale={s} rotation={[seed * 0.7, seed * 1.9, seed * 0.3]} castShadow receiveShadow><dodecahedronGeometry args={[1, 0]} />{std(c, {flatShading: true})}</mesh>;
+const Broom: React.FC<{p: V3; f: number; s?: number; wind?: number}> = ({p, f, s = 1, wind = 0}) => <group position={p} scale={s}>
+  {Array.from({length: 16}).map((_, i) => { const a = (i / 16) * 6.28 + rnd(i) * 0.4, tilt = 0.25 + rnd(i * 3) * 0.45, len = 1.6 + rnd(i * 5) * 1.1, sw = Math.sin(f / 18 + i) * (0.03 + wind * 0.12);
+    return <group key={i} rotation={[Math.sin(a) * tilt + sw, 0, Math.cos(a) * tilt + sw]}>
+      <mesh position={[0, len / 2, 0]} castShadow><cylinderGeometry args={[0.012, 0.035, len, 5]} />{std('#6a7040')}</mesh>
+      {Array.from({length: 9}).map((_, k) => <mesh key={k} position={[(rnd(i * 7 + k) - 0.5) * 0.3, len * (0.45 + k * 0.065), (rnd(i * 11 + k) - 0.5) * 0.3]} castShadow><icosahedronGeometry args={[0.05 + rnd(i + k) * 0.03, 0]} />{std(k % 3 ? '#8a9a58' : '#f2eee2', {flatShading: true})}</mesh>)}
+    </group>; })}
+</group>;
+export const Wild: React.FC<{f: number; fx?: string; glow?: number}> = ({f, fx, glow = 0}) => {
+  const gt = useMemo(() => { const x = paint('ground', '#d8b888', 41).clone(); x.repeat.set(70, 70); x.needsUpdate = true; return x; }, []);
+  const wind = fx === 'wind' ? 1 : 0;
+  return <>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[400, 400]} /><meshStandardMaterial map={gt} roughness={1} /></mesh>
+    <Broom p={[0, 0, -1.2]} f={f} s={1.15} />
+    {[[-3, 0.3, -2.5, 0.7], [2.8, 0.25, -3.2, 0.55], [-6, 0.5, -6, 1.1], [7, 0.6, -8, 1.3], [-12, 0.9, -12, 1.8], [4.5, 0.2, 2.2, 0.35], [-2.2, 0.15, 1.6, 0.25]].map(([x, y, z, k], i) =>
+      <Rock key={i} p={[x, y, z]} s={[k * 1.3, k, k]} c={['#b89a72', '#a88a64', '#c4a880'][i % 3]} seed={i} />)}
+    {Array.from({length: 40}).map((_, i) => <mesh key={'sh' + i} position={[-30 + rnd(i) * 60, 0.15, -4 - rnd(i * 3) * 30]} castShadow><icosahedronGeometry args={[0.2 + rnd(i * 5) * 0.25, 0]} />{std(['#8a8a4a', '#9a8a5a'][i % 2], {flatShading: true})}</mesh>)}
+    <Hill p={[-30, -4, -70]} r={34} h={14} c="#c8a078" kind="sand" /><Hill p={[24, -5, -80]} r={40} h={18} c="#b88a68" kind="sand" /><Hill p={[0, -8, -110]} r={50} h={24} c="#a88070" kind="sand" />
+    {/* Horeb */}
+    <Hill p={[60, -3, -34]} r={22} h={30} c="#9a8068" kind="sand" />
+    {[[54, 3.2, -7.5, 4.2], [60, 4.6, -8, 4.4], [66, 3.4, -7.5, 4.0], [57, 7.5, -9, 3.6], [63.5, 7.8, -9, 3.4], [60, 10, -11, 4]].map(([x, y, z, k], i) => <Rock key={'c' + i} p={[x, y, z]} s={[k * 1.1, k, k * 0.9]} c={['#9a8268', '#8a7258', '#a48c70'][i % 3]} seed={i + 11} />)}
+    {[[56.4, 1.4, -4.2, 1.6], [63.6, 1.5, -4.2, 1.7], [55, 0.5, -2.8, 0.8], [65.2, 0.4, -2.9, 0.6], [60, 3.6, -4.6, 1.5]].map(([x, y, z, k], i) => <Rock key={'h' + i} p={[x, y, z]} s={[k * 1.4, k, k]} c="#8a7258" seed={i + 4} />)}
+    <mesh position={[60, 1.35, -3.9]}><circleGeometry args={[1.35, 24, 0, Math.PI]} /><meshBasicMaterial color="#0e0a08" /></mesh>
+    <mesh position={[60, 0.7, -3.9]}><planeGeometry args={[2.7, 1.4]} /><meshBasicMaterial color="#0e0a08" /></mesh>
+    {wind > 0 && Array.from({length: 46}).map((_, i) => { const x = 40 + ((f * (0.6 + rnd(i) * 0.5) + i * 7) % 45), y = 0.3 + rnd(i * 3) * 6, z = -2 + rnd(i * 5) * 8;
+      return <mesh key={'w' + i} position={[x, y, z]} rotation={[0, 0, -0.05]}><planeGeometry args={[1.8 + rnd(i) * 2, 0.025]} /><meshBasicMaterial color="#fff4e0" transparent opacity={0.4} side={THREE.DoubleSide} depthWrite={false} /></mesh>; })}
+    {wind > 0 && Array.from({length: 30}).map((_, i) => { const x = 42 + ((f * 0.35 + i * 3.3) % 40); return <mesh key={'d' + i} position={[x, 0.2 + rnd(i) * 1.2 + Math.sin(f / 6 + i) * 0.2, -1 + rnd(i * 7) * 6]}><sphereGeometry args={[0.08 + rnd(i) * 0.12, 8, 6]} /><meshBasicMaterial color="#e6d2a8" transparent opacity={0.35} depthWrite={false} /></mesh>; })}
+    {fx === 'quake' && Array.from({length: 14}).map((_, i) => { const t = ((f + i * 9) % 40) / 40; return <mesh key={'q' + i} position={[54 + rnd(i) * 12, 7.5 - t * 7.4, -4.6 + rnd(i * 3) * 0.5]} castShadow><icosahedronGeometry args={[0.1 + rnd(i * 2) * 0.12, 0]} />{std('#8a7258', {flatShading: true})}</mesh>; })}
+    {fx === 'fire' && <group position={[60, 0, 14]}>
+      {Array.from({length: 22}).map((_, i) => { const h = 0.9 + rnd(i) * 1.6 + Math.sin(f / 2.3 + i) * 0.35, x = (rnd(i * 3) - 0.5) * 12, z = (rnd(i * 5) - 0.5) * 2;
+        return <mesh key={i} position={[x, h / 2, z]}><coneGeometry args={[0.22 + rnd(i * 7) * 0.2, h, 7]} /><meshBasicMaterial color={['#ff7a18', '#ffb030', '#e8400c'][i % 3]} transparent opacity={0.9} /></mesh>; })}
+      <pointLight position={[0, 2.5, -1]} color="#ff7a30" intensity={60 * (1 + 0.15 * Math.sin(f / 1.9))} distance={30} decay={1.5} />
+    </group>}
+    {glow > 0 && [[-1.5, -3], [1.4, -2.5]].map(([x, z], i) => <mesh key={'g' + i} position={[x + (fx === 'voice' ? 60 : 0), 7, z]} rotation={[0, 0, (i - 0.5) * 0.15]}>
+      <cylinderGeometry args={[0.6 + i * 0.2, 2.2, 16, 24, 1, true]} /><meshBasicMaterial color="#fff2c8" transparent opacity={glow * (0.14 + 0.04 * Math.sin(f / 20 + i))} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>)}
+    <Birds f={f} y={12} />
+  </>;
+};
+
+// small story props placed per shot (bread and water jar for Elijah, firewood, a book, a scrap note)
+export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup'; p: V3; s?: number; r?: number};
+export const Props: React.FC<{items: Prop[]}> = ({items}) => <>
+  {items.map((it, i) => <group key={i} position={it.p} scale={it.s ?? 1} rotation={[0, it.r ?? 0, 0]}>
+    {it.k === 'bread' && <mesh position={[0, 0.06, 0]} castShadow scale={[1, 0.45, 1]}><sphereGeometry args={[0.16, 14, 10]} />{std('#c88a48')}</mesh>}
+    {it.k === 'jar' && <Jar p={[0, 0, 0]} s={0.55} c="#a85a30" />}
+    {it.k === 'cup' && <mesh position={[0, 0.06, 0]} castShadow><cylinderGeometry args={[0.06, 0.045, 0.12, 12]} />{std('#b0703a')}</mesh>}
+    {it.k === 'wood' && Array.from({length: 7}).map((_, j) => <mesh key={j} position={[(j % 3 - 1) * 0.11, 0.06 + Math.floor(j / 3) * 0.1, 0]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.05, 0.055, 0.9, 7]} />{pm('wood', '#7a5432', 40 + j)}</mesh>)}
+    {it.k === 'book' && <mesh position={[0, 0.035, 0]} castShadow><boxGeometry args={[0.34, 0.07, 0.26]} />{std('#6a2418')}</mesh>}
+    {it.k === 'note' && <mesh position={[0, 0.005, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.16, 0.11]} />{std('#ece0c0', {side: THREE.DoubleSide})}</mesh>}
+  </group>)}
+</>;

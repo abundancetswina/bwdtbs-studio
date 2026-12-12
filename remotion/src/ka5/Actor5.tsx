@@ -30,6 +30,11 @@ export const CAST5: Record<string, C3> = {
   villwoman: {skin: '#b07a50', robe: '#6a4a7a', belt: '#c8a050', veil: '#e8dcc0', h: 0.98, flare: 0.6, hx: 0.94, hy: 1.04},
   beggar: {skin: '#8a5a3c', robe: '#8a7a62', belt: '#5a4a3a', wrap: '#a89a80', band: '#5a4a3a', beard: '#9a9aa0', beardStyle: 'long', brow: '#9a9aa0', h: 0.98, stoop: 0.2},
   elder: {skin: '#c99067', robe: '#e8dcc0', under: '#3f6aa0', belt: '#3f6aa0', wrap: '#f4ecd8', band: '#3f6aa0', beard: '#ecebf2', beardStyle: 'long', brow: '#ecebf2', h: 1.0, stoop: 0.12},
+  // long-form lf01 (12 Dec 2026): Mara (young woman, slate-blue robe, cream veil), Ruth (her friend, terracotta robe, ochre veil),
+  // Elijah (prophet: rough brown garment, leather belt, mantle, long greying beard)
+  mara: {skin: '#b88056', robe: '#4a6e8e', belt: '#c8a050', veil: '#eadcc0', h: 0.97, flare: 0.6, hx: 0.93, hy: 1.05},
+  ruth: {skin: '#8a5a3c', robe: '#a8502e', belt: '#e8c060', veil: '#d8a848', h: 0.99, flare: 0.65, hx: 0.96, hy: 1.02},
+  elijah: {skin: '#9a6a44', robe: '#6a4a2a', belt: '#3a2414', mantle: '#8a7450', hair: '#4a4040', hairStyle: 'long', beard: '#5a5050', beardStyle: 'long', brow: '#4a4040', h: 1.05, w: 1.02},
   child: {skin: '#8a5a3c', robe: '#efe3c8', under: '#c0532e', belt: '#c0532e', hair: '#1e140e', hairStyle: 'curly', h: 0.64, head: 1.12},
 };
 export const CAST3K = CAST5;

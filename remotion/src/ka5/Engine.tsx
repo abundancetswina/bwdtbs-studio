@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Sequence, interpolate, Easing, useCurrentFrame} from 'remotion';
 import {World, Sky} from '../Kit3D';
 import {Actor5, Arm3, Pose3, Emo} from './Actor5';
-import {Village5, Villa, Eden} from './Sets';
+import {Village5, Villa, Eden, Room, Wild, Props, Prop} from './Sets';
 import {Post} from '../ka4/Post';
 
 // KA v5 production engine (8 Dec 2026). A daily episode is DATA: a list of shots (camera keys, light preset, set,
@@ -28,6 +28,8 @@ const isKeys = (v: any) => Array.isArray(v) && v.length > 0 && Array.isArray(v[0
 export const LIGHT: Record<string, {sky: Sky; grade: string}> = {
   DAY: {sky: {top: '#3a78c8', mid: '#94c2ea', horizon: '#f2eedc', sun: [-9, 13, 10], sunColor: '#fff0d0', sunI: 2.8, amb: 1.95, fog: [30, 110]}, grade: 'brightness(1.17) contrast(0.84) saturate(0.84)'},
   GOLD: {sky: {top: '#4a62b0', mid: '#e8b090', horizon: '#ffe0b0', sun: [-12, 8, 10], sunColor: '#ffd8a0', sunI: 2.9, amb: 1.85, fog: [28, 100]}, grade: 'brightness(1.17) contrast(0.84) saturate(0.84)'},
+  // NIGHT (12 Dec 2026, long-form): cold moonlight, stars; warm practical lights (lamps) come from the set
+  NIGHT: {sky: {top: '#0c1230', mid: '#1e2a52', horizon: '#34406a', sun: [8, 12, 6], sunColor: '#a8bcff', sunI: 1.6, amb: 0.95, fog: [14, 70], night: true}, grade: 'brightness(1.25) contrast(0.92) saturate(0.88)'},
   SUNSET: {sky: {top: '#34306e', mid: '#d0786a', horizon: '#ffbe7a', sun: [-16, 3.2, 7], sunColor: '#ffa050', sunI: 3.2, amb: 1.6, fog: [16, 70]}, grade: 'brightness(1.45) contrast(0.84) saturate(0.8)'},
 };
 const VIG = 'radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(14,8,22,0.3) 100%)';
@@ -35,7 +37,7 @@ const VIG = 'radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(14,8,22
 export type Act = {who: string; p: KF<V3>; rot?: KF<number>; pose?: Pose3; pose2?: Pose3; poseT?: KF<number>; arms?: KF<Arm3>; armTo?: Arm3; armT?: KF<number>;
   emo?: Emo; emo2?: Emo; mix?: KF<number>; gaze?: KF<[number, number]>; headPitch?: KF<number>; headYaw?: KF<number>; lean?: KF<number>;
   talk?: boolean; holds?: 'pouch' | 'bowl' | 'staff'; s?: number; fo?: number; id?: string};
-export type Shot = {id: string; frames: number; light: keyof typeof LIGHT; set?: 'village' | 'villa' | 'eden'; glow?: KF<number>; dusk?: boolean; life?: boolean;
+export type Shot = {id: string; frames: number; light: keyof typeof LIGHT; set?: 'village' | 'villa' | 'eden' | 'room' | 'wild'; fx?: 'wind' | 'quake' | 'fire' | 'voice'; props?: Prop[]; lamp?: KF<number>; glow?: KF<number>; dusk?: boolean; life?: boolean;
   cam: {pos: KF<V3>; look: KF<V3>; fov?: KF<number>}; cast: Act[]; focus?: KF<V3> | null; ap?: number; blur?: number; bloom?: number;
   dust?: {who: number; until: number}; burst?: {at: number; p: V3}; desc?: string};
 export type Mouth = Record<string, number[]>;
@@ -49,11 +51,14 @@ const Dust: React.FC<{f: number; pos: (t: number) => V3; until: number}> = ({f, 
 
 export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mouth}> = ({s, f, start, mouth}) => {
   const L = LIGHT[s.light];
-  const pos = kf(s.cam.pos, f)!, look = kf(s.cam.look, f)!, fov = kf(s.cam.fov, f) ?? 40;
+  const p0 = kf(s.cam.pos, f)!, look = kf(s.cam.look, f)!, fov = kf(s.cam.fov, f) ?? 40;
+  const pos: V3 = s.fx === 'quake' ? [p0[0] + Math.sin(f * 1.7) * 0.07 + Math.sin(f * 4.1) * 0.03, p0[1] + Math.sin(f * 2.3) * 0.05, p0[2]] : p0;
   const shot = {from: pos, to: pos, look, fov, frames: 1};
   const focus = s.focus === null ? null : kf(s.focus ?? undefined, f);
-  return <AbsoluteFill style={{filter: L.grade}}><World f={f} shot={shot} sky={L.sky} clouds grade={VIG}>
-    {s.set === 'eden' ? <Eden f={f + start} glow={kf(s.glow, f) ?? 0} /> : <Village5 f={f + start} dusk={s.dusk} life={s.life} />}
+  return <AbsoluteFill style={{filter: L.grade}}><World f={f} shot={shot} sky={L.sky} clouds={!L.sky.night && s.set !== 'room'} stars={!!L.sky.night} grade={VIG}>
+    {s.set === 'eden' ? <Eden f={f + start} glow={kf(s.glow, f) ?? 0} /> : s.set === 'room' ? <Room f={f + start} night={!!L.sky.night} lamp={kf(s.lamp, f) ?? 1} />
+      : s.set === 'wild' ? <Wild f={f + start} fx={s.fx} glow={kf(s.glow, f) ?? 0} /> : <Village5 f={f + start} dusk={s.dusk} life={s.life} />}
+    {s.props && <Props items={s.props} />}
     {s.set === 'villa' && <Villa f={f} />}
     {s.cast.map((a, i) => {
       const ff = f + (a.fo ?? 0);

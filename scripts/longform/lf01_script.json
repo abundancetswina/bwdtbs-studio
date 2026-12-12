@@ -1,438 +1,475 @@
 {
-  "id": "lf01",
-  "title": "Why Don't I Feel God? | An Animated Bible Story",
-  "status": "SCRIPT_DRAFT_INDEPENDENT_FACT_CHECK_REQUIRED",
-  "fictional": true,
-  "format": {
-    "width": 1920,
-    "height": 1080,
-    "fps": 30
+ "id": "lf01",
+ "title": "Why Don't I Feel God? | An Animated Bible Story",
+ "status": "FACT_CHECK_PASS_12_DEC_2026",
+ "fictional": true,
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "estimated_chapters": true,
+ "word_count": 1960,
+ "reference_urls": [
+  "https://www.bible.com/bible/114/HEB.13.5.nkjv",
+  "https://www.bible.com/en-GB/bible/114/PSA.34.18",
+  "https://www.bible.com/bible/114/2CO.5.7.NKJV",
+  "https://www.bible.com/bible/114/LAM.3.22-23.nkjv",
+  "https://www.bible.com/bible/114/1KI.19.NKJV",
+  "https://www.bible.com/bible/114/ROM.8.NKJV"
+ ],
+ "notes": [
+  "Author checked quoted excerpts against NKJV version 114; not independent PASS.",
+  "Chapter times are placeholders until Kokoro voice timings exist.",
+  "No publishing before independent fact-check and final render QA.",
+  "Suggested voices: Mara af_heart, Ruth af_bella, angel am_echo, narrator am_fenrir. Suggested new cast entries and sets not implemented."
+ ],
+ "lines": [
+  {
+   "sec": "Cold open",
+   "who": "narr",
+   "text": "Mara prayed every night for a year. And felt nothing.",
+   "gap": 0.55
   },
-  "estimated_chapters": true,
-  "word_count": 2074,
-  "sections": [
-    {
-      "chapter": "Cold open",
-      "time": "0:00",
-      "scene": "Night interior. Title overlay from frame zero. Mara puts down her phone and kneels; close-up as she stops mid-prayer.",
-      "lines": [
-        {
-          "who": "narr",
-          "text": "Mara prayed every night for a year. And felt nothing.",
-          "gap": 0.5
-        },
-        {
-          "who": "narr",
-          "text": "Tonight, she put her phone face down, pulled her blanket off the bed, and knelt beside it. Outside, a car passed. Somewhere a dog barked. Inside, all she could hear was the clock.",
-          "gap": 0.5
-        },
-        {
-          "who": "mara",
-          "text": "God, I'm still here. Are You?",
-          "gap": 0.7
-        },
-        {
-          "who": "narr",
-          "text": "She waited. No warmth, no sudden peace, no answer she could recognise. She reached for her Bible, then stopped. What if the silence meant she had already lost Him?",
-          "gap": 0.5
-        }
-      ]
-    },
-    {
-      "chapter": "The promise",
-      "time": "0:30",
-      "scene": "Slow push toward the closed Bible; match cut to morning.",
-      "lines": [
-        {
-          "who": "narr",
-          "text": "Mara is a fictional character, but perhaps her question sounds familiar. Maybe there was a time when prayer felt natural to you. Now even opening your Bible feels like work. Stay with Mara. We will discover why feelings are not the measure of God's nearness, what a weary prophet teaches us about His care, and how Jesus gives us a reason to keep coming to God even on the days when we feel nothing.",
-          "gap": 0.5
-        },
-        {
-          "who": "narr",
-          "text": "This is not a story about finding the perfect prayer that makes every difficult feeling disappear. It is a story about finding something steadier than a feeling.",
-          "gap": 0.5
-        }
-      ]
-    },
-    {
-      "chapter": "The silence",
-      "time": "1:00",
-      "scene": "Chapter card over morning street. Mara walks to work; evening conversation with friend Ruth in courtyard. Alternate wide, two-shot, OTS and close coverage.",
-      "lines": [
-        {
-          "who": "narr",
-          "text": "The next morning, Mara woke before her alarm. She made tea, forgot to drink it, and hurried out the door. At work, she answered messages and smiled when someone asked how she was. Nobody could tell how tired she felt. She had become good at looking fine.",
-          "gap": 0.5
-        },
-        {
-          "who": "narr",
-          "text": "On the way home, her friend Ruth called. They had been friends for years, but recently Mara had stopped answering her calls. This time, she picked up.",
-          "gap": 0.5
-        },
-        {
-          "who": "ruth",
-          "text": "Are you free for a little walk? I haven't seen you properly in weeks.",
-          "gap": 0.7
-        },
-        {
-          "who": "mara",
-          "text": "I'm fine. Just busy.",
-          "gap": 0.7
-        },
-        {
-          "who": "ruth",
-          "text": "You don't have to explain anything if you don't want to. I can bring you something to eat.",
-          "gap": 0.7
-        },
-        {
-          "who": "narr",
-          "text": "Half an hour later, Ruth arrived with two cups of tea and a paper bag of bread. They sat outside while the sky slowly changed colour. For a while, neither of them said much.",
-          "gap": 0.5
-        },
-        {
-          "who": "mara",
-          "text": "Do you ever pray and feel like your words are just hitting the ceiling?",
-          "gap": 0.7
-        },
-        {
-          "who": "ruth",
-          "text": "Yes. There have been seasons like that for me.",
-          "gap": 0.7
-        },
-        {
-          "who": "mara",
-          "text": "But you always look so sure. When everyone talks about how close they feel to God, I just nod. I used to feel that too. Maybe I did something wrong. Maybe He got tired of me.",
-          "gap": 0.7
-        },
-        {
-          "who": "ruth",
-          "text": "Is there something specific you need to confess or make right? We can talk about it. But don't decide that God has rejected you just because your emotions have changed.",
-          "gap": 0.7
-        },
-        {
-          "who": "narr",
-          "text": "Ruth opened Hebrews, a New Testament book encouraging believers to persevere in faith. Near the end, the writer tells them to live without greed and to be content, grounding that instruction in God's faithful presence.",
-          "gap": 0.5
-        },
-        {
-          "who": "ruth",
-          "text": "Hebrews chapter thirteen, verse five records this promise: “I will never leave you nor forsake you.”",
-          "gap": 0.7
-        },
-        {
-          "who": "mara",
-          "text": "Then why doesn't it feel true?",
-          "gap": 0.7
-        },
-        {
-          "who": "ruth",
-          "text": "A promise can be true before you feel its comfort. God isn't asking you to pretend your loneliness is imaginary. He's giving you a reason not to let loneliness have the final word.",
-          "gap": 0.7
-        },
-        {
-          "who": "narr",
-          "text": "Mara looked at the sentence on the page. She had read it before. But that evening she noticed something: God's promise was not a description of how she would feel every night. It was an assurance of His faithfulness.",
-          "gap": 0.5
-        },
-        {
-          "who": "mara",
-          "text": "So I don't have to lie when someone asks how I'm doing?",
-          "gap": 0.7
-        },
-        {
-          "who": "ruth",
-          "text": "No. You can tell the truth about your pain and still trust Him. And you can let someone sit beside you while you do.",
-          "gap": 0.7
-        },
-        {
-          "who": "narr",
-          "text": "Before Ruth left, Mara wrote the reference on a piece of paper and put it beside her bed. She did not feel suddenly different. But she had stopped treating the silence as proof of abandonment. That was a small beginning.",
-          "gap": 0.5
-        }
-      ]
-    },
-    {
-      "chapter": "Under the broom tree",
-      "time": "4:00",
-      "scene": "Chapter card. Bible opens; crane transition into wilderness. Elijah flees, rests beneath a broom tree; water and bread; Horeb cave, wind, earthquake and fire at safe distance, then quiet. No depiction of the Father; narration only.",
-      "lines": [
-        {
-          "who": "narr",
-          "text": "Two days later, Mara had a difficult morning. An unexpected bill arrived, she missed her bus, and the sense of heaviness returned. By the time she got home, the little piece of paper by her bed seemed almost insulting.",
-          "gap": 0.5
-        },
-        {
-          "who": "mara",
-          "text": "I thought I was doing better. Why am I back here?",
-          "gap": 0.7
-        },
-        {
-          "who": "narr",
-          "text": "She sent Ruth a message. Ruth called and asked whether she remembered Elijah. Mara remembered the name, but not the story.",
-          "gap": 0.5
-        },
-        {
-          "who": "ruth",
-          "text": "He was a prophet in ancient Israel. The Old Testament book of First Kings tells us about a time when he was in serious danger. After the confrontation with the prophets of Baal on Mount Carmel, Queen Jezebel threatened his life. He fled.",
-          "gap": 0.7
-        },
-        {
-          "who": "narr",
-          "text": "Picture the wilderness. Elijah had travelled far from the people and the conflict. In First Kings chapter nineteen, he sat beneath a broom tree, so overwhelmed that he prayed for his life to end. Then he lay down and slept.",
-          "gap": 0.5
-        },
-        {
-          "who": "narr",
-          "text": "What happened next matters. An angel touched him. First Kings chapter nineteen, verse five records the angel's words:",
-          "gap": 0.5
-        },
-        {
-          "who": "angel",
-          "text": "“Arise and eat.”",
-          "gap": 0.7
-        },
-        {
-          "who": "narr",
-          "text": "There was food and water nearby. Elijah ate, drank, and slept again. The angel returned a second time. He needed strength for the journey ahead. Eventually Elijah travelled to Horeb, the mountain of God, and stayed in a cave.",
-          "gap": 0.5
-        },
-        {
-          "who": "narr",
-          "text": "There was a powerful wind, then an earthquake, then fire. The passage tells us the Lord was not in those dramatic events. After the fire came a quiet voice. Elijah covered his face and stood at the cave entrance. God addressed him, gave him instructions for what came next, and told him there were still seven thousand in Israel who had not bowed to Baal.",
-          "gap": 0.5
-        },
-        {
-          "who": "mara",
-          "text": "Wait. Elijah thought he was alone, and he wasn't?",
-          "gap": 0.7
-        },
-        {
-          "who": "ruth",
-          "text": "That's what the passage shows. His circumstances were dangerous and his distress was real, but his understanding of the whole situation was limited. God knew what Elijah did not know.",
-          "gap": 0.7
-        },
-        {
-          "who": "narr",
-          "text": "Elijah's experience was a particular moment in Israel's history. It is not a formula for getting an audible answer, and it does not promise that every exhausted believer will feel better after a meal. But look at the care in that account: before the long journey, there was food and rest. His exhaustion was not treated as something beneath God's attention.",
-          "gap": 0.5
-        },
-        {
-          "who": "ruth",
-          "text": "Have you eaten today, Mara? And how have you been sleeping?",
-          "gap": 0.7
-        },
-        {
-          "who": "mara",
-          "text": "Not well. I keep waking up and thinking about everything. I don't really want anyone to know.",
-          "gap": 0.7
-        },
-        {
-          "who": "ruth",
-          "text": "I'm glad you told me. Let's not make you carry all this alone. Can we arrange for you to speak to someone who can help? A trusted person at church and, if this keeps weighing on you, a health professional too.",
-          "gap": 0.7
-        },
-        {
-          "who": "narr",
-          "text": "If you are experiencing deep despair, please speak to a trusted person, a pastor or a mental health professional. If you might hurt yourself or are in immediate danger, seek urgent help now. Receiving care is not a failure of faith.",
-          "gap": 0.5
-        },
-        {
-          "who": "narr",
-          "text": "That night, Mara ate dinner with Ruth. They did not solve every problem. They simply made room for honesty. And for the first time in weeks, Mara did not try to make herself feel spiritual before going to sleep.",
-          "gap": 0.5
-        }
-      ]
-    },
-    {
-      "chapter": "Something steadier",
-      "time": "7:00",
-      "scene": "Chapter card. Morning window, GOLD courtyard conversation, Bible page, cross silhouette and empty tomb with sunrise. Cut to Mara helping neighbour. No invented words of Jesus.",
-      "lines": [
-        {
-          "who": "narr",
-          "text": "A few days later, Mara met Ruth again. She had slept a little better and made an appointment to talk about how she had been feeling. Yet something still troubled her.",
-          "gap": 0.5
-        },
-        {
-          "who": "mara",
-          "text": "What if I never get back to the way things were? I miss feeling excited about everything. I miss praying without having to fight through my thoughts.",
-          "gap": 0.7
-        },
-        {
-          "who": "ruth",
-          "text": "I understand. But we shouldn't make yesterday's experience the condition for trusting God today.",
-          "gap": 0.7
-        },
-        {
-          "who": "narr",
-          "text": "Ruth turned to Psalm thirty-four, a song of David that speaks about seeking the Lord amid fear and trouble. Psalm thirty-four, verse eighteen says:",
-          "gap": 0.5
-        },
-        {
-          "who": "ruth",
-          "text": "“The Lord is near to those who have a broken heart, And saves such as have a contrite spirit.”",
-          "gap": 0.7
-        },
-        {
-          "who": "mara",
-          "text": "I always thought brokenness meant I needed to fix myself first.",
-          "gap": 0.7
-        },
-        {
-          "who": "ruth",
-          "text": "You can come to God honestly. This psalm doesn't say that righteous people never face trouble. It speaks of God's care in the middle of it.",
-          "gap": 0.7
-        },
-        {
-          "who": "narr",
-          "text": "Then Ruth opened Paul's second letter to the Corinthians. Paul was writing to Christians about suffering, hope beyond this life and the confidence of belonging to the Lord.",
-          "gap": 0.5
-        },
-        {
-          "who": "ruth",
-          "text": "Second Corinthians chapter five, verse seven: “For we walk by faith, not by sight.”",
-          "gap": 0.7
-        },
-        {
-          "who": "ruth",
-          "text": "Paul is talking about trusting God even while we await our future with Him. That doesn't mean ignoring what is happening around us. Applied to this moment, it means we need not make our present experience the final authority on God's character.",
-          "gap": 0.7
-        },
-        {
-          "who": "mara",
-          "text": "But what am I actually trusting in?",
-          "gap": 0.7
-        },
-        {
-          "who": "narr",
-          "text": "That was the question Ruth had hoped Mara would ask. Not how to manufacture a feeling, but who could be trusted when a feeling failed.",
-          "gap": 0.5
-        },
-        {
-          "who": "ruth",
-          "text": "Jesus. Our hope is not that we have prayed well enough to deserve God. It is that Jesus died for our sins and rose again. Through faith in Him we are reconciled to God. He is alive, and He intercedes for His people.",
-          "gap": 0.7
-        },
-        {
-          "who": "narr",
-          "text": "Paul explains in Romans chapter eight, verses thirty-one to thirty-nine, that suffering does not separate believers from God's love in Christ. Jesus' death, resurrection and intercession are the grounds of that confidence. They happened independently of Mara's emotional state.",
-          "gap": 0.5
-        },
-        {
-          "who": "ruth",
-          "text": "Your feelings matter, but they don't decide whether Jesus rose from the dead. They don't rewrite His work. And when you are struggling, you can come to Him as you are, confess what needs confessing, and ask for help without putting on a performance.",
-          "gap": 0.7
-        },
-        {
-          "who": "narr",
-          "text": "Mara took a long breath. She had spent months asking herself whether she was feeling enough. Now a different question began to take shape: what would it look like to trust Jesus today?",
-          "gap": 0.5
-        },
-        {
-          "who": "narr",
-          "text": "The next morning, she carried a bag of groceries up the stairs and noticed her neighbour struggling with a heavy box. Normally, she would hurry inside. This time, she stopped.",
-          "gap": 0.5
-        },
-        {
-          "who": "mara",
-          "text": "Would you like a hand with that?",
-          "gap": 0.7
-        },
-        {
-          "who": "narr",
-          "text": "It was an ordinary act, not a dramatic spiritual experience. Yet it was one way to live out her faith. Later she opened Lamentations, a book of grief over the devastation of Jerusalem. In the middle of sorrow, the writer remembers God's mercy. Lamentations chapter three, verses twenty-two and twenty-three say:",
-          "gap": 0.5
-        },
-        {
-          "who": "narr",
-          "text": "“Through the Lord’s mercies we are not consumed, Because His compassions fail not. They are new every morning; Great is Your faithfulness.”",
-          "gap": 0.5
-        },
-        {
-          "who": "narr",
-          "text": "Hope in that book does not erase the ruins. It remembers God's character while the grief is still real. Mara could begin again, not because the previous day had been perfect, but because God is faithful.",
-          "gap": 0.5
-        }
-      ]
-    },
-    {
-      "chapter": "Three things you can do today",
-      "time": "10:00",
-      "scene": "Three clean takeaway cards with references; return to Mara carrying out each action. Hopeful bed.",
-      "lines": [
-        {
-          "who": "narr",
-          "text": "If this story sounds like your life, here are three small things you can do today.",
-          "gap": 0.5
-        },
-        {
-          "who": "narr",
-          "text": "First, pray honestly. Psalm thirty-four, verse eighteen reminds us of God's nearness to the brokenhearted. Tell Him what is happening rather than inventing a feeling. A simple prayer can begin with, God, I feel far away, and I need Your help.",
-          "gap": 0.5
-        },
-        {
-          "who": "narr",
-          "text": "Second, choose one promise to return to. Hebrews thirteen, verse five is a good place to start. Read its surrounding verses. Write down the promise, and when the thought that God has abandoned you returns, remember what He has said.",
-          "gap": 0.5
-        },
-        {
-          "who": "narr",
-          "text": "Third, take one faithful step and seek support. Second Corinthians five, verse seven directs our attention to faith rather than sight. Make the phone call. Eat something nourishing. Keep the appointment. Read a few verses. You do not need to complete a spiritual marathon today.",
-          "gap": 0.5
-        },
-        {
-          "who": "narr",
-          "text": "Choose just one of those steps before this day ends. You are not trying to earn God's love by doing it. You are learning to respond to Him in trust.",
-          "gap": 0.5
-        }
-      ]
-    },
-    {
-      "chapter": "A prayer for the quiet days",
-      "time": "11:10",
-      "scene": "SUNSET interior mirrors opening; Mara opens Bible, texts Ruth, prays; no supernatural apparition. End question then Subscribe card.",
-      "lines": [
-        {
-          "who": "narr",
-          "text": "A week after that lonely night, Mara knelt beside the same bed. The clock still ticked. There was no spectacular change in the room. But this time she did not wait for a feeling before she opened her Bible. She had a friend to call, help to receive, and a promise to remember.",
-          "gap": 0.5
-        },
-        {
-          "who": "mara",
-          "text": "Jesus, I don't understand everything. But I want to trust You.",
-          "gap": 0.7
-        },
-        {
-          "who": "narr",
-          "text": "If you would like, pray along. These are words we can use to pray, not a quotation from Scripture.",
-          "gap": 0.5
-        },
-        {
-          "who": "narr",
-          "text": "Father, thank You for sending Jesus for us. You know what I am feeling and what I cannot explain. Forgive my sins, help me to trust Your promises, and give me courage to receive the care I need. Teach me to follow Jesus in the ordinary things today, whether I feel strong or weak. Thank You for Your faithfulness. In Jesus' name, amen.",
-          "gap": 0.5
-        },
-        {
-          "who": "narr",
-          "text": "Here is a question to carry with you: what promise from God's Word can you return to when your feelings change? You can share the reference in the comments, without sharing anything private. Subscribe for the next story.",
-          "gap": 0.5
-        }
-      ]
-    }
-  ],
-  "reference_urls": [
-    "https://www.bible.com/bible/114/HEB.13.5.nkjv",
-    "https://www.bible.com/en-GB/bible/114/PSA.34.18",
-    "https://www.bible.com/bible/114/2CO.5.7.NKJV",
-    "https://www.bible.com/bible/114/LAM.3.22-23.nkjv",
-    "https://www.bible.com/bible/114/1KI.19.NKJV",
-    "https://www.bible.com/bible/114/ROM.8.NKJV"
-  ],
-  "notes": [
-    "Author checked quoted excerpts against NKJV version 114; not independent PASS.",
-    "Chapter times are placeholders until Kokoro voice timings exist.",
-    "No publishing before independent fact-check and final render QA.",
-    "Suggested voices: Mara af_heart, Ruth af_bella, angel am_echo, narrator am_fenrir. Suggested new cast entries and sets not implemented."
-  ]
+  {
+   "sec": "Cold open",
+   "who": "narr",
+   "text": "Tonight, she set down her lamp, pulled the blanket from her mat, and knelt beside it. Outside, a cart rolled past. Somewhere a dog barked. Inside, all she could hear was the wind at the shutter.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Cold open",
+   "who": "mara",
+   "text": "God, I'm still here. Are You?",
+   "gap": 0.6
+  },
+  {
+   "sec": "Cold open",
+   "who": "narr",
+   "text": "She waited. No warmth, no sudden peace, no answer she could recognise. She reached for her Bible, then stopped. What if the silence meant she had already lost Him?",
+   "gap": 1.4
+  },
+  {
+   "sec": "The promise",
+   "who": "narr",
+   "text": "Mara is a made-up character. But maybe her question sounds familiar. Maybe prayer once felt easy, and now even opening your Bible feels like work.",
+   "gap": 0.55
+  },
+  {
+   "sec": "The promise",
+   "who": "narr",
+   "text": "Stay with Mara. We'll see why feelings are not the measure of God's nearness, what a worn-out prophet teaches us about God's care, and why Jesus gives us a reason to keep coming to God, even on the days we feel nothing.",
+   "gap": 0.55
+  },
+  {
+   "sec": "The promise",
+   "who": "narr",
+   "text": "This isn't a story about the perfect prayer that makes every hard feeling disappear. It's about finding something steadier than a feeling.",
+   "gap": 1.4
+  },
+  {
+   "sec": "Chapter 1: The silence",
+   "who": "narr",
+   "text": "The next morning, Mara woke before sunrise. She drew water, forgot to drink it, and hurried to her stall in the market. She smiled when customers asked how she was. Nobody could tell how tired she felt. She had become good at looking fine.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 1: The silence",
+   "who": "narr",
+   "text": "That evening, her friend Ruth came by. They had been friends for years, but lately Mara had been avoiding her.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 1: The silence",
+   "who": "ruth",
+   "text": "Walk with me? I haven't seen you properly in weeks.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 1: The silence",
+   "who": "mara",
+   "text": "I'm fine. Just busy.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 1: The silence",
+   "who": "ruth",
+   "text": "You don't have to explain anything. I brought bread. Let's just sit.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 1: The silence",
+   "who": "narr",
+   "text": "They sat on the steps while the sky slowly changed colour. For a while, neither of them said much.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 1: The silence",
+   "who": "mara",
+   "text": "Do you ever pray and feel like your words just hit the ceiling?",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 1: The silence",
+   "who": "ruth",
+   "text": "Yes. I've had seasons like that.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 1: The silence",
+   "who": "mara",
+   "text": "But you always seem so sure. When people talk about how close they feel to God, I just nod. I used to feel that too. Maybe I did something wrong. Maybe He got tired of me.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 1: The silence",
+   "who": "ruth",
+   "text": "If there's something you need to confess or make right, we can talk about it. But don't decide God has rejected you just because your feelings have changed.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 1: The silence",
+   "who": "narr",
+   "text": "Ruth opened to Hebrews, a New Testament letter that encourages believers to keep going in faith. Near the end, the writer tells them to be content, and grounds that in God's faithful presence.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 1: The silence",
+   "who": "ruth",
+   "text": "Hebrews chapter thirteen, verse five records this promise: “I will never leave you nor forsake you.”",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 1: The silence",
+   "who": "mara",
+   "text": "Then why doesn't it feel true?",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 1: The silence",
+   "who": "ruth",
+   "text": "A promise can be true before you feel its comfort. God isn't asking you to pretend your loneliness isn't real. He's giving you a reason not to let it have the final word.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 1: The silence",
+   "who": "narr",
+   "text": "Mara had read that verse before. But that evening she noticed something. The promise wasn't a description of how she would feel each night. It was an assurance of His faithfulness.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 1: The silence",
+   "who": "mara",
+   "text": "So I don't have to pretend when someone asks how I'm doing?",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 1: The silence",
+   "who": "ruth",
+   "text": "No. You can be honest about your pain and still trust Him. And you can let someone sit beside you while you do.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 1: The silence",
+   "who": "narr",
+   "text": "Before Ruth left, Mara wrote the reference on a scrap of parchment and set it beside her mat. She didn't feel suddenly different. But she had stopped treating the silence as proof that God had left. It was a small beginning.",
+   "gap": 1.4
+  },
+  {
+   "sec": "Chapter 2: Under the broom tree",
+   "who": "narr",
+   "text": "Two days later, the heaviness came back. A debt she owed came due, her best jar cracked on the way to market, and by evening the little note beside her mat almost seemed to mock her.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 2: Under the broom tree",
+   "who": "mara",
+   "text": "I thought I was doing better. Why am I back here?",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 2: Under the broom tree",
+   "who": "narr",
+   "text": "She went to Ruth's door. Ruth asked if she remembered Elijah. Mara knew the name, but not the story.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 2: Under the broom tree",
+   "who": "ruth",
+   "text": "He was a prophet in ancient Israel. The Old Testament book of First Kings tells how, after God answered by fire on Mount Carmel, Queen Jezebel threatened to kill him. And he ran.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 2: Under the broom tree",
+   "who": "narr",
+   "text": "Picture the wilderness beyond Beersheba. In First Kings chapter nineteen, Elijah sat down under a broom tree, so overwhelmed that he asked God to take his life. Then he lay down and slept.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 2: Under the broom tree",
+   "who": "narr",
+   "text": "What happened next matters. An angel touched him. First Kings chapter nineteen, verse five records the angel's words:",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 2: Under the broom tree",
+   "who": "angel",
+   "text": "“Arise and eat.”",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 2: Under the broom tree",
+   "who": "narr",
+   "text": "By his head was a cake baked on coals, and a jar of water. Elijah ate, drank, and slept again. The angel came a second time, because the journey ahead was too great for him. In the strength of that food, Elijah travelled to Horeb, the mountain of God, and stayed in a cave.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 2: Under the broom tree",
+   "who": "narr",
+   "text": "Then came a great wind, an earthquake, and a fire. But the passage says the Lord was not in the wind, the earthquake, or the fire. After the fire came a still, small voice. Elijah wrapped his face in his mantle and stood at the mouth of the cave.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 2: Under the broom tree",
+   "who": "narr",
+   "text": "God spoke with him, gave him his next task, and told him there were still seven thousand in Israel who had not bowed to Baal.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 2: Under the broom tree",
+   "who": "mara",
+   "text": "Wait. Elijah thought he was alone, and he wasn't?",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 2: Under the broom tree",
+   "who": "ruth",
+   "text": "That's what the passage shows. His danger was real and his distress was real, but he couldn't see the whole picture. God knew what Elijah didn't.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 2: Under the broom tree",
+   "who": "narr",
+   "text": "Elijah's story is a particular moment in Israel's history. It isn't a formula for hearing God's voice, and it doesn't promise that every exhausted believer will feel better after a meal. But look at the care in it. Before the long journey, God gave him food and rest. His exhaustion was not beneath God's attention.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 2: Under the broom tree",
+   "who": "ruth",
+   "text": "Have you eaten today, Mara? And how have you been sleeping?",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 2: Under the broom tree",
+   "who": "mara",
+   "text": "Not well. I keep waking up and thinking about everything. I didn't want anyone to know.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 2: Under the broom tree",
+   "who": "ruth",
+   "text": "I'm glad you told me. You don't have to carry this alone. Let's talk to the elders who care for us, and if this keeps weighing on you, a physician too.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 2: Under the broom tree",
+   "who": "narr",
+   "text": "If you are going through deep despair, please talk to someone you trust, a pastor, or a mental health professional. If you might hurt yourself, or you're in danger, contact local emergency services or a crisis line right now. Receiving care is not a failure of faith.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 2: Under the broom tree",
+   "who": "narr",
+   "text": "That night, Mara ate supper with Ruth. They didn't solve every problem. They simply made room for honesty. And for the first time in weeks, Mara didn't try to make herself feel spiritual before she went to sleep.",
+   "gap": 1.4
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "narr",
+   "text": "A few days later, Mara had slept a little better, and she had spoken with one of the elders about how she was feeling. But one question still wouldn't let her go.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "mara",
+   "text": "What if I never get back to how things were? I miss praying without having to fight my own thoughts.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "ruth",
+   "text": "I understand. But yesterday's feelings can't be the condition for trusting God today.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "narr",
+   "text": "Ruth turned to Psalm thirty-four, a song of David about seeking the Lord in fear and trouble.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "ruth",
+   "text": "Psalm thirty-four, verse eighteen: “The LORD is near to those who have a broken heart, And saves such as have a contrite spirit.”",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "mara",
+   "text": "I always thought being broken meant I had to fix myself first.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "ruth",
+   "text": "You can come to God honestly. This psalm doesn't say the righteous never face trouble. It speaks of His care right in the middle of it.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "narr",
+   "text": "Then Ruth opened Second Corinthians, a letter Paul wrote to the church in Corinth. In this part, he writes about suffering, and the hope of being with the Lord.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "ruth",
+   "text": "Second Corinthians chapter five, verse seven: “For we walk by faith, not by sight.”",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "ruth",
+   "text": "Paul is talking about trusting God while we wait for our future with Him. For you, right now, it means your present experience doesn't get the final say about who God is.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "mara",
+   "text": "But what am I actually trusting in?",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "narr",
+   "text": "That was the question Ruth had hoped she would ask. Not how to make a feeling happen, but who could be trusted when a feeling failed.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "ruth",
+   "text": "Jesus. Our hope isn't that we've prayed well enough to deserve God. It's that Jesus died for our sins and rose again. Through faith in Him we are made right with God. He is alive, and He intercedes for His people.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "narr",
+   "text": "In Romans chapter eight, verses thirty-one to thirty-nine, Paul says that nothing, not trouble, not danger, not even death, can separate believers from the love of God in Christ Jesus. Jesus' death, resurrection and intercession are the ground of that confidence. They don't change with Mara's feelings.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "ruth",
+   "text": "Your feelings matter. But they don't decide whether Jesus rose from the dead. And when you're struggling, you can come to Him as you are, confess what needs confessing, and ask for help, without putting on a performance.",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "narr",
+   "text": "Mara took a long breath. For months she had asked herself whether she was feeling enough. Now a different question took shape. What would it look like to trust Jesus today?",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "narr",
+   "text": "The next morning, on her way to the well, she saw an old neighbour struggling with a heavy load of firewood. Normally she would hurry past. This time, she stopped.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "mara",
+   "text": "Can I help you carry that?",
+   "gap": 0.6
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "narr",
+   "text": "It was an ordinary moment, not a dramatic spiritual experience. But it was faith, lived out. That evening she opened Lamentations, a book of grief written over the ruins of Jerusalem. In the middle of sorrow, the writer remembers God's mercy. Lamentations chapter three, verses twenty-two and twenty-three:",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "narr",
+   "text": "“Through the LORD’s mercies we are not consumed, Because His compassions fail not. They are new every morning; Great is Your faithfulness.”",
+   "gap": 0.55
+  },
+  {
+   "sec": "Chapter 3: Something steadier",
+   "who": "narr",
+   "text": "Hope in that book doesn't pretend the ruins aren't there. It remembers who God is while the grief is still real. Mara could begin again, not because yesterday had been perfect, but because God is faithful.",
+   "gap": 1.4
+  },
+  {
+   "sec": "Three things you can do today",
+   "who": "narr",
+   "text": "If this story sounds like your life, here are three small things you can do today.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Three things you can do today",
+   "who": "narr",
+   "text": "One. Pray honestly. Psalm thirty-four, verse eighteen tells us the Lord is near to the brokenhearted. Tell Him the truth instead of performing a feeling. You could start with: God, I feel far away, and I need Your help.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Three things you can do today",
+   "who": "narr",
+   "text": "Two. Hold on to one promise. Start with Hebrews thirteen, verse five, and read the verses around it. Write it down. When the thought comes that God has left you, remember what He has said.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Three things you can do today",
+   "who": "narr",
+   "text": "Three. Take one faithful step, and let others help. Second Corinthians five, verse seven points us to faith, not sight. Talk to someone you trust. Eat something good. Keep that appointment. Read a few verses. You don't have to run a spiritual marathon today.",
+   "gap": 0.55
+  },
+  {
+   "sec": "Three things you can do today",
+   "who": "narr",
+   "text": "Choose one of those before today ends. You're not earning God's love by doing it. You're learning to respond to Him in trust.",
+   "gap": 1.4
+  },
+  {
+   "sec": "A prayer for the quiet days",
+   "who": "narr",
+   "text": "A week after that lonely night, Mara knelt beside the same mat. The wind still rattled the shutter. Nothing spectacular changed in the room. But this time she didn't wait for a feeling before she opened her Bible. She had a friend, help she had accepted, and a promise to remember.",
+   "gap": 0.55
+  },
+  {
+   "sec": "A prayer for the quiet days",
+   "who": "mara",
+   "text": "Jesus, I don't understand everything. But I want to trust You.",
+   "gap": 0.6
+  },
+  {
+   "sec": "A prayer for the quiet days",
+   "who": "narr",
+   "text": "If you'd like, pray along with us. These are simply words we can use to pray, not a quote from Scripture.",
+   "gap": 0.55
+  },
+  {
+   "sec": "A prayer for the quiet days",
+   "who": "narr",
+   "text": "Father, thank You for sending Jesus for us. You know what I am feeling and what I cannot explain. Forgive my sins, help me to trust Your promises, and give me courage to receive the care I need. Teach me to follow Jesus in the ordinary things today, whether I feel strong or weak. Thank You for Your faithfulness. In Jesus' name, amen.",
+   "gap": 0.55
+  },
+  {
+   "sec": "A prayer for the quiet days",
+   "who": "narr",
+   "text": "Here's a question to carry with you. What promise from God's Word will you return to when your feelings change? Share the reference in the comments, without sharing anything private. And subscribe for the next story.",
+   "gap": 2.0
+  }
+ ],
+ "setting": "Timeless Bible-era village (Abundance chose this 12 Dec 2026 so the story uses the approved KA v5 sets); Elijah scenes in the wilderness and at Horeb.",
+ "fact_check": "Independent agent PASS 12 Dec 2026: all 5 NKJV quotes exact on bible.com v114; 3 optional polish fixes applied (1 Kgs 19:6 wording, 2 Cor context, crisis-line wording)."
 }

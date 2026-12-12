@@ -98,7 +98,7 @@ export const World: React.FC<{f: number; shot: Shot; sky?: keyof typeof SKIES | 
   const {width, height} = useVideoConfig();
   const S = typeof sky === 'string' ? SKIES[sky] : sky;
   return <AbsoluteFill style={{background: `linear-gradient(180deg, ${S.top} 0%, ${S.mid} 45%, ${S.horizon} 70%)`}}>
-    {clouds && <AbsoluteFill>{[[60, 180, 1], [520, 120, 1.3], [820, 330, 0.9], [250, 420, 0.7]].map(([x, y, k], i) => { const xx = (x + f * (0.25 + i * 0.08)) % 1300 - 150;
+    {clouds && <AbsoluteFill>{[[60, 180, 1], [520, 120, 1.3], [820, 330, 0.9], [250, 420, 0.7]].map(([x, y, k], i) => { const xx = (x * (width > height ? 1.8 : 1) + f * (0.25 + i * 0.08)) % (width > height ? 2150 : 1300) - 150;
       return <div key={i} style={{position: 'absolute', left: xx, top: y, transform: `scale(${k})`}}>{[[0, 30, 90], [70, 0, 120], [160, 25, 95], [230, 45, 70]].map(([cx, cy, r], j) => <div key={j} style={{position: 'absolute', left: cx, top: cy, width: r, height: r, borderRadius: '50%', background: 'radial-gradient(circle at 40% 35%, #ffffff 55%, #dfe8f2 100%)'}} />)}</div>; })}</AbsoluteFill>}
     {stars && <AbsoluteFill>{Array.from({length: 120}).map((_, i) => <div key={i} style={{position: 'absolute', left: `${rnd(i) * 100}%`, top: `${rnd(i * 3) * 55}%`, width: 3 + rnd(i * 5) * 3, height: 3 + rnd(i * 5) * 3, borderRadius: 9, background: '#fff8e0', opacity: 0.4 + 0.5 * Math.abs(Math.sin(f / 15 + i))}} />)}</AbsoluteFill>}
     <ThreeCanvas width={width} height={height} linear={false} flat={false} shadows={{type: THREE.PCFSoftShadowMap}} gl={{alpha: true, antialias: true, preserveDrawingBuffer: true}}
@@ -113,7 +113,7 @@ export const World: React.FC<{f: number; shot: Shot; sky?: keyof typeof SKIES | 
     </ThreeCanvas>
     <Actors f={f} shot={shot} cast={cast} w={width} hgt={height} tint={tint ?? (S.night ? 'saturate(0.85) brightness(0.78)' : 'saturate(1.02)')} />
     {front}
-    {dust && <AbsoluteFill style={{pointerEvents: 'none'}}>{Array.from({length: 26}).map((_, i) => { const x = (rnd(i) * 1080 + f * (0.3 + rnd(i * 2) * 0.8)) % 1080; const y = 300 + rnd(i * 7) * 1300 + Math.sin(f / 25 + i) * 20;
+    {dust && <AbsoluteFill style={{pointerEvents: 'none'}}>{Array.from({length: 26}).map((_, i) => { const DW = width > height ? width : 1080; const x = (rnd(i) * DW + f * (0.3 + rnd(i * 2) * 0.8)) % DW; const y = (width > height ? 120 + rnd(i * 7) * 860 : 300 + rnd(i * 7) * 1300) + Math.sin(f / 25 + i) * 20;
       return <div key={i} style={{position: 'absolute', left: x, top: y, width: 4 + rnd(i * 3) * 6, height: 4 + rnd(i * 3) * 6, borderRadius: 9, background: S.night ? '#dde4ff' : '#fff1c8', opacity: 0.18 + 0.2 * Math.sin(f / 18 + i), filter: 'blur(1px)'}} />; })}</AbsoluteFill>}
     <AbsoluteFill style={{pointerEvents: 'none', background: grade ?? 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%)'}} />
     <AbsoluteFill style={{pointerEvents: 'none', background: 'rgba(255,170,90,0.06)', mixBlendMode: 'soft-light'}} />
