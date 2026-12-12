@@ -1,0 +1,12 @@
+{
+ "mood": "hopeful",
+ "hook": [["THE UNIVERSE", "#ffffff", 0.0], ["HAD A BEGINNING.", "#ffcf4a", 1.0]],
+ "hook_until": 5.9,
+ "badges": [[9.96, 16.73, "PSALM 19:1"], [17.04, 28.45, "ROMANS 1:20"], [33.9, 40.95, "JOHN 14:8"], [41.2, 50.2, "JOHN 14:9"]],
+ "gold": ["GOD", "GOD;", "REAL?", "HEAVENS", "GLORY", "HANDIWORK.", "INVISIBLE", "SEEN,", "MADE…", "PHILIP", "FATHER,", "FATHER…", "SEEN", "JESUS.", "JESUS", "TOUCH."],
+ "question": [0, 0, ""],
+ "follow": 57.67,
+ "follow_sub": "for the next Bible question",
+ "night_from": 28.6,
+ "sfx": {"walk": [[50.5, 52.4, 0.2]]}
+}

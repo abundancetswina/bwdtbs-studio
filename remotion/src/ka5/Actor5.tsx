@@ -23,6 +23,8 @@ export const CAST5: Record<string, C3> = {
   john: {skin: '#c08a5e', robe: '#e6d8bc', under: '#cc5a2a', belt: '#8a4a1a', hair: '#4a2a18', hairStyle: 'curly', h: 1.0, w: 0.9, hx: 0.95, hy: 1.02},
   james: {skin: '#b07a50', robe: '#2e7a78', mantle: '#e8dcc0', belt: '#8a6a3a', wrap: '#efe3c8', band: '#2e7a78', beard: '#2a1a10', beardStyle: 'full', h: 1.09, hx: 0.92, hy: 1.1},
   andrew: {skin: '#94603e', robe: '#5a6e3a', belt: '#3a2a1a', wrap: '#d8c8a0', band: '#5a6e3a', beard: '#2a1a10', beardStyle: 'short', h: 1.05, w: 1.0, hx: 1.0, hy: 1.0},
+  // Philip (John 14:8, added 12 Dec 2026 for q84): younger, short beard, ochre robe with a rust band
+  philip: {skin: '#b48058', robe: '#b8862e', belt: '#5a3a1a', wrap: '#e8dcc0', band: '#9a4a2a', hair: '#3a2214', hairStyle: 'short', beard: '#3a2214', beardStyle: 'short', h: 1.03, w: 0.95, hx: 0.97, hy: 1.02},
   servant: {skin: '#7a4e34', robe: '#c8b894', belt: '#6a4a2a', hair: '#1a120e', hairStyle: 'short', w: 0.95, h: 1.0},
   villager: {skin: '#8a5a3c', robe: '#7a6a4a', belt: '#4a3a2a', wrap: '#d8cca8', band: '#7a3a2a', beard: '#2a1a10', beardStyle: 'short', h: 1.03},
   villwoman: {skin: '#b07a50', robe: '#6a4a7a', belt: '#c8a050', veil: '#e8dcc0', h: 0.98, flare: 0.6, hx: 0.94, hy: 1.04},

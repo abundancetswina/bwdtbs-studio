@@ -32,7 +32,7 @@ def pad(notes, dur):
     y = sum(np.sin(2 * np.pi * midi(m) * t * (1 + d)) * (0.6 if m > 66 else 1) for m in notes for d in (-0.003, 0, 0.003)) / (3 * len(notes))
     y += 0.25 * sum(np.sin(4 * np.pi * midi(m) * t) for m in notes[:2]) / 2
     return lp(y, 2400, 2) * np.minimum(1, t / 1.0) * np.minimum(1, (dur - t) / 1.4)
-mus = C['music']
+mus = C.get('music', [])  # chord plan only needed when no track is used
 # Music bed (Abundance, 11 Dec 2026): a CC BY track by Scott Buckley chosen to match the episode's mood, soft under the
 # voice; it replaces the synth pad. finish.json "mood" picks it (or "music_track" names a file in remotion/public/music).
 # Credit in every caption: Music: "<title>" by Scott Buckley (scottbuckley.com.au), CC BY 4.0.
@@ -96,7 +96,7 @@ def text_c(d, y, txt, size, fill, stroke=9, x=None):
     f = font(size); w = d.textlength(txt, font=f)
     while w > W - 110 and size > 40: size -= 4; f = font(size); w = d.textlength(txt, font=f)
     d.text(((W - w) / 2 if x is None else x, y), txt, font=f, fill=fill, stroke_width=stroke, stroke_fill='#120c10')
-SPK = {'jesus': '#fff3d6', 'ruler': '#ffffff', 'peter': '#ffffff', 'andrew': '#ffffff', 'narr': '#ffffff'}
+SPK = {'jesus': '#fff3d6', 'ruler': '#ffffff', 'peter': '#ffffff', 'andrew': '#ffffff', 'narr': '#ffffff', 'philip': '#ffffff'}
 def draw(im, t):
     d = ImageDraw.Draw(im)
     if t < C.get('hook_until', 0):  # hook title from frame 0

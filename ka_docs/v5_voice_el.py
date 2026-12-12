@@ -12,7 +12,7 @@ el.json = {"narr": {"file": "takes/narr.mp3", "lines": [[start, end], ...]}, "je
 import os, sys, json, subprocess, numpy as np, soundfile as sf
 
 SR = 24000
-KOK = {'narr': ('am_fenrir', 1.0), 'ruler': ('am_puck', 1.0), 'jesus': ('am_michael', 0.94), 'peter': ('am_echo', 1.02), 'andrew': ('am_liam', 1.0)}
+KOK = {'narr': ('am_fenrir', 1.0), 'ruler': ('am_puck', 1.0), 'jesus': ('am_michael', 0.94), 'peter': ('am_echo', 1.02), 'andrew': ('am_liam', 1.0), 'philip': ('am_eric', 1.0)}
 L = json.load(open(sys.argv[1])); out = sys.argv[2]; EL = json.load(open(sys.argv[3]))
 base = os.path.dirname(os.path.abspath(sys.argv[3]))
 

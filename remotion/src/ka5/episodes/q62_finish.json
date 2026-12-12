@@ -1,0 +1,12 @@
+{
+ "mood": "hopeful",
+ "hook": [["PICTURE THIS:", "#ffffff", 0.0], ["YOU WAKE UP IN EDEN.", "#ffcf4a", 1.2]],
+ "hook_until": 4.0,
+ "badges": [[4.3, 13.62, "GENESIS 2:8"], [13.93, 18.25, "GENESIS 2:9"], [22.39, 26.14, "GENESIS 2:15"], [28.6, 35.05, "GENESIS 3:8"], [41.6, 48.55, "JOHN 10:10"], [48.84, 53.9, "REVELATION 22"]],
+ "gold": ["EDEN", "EDEN,", "EDEN?", "GARDEN", "GOD", "LORD", "TREE", "FOOD.", "NEAR.", "WALKING", "LOST.", "JESUS", "LIFE,", "LIFE", "ABUNDANTLY.", "BACK."],
+ "question": [54.2, 56.0, "WHAT WOULD YOU MISS|MOST ABOUT EDEN?"],
+ "follow": 56.23,
+ "follow_sub": "for the next Bible story",
+ "night_from": 56.2,
+ "sfx": {"walk": [[39.6, 43.8, 0.2]]}
+}

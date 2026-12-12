@@ -1,0 +1,106 @@
+[
+ {
+  "who": "narr",
+  "text": "Picture this. You wake up in a garden God planted Himself.",
+  "gap": 0.3,
+  "start": 0.25,
+  "end": 4.005,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Genesis, the Bible's first book, chapter 2, verse 8:",
+  "gap": 0.12,
+  "start": 4.305,
+  "end": 8.03,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“The LORD God planted a garden eastward in Eden, and there He put the man whom He had formed.”",
+  "gap": 0.3,
+  "start": 8.15,
+  "end": 13.625,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Verse 9: every tree “that is pleasant to the sight and good for food.”",
+  "gap": 0.3,
+  "start": 13.925,
+  "end": 18.255,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "A river running past you. No fear. No goodbyes.",
+  "gap": 0.3,
+  "start": 18.555,
+  "end": 22.095,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "You'd even have work. Verse 15: “to tend and keep it.”",
+  "gap": 0.3,
+  "start": 22.395,
+  "end": 26.14,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Best of all, God was near. Even after the first sin, Genesis 3, verse 8 tells of “the LORD God walking in the garden in the cool of the day…”",
+  "gap": 0.3,
+  "start": 26.44,
+  "end": 35.05,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "But sin had come in, and the garden was lost. Gone for good?",
+  "gap": 0.3,
+  "start": 35.35,
+  "end": 39.38,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Jesus came to give back what was lost. John 10, verse 10:",
+  "gap": 0.15,
+  "start": 39.68,
+  "end": 43.755,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "jesus",
+  "text": "I have come that they may have life, and that they may have it more abundantly.",
+  "gap": 0.3,
+  "start": 43.905,
+  "end": 48.545,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "And in the Bible's last chapter, Revelation 22, the tree of life is back.",
+  "gap": 0.3,
+  "start": 48.845,
+  "end": 53.895,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "What would you miss most about Eden?",
+  "gap": 0.3,
+  "start": 54.195,
+  "end": 55.935,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Follow so you don't miss the next one.",
+  "gap": 1.2,
+  "start": 56.235,
+  "end": 58.46,
+  "voice": "elevenlabs"
+ }
+]

@@ -1,0 +1,98 @@
+[
+ {
+  "who": "narr",
+  "text": "Astronomers say our universe had a beginning, about 13.8 billion years ago.",
+  "gap": 0.3,
+  "start": 0.25,
+  "end": 6.025,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "So is God real? Or just a nice idea?",
+  "gap": 0.25,
+  "start": 6.325,
+  "end": 9.715,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Psalm 19, verse 1 says: “The heavens declare the glory of God; And the firmament shows His handiwork.”",
+  "gap": 0.3,
+  "start": 9.965,
+  "end": 16.735,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Paul, who wrote much of the New Testament, in Romans 1, verse 20:",
+  "gap": 0.12,
+  "start": 17.035,
+  "end": 21.075,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“For since the creation of the world His invisible attributes are clearly seen, being understood by the things that are made…”",
+  "gap": 0.3,
+  "start": 21.195,
+  "end": 28.445,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "But the sky only shows so much. On Jesus' last night, His disciple Philip asked for more. John 14, verse 8:",
+  "gap": 0.15,
+  "start": 28.745,
+  "end": 36.485,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "philip",
+  "text": "Lord, show us the Father, and it is sufficient for us.",
+  "gap": 0.25,
+  "start": 36.635,
+  "end": 40.955,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Verse 9. Jesus answered:",
+  "gap": 0.15,
+  "start": 41.205,
+  "end": 43.095,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "jesus",
+  "text": "Have I been with you so long, and yet you have not known Me, Philip? He who has seen Me has seen the Father…",
+  "gap": 0.3,
+  "start": 43.245,
+  "end": 50.205,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "God didn't just leave clues. He came close enough to touch.",
+  "gap": 0.25,
+  "start": 50.505,
+  "end": 54.405,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Want to know if God is real? Look at Jesus.",
+  "gap": 0.3,
+  "start": 54.655,
+  "end": 57.375,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Follow so you don't miss the next one.",
+  "gap": 1.2,
+  "start": 57.675,
+  "end": 59.88,
+  "voice": "elevenlabs"
+ }
+]
