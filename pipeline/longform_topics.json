@@ -1,0 +1,66 @@
+[
+  {
+    "id": "lf01",
+    "title": "Why don't I feel God?",
+    "references": [
+      "Hebrews 13:5",
+      "Psalm 34:18",
+      "2 Corinthians 5:7",
+      "Lamentations 3:22–23",
+      "1 Kings 19",
+      "Romans 8:31–39"
+    ],
+    "status": "script_draft",
+    "script": "scripts/longform/lf01_script.json"
+  },
+  {
+    "id": "lf02",
+    "title": "Why was I born?",
+    "references": [
+      "Psalm 139:13–16",
+      "Ephesians 2:10",
+      "Jeremiah 1:5",
+      "Colossians 1:16"
+    ],
+    "notes": "Jeremiah 1:5 is specifically Jeremiah's prophetic calling; distinguish application.",
+    "status": "queued"
+  },
+  {
+    "id": "lf03",
+    "title": "When you pray, what does God see?",
+    "references": [
+      "2 Corinthians 5:21",
+      "Galatians 3:27",
+      "Colossians 3:3",
+      "Hebrews 4:14–16",
+      "Romans 8:1"
+    ],
+    "notes": "God sees believers clothed in Christ's righteousness and welcomes them because of Jesus; He sees them fully, including their sin, and loves them.",
+    "status": "queued"
+  },
+  {
+    "id": "lf04",
+    "title": "I keep falling into the same sin.",
+    "status": "queued"
+  },
+  {
+    "id": "lf05",
+    "title": "God, are You angry with me?",
+    "status": "queued"
+  },
+  {
+    "id": "lf06",
+    "title": "I feel like I'm too far gone.",
+    "status": "queued"
+  },
+  {
+    "id": "lf07",
+    "title": "How do I hear God's voice?",
+    "status": "queued"
+  },
+  {
+    "id": "lf08",
+    "title": "Why does God let me wait?",
+    "status": "queued"
+  }
+]
