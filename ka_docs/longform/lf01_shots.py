@@ -26,7 +26,8 @@ def room_lamp(light='NIGHT', cast=None, desc='', props=None, **k):
     return S(desc, light, [0.75, 0.8, -0.3], [0.95, 0.72, -0.6], [1.4, 0.42, -1.72], [1.4, 0.42, -1.72], 30, cast or [mara_kneel()], set='room', props=props, **k)
 def room_window(light='NIGHT', cast=None, desc='', **k):
     return S(desc, light, [-0.2, 1.1, 1.8], [0.2, 1.3, 1.4], [1.7, 1.75, -2.4], [1.7, 1.8, -2.4], 34, cast or [mara_kneel()], set='room', **k)
-def room_high(light='NIGHT', cast=None, desc='', **k):
+def room_high(light='NIGHT', cast=None, desc='', sit=False, **k):
+    if sit: return S(desc, light, [-0.9, 3.3, 1.9], [-0.9, 2.9, 1.5], [-1.5, 0.6, -1.4], [-1.5, 0.65, -1.4], 42, cast, set='room', **k)  # QA 12 Dec: seated Mara was cut off
     return S(desc, light, [-0.4, 3.4, 1.6], [-0.4, 2.8, 1.2], [-0.6, 0.3, -1.0], [-0.6, 0.4, -1.0], 40, cast or [mara_kneel()], set='room', **k)
 
 # village pair sitting (chapter 1 sunset, chapter 2 night, chapter 3 gold)
@@ -41,7 +42,7 @@ def V(desc, light, cast, kind, book=False, dusk=True, **k):
             'cM': ([-1.0, 1.08, 0.4], [-0.95, 1.06, 0.15], [-0.6, 1.02, -1.6], [-0.6, 1.02, -1.6], 26),
             'cR': ([0.7, 1.08, 0.4], [0.65, 1.06, 0.15], [0.3, 1.02, -1.6], [0.3, 1.02, -1.6], 26),
             'wide': ([-0.2, 2.6, 4.6], [-0.2, 2.1, 4.0], [-0.2, 1.0, -2.0], [-0.2, 1.0, -2.0], 40),
-            'book': ([-0.15, 2.3, 0.4], [-0.15, 2.0, 0.1], [-0.15, 0.5, -1.4], [-0.15, 0.5, -1.4], 34)}
+            'book': ([-0.15, 2.5, 1.5], [-0.15, 2.2, 1.1], [-0.15, 0.75, -1.4], [-0.15, 0.75, -1.4], 38)}
     c0, c1, l0, l1, fov = cams[kind]
     props = [{'k': 'book', 'p': [-0.15, 0, -1.2], 'r': 0.3}] if book else None
     foc = {'cM': [-0.6, 1.05, -1.6], 'cR': [0.3, 1.05, -1.6], 'otsR': [0.3, 1.05, -1.6], 'otsM': [-0.6, 1.05, -1.6]}.get(kind)
@@ -104,7 +105,7 @@ P[22] = [V('"So I don\'t have to pretend...?"', 'SUNSET', pair(memo='surprised')
 P[23] = [V('"You can be honest about your pain..."', 'SUNSET', pair(memo='neutral', remo='love', rarms='heart'), 'cR', book=True)]
 P[24] = [room_lamp('NIGHT', desc='That night: the note set beside the lamp', props=[{'k': 'note', 'p': [1.1, 0.365, -1.55]}], cast=[A('mara', [-1.7, 0, -1.5], 0.6, pose='sit', emo='neutral')]),
          room_wide('NIGHT', desc='Mara sits on her mat, calmer', cast=[A('mara', [-1.7, 0, -1.5], 0.6, pose='sit', emo='neutral', arms='heart')], push=True),
-         room_high('NIGHT', desc='A small beginning', cast=[A('mara', [-1.7, 0, -1.5], 0.6, pose='sit', emo='neutral')])]
+         room_high('NIGHT', desc='A small beginning', sit=True, cast=[A('mara', [-1.7, 0, -1.5], 0.6, pose='sit', emo='neutral')])]
 # ---- chapter 2 ----
 P[25] = [VW('Chapter 2: the jar cracks on the way to market', 'DAY', [-1.0, 1.4, 3.6], [-0.6, 1.4, 3.2], [0.3, 1.0, 0.4], [0.3, 1.0, 0.4], 30,
             [A('mara', [0, 0, 0.4], 1.4, emo='surprised', emo2='sad', mix=[[30, 0], [80, 1]], arms=[[0, 'down'], [20, 'clutch']])], props=[{'k': 'jar', 'p': [0.6, 0, 0.6]}]),
@@ -112,7 +113,7 @@ P[25] = [VW('Chapter 2: the jar cracks on the way to market', 'DAY', [-1.0, 1.4,
 P[26] = [room_close('SUNSET', desc='"Why am I back here?"', cast=[A('mara', [-1.7, 0, -1.5], 0.6, pose='sit', emo='anxious', arms='clutch')])]
 P[26][0]['cam'] = ([-0.3, 1.25, 0.9], [-0.45, 1.22, 0.7], [-1.7, 1.1, -1.5], [-1.7, 1.1, -1.5], 30)
 P[26][0]['focus'] = [-1.7, 1.0, -1.5]
-P[27] = [VW('Night: Mara at Ruth\'s door', 'NIGHT', [-2.0, 1.5, 0.9], [-2.1, 1.5, 0.6], [-2.25, 1.3, -3.0], [-2.25, 1.32, -3.0], 30,
+P[27] = [VW('Dusk: Mara at Ruth\'s door (lit doorway)', 'SUNSET', [-2.0, 1.5, 0.9], [-2.1, 1.5, 0.6], [-2.25, 1.3, -3.0], [-2.25, 1.32, -3.0], 30,
             [A('ruth', [-2.71, 0, -3.1], 0.5, emo='compassion', arms='open'), A('mara', [-1.75, 0, -2.85], -1.75, emo='sad')], dusk=True)]
 P[28] = [V('Ruth tells of Elijah, the prophet', 'NIGHT', pair(memo='neutral', remo='neutral', rarms='gesture'), 'cR'), V('Mara listens', 'NIGHT', pair(memo='neutral'), 'otsR')]
 ELW = A('elijah', [[0, [-6.5, 0, 1.2]], [200, [-1.6, 0, 1.0]]], PI / 2, pose='walk', emo='anxious')
@@ -130,7 +131,7 @@ P[33] = [W('A great wind at Horeb', 'GOLD', 'H', fx='wind', cast=[A('elijah', [6
          W('An earthquake shakes the mountain', 'GOLD', 'H', fx='quake', cast=[A('elijah', [60, 0, -3.3], 0, emo='surprised', arms='clutch')]),
          W('Then fire, seen from the cave mouth', 'SUNSET', 'Hout', fx='fire', cast=[A('elijah', [60.1, 0, -2.9], PI, emo='anxious')]),
          W('A still small voice: Elijah wraps his face in his mantle (God only as light)', 'GOLD', 'Hc', fx='voice', glow=[[0, 0], [60, 0.6]], cast=[A('elijah', [60, 0, -3.3], 0, emo='neutral', arms='clutch', headPitch=0.35)], bloom=0.25)]
-P[34] = [VW('Seven thousand who had not bowed: villagers praying together at dawn', 'GOLD', [0.4, 2.0, 6.0], [0.4, 1.6, 4.8], [0.4, 0.9, 0], [0.4, 0.9, 0], 34,
+P[34] = [VW('Seven thousand who had not bowed: villagers praying together at dawn', 'GOLD', [0.4, 1.9, 4.7], [0.4, 1.6, 4.0], [0.4, 0.9, 0], [0.4, 0.9, 0], 36,
             [A('villager', [-1.2, 0, 0], 0.2, pose='kneel', arms='pray', emo='love'), A('villwoman', [-0.3, 0, -0.3], 0, pose='kneel', arms='pray', emo='love'),
              A('elder', [0.7, 0, 0], -0.1, pose='kneel', arms='pray', emo='love'), A('child', [1.5, 0, 0.3], -0.3, pose='kneel', arms='pray', emo='joy'), A('servant', [2.3, 0, -0.2], -0.3, pose='kneel', arms='pray', emo='love')])]
 P[35] = [V('"Elijah thought he was alone, and he wasn\'t?"', 'NIGHT', pair(memo='surprised', marms='open'), 'cM')]
@@ -147,7 +148,7 @@ SUP = [A('mara', [0.6, 0, -0.85], 0.9, pose='sit', emo='neutral'), A('ruth', [2.
 SP = [{'k': 'bread', 'p': [1.0, 0.36, -1.62]}, {'k': 'cup', 'p': [1.25, 0.36, -1.55]}, {'k': 'cup', 'p': [1.45, 0.36, -1.85]}]
 P[42] = [room_wide('NIGHT', desc='Supper together by lamplight', cast=SUP, props=SP),
          S('Mara smiles a little', 'NIGHT', [1.6, 1.15, 1.0], [1.5, 1.12, 0.8], [0.6, 1.0, -0.85], [0.6, 1.0, -0.85], 28, [A('mara', [0.6, 0, -0.85], 0.9, pose='sit', emo='neutral', emo2='joy', mix=[[30, 0], [120, 1]]), SUP[1]], set='room', props=SP, focus=[0.6, 1.0, -0.85], ap=0.006),
-         room_high('NIGHT', desc='Sleep, without performing', cast=[A('mara', [-1.7, 0, -1.5], 0.6, pose='sit', emo='neutral', headPitch=0.3)])]
+         room_high('NIGHT', desc='Sleep, without performing', sit=True, cast=[A('mara', [-1.7, 0, -1.5], 0.6, pose='sit', emo='neutral', headPitch=0.3)])]
 P[42][0]['cam'] = ([1.2, 1.4, 3.6], [1.2, 1.3, 3.0], [1.2, 0.9, -1.0], [1.2, 0.9, -1.0], 32)
 # ---- chapter 3 (gold day) ----
 P[43] = [VW('Chapter 3: morning, Mara walks to meet Ruth, rested', 'GOLD', [-2.2, 1.5, 4.2], [-0.4, 1.5, 4.0], [-2.4, 1.3, 0.4], [0.2, 1.3, 0.4], 32, [A('mara', [[0, [-4.0, 0, 0.4]], [150, [0.5, 0, 0.4]]], PI / 2, pose='walk', emo='neutral')], dusk=False),
@@ -180,7 +181,7 @@ P[60] = [VW('"Can I help you carry that?"', 'DAY', [0.8, 1.5, 3.2], [0.8, 1.5, 2
             [A('mara', [0.3, 0, 0.6], 1.3, emo='joy', arms='offer'), A('elder', [1.3, 0, 0.3], -1.6, emo='surprised', emo2='joy', mix=[[10, 0], [50, 1]])], props=WOOD, focus=[0.3, 1.5, 0.6], ap=0.006)]
 P[61] = [VW('They carry the wood together', 'DAY', [0.6, 1.5, 4.4], [1.2, 1.5, 4.0], [0.8, 1.2, 0.5], [1.6, 1.2, 0.5], 32,
             [A('mara', [[0, [0.3, 0, 0.6]], [160, [2.6, 0, 0.6]]], PI / 2, pose='walk', emo='joy', arms='offer'), A('elder', [[0, [1.0, 0, 0.3]], [160, [3.3, 0, 0.3]]], PI / 2, pose='walk', emo='joy', holds='staff')]),
-         room_lamp('SUNSET', desc='Evening: Mara opens Lamentations', cast=[A('mara', [0.7, 0, -1.0], 1.4, pose='sit', emo='neutral')]),
+         room_lamp('SUNSET', desc='Evening: Mara opens Lamentations', cast=[A('mara', [0.15, 0, -1.45], 1.35, pose='sit', emo='neutral')]),
          room_wide('SUNSET', desc='Reading by the window light', cast=[A('mara', [0.7, 0, -1.0], 1.4, pose='sit', emo='neutral', arms='heart')], push=True)]
 P[62] = [room_window('GOLD', desc='Lamentations 3:22-23: morning light floods the window', cast=[A('mara', [0.7, 0, -1.0], 1.4, pose='sit', emo='love')], bloom=0.3)]
 P[63] = [room_close('GOLD', desc='Hope remembers who God is', cast=[A('mara', MK, -PI / 2, pose='kneel', emo='neutral', emo2='joy', mix=[[30, 0], [150, 1]], arms='heart')]),
@@ -189,7 +190,7 @@ P[63] = [room_close('GOLD', desc='Hope remembers who God is', cast=[A('mara', MK
 P[64] = [VW('Take-aways: wide over the village in morning light', 'GOLD', [0, 4.8, 5.6], [0, 3.6, 4.6], [0, 1.0, -3], [0, 1.0, -3], 38, [], dusk=False, life=True)]
 P[65] = [room_wide('GOLD', desc='1 Pray honestly: Mara kneels to pray', cast=[mara_kneel(emo='neutral')]), room_close('GOLD', desc='Her honest prayer', cast=[mara_kneel(emo='neutral', emo2='love', mix=[[40, 0], [150, 1]])])]
 P[66] = [room_lamp('GOLD', desc='2 One promise: the note beside the lamp', props=[{'k': 'note', 'p': [1.1, 0.365, -1.55]}], cast=[A('mara', [-1.7, 0, -1.5], 0.6, pose='sit', emo='neutral')]),
-         room_high('GOLD', desc='She reads the verses around it', cast=[A('mara', [-1.7, 0, -1.5], 0.6, pose='sit', emo='neutral', arms='heart')])]
+         room_high('GOLD', desc='She reads the verses around it', sit=True, cast=[A('mara', [-1.7, 0, -1.5], 0.6, pose='sit', emo='neutral', arms='heart')])]
 P[67] = [VW('3 One faithful step: Mara and Ruth walk and talk', 'GOLD', [-0.4, 1.5, 4.0], [0.8, 1.5, 3.6], [-0.4, 1.3, 0.4], [1.0, 1.3, 0.4], 32,
             [A('mara', [[0, [-1.6, 0, 0.3]], [220, [1.4, 0, 0.3]]], PI / 2, pose='walk', emo='joy'), A('ruth', [[0, [-1.0, 0, 0.8]], [220, [2.0, 0, 0.8]]], PI / 2, pose='walk', emo='joy')]),
          room_wide('GOLD', desc='Eating something good', cast=SUP, props=SP)]

@@ -1,14 +1,14 @@
 {
  "id": "lf01",
  "title": "Why Don't I Feel God? | An Animated Bible Story",
- "status": "FACT_CHECK_PASS_12_DEC_2026",
+ "status": "PUBLISHED_SCHEDULED_2026-12-13T15:00+02:00",
  "fictional": true,
  "format": {
   "width": 1920,
   "height": 1080,
   "fps": 30
  },
- "estimated_chapters": true,
+ "estimated_chapters": false,
  "word_count": 1960,
  "reference_urls": [
   "https://www.bible.com/bible/114/HEB.13.5.nkjv",
@@ -471,5 +471,40 @@
   }
  ],
  "setting": "Timeless Bible-era village (Abundance chose this 12 Dec 2026 so the story uses the approved KA v5 sets); Elijah scenes in the wilderness and at Horeb.",
- "fact_check": "Independent agent PASS 12 Dec 2026: all 5 NKJV quotes exact on bible.com v114; 3 optional polish fixes applied (1 Kgs 19:6 wording, 2 Cor context, crisis-line wording)."
+ "fact_check": "Independent agent PASS 12 Dec 2026: all 5 NKJV quotes exact on bible.com v114; 3 optional polish fixes applied (1 Kgs 19:6 wording, 2 Cor context, crisis-line wording).",
+ "chapters": [
+  "0:00 A silent night",
+  "0:28 The promise",
+  "1:00 Chapter 1: The silence",
+  "3:11 Chapter 2: Under the broom tree",
+  "6:05 Chapter 3: Something steadier",
+  "9:16 Three small steps for today",
+  "10:10 A prayer for the quiet days"
+ ],
+ "qa": {
+  "kqi_first": 693,
+  "kqi_final": 708,
+  "verdict": "PUBLISH after one targeted fix (7 shots re-rendered: high-angle face crops; take-away cards re-laid out; ducking increased)",
+  "remaining_minor": [
+   "seated pose has no visible seat",
+   "Mara robe reads charcoal under the Chapter 1 sunset grade",
+   "Elijah face shown uncovered while narration says he wrapped it in his mantle",
+   "book never shown open",
+   "window blows out to white in day light",
+   "about 3 s at 11:02 where the final crane passes through a rooftop (under the question card)",
+   "time-of-day mismatches at 1:02 and 8:51",
+   "Horeb fire is simple flat cones"
+  ]
+ },
+ "runtime_s": 669.87,
+ "file_mb": 91.9,
+ "publication": {
+  "buffer_post_id": "6b1d877d6424bceeb22dbb7a",
+  "channel": "YouTube 6af3392e62b70b94b0e3de75",
+  "type": "regularVideo",
+  "title": "Why Don't I Feel God? | An Animated Bible Story",
+  "dueAt": "2026-12-13T15:00:00+02:00",
+  "ai_label": true,
+  "thumbnail": "set manually in YouTube Studio (Buffer has no custom thumbnail upload): remotion/out/lf01/lf01_thumbnail.jpg, committed as scripts/longform/lf01_thumbnail.jpg"
+ }
 }

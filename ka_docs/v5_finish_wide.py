@@ -67,7 +67,7 @@ for t0, t1, g in C.get('walk', []):
     for t in np.arange(t0, t1, 0.52): place(amb, S.stroll_step(r, scuff=1.0), t, g)
 for t in [c[0] for c in C.get('chapters', [])]: place(amb, S.whoosh(0.8, r, peak=0.25), max(0, t - 0.4), 0.18)
 env = np.convolve((np.abs(vv) > 0.02).astype(float), np.ones(int(0.35 * SR)) / (0.35 * SR), 'same')
-duck = 1 - 0.45 * np.clip(env * 3, 0, 1)
+duck = 1 - C.get('duck', 0.62) * np.clip(env * 3, 0, 1)
 mix = (music + amb) * duck + np.vstack([vv, vv])
 mix = mix[:, :int(DUR * SR)]; mix /= np.abs(mix).max() * 1.05
 tmp = OUT + '.mix.wav'; sf.write(tmp, mix.T, SR)
@@ -102,6 +102,8 @@ def draw(im, t):
     for t0, k, name in C.get('chapters', []):
         if t0 <= t < t0 + 4.2:
             a = alpha(t, t0, t0 + 4.2, 0.5); x0 = 110
+            pw = max(d.textlength(k, font=font(34)), d.textlength(name, font=font(68, LORA))) + 90
+            d.rounded_rectangle([x0 - 30, 735, x0 + pw, 905], 26, fill=(14, 8, 14, int(190 * a)))
             d.rectangle([x0, 760, x0 + 6, 900], fill=(255, 201, 64, int(255 * a)))
             d.text((x0 + 30, 760), k, font=font(34), fill=(255, 214, 120, int(255 * a)), stroke_width=3, stroke_fill=(18, 12, 16, int(200 * a)))
             d.text((x0 + 30, 805), name, font=font(68, LORA), fill=(255, 255, 255, int(255 * a)), stroke_width=4, stroke_fill=(18, 12, 16, int(220 * a)))
@@ -112,12 +114,14 @@ def draw(im, t):
             d.text((x0 + 32, y0 + 12), ref, font=f, fill=(90, 50, 20, int(255 * a)))
     for t0, t1, num, head, ref in C.get('cards', []):
         if t0 <= t < t1:
-            a = alpha(t, t0, t1, 0.4); x0, y0, w, h = 110, 250, 760, 300
+            a = alpha(t, t0, t1, 0.4); w, h = 900, 230; x0, y0 = W - w - 80, 70
+            hs = 50
+            while d.textlength(head, font=font(hs)) > w - 220 and hs > 30: hs -= 2
             d.rounded_rectangle([x0, y0, x0 + w, y0 + h], 36, fill=(22, 14, 20, int(200 * a)))
-            d.ellipse([x0 + 40, y0 + 40, x0 + 140, y0 + 140], fill=(255, 201, 64, int(255 * a)))
-            nw = d.textlength(num, font=font(64)); d.text((x0 + 90 - nw / 2, y0 + 50), num, font=font(64), fill=(30, 18, 12, int(255 * a)))
-            d.text((x0 + 170, y0 + 52), head, font=font(54), fill=(255, 255, 255, int(255 * a)))
-            d.text((x0 + 170, y0 + 140), ref, font=font(40, LORA), fill=(255, 214, 120, int(255 * a)))
+            d.ellipse([x0 + 40, y0 + 45, x0 + 140, y0 + 145], fill=(255, 201, 64, int(255 * a)))
+            nw = d.textlength(num, font=font(64)); d.text((x0 + 90 - nw / 2, y0 + 55), num, font=font(64), fill=(30, 18, 12, int(255 * a)))
+            d.text((x0 + 175, y0 + 60), head, font=font(hs), fill=(255, 255, 255, int(255 * a)))
+            d.text((x0 + 175, y0 + 140), ref, font=font(40, LORA), fill=(255, 214, 120, int(255 * a)))
     qs, qe, qt = C.get('question', [0, 0, ''])
     if qs <= t < qe:
         a = alpha(t, qs, qe, 0.4); lines = qt.split('|'); hh = 90 * len(lines) + 70
