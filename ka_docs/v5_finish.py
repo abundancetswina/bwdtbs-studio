@@ -53,7 +53,7 @@ for i, (t0, notes) in enumerate([] if use_track else mus):
     t1 = mus[i + 1][0] if i + 1 < len(mus) else DUR
     place(pad(notes, t1 - t0 + 1.2), t0, 0.2)
 nf = C.get('night_from', DUR)
-place(S.breeze(DUR, r, level=0.7), 0, 0.45)
+if C.get('breeze', 0) > 0: place(S.breeze(DUR, r, level=0.7), 0, C['breeze'])  # 13 Dec 2026: no constant wind bed by default (Abundance); set "breeze": gain in finish.json only for windy outdoor stories
 place(S.bird_chirps(nf, r, density=0.55), 0, 0.3)
 if nf < DUR: place(S.crickets(DUR - nf, r), nf, 0.22)
 place(S.babble(min(14, DUR), r, base=150, scale=1.0), 0, 0.05)

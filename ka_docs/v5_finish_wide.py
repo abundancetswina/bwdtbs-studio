@@ -17,7 +17,7 @@ import sys, os, re, json, subprocess, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pipeline', 'vendor_audio'))
 import sfx_gen as S
-from dsp import SR
+from dsp import SR, lp
 
 RAW, VD, EPTS, CFG, OUT = sys.argv[1:6]
 C = json.load(open(CFG)); segs = json.load(open(f'{VD}/segs.json'))
@@ -58,11 +58,19 @@ for t0, t1, kind in C.get('amb', []):
     if d <= 0: continue
     e = fade(int(d * SR), int(1.2 * SR), int(1.2 * SR))
     def put(x, g): x = np.atleast_2d(x); n = min(x.shape[1], len(e)); place(amb, x[:, :n] * e[:n], t0, g)
-    if kind == 'night': put(S.crickets(d, r), 0.22); put(S.breeze(d, r, level=0.5), 0.3)
-    elif kind == 'room': put(S.breeze(d, r, level=0.35), 0.25); put(S.crickets(d, r), 0.08)
+    # 13 Dec 2026 (Abundance: "why is there always this wind sound"): no constant breeze any more. Wind only where the
+    # story has it ('wind' = Horeb, 'wild' = light desert air); each place gets its own bed.
+    if kind == 'night': put(S.crickets(d, r), 0.22)
+    elif kind == 'room':  # quiet room tone + soft lamp crackle (+ faint crickets outside at night)
+        n = int(d * SR); tone = lp(r.normal(0, 1, n), 260, 2); tone = tone / (np.abs(tone).max() + 1e-9) * 0.05
+        cr = np.zeros(n)
+        for t in r.uniform(0, d, int(d * 1.3)):
+            i = int(t * SR); k = int(0.004 * SR); cr[i:i + k] += r.normal(0, 1, min(k, n - i)) * np.exp(-np.arange(min(k, n - i)) / (0.0012 * SR)) * r.uniform(0.02, 0.06)
+        put(tone + cr, 1.0); put(S.crickets(d, r), 0.04)
     elif kind == 'wind': put(S.breeze(d, r, level=1.6), 0.9)
-    elif kind == 'market': put(S.breeze(d, r, level=0.6), 0.35); put(S.bird_chirps(d, r, density=0.5), 0.25); put(S.babble(d, r, base=150, scale=1.0), 0.12)
-    else: put(S.breeze(d, r, level=0.7), 0.4); put(S.bird_chirps(d, r, density=0.55), 0.3)
+    elif kind == 'wild': put(S.breeze(d, r, level=0.35), 0.18); put(S.bird_chirps(d, r, density=0.15), 0.15)
+    elif kind == 'market': put(S.bird_chirps(d, r, density=0.4), 0.2); put(S.babble(d, r, base=150, scale=1.0), 0.12)
+    else: put(S.bird_chirps(d, r, density=0.5), 0.28); put(S.babble(d, r, base=150, scale=1.0), 0.03)
 for t0, t1, g in C.get('walk', []):
     for t in np.arange(t0, t1, 0.52): place(amb, S.stroll_step(r, scuff=1.0), t, g)
 for t in [c[0] for c in C.get('chapters', [])]: place(amb, S.whoosh(0.8, r, peak=0.25), max(0, t - 0.4), 0.18)

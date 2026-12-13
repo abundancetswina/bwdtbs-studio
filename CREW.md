@@ -52,6 +52,10 @@ Two videos a day, two lanes. pipeline/topics.json alternates them (each topic ha
 - Credit the track used in EVERY caption (TikTok, Instagram, YouTube description), on its own line: 🎵 Music: "<title>" by Scott Buckley (scottbuckley.com.au), CC BY 4.0
   (YouTube's Content ID looks for "Scott Buckley" in the description; without it the video can be claimed.)
 
+## AMBIENCE: NO CONSTANT WIND (Abundance, 13 Dec 2026: "why is there always this wind sound")
+- The old finishers laid a breeze under every second of every video. Removed: v5_finish.py (Shorts) adds a breeze only if finish.json sets "breeze": <gain> (use it only for windy outdoor stories); v5_finish_wide.py (long-form) uses wind only for "wind" (a storm, Horeb) and a light "wild" desert air.
+- Each place gets its own bed: day village = birds + faint distant voices; night = crickets; market = birds + chatter; indoors ("room") = quiet room tone + soft lamp crackle.
+
 ## ELEVENLABS VOICES, STRETCHED OVER THE MONTH (Abundance, 11 Dec 2026: "using ElevenLabs again, as much as we can stretch it out")
 - Budget: each run calls account_get_usage, then daily budget = (character_limit - character_count - 300 spare) / days left until next_character_count_reset_unix (round down). Speech currently costs about 0.5 credit per character (50% MCP launch discount; check credit_costs in the generate result, the discount may end). Check each take with estimate_only before generating it.
 - Spend the day's budget in this order until it runs out: video 1 narrator, video 1 Jesus, video 2 narrator, video 2 Jesus, then other speakers. Anything left over is voiced by Kokoro (the cast voices in v5_voice.py), so the day never loses a video. Credits never reduce the number of videos.
