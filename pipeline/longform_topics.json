@@ -10,7 +10,7 @@
    "1 Kings 19",
    "Romans 8:31–39"
   ],
-  "status": "scheduled",
+  "status": "posted 2026-12-13",
   "script": "scripts/longform/lf01_script.json",
   "setting": "timeless village",
   "episode": "remotion/src/ka5/episodes/lf01.ts",
@@ -28,7 +28,8 @@
    "Colossians 1:16"
   ],
   "notes": "Jeremiah 1:5 is specifically Jeremiah's prophetic calling; distinguish application.",
-  "status": "queued"
+  "status": "queued",
+  "planned_sunday": "2026-12-20"
  },
  {
   "id": "lf03",
