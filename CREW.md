@@ -148,6 +148,7 @@ Reuse the existing scenes in public/lib (library.json) to save usage; build a ne
   - Monday: script (1,700-2,100 words) -> independent fact-check agent BEFORE voices -> Kokoro voices -> shot-list generator -> stills QA. Commit the episode data to main like a Short; push voice.wav/segs to `lfwork`.
   - Tuesday-Friday: render the next 4,000-frame chunk(s) (about 1.3 h each, nohup, one at a time) and push each finished chunk to `lfwork` as lfNN_partK.mp4.
   - Saturday: render any remaining chunk, concatenate, finish (v5_finish_wide.py), encode_under.sh, QA (contact sheet + independent QA agent), put on the videos branch, schedule Sunday 15:00 YouTube regularVideo (isAiGenerated true). If it isn't ready by Saturday night, post it the following Sunday and say so in the report; never rush a failed QA.
+- Sound human, not like a bot (Abundance, 13 Dec 2026, on lf01's ending "without sharing anything private"): no needless disclaimers or safety caveats in the spoken script or on screen. End with a warm question and the Subscribe line. Real safety signposting (pointing to trusted people or help) stays only where a topic truly needs it, said naturally, and can live in the description.
 - Each daily report and run_log notes says where the week's long-form stands (e.g. "lf02: chunk 3/5 rendered").
 
 ## LONG-FORM EPISODES (pilot lf01 built 12 Dec 2026)
