@@ -414,17 +414,19 @@
    "n": 63,
    "title": "Genesis: The First Lie",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "lane": "series",
-   "notes": "Genesis 3:1-6. 'Has God indeed said...?' (3:1). Serpent shown as a serpent only (Satan never in human form). Don't name the fruit (the Bible doesn't say apple). Point to Jesus resisting temptation (Matthew 4)."
+   "notes": "Genesis 3:1-6. 'Has God indeed said...?' (3:1). Serpent shown as a serpent only (Satan never in human form). Don't name the fruit (the Bible doesn't say apple). Point to Jesus resisting temptation (Matthew 4).",
+   "done": "2026-12-13"
   },
   {
    "n": 54,
    "title": "What is grace, really?",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "notes": "Ephesians 2:8-9; Romans 5:8; Titus 2:11",
-   "lane": "question"
+   "lane": "question",
+   "done": "2026-12-13"
   },
   {
    "n": 64,

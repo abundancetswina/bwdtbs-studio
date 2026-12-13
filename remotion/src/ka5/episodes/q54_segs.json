@@ -1,0 +1,82 @@
+[
+ {
+  "who": "narr",
+  "text": "Jesus picked the most hated man in town. Before he changed a thing.",
+  "gap": 0.3,
+  "start": 0.25,
+  "end": 4.955,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Zacchaeus, a rich chief tax collector in Jericho, working for Rome.",
+  "gap": 0.3,
+  "start": 5.255,
+  "end": 9.755,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Too short to see past the crowd, he climbed a sycamore tree. Luke 19, verse 5:",
+  "gap": 0.15,
+  "start": 10.055,
+  "end": 15.545,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "jesus",
+  "text": "Zacchaeus, make haste and come down, for today I must stay at your house.",
+  "gap": 0.3,
+  "start": 15.695,
+  "end": 20.495,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "The crowd complained. So what is grace? Ephesians 2, verses 8 and 9:",
+  "gap": 0.12,
+  "start": 20.795,
+  "end": 26.285,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“For by grace you have been saved through faith, and that not of yourselves; it is the gift of God, not of works, lest anyone should boast.”",
+  "gap": 0.3,
+  "start": 26.405,
+  "end": 34.845,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "A gift, not a wage. Zacchaeus didn't earn it. Jesus came first, then he promised half his goods to the poor.",
+  "gap": 0.3,
+  "start": 35.145,
+  "end": 42.735,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Romans 5, verse 8: “But God demonstrates His own love toward us, in that while we were still sinners, Christ died for us.”",
+  "gap": 0.3,
+  "start": 43.035,
+  "end": 51.005,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Not after you clean up. While. That's grace.",
+  "gap": 0.3,
+  "start": 51.305,
+  "end": 54.765,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Follow so you don't miss the next one.",
+  "gap": 1.2,
+  "start": 55.065,
+  "end": 57.04,
+  "voice": "elevenlabs"
+ }
+]

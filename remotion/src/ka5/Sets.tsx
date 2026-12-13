@@ -243,14 +243,36 @@ export const Wild: React.FC<{f: number; fx?: string; glow?: number}> = ({f, fx, 
 };
 
 // small story props placed per shot (bread and water jar for Elijah, firewood, a book, a scrap note)
-export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup'; p: V3; s?: number; r?: number};
-export const Props: React.FC<{items: Prop[]}> = ({items}) => <>
+// 13 Dec 2026 (Genesis 3): 'tree' = the tree in the midst of the garden (a fruit tree placed per shot, golden fruit);
+// 'serpent' = the serpent of Genesis 3, ONLY ever an animal (a snake coiled on the tree trunk), never a human form.
+const Serpent: React.FC<{f: number}> = ({f}) => {
+  const geo = useMemo(() => { const pts: THREE.Vector3[] = [];
+    for (let i = 0; i <= 40; i++) { const t = i / 40, a = t * Math.PI * 5.2; pts.push(new THREE.Vector3(Math.cos(a) * 0.26, 0.3 + t * 0.95, Math.sin(a) * 0.26)); }
+    pts.push(new THREE.Vector3(0.36, 1.34, 0.14), new THREE.Vector3(0.5, 1.4, 0.28), new THREE.Vector3(0.62, 1.42, 0.36));
+    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, 0.045, 10, false); }, []);
+  const sw = Math.sin(f / 22) * 0.12, nod = Math.sin(f / 15) * 0.05;
+  return <group>
+    <mesh geometry={geo} castShadow><meshToonMaterial color="#5a8a2a" /></mesh>
+    <group position={[0.64, 1.42 + nod, 0.37]} rotation={[0, -0.5 + sw, 0]}>
+      <mesh castShadow scale={[1.5, 0.8, 1.05]}><sphereGeometry args={[0.06, 14, 10]} /><meshToonMaterial color="#6a9a30" /></mesh>
+      {[-1, 1].map((s) => <group key={s}><mesh position={[0.045, 0.025, s * 0.04]}><sphereGeometry args={[0.016, 8, 6]} /><meshBasicMaterial color="#f2d040" /></mesh>
+        <mesh position={[0.058, 0.027, s * 0.042]}><sphereGeometry args={[0.008, 6, 5]} /><meshBasicMaterial color="#141008" /></mesh></group>)}
+      {Math.sin(f / 9) > 0.6 && <mesh position={[0.12, -0.005, 0]} rotation={[0, 0, -Math.PI / 2]}><coneGeometry args={[0.006, 0.07, 4]} /><meshBasicMaterial color="#b0302a" /></mesh>}
+    </group>
+    {Array.from({length: 18}).map((_, i) => { const t = (i + 0.5) / 18, a = t * Math.PI * 5.2; return <mesh key={i} position={[Math.cos(a) * 0.295, 0.3 + t * 0.95, Math.sin(a) * 0.295]}><sphereGeometry args={[0.018, 6, 5]} /><meshToonMaterial color="#c8a030" /></mesh>; })}
+  </group>;
+};
+export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch'; p: V3; s?: number; r?: number};
+export const Props: React.FC<{items: Prop[]; f?: number}> = ({items, f = 0}) => <>
   {items.map((it, i) => <group key={i} position={it.p} scale={it.s ?? 1} rotation={[0, it.r ?? 0, 0]}>
     {it.k === 'bread' && <mesh position={[0, 0.06, 0]} castShadow scale={[1, 0.45, 1]}><sphereGeometry args={[0.16, 14, 10]} />{std('#c88a48')}</mesh>}
     {it.k === 'jar' && <Jar p={[0, 0, 0]} s={0.55} c="#a85a30" />}
     {it.k === 'cup' && <mesh position={[0, 0.06, 0]} castShadow><cylinderGeometry args={[0.06, 0.045, 0.12, 12]} />{std('#b0703a')}</mesh>}
     {it.k === 'wood' && Array.from({length: 7}).map((_, j) => <mesh key={j} position={[(j % 3 - 1) * 0.11, 0.06 + Math.floor(j / 3) * 0.1, 0]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.05, 0.055, 0.9, 7]} />{pm('wood', '#7a5432', 40 + j)}</mesh>)}
     {it.k === 'book' && <mesh position={[0, 0.035, 0]} castShadow><boxGeometry args={[0.34, 0.07, 0.26]} />{std('#6a2418')}</mesh>}
+    {it.k === 'tree' && <FruitTree p={[0, 0, 0]} s={1.25} f={f} seed={21} fruit="#f2b030" />}
+    {it.k === 'serpent' && <Serpent f={f} />}
+    {it.k === 'branch' && <mesh rotation={[0, 0, Math.PI / 2 - 0.12]} castShadow><cylinderGeometry args={[0.07, 0.11, 1.5, 8]} />{pm('wood', '#6a4a32', 77)}</mesh>}
     {it.k === 'note' && <mesh position={[0, 0.005, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.16, 0.11]} />{std('#ece0c0', {side: THREE.DoubleSide})}</mesh>}
   </group>)}
 </>;

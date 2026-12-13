@@ -1,0 +1,84 @@
+{
+ "mood": "hopeful",
+ "hook": [
+  [
+   "JESUS PICKED THE",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "MOST HATED MAN IN TOWN.",
+   "#ffcf4a",
+   1.0
+  ]
+ ],
+ "hook_until": 4.9,
+ "badges": [
+  [
+   13.65,
+   20.5,
+   "LUKE 19:5"
+  ],
+  [
+   23.84,
+   34.84,
+   "EPHESIANS 2:8-9"
+  ],
+  [
+   43.03,
+   51.01,
+   "ROMANS 5:8"
+  ]
+ ],
+ "gold": [
+  "JESUS",
+  "HATED",
+  "ZACCHAEUS,",
+  "RICH",
+  "TREE.",
+  "GRACE?",
+  "GRACE",
+  "FAITH,",
+  "GIFT",
+  "GOD,",
+  "WORKS,",
+  "WAGE.",
+  "POOR.",
+  "LOVE",
+  "SINNERS,",
+  "CHRIST",
+  "WHILE.",
+  "GRACE."
+ ],
+ "question": [
+  0,
+  0,
+  ""
+ ],
+ "follow": 55.06,
+ "follow_sub": "for the next Bible question",
+ "night_from": 54.9,
+ "sfx": {
+  "walk": [
+   [
+    0.2,
+    4.0,
+    0.2
+   ],
+   [
+    20.8,
+    30.6,
+    0.18
+   ],
+   [
+    42.9,
+    46.7,
+    0.2
+   ]
+  ],
+  "coins": [
+   7.0,
+   39.9
+  ]
+ }
+}

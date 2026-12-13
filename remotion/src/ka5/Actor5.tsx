@@ -35,6 +35,10 @@ export const CAST5: Record<string, C3> = {
   mara: {skin: '#b88056', robe: '#4a6e8e', belt: '#c8a050', veil: '#eadcc0', h: 0.97, flare: 0.6, hx: 0.93, hy: 1.05},
   ruth: {skin: '#8a5a3c', robe: '#a8502e', belt: '#e8c060', veil: '#d8a848', h: 0.99, flare: 0.65, hx: 0.96, hy: 1.02},
   elijah: {skin: '#9a6a44', robe: '#6a4a2a', belt: '#3a2414', mantle: '#8a7450', hair: '#4a4040', hairStyle: 'long', beard: '#5a5050', beardStyle: 'long', brow: '#4a4040', h: 1.05, w: 1.02},
+  // Genesis 3 (13 Dec 2026): Adam and Eve in simple plain garments (family audience); Zacchaeus (Luke 19), short, rich tax collector
+  adam: {skin: '#a87450', robe: '#8a9a5a', belt: '#5a4a2a', hair: '#2a1a10', hairStyle: 'curly', beard: '#2a1a10', beardStyle: 'short', h: 1.04, w: 1.0},
+  eve: {skin: '#b88056', robe: '#c8b880', belt: '#7a8a3a', hair: '#3a2214', hairStyle: 'long', h: 0.97, flare: 0.6, hx: 0.93, hy: 1.05},
+  zacchaeus: {skin: '#b88a60', robe: '#2e6a5e', trim: '#e6b434', belt: '#e6b434', under: '#1e4a40', rings: true, hair: '#1e140e', hairStyle: 'short', beard: '#1e140e', beardStyle: 'short', h: 0.82, w: 1.02, head: 1.06},
   child: {skin: '#8a5a3c', robe: '#efe3c8', under: '#c0532e', belt: '#c0532e', hair: '#1e140e', hairStyle: 'curly', h: 0.64, head: 1.12},
 };
 export const CAST3K = CAST5;

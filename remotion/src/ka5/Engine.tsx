@@ -58,7 +58,7 @@ export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mout
   return <AbsoluteFill style={{filter: L.grade}}><World f={f} shot={shot} sky={L.sky} clouds={!L.sky.night && s.set !== 'room'} stars={!!L.sky.night} grade={VIG}>
     {s.set === 'eden' ? <Eden f={f + start} glow={kf(s.glow, f) ?? 0} /> : s.set === 'room' ? <Room f={f + start} night={!!L.sky.night} lamp={kf(s.lamp, f) ?? 1} />
       : s.set === 'wild' ? <Wild f={f + start} fx={s.fx} glow={kf(s.glow, f) ?? 0} /> : <Village5 f={f + start} dusk={s.dusk} life={s.life} />}
-    {s.props && <Props items={s.props} />}
+    {s.props && <Props items={s.props} f={f + start} />}
     {s.set === 'villa' && <Villa f={f} />}
     {s.cast.map((a, i) => {
       const ff = f + (a.fo ?? 0);

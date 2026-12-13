@@ -56,7 +56,7 @@ nf = C.get('night_from', DUR)
 if C.get('breeze', 0) > 0: place(S.breeze(DUR, r, level=0.7), 0, C['breeze'])  # 13 Dec 2026: no constant wind bed by default (Abundance); set "breeze": gain in finish.json only for windy outdoor stories
 place(S.bird_chirps(nf, r, density=0.55), 0, 0.3)
 if nf < DUR: place(S.crickets(DUR - nf, r), nf, 0.22)
-place(S.babble(min(14, DUR), r, base=150, scale=1.0), 0, 0.05)
+if C.get('babble', True): place(S.babble(min(14, DUR), r, base=150, scale=1.0), 0, 0.05)  # 13 Dec 2026: "babble": false for places with no crowd (Eden)
 sx = C.get('sfx', {})
 if 'run' in sx:
     for t in np.arange(sx['run'][0], sx['run'][1], 0.165): place(S.stroll_step(r, scuff=0.8), t, 0.5)

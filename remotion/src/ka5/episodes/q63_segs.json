@@ -1,0 +1,114 @@
+[
+ {
+  "who": "narr",
+  "text": "The first lie in the Bible started with a simple question.",
+  "gap": 0.3,
+  "start": 0.25,
+  "end": 3.485,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "In Eden, Adam and Eve could eat from every tree but one.",
+  "gap": 0.3,
+  "start": 3.785,
+  "end": 7.735,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Then a serpent speaks. Genesis, the Bible's first book, chapter 3, verse 1:",
+  "gap": 0.12,
+  "start": 8.035,
+  "end": 13.865,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“Has God indeed said, ‘You shall not eat of every tree of the garden’?”",
+  "gap": 0.3,
+  "start": 13.985,
+  "end": 18.185,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "God gave every tree but one. The serpent makes Him sound stingy.",
+  "gap": 0.3,
+  "start": 18.485,
+  "end": 22.845,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Then the lie. Verse 4:",
+  "gap": 0.12,
+  "start": 23.145,
+  "end": 25.405,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“You will not surely die.”",
+  "gap": 0.3,
+  "start": 25.525,
+  "end": 27.325,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Doubt His word, then His heart.",
+  "gap": 0.3,
+  "start": 27.625,
+  "end": 29.975,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Verse 6: “…she took of its fruit and ate,” and gave some to Adam.",
+  "gap": 0.3,
+  "start": 30.275,
+  "end": 34.575,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Revelation 12 calls that serpent the devil. Later he tempted Jesus too. Matthew 4, verse 4:",
+  "gap": 0.15,
+  "start": 34.875,
+  "end": 41.875,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "jesus",
+  "text": "It is written, ‘Man shall not live by bread alone, but by every word that proceeds from the mouth of God.’",
+  "gap": 0.3,
+  "start": 42.025,
+  "end": 48.905,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Where Adam fell, Jesus stood. For us.",
+  "gap": 0.3,
+  "start": 49.205,
+  "end": 52.675,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Which lie do you hear most?",
+  "gap": 0.3,
+  "start": 52.975,
+  "end": 54.675,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Follow so you don't miss the next one.",
+  "gap": 1.2,
+  "start": 54.975,
+  "end": 56.9,
+  "voice": "elevenlabs"
+ }
+]

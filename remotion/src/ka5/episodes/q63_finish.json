@@ -1,0 +1,87 @@
+{
+ "mood": "bittersweet",
+ "babble": false,
+ "hook": [
+  [
+   "THE FIRST LIE",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "STARTED WITH A QUESTION.",
+   "#ffcf4a",
+   1.0
+  ]
+ ],
+ "hook_until": 3.6,
+ "badges": [
+  [
+   9.9,
+   18.18,
+   "GENESIS 3:1"
+  ],
+  [
+   24.5,
+   27.32,
+   "GENESIS 3:4"
+  ],
+  [
+   30.27,
+   34.58,
+   "GENESIS 3:6"
+  ],
+  [
+   34.88,
+   37.84,
+   "REVELATION 12:9"
+  ],
+  [
+   40.2,
+   48.91,
+   "MATTHEW 4:4"
+  ]
+ ],
+ "gold": [
+  "LIE",
+  "LIE.",
+  "QUESTION.",
+  "EDEN,",
+  "SERPENT",
+  "GOD",
+  "STINGY.",
+  "DIE.”",
+  "WORD,",
+  "HEART.",
+  "FRUIT",
+  "DEVIL.",
+  "JESUS",
+  "WRITTEN,",
+  "WORD",
+  "GOD.’",
+  "FELL,",
+  "STOOD.",
+  "US."
+ ],
+ "question": [
+  52.98,
+  54.9,
+  "WHICH LIE DO YOU|HEAR MOST?"
+ ],
+ "follow": 54.98,
+ "follow_sub": "for the next Bible story",
+ "night_from": 54.9,
+ "sfx": {
+  "walk": [
+   [
+    3.7,
+    7.9,
+    0.2
+   ],
+   [
+    38.4,
+    41.8,
+    0.2
+   ]
+  ]
+ }
+}
