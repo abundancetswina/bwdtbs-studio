@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "note": "Refreshed every Monday by the Trends agent. Always include #ButWhatDoesTheBibleSay. TikTok <=5 tags, Instagram <=5, YouTube 3 in the description plus #shorts. Mix 1-2 broad + 1-2 topic tags.",
  "always": "#ButWhatDoesTheBibleSay",
  "tiktok": {
@@ -7,7 +7,8 @@
    "#Bible",
    "#Jesus",
    "#ChristianTikTok",
-   "#FaithTok"
+   "#Faith",
+   "#BibleStudy"
   ]
  },
  "instagram": {
@@ -15,7 +16,8 @@
    "#Bible",
    "#Jesus",
    "#ChristianReels",
-   "#BibleVerse"
+   "#BibleVerse",
+   "#Faith"
   ]
  },
  "youtube": {
@@ -62,7 +64,7 @@
   ],
   "genesis": [
    "#Genesis",
-   "#Creation"
+   "#AdamAndEve"
   ],
   "pride": [
    "#Pride",
@@ -75,11 +77,15 @@
   "temptation": [
    "#Genesis",
    "#Temptation"
+  ],
+  "sin": [
+   "#Grace",
+   "#Repentance"
   ]
  },
  "sources": [
-  "https://virlo.ai/data/hashtags/faith",
-  "https://www.flick.social/learn/hashtags/bible",
-  "https://iqhashtags.com/hashtags/hashtag/christiantiktok"
- ]
+  "https://virlo.ai/data/hashtags/faith (updated 11 Dec 2026: #christiantiktok, #jesus, #faith, #bibleverse, #biblestudy, #bible top by videos/views)",
+  "https://www.shortsintel.com/trending/hashtags/christiantiktok (checked 8 Dec 2026)"
+ ],
+ "note2": "2026-12-14: #FaithTok dropped (not in current top lists); #Faith and #BibleStudy added. #ChristianTikTok still #1 by videos."
 }

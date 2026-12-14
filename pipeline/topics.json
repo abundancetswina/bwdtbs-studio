@@ -432,17 +432,21 @@
    "n": 64,
    "title": "Genesis: Where Are You?",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "lane": "series",
-   "notes": "Genesis 3:7-10: they hid; God calls 'Where are you?' (3:9). God seeks people who hide; Luke 19:10 'the Son of Man has come to seek and to save that which was lost.' God the Father as a voice/light only."
+   "notes": "Genesis 3:7-10: they hid; God calls 'Where are you?' (3:9). God seeks people who hide; Luke 19:10 'the Son of Man has come to seek and to save that which was lost.' God the Father as a voice/light only.",
+   "done": "2026-12-14",
+   "id": "q64"
   },
   {
    "n": 55,
    "title": "The Bible never says \"love the sinner, hate the sin\"",
    "format": "B",
-   "status": "queued",
+   "status": "done",
    "notes": "Popular form often traced to Augustine (Letter 211); compare Romans 5:8, Romans 12:9 | Accuracy: the exact English phrase is not in the Bible; its idea is often traced to Augustine (Letter 211). Don't claim the idea is unbiblical; show what Romans 5:8 and 12:9 say.",
-   "lane": "question"
+   "lane": "question",
+   "done": "2026-12-14",
+   "id": "q55"
   },
   {
    "n": 65,

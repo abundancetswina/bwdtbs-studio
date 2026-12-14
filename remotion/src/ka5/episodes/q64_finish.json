@@ -1,0 +1,84 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "hook": [
+  [
+   "THEY HID FROM GOD.",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "HE CAME LOOKING.",
+   "#ffcf4a",
+   2.4
+  ]
+ ],
+ "hook_until": 4.28,
+ "badges": [
+  [
+   9.36,
+   18.29,
+   "GENESIS 3:8"
+  ],
+  [
+   18.59,
+   26.86,
+   "GENESIS 3:9"
+  ],
+  [
+   27.16,
+   35.09,
+   "GENESIS 3:10"
+  ],
+  [
+   40.76,
+   49.45,
+   "LUKE 19:10"
+  ]
+ ],
+ "gold": [
+  "HID",
+  "GOD",
+  "GOD.",
+  "LOOKING.",
+  "TREES",
+  "EDEN,",
+  "FRUIT",
+  "LORD",
+  "WHERE",
+  "YOU?”",
+  "INVITATION.",
+  "AFRAID",
+  "HID",
+  "SIN",
+  "HIDE.",
+  "JESUS,",
+  "SON,",
+  "SEEK",
+  "SAVE",
+  "LOST.",
+  "HIDE."
+ ],
+ "question": [
+  51.73,
+  55.23,
+  "IF GOD ASKED YOU|“WHERE ARE YOU?”"
+ ],
+ "follow": 55.34,
+ "follow_sub": "for the next Bible story",
+ "night_from": 55.23,
+ "sfx": {
+  "walk": [
+   [
+    12.88,
+    15.88,
+    0.2
+   ],
+   [
+    38.76,
+    44.26,
+    0.2
+   ]
+  ]
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "hook": [
+  [
+   "“LOVE THE SINNER,",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "HATE THE SIN.”",
+   "#ffffff",
+   0.9
+  ],
+  [
+   "NOT IN THE BIBLE.",
+   "#ff5a4a",
+   2.0
+  ]
+ ],
+ "hook_until": 4.03,
+ "badges": [
+  [
+   12.5,
+   19.5,
+   "MARK 2:17"
+  ],
+  [
+   24.12,
+   29.39,
+   "ROMANS 12:9"
+  ],
+  [
+   29.7,
+   38.13,
+   "ROMANS 5:8"
+  ]
+ ],
+ "gold": [
+  "SINNER,",
+  "SIN.”",
+  "BIBLE.",
+  "JESUS",
+  "LEVI,",
+  "SINNERS.",
+  "SINNERS,",
+  "REPENTANCE.",
+  "SIN.",
+  "EVIL.",
+  "GOOD.”",
+  "LOVE",
+  "CHRIST",
+  "AUGUSTINE,",
+  "1,600",
+  "VERSE.",
+  "CROSS,",
+  "SON,",
+  "DIED"
+ ],
+ "follow": 56.6,
+ "follow_sub": "for the next Bible question",
+ "night_from": 56.5,
+ "sfx": {
+  "walk": [
+   [
+    29.7,
+    31.66,
+    0.2
+   ]
+  ]
+ }
+}

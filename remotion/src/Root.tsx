@@ -11,8 +11,10 @@ import {Q84} from './ka5/episodes/q84';
 import {LF01} from './ka5/episodes/lf01';
 import {Q63} from './ka5/episodes/q63';
 import {Q54} from './ka5/episodes/q54';
+import {Q64} from './ka5/episodes/q64';
+import {Q55} from './ka5/episodes/q55';
 import {CastSheet} from './ka5/CastSheet';
-const EPS: Record<string, any> = {ryr: RYR, q61: Q61, q53: Q53, q62: Q62, q84: Q84, lf01: LF01, q63: Q63, q54: Q54};
+const EPS: Record<string, any> = {ryr: RYR, q61: Q61, q53: Q53, q62: Q62, q84: Q84, lf01: LF01, q63: Q63, q54: Q54, q64: Q64, q55: Q55};
 
 const fontHandle = delayRender('fonts');
 Promise.all([

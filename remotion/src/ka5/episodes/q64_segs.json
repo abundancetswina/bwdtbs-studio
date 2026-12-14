@@ -1,0 +1,122 @@
+[
+ {
+  "who": "narr",
+  "text": "They hid from God behind the trees. And He came looking.",
+  "gap": 0.3,
+  "start": 0.25,
+  "end": 4.075,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Adam and Eve, the first people, had just eaten the fruit God told them not to eat.",
+  "gap": 0.3,
+  "start": 4.375,
+  "end": 9.055,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Genesis 3, verse 8, in the Bible's first book:",
+  "gap": 0.12,
+  "start": 9.355,
+  "end": 12.755,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“…Adam and his wife hid themselves from the presence of the LORD God among the trees of the garden.”",
+  "gap": 0.3,
+  "start": 12.875,
+  "end": 18.285,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Then God asks a strange question. Verse 9:",
+  "gap": 0.12,
+  "start": 18.585,
+  "end": 21.825,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“Where are you?”",
+  "gap": 0.3,
+  "start": 21.945,
+  "end": 23.225,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "God knew where they were. So the question reads like an invitation.",
+  "gap": 0.3,
+  "start": 23.525,
+  "end": 26.865,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Adam answers. Verse 10:",
+  "gap": 0.12,
+  "start": 27.165,
+  "end": 29.215,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "adam",
+  "text": "I heard Your voice in the garden, and I was afraid because I was naked; and I hid myself.",
+  "gap": 0.3,
+  "start": 29.335,
+  "end": 35.095,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Sin makes us hide. God comes looking.",
+  "gap": 0.3,
+  "start": 35.395,
+  "end": 38.455,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Later, God came looking in person. Jesus, God the Son, said in Luke 19, verse 10:",
+  "gap": 0.15,
+  "start": 38.755,
+  "end": 45.055,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "jesus",
+  "text": "…the Son of Man has come to seek and to save that which was lost.",
+  "gap": 0.3,
+  "start": 45.205,
+  "end": 49.445,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "You don't have to hide.",
+  "gap": 0.3,
+  "start": 49.745,
+  "end": 51.425,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "If God asked you, “Where are you?”, what would you say?",
+  "gap": 0.3,
+  "start": 51.725,
+  "end": 55.035,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Follow so you don't miss the next one.",
+  "gap": 1.2,
+  "start": 55.335,
+  "end": 57.45,
+  "voice": "elevenlabs"
+ }
+]

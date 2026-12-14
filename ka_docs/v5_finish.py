@@ -97,6 +97,7 @@ def text_c(d, y, txt, size, fill, stroke=9, x=None):
     while w > W - 110 and size > 40: size -= 4; f = font(size); w = d.textlength(txt, font=f)
     d.text(((W - w) / 2 if x is None else x, y), txt, font=f, fill=fill, stroke_width=stroke, stroke_fill='#120c10')
 SPK = {'jesus': '#fff3d6', 'ruler': '#ffffff', 'peter': '#ffffff', 'andrew': '#ffffff', 'narr': '#ffffff', 'philip': '#ffffff'}
+SPK = __import__('collections').defaultdict(lambda: '#ffffff', SPK)  # any other speaker (adam, eve, ...) gets white captions (14 Dec 2026)
 def draw(im, t):
     d = ImageDraw.Draw(im)
     if t < C.get('hook_until', 0):  # hook title from frame 0
@@ -128,7 +129,10 @@ def draw(im, t):
     for a0, b0, ws, who in cues:
         if a0 <= t < b0:
             k = min(1, (t - a0) / 0.12); f = font(int(86 * (0.84 + 0.16 * k)))
-            sp = d.textlength(' ', font=f); wl = [d.textlength(w, font=f) for w in ws]; x = (W - sum(wl) - sp * (len(ws) - 1)) / 2
+            sp = d.textlength(' ', font=f); wl = [d.textlength(w, font=f) for w in ws]
+            if sum(wl) + sp * (len(ws) - 1) > W - 90:  # shrink a caption chunk that would run off the sides (14 Dec 2026)
+                f = font(int(f.size * (W - 90) / (sum(wl) + sp * (len(ws) - 1)))); sp = d.textlength(' ', font=f); wl = [d.textlength(w, font=f) for w in ws]
+            x = (W - sum(wl) - sp * (len(ws) - 1)) / 2
             for w, l in zip(ws, wl):
                 d.text((x, 1360), w, font=f, fill='#ffcf4a' if w.strip('“”.,?!:;') in GOLD else SPK[who], stroke_width=9, stroke_fill='#120c10'); x += l + sp
     return im
