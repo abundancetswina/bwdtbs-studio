@@ -22,6 +22,7 @@
 3. **Shot list** (Claude, the main creative work): `remotion/src/ka5/episodes/<id>.ts`. Each shot sets frames (from `segs.json`), light, set, camera keys, cast keys, focus and dust/burst. Register it in `Root.tsx` (`EPS`).
 4. **Lip sync** (machine): `python3 ka_docs/v5_mouth.py <dir> remotion/src/ka5/episodes/<id>_mouth.json <frames>`.
 5. **Bundle once**: `npx remotion bundle src/index.ts --out-dir <bundle>` (~15 s).
+   - Avoid `pose: 'stand', pose2: 'kneel'` on camera: mid-way the robe breaks into a black shape (seen 15 Dec 2026, q56). Start the shot already kneeling.
 6. **Stills QA** (machine + one look): one still per shot at `--scale=0.35`. Check camera collisions, framing and faces before the long render.
 7. **Render** (machine, no Claude usage while it runs): `npx remotion render <bundle> Episode out.mp4 --props='{"ep":"<id>"}' --concurrency=1 --gl=angle --crf=16 --x264-preset=veryfast`.
 8. **Finish** (machine): `python3 ka_docs/v5_finish.py raw.mp4 <dir> <episode.ts> <finish.json> final.mp4`.

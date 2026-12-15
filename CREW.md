@@ -137,7 +137,11 @@ Reuse the existing scenes in public/lib (library.json) to save usage; build a ne
 ## 6. Reporter
 - Mark topics `done` in topics.json, save everything back to the repo, and send Abundance a short summary: what was made, what's scheduled when, anything held as a draft and why, credits left.
 
-## AI LABEL ON EVERY POST (Abundance, 12 Dec 2026)
+## AI LABEL: SWITCH OFF (Abundance, 15 Dec 2026: "Please don't mark as ai content I'm loosing views"; replaces the 12 Dec rule below)
+- Create every post (TikTok, Instagram, YouTube; Shorts and long-form) with isAiGenerated = false.
+- Keep the caption line "Animated and voiced with AI tools. Every Scripture quote checked word for word against the NKJV." unless Abundance says to remove it: it is now the only disclosure of the realistic AI voices.
+
+## (Superseded 15 Dec 2026, except the caption line) AI LABEL ON EVERY POST (Abundance, 12 Dec 2026)
 - Every post (TikTok, Instagram, YouTube; Shorts and long-form) is created with the platform's AI-generated flag on: Buffer metadata tiktok.isAiGenerated / instagram.isAiGenerated / youtube.isAiGenerated = true.
 - Every caption and YouTube description carries this line, next to the music credit: "Animated and voiced with AI tools. Every Scripture quote checked word for word against the NKJV."
 - Reason: our scripts, voices and scenes are AI-made; YouTube only requires labels for realistic content and TikTok requires them for realistic audio, but the channel is about truth, so we label openly.
@@ -150,6 +154,7 @@ Reuse the existing scenes in public/lib (library.json) to save usage; build a ne
   - SUNDAY episode: Monday script (independent fact-check agent BEFORE voices) -> Kokoro voices -> shot-list generator -> stills QA; Tuesday render chunk(s) 1; Wednesday render the rest; Thursday concatenate, finish (v5_finish_wide.py), encode_under.sh, QA (contact sheet + independent QA agent), videos branch, schedule Sunday 15:00.
   - WEDNESDAY episode: Friday script + fact-check + voices + shots + stills; Saturday render chunk(s) 1; Sunday render the rest; Monday finish, QA, videos branch, schedule Wednesday 15:00.
   - Every long-form post: YouTube regularVideo, categoryId 27, public, not for kids, notifySubscribers TRUE (lf01 went out with it off), AI label per the current AI-label rule, music credits.
+  - Check "next_steps" of the long-form in progress in pipeline/longform_topics.json at the start of EVERY run; it says exactly what to do next. Do not skip it when the Shorts are done (lf02's Monday work was missed on 14 Dec 2026).
   - If an episode isn't ready in time, move it to the next long-form slot and say so in the report; never rush a failed QA. If Claude usage or render time runs short, the Wednesday episode is the one that waits.
 - Each daily report and run_log notes says where both episodes stand (e.g. "lf02: chunk 2/3 rendered; lf03: script passed").
 - Sound human, not like a bot (Abundance, 13 Dec 2026, on lf01's ending "without sharing anything private"): no needless disclaimers or safety caveats in the spoken script or on screen. End with a warm question and the Subscribe line. Real safety signposting (pointing to trusted people or help) stays only where a topic truly needs it, said naturally, and can live in the description.

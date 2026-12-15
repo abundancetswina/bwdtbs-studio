@@ -1,0 +1,339 @@
+{
+ "title": [
+  "WHY WAS I BORN?",
+  "An animated Bible story"
+ ],
+ "title_until": 4.4,
+ "chapters": [
+  [
+   44.88,
+   "CHAPTER 1",
+   "The question"
+  ],
+  [
+   136.29,
+   "CHAPTER 2",
+   "The potter's hands"
+  ],
+  [
+   223.47,
+   "CHAPTER 3",
+   "For Him"
+  ],
+  [
+   348.67,
+   "FOR TODAY",
+   "Three small steps"
+  ],
+  [
+   385.43,
+   "A PRAYER",
+   "Seen from the start"
+  ]
+ ],
+ "badges": [
+  [
+   93.48,
+   100.46,
+   "PSALM 139:13"
+  ],
+  [
+   107.82000000000001,
+   119.98,
+   "PSALM 139:14"
+  ],
+  [
+   122.43,
+   126.8,
+   "PSALM 139:16"
+  ],
+  [
+   173.65,
+   184.06,
+   "EPHESIANS 2:10"
+  ],
+  [
+   237,
+   244.9,
+   "JEREMIAH 1:5"
+  ],
+  [
+   280.87,
+   287.5,
+   "COLOSSIANS 1:16"
+  ],
+  [
+   330.0,
+   343.85,
+   "LUKE 15:10"
+  ]
+ ],
+ "cards": [
+  [
+   358.43,
+   367.99,
+   "1",
+   "READ PSALM 139 OUT LOUD",
+   "Psalm 139:1-18"
+  ],
+  [
+   368.22,
+   376.21,
+   "2",
+   "WRITE ONE SENTENCE",
+   "Colossians 1:16"
+  ],
+  [
+   376.44,
+   384.35,
+   "3",
+   "BE MARA FOR SOMEBODY",
+   "Bring the bread"
+  ]
+ ],
+ "question": [
+  419.65,
+  425.6,
+  "WHAT GOOD THING MIGHT GOD BE|ASKING YOU TO WALK IN?"
+ ],
+ "subscribe": 425.9,
+ "music": [
+  {
+   "file": "this_too_shall_pass_scott_buckley.mp3",
+   "offset": 40,
+   "from": 0,
+   "to": 268.67
+  },
+  {
+   "file": "resolutions_scott_buckley.mp3",
+   "offset": 20,
+   "from": 268.67,
+   "to": 430.03
+  }
+ ],
+ "music_level": 0.55,
+ "amb": [
+  [
+   0,
+   8.7,
+   "night"
+  ],
+  [
+   8.7,
+   12.83,
+   "market"
+  ],
+  [
+   12.83,
+   38.7,
+   "room"
+  ],
+  [
+   38.7,
+   47.97,
+   "day"
+  ],
+  [
+   47.97,
+   67.17,
+   "room"
+  ],
+  [
+   67.17,
+   70.93,
+   "day"
+  ],
+  [
+   70.93,
+   115.0,
+   "room"
+  ],
+  [
+   115.0,
+   120.2,
+   "night"
+  ],
+  [
+   120.2,
+   126.83,
+   "room"
+  ],
+  [
+   126.83,
+   131.2,
+   "day"
+  ],
+  [
+   131.2,
+   136.3,
+   "room"
+  ],
+  [
+   136.3,
+   147.8,
+   "market"
+  ],
+  [
+   147.8,
+   149.77,
+   "day"
+  ],
+  [
+   149.77,
+   156.7,
+   "market"
+  ],
+  [
+   156.7,
+   162.37,
+   "day"
+  ],
+  [
+   162.37,
+   168.0,
+   "room"
+  ],
+  [
+   168.0,
+   184.33,
+   "day"
+  ],
+  [
+   184.33,
+   191.97,
+   "market"
+  ],
+  [
+   191.97,
+   223.47,
+   "day"
+  ],
+  [
+   223.47,
+   230.4,
+   "room"
+  ],
+  [
+   230.4,
+   250.07,
+   "wild"
+  ],
+  [
+   250.07,
+   259.93,
+   "room"
+  ],
+  [
+   259.93,
+   263.57,
+   "night"
+  ],
+  [
+   263.57,
+   297.27,
+   "day"
+  ],
+  [
+   297.27,
+   304.9,
+   "room"
+  ],
+  [
+   304.9,
+   312.53,
+   "day"
+  ],
+  [
+   312.53,
+   320.67,
+   "wild"
+  ],
+  [
+   320.67,
+   358.43,
+   "day"
+  ],
+  [
+   358.43,
+   376.43,
+   "room"
+  ],
+  [
+   376.43,
+   385.43,
+   "day"
+  ],
+  [
+   385.43,
+   418.17,
+   "room"
+  ],
+  [
+   418.17,
+   430.03,
+   "day"
+  ]
+ ],
+ "walk": [
+  [
+   45,
+   48,
+   0.2
+  ],
+  [
+   136.5,
+   141,
+   0.2
+  ],
+  [
+   157,
+   162,
+   0.2
+  ],
+  [
+   250.2,
+   254,
+   0.18
+  ],
+  [
+   277,
+   280.4,
+   0.2
+  ],
+  [
+   353.5,
+   358,
+   0.2
+  ],
+  [
+   418.3,
+   426,
+   0.18
+  ]
+ ],
+ "gold": [
+  "BORN,",
+  "WANTED",
+  "GOD",
+  "GOD.",
+  "JESUS",
+  "JESUS.",
+  "FORMED",
+  "COVERED",
+  "FEARFULLY",
+  "WONDERFULLY",
+  "MADE…”",
+  "EYES",
+  "SAW",
+  "YOU.",
+  "WORKMANSHIP,",
+  "CREATED",
+  "KNEW",
+  "HIM.”",
+  "HIM.",
+  "ROSE",
+  "JOY",
+  "SEEN",
+  "FIRST."
+ ]
+}
