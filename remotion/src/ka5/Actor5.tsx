@@ -39,6 +39,8 @@ export const CAST5: Record<string, C3> = {
   adam: {skin: '#a87450', robe: '#8a9a5a', belt: '#5a4a2a', hair: '#2a1a10', hairStyle: 'curly', beard: '#2a1a10', beardStyle: 'short', h: 1.04, w: 1.0},
   eve: {skin: '#b88056', robe: '#c8b880', belt: '#7a8a3a', hair: '#3a2214', hairStyle: 'long', h: 0.97, flare: 0.6, hx: 0.93, hy: 1.05},
   zacchaeus: {skin: '#b88a60', robe: '#2e6a5e', trim: '#e6b434', belt: '#e6b434', under: '#1e4a40', rings: true, hair: '#1e140e', hairStyle: 'short', beard: '#1e140e', beardStyle: 'short', h: 0.82, w: 1.02, head: 1.06},
+  // Lazarus (15 Dec 2026, q56 John 11): plain linen burial clothes and head cloth, face uncovered so he reads as alive
+  lazarus: {skin: '#a87a56', robe: '#ece4d0', belt: '#cfc4a6', wrap: '#f2ead8', band: '#cfc4a6', beard: '#3a2214', beardStyle: 'short', h: 1.03, hx: 0.97, hy: 1.03},
   child: {skin: '#8a5a3c', robe: '#efe3c8', under: '#c0532e', belt: '#c0532e', hair: '#1e140e', hairStyle: 'curly', h: 0.64, head: 1.12},
 };
 export const CAST3K = CAST5;
@@ -70,7 +72,7 @@ const lathe = (prof: [number, number][], folds = 0) => { const g = new THREE.Lat
 
 // ---------- face drawing ----------
 const shadeHex = (h: string, k: number) => { const c = new THREE.Color(h); return '#' + c.multiplyScalar(k).getHexString(); };
-const drawFace = (g: CanvasRenderingContext2D, c: C3, e: EP & {mouthKind: string}, talkO: number, gaze: [number, number], lid: number) => {
+const drawFace = (g: CanvasRenderingContext2D, c: C3, e: EP & {mouthKind: string}, talkO: number, gaze: [number, number], lid: number, tears = 0, f = 0) => {
   const W = 512; g.clearRect(0, 0, W, W);
   const cx = 256, eyeY = 228, dx = 70, eR = 30;
   // cheeks
@@ -109,16 +111,23 @@ const drawFace = (g: CanvasRenderingContext2D, c: C3, e: EP & {mouthKind: string
     const by = eyeY - eR * 1.8, inner = [ex - s * eR * 1.0, by - e.bi * 2.2], outer = [ex + s * eR * 1.15, by - e.bo * 2.2 + 4];
     g.strokeStyle = shadeHex(c.brow ?? c.hair ?? c.beard ?? '#2a1a10', 0.8); g.lineWidth = 15; g.beginPath(); g.moveTo(inner[0], inner[1]); g.quadraticCurveTo(ex, Math.min(inner[1], outer[1]) - 10, outer[0], outer[1]); g.stroke();
   });
+  // tears (15 Dec 2026, John 11:35): a wet track under each eye with a drop sliding down; only when a shot sets `tears`
+  if (tears > 0) [-1, 1].forEach((s, i) => {
+    const ex = cx + s * (dx + 10), y0 = eyeY + eR * 1.05, len = 78 * Math.min(1, tears); g.lineCap = 'round';
+    g.strokeStyle = 'rgba(206,234,250,0.75)'; g.lineWidth = 9; g.beginPath(); g.moveTo(ex, y0); g.quadraticCurveTo(ex + s * 10, y0 + len * 0.5, ex + s * 8, y0 + len); g.stroke();
+    const k = ((f / 55 + i * 0.45) % 1) * Math.min(1, tears), dy = y0 + 78 * k;
+    g.fillStyle = '#e4f5ff'; g.strokeStyle = '#7aaac8'; g.lineWidth = 3; g.beginPath(); g.ellipse(ex + s * 8 * k, dy, 9, 13, 0, 0, 7); g.fill(); g.stroke();
+  });
 };
 
-const FaceDecal: React.FC<{c: C3; R: number; f: number; emo: Emo; emo2?: Emo; mixT: number; talk?: boolean; talkO?: number; gaze?: [number, number]; id: string}> = ({c, R, f, emo, emo2, mixT, talk, talkO: tIn, gaze, id}) => {
+const FaceDecal: React.FC<{c: C3; R: number; f: number; emo: Emo; emo2?: Emo; mixT: number; talk?: boolean; talkO?: number; gaze?: [number, number]; id: string; tears?: number}> = ({c, R, f, emo, emo2, mixT, talk, talkO: tIn, gaze, id, tears}) => {
   const {canvas, tex} = useMemo(() => { const cv = document.createElement('canvas'); cv.width = cv.height = 512; const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return {canvas: cv, tex: t}; }, [id]);
   const E0 = EMO[emo], E1 = EMO[emo2 ?? emo];
   const m = (k: keyof EP) => (E0[k] as number) + ((E1[k] as number) - (E0[k] as number)) * mixT;
   const e = {bi: m('bi'), bo: m('bo'), lid: m('lid'), low: m('low'), smile: m('smile'), gx: m('gx'), gy: m('gy'), mouth: '', mouthKind: mixT > 0.5 ? E1.mouth : E0.mouth};
   const blink = ((f + id.length * 17) % 113) < 4;
   const talkO = tIn !== undefined ? tIn : talk ? 0.3 + 0.7 * Math.abs(Math.sin(f * 0.9)) * (0.5 + 0.5 * Math.abs(Math.sin(f * 0.27))) : 0;
-  drawFace(canvas.getContext('2d')!, c, e, talkO, gaze ?? [e.gx, e.gy], blink ? 1 : e.lid);
+  drawFace(canvas.getContext('2d')!, c, e, talkO, gaze ?? [e.gx, e.gy], blink ? 1 : e.lid, tears, f);
   tex.needsUpdate = true;
   return <mesh><sphereGeometry args={[R * 1.004, 40, 30, Math.PI / 2 - 1.15, 2.3, 0.45, 2.05]} /><meshToonMaterial map={tex} transparent gradientMap={rampSkin()} depthWrite={false} polygonOffset polygonOffsetFactor={-2} /></mesh>;
 };
@@ -135,8 +144,8 @@ const legsFor = (P: Pose3, t: number): {legs: [number, number][]; lean: number; 
 };
 
 export const Actor5: React.FC<{who: string; p: V3; rot?: number; f: number; pose?: Pose3; pose2?: Pose3; poseT?: number; arms?: Arm3; emo?: Emo; emo2?: Emo; mixT?: number;
-  talk?: boolean; talkO?: number; gaze?: [number, number]; s?: number; headYaw?: number; headPitch?: number; lean?: number; id?: string; wind?: number; holds?: 'pouch' | 'bowl' | 'staff'; armBlend?: [Arm3, number]}> =
-  ({who, p, rot = 0, f, pose = 'stand', pose2, poseT = 0, arms = 'down', emo = 'neutral', emo2, mixT = 0, talk, talkO, gaze, s = 1, headYaw = 0, headPitch = 0, lean: leanIn = 0, id: idIn, wind = 1, holds, armBlend}) => {
+  talk?: boolean; talkO?: number; gaze?: [number, number]; s?: number; headYaw?: number; headPitch?: number; lean?: number; id?: string; wind?: number; holds?: 'pouch' | 'bowl' | 'staff'; armBlend?: [Arm3, number]; tears?: number}> =
+  ({who, p, rot = 0, f, pose = 'stand', pose2, poseT = 0, arms = 'down', emo = 'neutral', emo2, mixT = 0, talk, talkO, gaze, s = 1, headYaw = 0, headPitch = 0, lean: leanIn = 0, id: idIn, wind = 1, holds, armBlend, tears}) => {
   const c = CAST5[who]; const id = idIn ?? who; const nod = (talkO ?? 0) * 0.06;
   const H = c.h ?? 1, Wd = c.w ?? 1;
   const A = legsFor(pose, f), B = legsFor(pose2 ?? pose, f), pt = pose2 ? poseT : 0;
@@ -213,7 +222,7 @@ export const Actor5: React.FC<{who: string; p: V3; rot?: number; f: number; pose
           {[-1, 1].map((d) => <M key={'b' + d} g={<capsuleGeometry args={[R * 0.24, R * 1.0, 4, 10]} />} c={shadeHex(c.hair!, 0.92)} p={[d * R * 0.45, -R * 0.75, -R * 0.62]} r={[0.25, 0, 0]} ink={1.05} />)}
         </>}
         <M g={<sphereGeometry args={[R, 36, 28]} />} c={c.skin} s={[1, 1.06, 0.96]} ink={1.028} skin />
-        <group scale={[1, 1.06, 0.96]}><FaceDecal c={c} R={R} f={f} emo={emo} emo2={emo2} mixT={mixT} talk={talk} talkO={talkO} gaze={gaze} id={id} /></group>
+        <group scale={[1, 1.06, 0.96]}><FaceDecal c={c} R={R} f={f} emo={emo} emo2={emo2} mixT={mixT} talk={talk} talkO={talkO} gaze={gaze} id={id} tears={tears} /></group>
         {[-1, 1].map((d) => !c.wrap && !c.veil && c.hairStyle !== 'long' && <M key={d} g={<sphereGeometry args={[R * 0.2, 12, 10]} />} c={c.skin} p={[d * R * 0.98, -0.01, 0]} s={[0.55, 1, 0.8]} ink={1.1} skin />)}
         {c.beard && <M g={<sphereGeometry args={[R * 0.6, 20, 14]} />} c={c.beard} p={[0, -R * (c.beardStyle === 'long' ? 0.72 : 0.62), R * 0.02]} s={[1.0, c.beardStyle === 'long' ? 1.05 : 0.75, 0.75]} ink={1.04} />}
         {c.hair && c.hairStyle !== 'long' && !c.wrap && <M g={<sphereGeometry args={[R * 1.085, 28, 18, 0, Math.PI * 2, 0, Math.PI * (c.hairStyle === 'curly' ? 0.42 : 0.38)]} />} c={c.hair} p={[0, 0.012, -0.02]} r={[-0.42, 0, 0]} ink={1.03} />}

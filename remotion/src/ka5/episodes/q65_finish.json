@@ -1,0 +1,94 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "hook": [
+  [
+   "ONE RULE.",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "IN PARADISE.",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "HOW LONG",
+   "#ffcf4a",
+   2.7
+  ],
+  [
+   "WOULD YOU LAST?",
+   "#ffcf4a",
+   2.7
+  ]
+ ],
+ "hook_until": 4.33,
+ "badges": [
+  [
+   14.1,
+   18.1,
+   "GENESIS 3:6"
+  ],
+  [
+   24.9,
+   30.2,
+   "ROMANS 3:23"
+  ],
+  [
+   35.95,
+   44.1,
+   "ROMANS 6:23"
+  ]
+ ],
+ "gold": [
+  "RULE.",
+  "PARADISE.",
+  "LAST?",
+  "EDEN,",
+  "ONE.",
+  "FRUIT",
+  "ATE.”",
+  "WRONG.",
+  "ALL",
+  "ALL.",
+  "SINNED",
+  "SHORT",
+  "GLORY",
+  "EVERYONE.",
+  "WAGES",
+  "DEATH,",
+  "GIFT",
+  "ETERNAL",
+  "LIFE",
+  "CHRIST",
+  "JESUS",
+  "JESUS,",
+  "SON,",
+  "DIED",
+  "ROSE",
+  "HAND?"
+ ],
+ "question": [
+  53.0,
+  55.95,
+  "THE FRUIT,|OR HIS HAND?"
+ ],
+ "follow": 56.05,
+ "follow_sub": "for the next Bible story",
+ "night_from": 56.0,
+ "sfx": {
+  "walk": [
+   [
+    33.9,
+    37.7,
+    0.2
+   ],
+   [
+    37.95,
+    40.5,
+    0.18
+   ]
+  ]
+ }
+}

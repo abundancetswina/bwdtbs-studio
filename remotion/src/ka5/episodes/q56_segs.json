@@ -1,0 +1,114 @@
+[
+ {
+  "who": "narr",
+  "text": "Jesus is about to raise a dead man. So why is He crying?",
+  "gap": 0.3,
+  "start": 0.25,
+  "end": 4.565,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "His friend Lazarus, from a village near Jerusalem, has been in the tomb four days.",
+  "gap": 0.3,
+  "start": 4.865,
+  "end": 9.665,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Lazarus' sister Martha meets Him on the road. In John 11, verse 25, Jesus tells her:",
+  "gap": 0.12,
+  "start": 9.965,
+  "end": 15.665,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "jesus",
+  "text": "I am the resurrection and the life.",
+  "gap": 0.3,
+  "start": 15.785,
+  "end": 18.28,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "He knows what He's about to do. Then He sees her sister Mary weeping. Verse 35:",
+  "gap": 0.12,
+  "start": 18.58,
+  "end": 24.67,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“Jesus wept.”",
+  "gap": 0.5,
+  "start": 24.79,
+  "end": 25.85,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Why? The people watching had an answer. Verse 36:",
+  "gap": 0.12,
+  "start": 26.35,
+  "end": 30.45,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“…See how He loved him!”",
+  "gap": 0.3,
+  "start": 30.57,
+  "end": 32.16,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "John says He saw them weeping, and was troubled. God the Son stepped into our grief, and cried.",
+  "gap": 0.3,
+  "start": 32.46,
+  "end": 39.17,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Then He stands at the tomb and calls. Verse 43:",
+  "gap": 0.12,
+  "start": 39.47,
+  "end": 43.27,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "jesus",
+  "text": "Lazarus, come forth!",
+  "gap": 0.4,
+  "start": 43.39,
+  "end": 45.255,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "And the man who had died comes out, alive.",
+  "gap": 0.3,
+  "start": 45.655,
+  "end": 48.525,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "If you're grieving, Jesus understands your tears. And with Him, death doesn't get the last word.",
+  "gap": 0.3,
+  "start": 48.825,
+  "end": 55.255,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Follow so you don't miss the next one.",
+  "gap": 1.2,
+  "start": 55.555,
+  "end": 57.57,
+  "voice": "elevenlabs"
+ }
+]

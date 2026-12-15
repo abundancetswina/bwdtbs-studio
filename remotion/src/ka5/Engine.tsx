@@ -36,7 +36,7 @@ const VIG = 'radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(14,8,22
 
 export type Act = {who: string; p: KF<V3>; rot?: KF<number>; pose?: Pose3; pose2?: Pose3; poseT?: KF<number>; arms?: KF<Arm3>; armTo?: Arm3; armT?: KF<number>;
   emo?: Emo; emo2?: Emo; mix?: KF<number>; gaze?: KF<[number, number]>; headPitch?: KF<number>; headYaw?: KF<number>; lean?: KF<number>;
-  talk?: boolean; holds?: 'pouch' | 'bowl' | 'staff'; s?: number; fo?: number; id?: string};
+  talk?: boolean; holds?: 'pouch' | 'bowl' | 'staff'; s?: number; fo?: number; id?: string; tears?: KF<number>};
 export type Shot = {id: string; frames: number; light: keyof typeof LIGHT; set?: 'village' | 'villa' | 'eden' | 'room' | 'wild'; fx?: 'wind' | 'quake' | 'fire' | 'voice'; props?: Prop[]; lamp?: KF<number>; glow?: KF<number>; dusk?: boolean; life?: boolean;
   cam: {pos: KF<V3>; look: KF<V3>; fov?: KF<number>}; cast: Act[]; focus?: KF<V3> | null; ap?: number; blur?: number; bloom?: number;
   dust?: {who: number; until: number}; burst?: {at: number; p: V3}; desc?: string};
@@ -65,7 +65,7 @@ export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mout
       const talkO = a.talk && mouth?.[a.who] ? mouth[a.who][start + f] ?? 0 : undefined;
       return <Actor5 key={i} who={a.who} p={kf(a.p, f)!} rot={kf(a.rot, f)} f={ff} pose={a.pose} pose2={a.pose2} poseT={kf(a.poseT, f)} arms={kf(a.arms, f)}
         armBlend={a.armTo ? [a.armTo, kf(a.armT, f) ?? 0] : undefined} emo={a.emo} emo2={a.emo2} mixT={kf(a.mix, f)} gaze={kf(a.gaze, f)}
-        headPitch={kf(a.headPitch, f)} headYaw={kf(a.headYaw, f)} lean={kf(a.lean, f)} talkO={talkO} holds={a.holds} s={a.s} id={`${s.id}_${i}`} />;
+        headPitch={kf(a.headPitch, f)} headYaw={kf(a.headYaw, f)} lean={kf(a.lean, f)} talkO={talkO} holds={a.holds} tears={kf(a.tears, f)} s={a.s} id={`${s.id}_${i}`} />;
     })}
     {s.dust && <Dust f={f} until={s.dust.until} pos={(t) => kf(s.cast[s.dust!.who].p, t)!} />}
     {s.burst && f > s.burst.at && Array.from({length: 8}).map((_, i) => { const a = f - s.burst!.at, k = a / 26, p = s.burst!.p;

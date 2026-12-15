@@ -1,0 +1,82 @@
+{
+ "mood": "bittersweet",
+ "babble": false,
+ "hook": [
+  [
+   "ABOUT TO RAISE THE DEAD.",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "SO WHY IS HE CRYING?",
+   "#ffcf4a",
+   2.95
+  ]
+ ],
+ "hook_until": 4.73,
+ "badges": [
+  [
+   12.7,
+   18.4,
+   "JOHN 11:25"
+  ],
+  [
+   23.3,
+   26.25,
+   "JOHN 11:35"
+  ],
+  [
+   29.0,
+   32.3,
+   "JOHN 11:36"
+  ],
+  [
+   41.95,
+   45.45,
+   "JOHN 11:43"
+  ]
+ ],
+ "gold": [
+  "DEAD",
+  "CRYING?",
+  "LAZARUS,",
+  "TOMB",
+  "MARTHA",
+  "RESURRECTION",
+  "LIFE.”",
+  "MARY",
+  "WEPT.”",
+  "LOVED",
+  "TROUBLED.",
+  "SON",
+  "GRIEF,",
+  "CRIED.",
+  "FORTH!”",
+  "ALIVE.",
+  "TEARS.",
+  "DEATH",
+  "WORD."
+ ],
+ "follow": 55.45,
+ "follow_sub": "for the next Bible question",
+ "night_from": 55.4,
+ "sfx": {
+  "walk": [
+   [
+    9.85,
+    12.4,
+    0.2
+   ],
+   [
+    18.4,
+    20.8,
+    0.2
+   ],
+   [
+    45.55,
+    48.0,
+    0.2
+   ]
+  ]
+ }
+}

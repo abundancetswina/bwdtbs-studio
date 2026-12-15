@@ -262,7 +262,7 @@ const Serpent: React.FC<{f: number}> = ({f}) => {
     {Array.from({length: 18}).map((_, i) => { const t = (i + 0.5) / 18, a = t * Math.PI * 5.2; return <mesh key={i} position={[Math.cos(a) * 0.295, 0.3 + t * 0.95, Math.sin(a) * 0.295]}><sphereGeometry args={[0.018, 6, 5]} /><meshToonMaterial color="#c8a030" /></mesh>; })}
   </group>;
 };
-export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch'; p: V3; s?: number; r?: number};
+export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle'; p: V3; s?: number; r?: number};
 export const Props: React.FC<{items: Prop[]; f?: number}> = ({items, f = 0}) => <>
   {items.map((it, i) => <group key={i} position={it.p} scale={it.s ?? 1} rotation={[0, it.r ?? 0, 0]}>
     {it.k === 'bread' && <mesh position={[0, 0.06, 0]} castShadow scale={[1, 0.45, 1]}><sphereGeometry args={[0.16, 14, 10]} />{std('#c88a48')}</mesh>}
@@ -273,6 +273,15 @@ export const Props: React.FC<{items: Prop[]; f?: number}> = ({items, f = 0}) => 
     {it.k === 'tree' && <FruitTree p={[0, 0, 0]} s={1.25} f={f} seed={21} fruit="#f2b030" />}
     {it.k === 'serpent' && <Serpent f={f} />}
     {it.k === 'branch' && <mesh rotation={[0, 0, Math.PI / 2 - 0.12]} castShadow><cylinderGeometry args={[0.07, 0.11, 1.5, 8]} />{pm('wood', '#6a4a32', 77)}</mesh>}
+    {/* 'bundle' (15 Dec 2026, lf02): a newborn wrapped in a blanket, asleep (eyes closed) */}
+    {it.k === 'bundle' && <group position={[0, 0.15, 0]}>
+      <mesh castShadow scale={[1.9, 0.85, 1]}><sphereGeometry args={[0.16, 18, 12]} />{std('#e8dcc0')}</mesh>
+      <mesh castShadow position={[0.24, 0.05, 0.02]} scale={[1, 0.95, 1.05]}><sphereGeometry args={[0.125, 18, 12]} />{std('#d8c49a')}</mesh>
+      <mesh position={[0.26, 0.08, 0.055]}><sphereGeometry args={[0.095, 18, 14]} />{std('#b07a50')}</mesh>
+      {[-1, 1].map((d) => <mesh key={d} position={[0.265 + d * 0.035, 0.1, 0.142]} rotation={[0, 0, Math.PI]}><torusGeometry args={[0.014, 0.0035, 5, 12, Math.PI]} /><meshBasicMaterial color="#2a1a12" /></mesh>)}
+    </group>}
+    {/* 'stone' (15 Dec 2026, John 11:38): the round stone of a rock tomb, placed at or beside the cave mouth of the wild set (x = 60) */}
+    {it.k === 'stone' && <mesh position={[0, 1.5, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow receiveShadow><cylinderGeometry args={[1.58, 1.66, 0.42, 18]} />{std('#b39f7c', {flatShading: true})}</mesh>}
     {it.k === 'note' && <mesh position={[0, 0.005, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.16, 0.11]} />{std('#ece0c0', {side: THREE.DoubleSide})}</mesh>}
   </group>)}
 </>;
