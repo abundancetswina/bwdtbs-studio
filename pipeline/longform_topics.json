@@ -33,7 +33,7 @@
   "script": "scripts/longform/lf02_script.json",
   "episode": "remotion/src/ka5/episodes/lf02.ts",
   "generator": "ka_docs/longform/lf02_shots.py",
-  "next_steps": "Every daily run until done, AFTER the 2 Shorts are scheduled: (1) git fetch lfwork: work/lf02 = voice.flac (ffmpeg to voice.wav), segs.json, finished chunks cNN.mp4 (1000 frames each: c00 = 0-999, c01 = 1000-1999 ... c12 = 12000-12900). (2) Render the next missing chunks with EpisodeWide, ep lf02, --muted, one at a time, setsid nohup; push each finished chunk to lfwork (workspace can restart without warning). About 20 min a chunk; plan at least 4 chunks a day: all 13 by Fri 18 Dec. (3) Concatenate, ka_docs/v5_finish_wide.py with lf02_finish.json, encode_under.sh, independent QA, videos branch, schedule Sun 20 Dec 15:00 (one Short only on YouTube that day). Description must carry the support line (trusted people, pastor, mental health professional, crisis line)."
+  "next_steps": "Every daily run until done, AFTER the 2 Shorts are scheduled: (1) git fetch lfwork: work/lf02 = voice.flac (ffmpeg to voice.wav), segs.json, finished chunks cNN.mp4 (1000 frames each: c00 = 0-999, c01 = 1000-1999 ... c12 = 12000-12900). (2) Render the next missing chunks with EpisodeWide, ep lf02, --muted, one at a time, setsid nohup; push each finished chunk to lfwork (workspace can restart without warning). c00 is done. About 11 min a chunk; plan at least 4 chunks a day: all 13 by Fri 18 Dec. (3) Concatenate, ka_docs/v5_finish_wide.py with lf02_finish.json, encode_under.sh, independent QA, videos branch, schedule Sun 20 Dec 15:00 (one Short only on YouTube that day). Description must carry the support line (trusted people, pastor, mental health professional, crisis line)."
  },
  {
   "id": "lf03",
