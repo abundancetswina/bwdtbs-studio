@@ -263,7 +263,7 @@ const Serpent: React.FC<{f: number}> = ({f}) => {
   </group>;
 };
 const POT = [[0, 0], [0.1, 0], [0.17, 0.08], [0.2, 0.18], [0.17, 0.28], [0.09, 0.35], [0.08, 0.4], [0.12, 0.44], [0.105, 0.44], [0.065, 0.4], [0.07, 0.34]].map(([x, y]) => new THREE.Vector2(x, y));
-export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle' | 'pot'; p: V3; s?: number; r?: number};
+export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle' | 'pot' | 'manger' | 'wheel' | 'flowers'; p: V3; s?: number; r?: number};
 export const Props: React.FC<{items: Prop[]; f?: number}> = ({items, f = 0}) => <>
   {items.map((it, i) => <group key={i} position={it.p} scale={it.s ?? 1} rotation={[0, it.r ?? 0, 0]}>
     {it.k === 'bread' && <mesh position={[0, 0.06, 0]} castShadow scale={[1, 0.45, 1]}><sphereGeometry args={[0.16, 14, 10]} />{std('#c88a48')}</mesh>}
@@ -274,6 +274,18 @@ export const Props: React.FC<{items: Prop[]; f?: number}> = ({items, f = 0}) => 
     {it.k === 'tree' && <FruitTree p={[0, 0, 0]} s={1.25} f={f} seed={21} fruit="#f2b030" />}
     {it.k === 'serpent' && <Serpent f={f} />}
     {it.k === 'branch' && <mesh rotation={[0, 0, Math.PI / 2 - 0.12]} castShadow><cylinderGeometry args={[0.07, 0.11, 1.5, 8]} />{pm('wood', '#6a4a32', 77)}</mesh>}
+    {/* 'manger' (feeding trough with straw), 'wheel' (potter's wheel, top at 0.47), 'flowers' (for a 'pot' of the same place and scale): 16 Dec 2026, lf02 */}
+    {it.k === 'manger' && <group>
+      {[-1, 1].map((d) => <mesh key={d} position={[0, 0.36, d * 0.2]} rotation={[d * 0.45, 0, 0]} castShadow receiveShadow><boxGeometry args={[1.0, 0.3, 0.04]} />{pm('wood', '#8a6038', 81 + d)}</mesh>)}
+      {[-1, 1].map((d) => <mesh key={'e' + d} position={[d * 0.5, 0.34, 0]} castShadow><boxGeometry args={[0.04, 0.3, 0.46]} />{pm('wood', '#7a5430', 84)}</mesh>)}
+      {[-1, 1].flatMap((d) => [-1, 1].map((e) => <mesh key={`l${d}${e}`} position={[d * 0.42, 0.14, e * 0.14]} rotation={[e * 0.35, 0, 0]} castShadow><boxGeometry args={[0.05, 0.34, 0.05]} />{pm('wood', '#6a4628', 85)}</mesh>))}
+      <mesh position={[0, 0.42, 0]} scale={[1, 0.28, 0.5]}><sphereGeometry args={[0.46, 18, 10]} />{std('#e0bc58', {flatShading: true})}</mesh>
+      {Array.from({length: 34}).map((_, j) => <mesh key={'s' + j} position={[(rnd(j) - 0.5) * 0.9, 0.5 + rnd(j * 3) * 0.05, (rnd(j * 5) - 0.5) * 0.44]} rotation={[rnd(j) * 0.8 - 0.4, rnd(j * 7) * 3, 1.3 + rnd(j * 2) * 0.5]}><cylinderGeometry args={[0.007, 0.007, 0.26, 4]} />{std(j % 2 ? '#f0d070' : '#cfa640')}</mesh>)}
+    </group>}
+    {it.k === 'wheel' && <group><mesh position={[0, 0.22, 0]} castShadow><cylinderGeometry args={[0.07, 0.12, 0.44, 12]} />{pm('wood', '#7a5430', 86)}</mesh><mesh position={[0, 0.45, 0]} castShadow receiveShadow><cylinderGeometry args={[0.26, 0.26, 0.045, 24]} />{std('#a08468')}</mesh></group>}
+    {it.k === 'flowers' && Array.from({length: 11}).map((_, j) => { const a = j * 2.4, r = 0.03 + (j % 4) * 0.035, h = 0.62 + rnd(j * 3) * 0.14; return <group key={j}>
+      <mesh position={[Math.cos(a) * r * 0.6, 0.5, Math.sin(a) * r * 0.6]} rotation={[Math.sin(a) * r, 0, -Math.cos(a) * r]}><cylinderGeometry args={[0.008, 0.008, 0.28, 4]} />{std('#4a8a30')}</mesh>
+      <mesh position={[Math.cos(a) * r * 1.5, h, Math.sin(a) * r * 1.5]}><sphereGeometry args={[0.05, 10, 8]} />{std(['#f4f0f8', '#f2c840', '#e8708a', '#b088e0', '#f09040'][j % 5])}</mesh></group>; })}
     {/* 'pot' (15 Dec 2026, lf02): a hand-thrown clay pot with a neck and an open mouth (the potter's work) */}
     {it.k === 'pot' && <mesh castShadow receiveShadow><latheGeometry args={[POT, 24]} /><meshStandardMaterial color={['#b0623a', '#c88a5a', '#9a5230', '#d09a68'][i % 4]} roughness={0.85} side={THREE.DoubleSide} /></mesh>}
     {/* 'bundle' (15 Dec 2026, lf02): a newborn wrapped in a blanket, asleep (eyes closed) */}
