@@ -28,12 +28,12 @@
    "Colossians 1:16"
   ],
   "notes": "Jeremiah 1:5 is specifically Jeremiah's prophetic calling; distinguish application.",
-  "status": "scheduled 2026-12-16 15:00 (YouTube)",
+  "status": "scheduled 2026-12-16 20:35 (YouTube)",
   "script": "scripts/longform/lf02_script.json",
   "episode": "remotion/src/ka5/episodes/lf02.ts",
   "generator": "ka_docs/longform/lf02_shots.py",
   "planned_wednesday": "2026-12-16",
-  "publish": "2026-12-16T15:00:00+02:00",
+  "publish": "2026-12-16T20:35:00+02:00",
   "video": "videos branch lf02.mp4"
  },
  {

@@ -3,6 +3,13 @@
 One scheduled run a day makes the day's videos (default 3) and schedules each one on TikTok, Instagram and YouTube Shorts (TikTok 3, Instagram 3, YouTube 2 a day: Buffer allows only 2 YouTube posts per day).
 Each role below is a step. The Fact-checker is a SEPARATE agent that has not seen the writing, so the work is not grading itself.
 
+## YOUTUBE: BUFFER NOW ALLOWS ONLY 1 POST A DAY (found 15-16 Dec 2026; overrides every "2 YouTube posts in 24 h" line below and in the task prompt)
+- Evidence: a post 21.5 h after the previous one failed on 15 Dec ("daily posting limit"); one 25.7 h after went out; on 16 Dec Buffer refused to schedule a second post for the same day ("maximum number of posts YouTube allows in a day (1)"). TikTok and Instagram are unaffected.
+- Rule: every YouTube post (Short or long-form) at least 24 h 15 min after the YouTube post before it, at most one per calendar day.
+- The long-form comes first: Sunday and Wednesday 15:00. So nothing on YouTube between 14:45 the day before and 15:00 on those days. With the days between: after a Wednesday 15:00 long-form, Thu from 15:15; the Saturday (and Tuesday) Short no later than 14:45, or skip it.
+- Shorts that get no YouTube place go to TikTok + Instagram only; list them in the report so Abundance can upload them himself in YouTube Studio (his own uploads are not limited by Buffer). Prefer video 1 (series lane) for the YouTube place.
+- Already scheduled: lf02 Wed 16 Dec 20:35 (one-off, because q65 went out Tue 20:15) and q56 Thu 17 Dec 20:50. Next free YouTube place: Sat 19 Dec by 14:45, then lf03 Sun 20 Dec 15:00. If Buffer allows 2 again, say so in the report.
+
 ## Series rules (every video, never break)
 - Every Bible quote is NKJV, word for word, inside quotation marks, shown on a scroll with its reference. Never paraphrase inside quote marks. A partial quote gets "…" on the scroll.
 - Confirmed history only. One idea per video.
