@@ -28,12 +28,13 @@
    "Colossians 1:16"
   ],
   "notes": "Jeremiah 1:5 is specifically Jeremiah's prophetic calling; distinguish application.",
-  "status": "in production: script fact-check PASS, Kokoro voices, shot list and stills QA done (15 Dec 2026); render in chunks next",
+  "status": "scheduled 2026-12-16 15:00 (YouTube)",
   "script": "scripts/longform/lf02_script.json",
   "episode": "remotion/src/ka5/episodes/lf02.ts",
   "generator": "ka_docs/longform/lf02_shots.py",
-  "next_steps": "Every daily run until done, AFTER the 2 Shorts are scheduled: (1) git fetch lfwork: work/lf02 = voice.flac (ffmpeg to voice.wav), segs.json, finished chunks cNN.mp4 (1000 frames each: c00 = 0-999, c01 = 1000-1999 ... c12 = 12000-12900). (2) Render the next missing chunks with EpisodeWide, ep lf02, --muted, one at a time, setsid nohup; push each finished chunk to lfwork (workspace can restart without warning). c00 is done. About 11 min a chunk; Abundance moved this episode to WEDNESDAY 16 DEC 15:00 (asked 15 Dec evening): render ALL missing chunks at once. (3) Concatenate, ka_docs/v5_finish_wide.py with lf02_finish.json, encode_under.sh, independent QA, videos branch, schedule Wed 16 Dec 15:00 (one Short only on YouTube that day). Description must carry the support line (trusted people, pastor, mental health professional, crisis line).",
-  "planned_wednesday": "2026-12-16"
+  "planned_wednesday": "2026-12-16",
+  "publish": "2026-12-16T15:00:00+02:00",
+  "video": "videos branch lf02.mp4"
  },
  {
   "id": "lf03",
@@ -48,13 +49,14 @@
   "notes": "God sees believers clothed in Christ's righteousness and welcomes them because of Jesus; He sees them fully, including their sin, and loves them.",
   "status": "queued",
   "planned_sunday": "2026-12-20",
-  "next_steps": "Script + fact-check + Kokoro voices + shot list + stills on Wed 16 Dec (after the Shorts and lf02), render Thu-Fri in 1000-frame chunks on lfwork, finish + QA Sat, schedule Sun 20 Dec 15:00."
+  "next_steps": "DUE SUNDAY 20 DEC 2026 15:00. Wed 16 Dec run (after the Shorts): script 1,100-1,400 words + independent fact-check + Kokoro voices (v5_voice.py) + shot generator (copy ka_docs/longform/lf02_shots.py) + stills QA; push voice.flac + segs.json to lfwork under work/lf03. Thu + Fri runs: render all 1000-frame chunks (about 13 min each, 13 chunks, about 2.5-3 h in total), pushing each to lfwork (see ka_docs/longform/render_chunks.sh). Sat run: v5_finish_wide.py, independent QA agent, one round of targeted shot fixes (ka_docs/longform/splice_fixes.py), encode_under.sh, videos branch, Buffer schedule. Remove work/lf02 from lfwork once lf02 has posted."
  },
  {
   "id": "lf04",
   "title": "I keep falling into the same sin.",
   "status": "queued",
-  "planned_wednesday": "2026-12-23"
+  "planned_wednesday": "2026-12-23",
+  "next_steps": "DUE WEDNESDAY 23 DEC 2026 15:00: script Fri 18 Dec; render Sat-Mon; finish + QA + schedule Tue 22 Dec."
  },
  {
   "id": "lf05",
