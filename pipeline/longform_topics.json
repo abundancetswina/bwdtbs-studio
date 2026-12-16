@@ -47,9 +47,12 @@
    "Romans 8:1"
   ],
   "notes": "God sees believers clothed in Christ's righteousness and welcomes them because of Jesus; He sees them fully, including their sin, and loves them.",
-  "status": "queued",
+  "status": "script PASS + voices + shots + stills QA done 2026-12-16; ready to render",
   "planned_sunday": "2026-12-20",
-  "next_steps": "DUE SUNDAY 20 DEC 2026 15:00. Wed 16 Dec run (after the Shorts): script 1,100-1,400 words + independent fact-check + Kokoro voices (v5_voice.py) + shot generator (copy ka_docs/longform/lf02_shots.py) + stills QA; push voice.flac + segs.json to lfwork under work/lf03. Thu + Fri runs: render all 1000-frame chunks (about 13 min each, 13 chunks, about 2.5-3 h in total), pushing each to lfwork (see ka_docs/longform/render_chunks.sh). Sat run: v5_finish_wide.py, independent QA agent, one round of targeted shot fixes (ka_docs/longform/splice_fixes.py), encode_under.sh, videos branch, Buffer schedule. Remove work/lf02 from lfwork once lf02 has posted."
+  "next_steps": "DUE SUNDAY 20 DEC 2026 15:00. DONE 16 Dec: script (independent fact-check PASS after 3 required + 5 optional fixes), Kokoro voices (6:56), 87 shots, stills QA. work/lf03/voice.flac + segs.json are on lfwork. Thu + Fri runs (after the Shorts): render 12,481 frames = 13 chunks of 1000 (last one 12000-12480) with ka_docs/longform/render_chunks.sh (change ep to lf03, seq 0 12, last frame 12480, paths), pushing each to lfwork work/lf03. Sat run: write lf03_finish.json (copy lf02_finish.json; chapter times: 0:18 promise, 0:46 Chapter 1 The stain, 2:08 Chapter 2 Two men, 3:26 Chapter 3 Clothed, 5:36 three things, 6:15 prayer), v5_finish_wide.py, independent QA agent, one round of shot fixes (splice_fixes.py), encode_under.sh, videos branch (over 600 MB then: do the cleanup), put the chapter times in the description, Buffer schedule Sun 20 Dec 15:00 (needs >= 24 h 15 min after q66, YouTube Sat 14:00). Remove work/lf02 from lfwork once lf02 has posted.",
+  "script": "scripts/longform/lf03_script.json",
+  "episode": "remotion/src/ka5/episodes/lf03.ts",
+  "generator": "ka_docs/longform/lf03_shots.py"
  },
  {
   "id": "lf04",
