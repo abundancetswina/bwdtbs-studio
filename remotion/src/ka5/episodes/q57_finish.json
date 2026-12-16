@@ -1,0 +1,92 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "hook": [
+  [
+   "HE SAW JESUS…",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "AND CALLED HIM",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "A LAMB. WHY?",
+   "#ffcf4a",
+   2.1
+  ]
+ ],
+ "hook_until": 4.55,
+ "badges": [
+  [
+   7.2,
+   14.0,
+   "JOHN 1:29"
+  ],
+  [
+   21.9,
+   27.3,
+   "EXODUS 12:13"
+  ],
+  [
+   39.3,
+   46.5,
+   "1 PETER 1:19"
+  ]
+ ],
+ "gold": [
+  "PROPHET",
+  "JESUS",
+  "LAMB",
+  "JORDAN",
+  "BEHOLD",
+  "GOD",
+  "SIN",
+  "WORLD",
+  "SLAVES",
+  "EGYPT",
+  "LAMB'S",
+  "BLOOD",
+  "PASS",
+  "OVER",
+  "PASSOVER",
+  "LIVED",
+  "SON",
+  "HIMSELF",
+  "PRECIOUS",
+  "CHRIST",
+  "BLEMISH",
+  "SPOT",
+  "ROSE",
+  "YOURS"
+ ],
+ "follow": 52.95,
+ "follow_sub": "for the next Bible question",
+ "night_from": 21.3,
+ "sfx": {
+  "walk": [
+   [
+    0,
+    2.3,
+    0.2
+   ],
+   [
+    7.3,
+    9.1,
+    0.18
+   ],
+   [
+    14.0,
+    17.5,
+    0.2
+   ],
+   [
+    35.0,
+    37.4,
+    0.2
+   ]
+  ]
+ }
+}

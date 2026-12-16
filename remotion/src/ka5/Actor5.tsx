@@ -33,6 +33,8 @@ export const CAST5: Record<string, C3> = {
   // long-form lf01 (12 Dec 2026): Mara (young woman, slate-blue robe, cream veil), Ruth (her friend, terracotta robe, ochre veil),
   // Elijah (prophet: rough brown garment, leather belt, mantle, long greying beard)
   mara: {skin: '#b88056', robe: '#4a6e8e', belt: '#c8a050', veil: '#eadcc0', h: 0.97, flare: 0.6, hx: 0.93, hy: 1.05},
+  // Mara wearing Ruth's ochre cloak over her shoulders (lf03, Galatians 3:27 picture); the engine reads the `mara` voice for lip sync
+  mara_cloak: {skin: '#b88056', robe: '#4a6e8e', mantle: '#d8a848', belt: '#c8a050', veil: '#eadcc0', h: 0.97, flare: 0.6, hx: 0.93, hy: 1.05},
   ruth: {skin: '#8a5a3c', robe: '#a8502e', belt: '#e8c060', veil: '#d8a848', h: 0.99, flare: 0.65, hx: 0.96, hy: 1.02},
   elijah: {skin: '#9a6a44', robe: '#6a4a2a', belt: '#3a2414', mantle: '#8a7450', hair: '#4a4040', hairStyle: 'long', beard: '#5a5050', beardStyle: 'long', brow: '#4a4040', h: 1.05, w: 1.02},
   // Genesis 3 (13 Dec 2026): Adam and Eve in simple plain garments (family audience); Zacchaeus (Luke 19), short, rich tax collector
@@ -41,6 +43,8 @@ export const CAST5: Record<string, C3> = {
   zacchaeus: {skin: '#b88a60', robe: '#2e6a5e', trim: '#e6b434', belt: '#e6b434', under: '#1e4a40', rings: true, hair: '#1e140e', hairStyle: 'short', beard: '#1e140e', beardStyle: 'short', h: 0.82, w: 1.02, head: 1.06},
   // Lazarus (15 Dec 2026, q56 John 11): plain linen burial clothes and head cloth, face uncovered so he reads as alive
   lazarus: {skin: '#a87a56', robe: '#ece4d0', belt: '#cfc4a6', wrap: '#f2ead8', band: '#cfc4a6', beard: '#3a2214', beardStyle: 'short', h: 1.03, hx: 0.97, hy: 1.03},
+  // John the Baptist (John 1:29; Matt 3:4, added 16 Dec 2026 for q57): rough camel-hair garment, leather belt, long dark hair and beard
+  baptist: {skin: '#94603e', robe: '#8a6238', belt: '#3a2414', hair: '#2a1a10', hairStyle: 'long', beard: '#2a1a10', beardStyle: 'long', h: 1.07, w: 0.98, hx: 0.96, hy: 1.06},
   child: {skin: '#8a5a3c', robe: '#efe3c8', under: '#c0532e', belt: '#c0532e', hair: '#1e140e', hairStyle: 'curly', h: 0.64, head: 1.12},
 };
 export const CAST3K = CAST5;

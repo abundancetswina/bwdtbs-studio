@@ -62,7 +62,8 @@ export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mout
     {s.set === 'villa' && <Villa f={f} />}
     {s.cast.map((a, i) => {
       const ff = f + (a.fo ?? 0);
-      const talkO = a.talk && mouth?.[a.who] ? mouth[a.who][start + f] ?? 0 : undefined;
+      const mk = a.who.split('_')[0]; // costume variants (mara_cloak) share the speaker's mouth track
+      const talkO = a.talk && mouth?.[mk] ? mouth[mk][start + f] ?? 0 : undefined;
       return <Actor5 key={i} who={a.who} p={kf(a.p, f)!} rot={kf(a.rot, f)} f={ff} pose={a.pose} pose2={a.pose2} poseT={kf(a.poseT, f)} arms={kf(a.arms, f)}
         armBlend={a.armTo ? [a.armTo, kf(a.armT, f) ?? 0] : undefined} emo={a.emo} emo2={a.emo2} mixT={kf(a.mix, f)} gaze={kf(a.gaze, f)}
         headPitch={kf(a.headPitch, f)} headYaw={kf(a.headYaw, f)} lean={kf(a.lean, f)} talkO={talkO} holds={a.holds} tears={kf(a.tears, f)} s={a.s} id={`${s.id}_${i}`} />;
