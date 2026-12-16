@@ -8,7 +8,7 @@ Each role below is a step. The Fact-checker is a SEPARATE agent that has not see
 - Rule: every YouTube post (Short or long-form) at least 24 h 15 min after the YouTube post before it, at most one per calendar day.
 - The long-form comes first: Sunday and Wednesday 15:00. So nothing on YouTube between 14:45 the day before and 15:00 on those days. With the days between: after a Wednesday 15:00 long-form, Thu from 15:15; the Saturday (and Tuesday) Short no later than 14:45, or skip it.
 - Shorts that get no YouTube place go to TikTok + Instagram only; list them in the report so Abundance can upload them himself in YouTube Studio (his own uploads are not limited by Buffer). Prefer video 1 (series lane) for the YouTube place.
-- Already scheduled: lf02 Wed 16 Dec 20:35 (one-off, because q65 went out Tue 20:15) and q56 Thu 17 Dec 20:50. Next free YouTube place: Sat 19 Dec by 14:45, then lf03 Sun 20 Dec 15:00. If Buffer allows 2 again, say so in the report.
+- Already scheduled: lf02 Wed 16 Dec 20:35 (one-off, because q65 went out Tue 20:15) and q56 Thu 17 Dec 20:50. q66 took Sat 19 Dec 14:00 (scheduled 16 Dec); then lf03 Sun 20 Dec 15:00. Next free YouTube place after that: Mon 21 Dec from 15:15. If Buffer allows 2 again, say so in the report.
 
 ## Series rules (every video, never break)
 - Every Bible quote is NKJV, word for word, inside quotation marks, shown on a scroll with its reference. Never paraphrase inside quote marks. A partial quote gets "…" on the scroll.

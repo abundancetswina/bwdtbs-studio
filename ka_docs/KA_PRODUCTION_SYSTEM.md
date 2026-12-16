@@ -25,6 +25,7 @@
    - Avoid `pose: 'stand', pose2: 'kneel'` on camera: mid-way the robe breaks into a black shape (seen 15 Dec 2026, q56). Start the shot already kneeling.
 6. **Stills QA** (machine + one look): one still per shot at `--scale=0.35`. Check camera collisions, framing and faces before the long render.
 7. **Render** (machine, no Claude usage while it runs): `npx remotion render <bundle> Episode out.mp4 --props='{"ep":"<id>"}' --concurrency=1 --gl=angle --crf=16 --x264-preset=veryfast`.
+   - Captions: before finishing, run `python3 ka_docs/v5_capsegs.py <dir>` (16 Dec 2026): it splits narrator lines at the real pauses so captions change with the voice. Copy segs.json to episodes/<id>_segs.json BEFORE this (the shot list uses the whole lines).
 8. **Finish** (machine): `python3 ka_docs/v5_finish.py raw.mp4 <dir> <episode.ts> <finish.json> final.mp4`.
 9. **QA**: `measure_video.py`, a contact sheet, and an independent QA agent scoring the Kingdom Quality Index from the frames and measurements (not from the author's notes).
 

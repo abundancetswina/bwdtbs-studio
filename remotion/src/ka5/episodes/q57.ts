@@ -49,7 +49,7 @@ const shots: Shot[] = [
   {id: 's13_nolamb', frames: 83, light: 'SUNSET', set: 'wild', props: [{k: 'lamb', p: [20, 0, -1], r: -0.5}], desc: '"But no lamb could take away the world\'s sin": one small lamb alone under a wide sky',
     cam: {pos: [[0, [20.6, 0.7, 2.4]], [83, [20.9, 1.0, 4.6]]], look: [[0, [20, 0.8, -1]], [83, [20, 1.3, -1]]], fov: 40}, cast: [], focus: null},
   {id: 's14_himself', frames: 73, light: 'GOLD', set: 'village', life: false, desc: '"So God the Son came Himself": Jesus walks down the village road toward us',
-    cam: {pos: [[0, [0.6, 1.3, 5.2]], [73, [0.5, 1.4, 4.4]]], look: [[0, [-0.8, 1.35, -0.8]], [73, [-0.1, 1.45, 0.3]]], fov: 38},
+    cam: {pos: [[0, [-0.6, 1.15, 5.2]], [73, [-0.3, 1.2, 4.2]]], look: [[0, [-1.1, 1.45, -1.0]], [73, [-0.1, 1.5, 0.3]]], fov: 38},
     cast: [{who: 'jesus', p: [[0, [-1.2, 0, -1.2]], [73, [-0.1, 0, 0.3]]], rot: 0.55, pose: 'walk', emo: 'compassion'}], focus: null, bloom: 0.22},
   {id: 's15_peter', frames: 120, light: 'NIGHT', set: 'room', lamp: 1.6, props: [{k: 'note', p: [1.36, 0.37, -1.55], s: 1.6, r: 0.1}], desc: '"The apostle Peter writes": Peter kneels at the table with his letter by lamplight',
     cam: {pos: [[0, [2.0, 1.4, 3.1]], [120, [1.8, 1.3, 2.4]]], look: [[0, [0.85, 0.95, -1.4]], [120, [0.82, 0.95, -1.4]]], fov: 38},
