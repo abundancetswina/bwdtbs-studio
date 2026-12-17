@@ -28,7 +28,7 @@
    "Colossians 1:16"
   ],
   "notes": "Jeremiah 1:5 is specifically Jeremiah's prophetic calling; distinguish application.",
-  "status": "scheduled 2026-12-16 20:35 (YouTube)",
+  "status": "posted 2026-12-16 (YouTube 20:35)",
   "script": "scripts/longform/lf02_script.json",
   "episode": "remotion/src/ka5/episodes/lf02.ts",
   "generator": "ka_docs/longform/lf02_shots.py",
@@ -47,9 +47,9 @@
    "Romans 8:1"
   ],
   "notes": "God sees believers clothed in Christ's righteousness and welcomes them because of Jesus; He sees them fully, including their sin, and loves them.",
-  "status": "script PASS + voices + shots + stills QA done 2026-12-16; ready to render",
+  "status": "rendering (started 2026-12-17; chunks on lfwork work/lf03)",
   "planned_sunday": "2026-12-20",
-  "next_steps": "DUE SUNDAY 20 DEC 2026 15:00. DONE 16 Dec: script (independent fact-check PASS after 3 required + 5 optional fixes), Kokoro voices (6:56), 87 shots, stills QA. work/lf03/voice.flac + segs.json are on lfwork. Thu + Fri runs (after the Shorts): render 12,481 frames = 13 chunks of 1000 (last one 12000-12480) with ka_docs/longform/render_chunks.sh (change ep to lf03, seq 0 12, last frame 12480, paths), pushing each to lfwork work/lf03. Sat run: write lf03_finish.json (copy lf02_finish.json; chapter times: 0:18 promise, 0:46 Chapter 1 The stain, 2:08 Chapter 2 Two men, 3:26 Chapter 3 Clothed, 5:36 three things, 6:15 prayer), v5_finish_wide.py, independent QA agent, one round of shot fixes (splice_fixes.py), encode_under.sh, videos branch (over 600 MB then: do the cleanup), put the chapter times in the description, Buffer schedule Sun 20 Dec 15:00 (needs >= 24 h 15 min after q66, YouTube Sat 14:00). Remove work/lf02 from lfwork once lf02 has posted.",
+  "next_steps": "DUE SUNDAY 20 DEC 2026 15:00. Rendering: finished chunks c00-c12 (1000 frames each, last 12000-12480) are on lfwork work/lf03. Fri run (after the Shorts): check out lfwork at /home/claude/lfwork, bundle, run `bash ka_docs/longform/render_chunks.sh lf03 12481 <bundle>` (it skips finished chunks and pushes each new one). Sat run (or Fri if all chunks are done): write lf03_finish.json (copy lf02_finish.json; chapter times: 0:18 promise, 0:46 Chapter 1 The stain, 2:08 Chapter 2 Two men, 3:26 Chapter 3 Clothed, 5:36 three things, 6:15 prayer), v5_finish_wide.py, independent QA agent, one round of shot fixes (splice_fixes.py), encode_under.sh, videos branch, put the chapter times in the description, Buffer schedule Sun 20 Dec 15:00 (needs >= 24 h 15 min after q66, YouTube Sat 14:00; q67 is already on YouTube Mon 21 Dec 16:00).",
   "script": "scripts/longform/lf03_script.json",
   "episode": "remotion/src/ka5/episodes/lf03.ts",
   "generator": "ka_docs/longform/lf03_shots.py"

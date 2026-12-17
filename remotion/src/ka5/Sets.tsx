@@ -303,7 +303,7 @@ const Altar: React.FC = () => <group>
 const Crook: React.FC = () => { const g = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-0.85, 0], [0, 0.01], [0.6, 0], [0.8, 0.04], [0.9, 0.14], [0.84, 0.24], [0.72, 0.22]].map(([x, z]) => new THREE.Vector3(x, 0.035, z))), 60, 0.032, 8, false), []);
   return <mesh geometry={g} castShadow receiveShadow>{pm('wood', '#e0cc9c', 65)}</mesh>; };
 const Beam: React.FC<{f: number}> = ({f}) => <group>
-  {[[0.45, 1.5, 0.085], [0.9, 2.5, 0.045]].map(([a, b, o], i) => <mesh key={i} position={[0, 7, 0]}><cylinderGeometry args={[a, b, 14, 28, 1, true]} /><meshBasicMaterial color="#fff2c8" transparent opacity={o * (1 + 0.1 * Math.sin(f / 20 + i))} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>)}
+  {[[0.45, 1.5, 0.085], [0.9, 2.5, 0.045]].map(([a, b, o], i) => <mesh key={i} position={[0, 22, 0]}><cylinderGeometry args={[a, b, 44, 28, 1, true]} /><meshBasicMaterial color="#fff2c8" transparent opacity={o * (1 + 0.1 * Math.sin(f / 20 + i))} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>)}
   <pointLight position={[0, 2.7, 0.9]} color="#fff0c4" intensity={3} distance={9} decay={1.5} />
 </group>;
 
