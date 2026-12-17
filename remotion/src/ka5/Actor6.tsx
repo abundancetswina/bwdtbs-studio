@@ -2,6 +2,7 @@ import {Hand} from './HandsV6';
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {EMO, Emo, EP} from '../ka/Actor';
+import {CAST5, C3} from './Actor5';
 export type {Emo};
 
 // KA engine v5 (8 Dec 2026): redesigned cast (taller, individual head shapes, modelled hair locks, robe folds,
@@ -12,49 +13,7 @@ export type {Emo};
 // blending; the face is a canvas drawing (eyes with gaze + lids, brows, 8 mouth shapes, beard/mustache) wrapped
 // on the front of the head, so turning the body gives real profile and back views.
 type V3 = [number, number, number];
-export type C3 = {skin: string; robe: string; under?: string; trim?: string; belt?: string; mantle?: string; hair?: string; hairStyle?: 'short' | 'long' | 'curly';
-  beard?: string; beardStyle?: 'short' | 'full' | 'long'; wrap?: string; band?: string; veil?: string; circlet?: boolean; h?: number; w?: number; head?: number; belly?: number; flare?: number; brow?: string;
-  hx?: number; hy?: number; collar?: string; rings?: boolean; stoop?: number};
-export const CAST5: Record<string, C3> = {
-  // Jesus: calm, warm; white tunic, blue mantle over one shoulder, shoulder-length dark hair parted at the centre, full short beard
-  jesus: {skin: '#a8744e', robe: '#f1e8d6', mantle: '#3a64a0', belt: '#b89a5a', hair: '#4a2e1a', hairStyle: 'long', beard: '#4a2e1a', beardStyle: 'full', h: 1.1, hx: 0.94, hy: 1.1},
-  // the rich young ruler: young, clean-shaven, crimson and gold, gold collar, rings, circlet
-  ruler: {skin: '#c08a60', robe: '#8e1a2e', trim: '#e6b434', belt: '#e6b434', under: '#5e1020', collar: '#e6b434', rings: true, hair: '#1e140e', hairStyle: 'short', circlet: true, h: 1.08, w: 0.88, hx: 0.96, hy: 1.04},
-  peter: {skin: '#a06c46', robe: '#2f5d8a', under: '#5a4632', belt: '#8a6a3a', wrap: '#d8c8a0', band: '#2f5d8a', beard: '#5e4c40', beardStyle: 'full', brow: '#5a5a60', w: 1.18, belly: 1, h: 1.04, hx: 1.08, hy: 0.96},
-  john: {skin: '#c08a5e', robe: '#e6d8bc', under: '#cc5a2a', belt: '#8a4a1a', hair: '#4a2a18', hairStyle: 'curly', h: 1.0, w: 0.9, hx: 0.95, hy: 1.02},
-  james: {skin: '#b07a50', robe: '#2e7a78', mantle: '#e8dcc0', belt: '#8a6a3a', wrap: '#efe3c8', band: '#2e7a78', beard: '#2a1a10', beardStyle: 'full', h: 1.09, hx: 0.92, hy: 1.1},
-  andrew: {skin: '#94603e', robe: '#5a6e3a', belt: '#3a2a1a', wrap: '#d8c8a0', band: '#5a6e3a', beard: '#2a1a10', beardStyle: 'short', h: 1.05, w: 1.0, hx: 1.0, hy: 1.0},
-  // Philip (John 14:8, added 12 Dec 2026 for q84): younger, short beard, ochre robe with a rust band
-  philip: {skin: '#b48058', robe: '#b8862e', belt: '#5a3a1a', wrap: '#e8dcc0', band: '#9a4a2a', hair: '#3a2214', hairStyle: 'short', beard: '#3a2214', beardStyle: 'short', h: 1.03, w: 0.95, hx: 0.97, hy: 1.02},
-  servant: {skin: '#7a4e34', robe: '#c8b894', belt: '#6a4a2a', hair: '#1a120e', hairStyle: 'short', w: 0.95, h: 1.0},
-  villager: {skin: '#8a5a3c', robe: '#7a6a4a', belt: '#4a3a2a', wrap: '#d8cca8', band: '#7a3a2a', beard: '#2a1a10', beardStyle: 'short', h: 1.03},
-  villwoman: {skin: '#b07a50', robe: '#6a4a7a', belt: '#c8a050', veil: '#e8dcc0', h: 0.98, flare: 0.6, hx: 0.94, hy: 1.04},
-  beggar: {skin: '#8a5a3c', robe: '#8a7a62', belt: '#5a4a3a', wrap: '#a89a80', band: '#5a4a3a', beard: '#9a9aa0', beardStyle: 'long', brow: '#9a9aa0', h: 0.98, stoop: 0.2},
-  elder: {skin: '#c99067', robe: '#e8dcc0', under: '#3f6aa0', belt: '#3f6aa0', wrap: '#f4ecd8', band: '#3f6aa0', beard: '#ecebf2', beardStyle: 'long', brow: '#ecebf2', h: 1.0, stoop: 0.12},
-  // long-form lf01 (12 Dec 2026): Mara (young woman, slate-blue robe, cream veil), Ruth (her friend, terracotta robe, ochre veil),
-  // Elijah (prophet: rough brown garment, leather belt, mantle, long greying beard)
-  mara: {skin: '#b88056', robe: '#4a6e8e', belt: '#c8a050', veil: '#eadcc0', h: 0.97, flare: 0.6, hx: 0.93, hy: 1.05},
-  // Mara wearing Ruth's ochre cloak over her shoulders (lf03, Galatians 3:27 picture); the engine reads the `mara` voice for lip sync
-  mara_cloak: {skin: '#b88056', robe: '#4a6e8e', mantle: '#d8a848', belt: '#c8a050', veil: '#eadcc0', h: 0.97, flare: 0.6, hx: 0.93, hy: 1.05},
-  ruth: {skin: '#8a5a3c', robe: '#a8502e', belt: '#e8c060', veil: '#d8a848', h: 0.99, flare: 0.65, hx: 0.96, hy: 1.02},
-  elijah: {skin: '#9a6a44', robe: '#6a4a2a', belt: '#3a2414', mantle: '#8a7450', hair: '#4a4040', hairStyle: 'long', beard: '#5a5050', beardStyle: 'long', brow: '#4a4040', h: 1.05, w: 1.02},
-  // Genesis 3 (13 Dec 2026): Adam and Eve in simple plain garments (family audience); Zacchaeus (Luke 19), short, rich tax collector
-  adam: {skin: '#a87450', robe: '#8a9a5a', belt: '#5a4a2a', hair: '#2a1a10', hairStyle: 'curly', beard: '#2a1a10', beardStyle: 'short', h: 1.04, w: 1.0},
-  eve: {skin: '#b88056', robe: '#c8b880', belt: '#7a8a3a', hair: '#3a2214', hairStyle: 'long', h: 0.97, flare: 0.6, hx: 0.93, hy: 1.05},
-  zacchaeus: {skin: '#b88a60', robe: '#2e6a5e', trim: '#e6b434', belt: '#e6b434', under: '#1e4a40', rings: true, hair: '#1e140e', hairStyle: 'short', beard: '#1e140e', beardStyle: 'short', h: 0.82, w: 1.02, head: 1.06},
-  // Lazarus (15 Dec 2026, q56 John 11): plain linen burial clothes and head cloth, face uncovered so he reads as alive
-  lazarus: {skin: '#a87a56', robe: '#ece4d0', belt: '#cfc4a6', wrap: '#f2ead8', band: '#cfc4a6', beard: '#3a2214', beardStyle: 'short', h: 1.03, hx: 0.97, hy: 1.03},
-  // John the Baptist (John 1:29; Matt 3:4, added 16 Dec 2026 for q57): rough camel-hair garment, leather belt, long dark hair and beard
-  baptist: {skin: '#94603e', robe: '#8a6238', belt: '#3a2414', hair: '#2a1a10', hairStyle: 'long', beard: '#2a1a10', beardStyle: 'long', h: 1.07, w: 0.98, hx: 0.96, hy: 1.06},
-  // Cain and Abel (Genesis 4, added 17 Dec 2026 for q67): Cain the farmer, broad, dark rust robe, short black hair; Abel the shepherd, slimmer, cream and green, curly hair
-  cain: {skin: '#a06c48', robe: '#7a3a24', under: '#4a2a1c', belt: '#2a1a12', hair: '#17100c', hairStyle: 'short', h: 1.08, w: 1.1, hx: 1.02, hy: 1.02},
-  abel: {skin: '#b07a52', robe: '#e4d8b8', under: '#7a8a4e', belt: '#6a7a3e', hair: '#4a2e1c', hairStyle: 'curly', h: 1.0, w: 0.92, hx: 0.96, hy: 1.03},
-  // an angel (Luke 2, added 17 Dec 2026 for q58): a man in shining white, no wings (Luke mentions none)
-  angel: {skin: '#b88862', robe: '#fffdf4', under: '#f6eed8', belt: '#e6b434', trim: '#e6c460', hair: '#2e1e14', hairStyle: 'short', h: 1.14, w: 0.96, hx: 0.95, hy: 1.08},
-  angelb: {skin: '#8a5a3c', robe: '#fffdf4', under: '#f6eed8', belt: '#e6b434', trim: '#e6c460', hair: '#17100c', hairStyle: 'curly', h: 1.1, w: 0.98, hx: 0.97, hy: 1.05},
-  child: {skin: '#8a5a3c', robe: '#efe3c8', under: '#c0532e', belt: '#c0532e', hair: '#1e140e', hairStyle: 'curly', h: 0.64, head: 1.12},
-};
-export const CAST3K = CAST5;
+// One cast list for both rigs: add or change characters in Actor5.tsx only.
 
 const INK = '#1c1418';
 // v4 (8 Dec 2026): softer 4-step ramps; skin gets the softest ramp so faces never split half-dark
