@@ -275,6 +275,38 @@ const Cross: React.FC = () => <group>
   <mesh position={[0, 1.6, 0]} castShadow><boxGeometry args={[0.2, 3.2, 0.2]} />{pm('wood', '#5a3c26', 91)}</mesh><mesh position={[0, 2.4, 0]} castShadow><boxGeometry args={[1.7, 0.2, 0.2]} />{pm('wood', '#5a3c26', 92)}</mesh>
 </group>;
 
+// 17 Dec 2026 (q67 Genesis 4, q58 Luke 2): 'pasture' = green grazing land (put it in `wild`, around x = 20); 'grain' = a standing field of
+// ripe grain (9 x 4 m); 'sheaf' = a tied bundle of grain; 'altar' = a low pile of field stones for an offering; 'crook' = Abel's
+// shepherd's staff lying on the ground; 'beam' = soft light from above (God's presence, glory: light only); 'warm' = a warm point light.
+const Pasture: React.FC<{f: number}> = ({f}) => <group>
+  <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]} receiveShadow><planeGeometry args={[52, 30]} />{pm('ground', '#94a860', 62, [14, 8])}</mesh>
+  <Tufts x0={-18} x1={18} z={-2.6} n={110} f={f} /><Tufts x0={-18} x1={18} z={-5} n={110} seed={4} f={f} /><Tufts x0={-18} x1={18} z={2.6} n={60} seed={8} f={f} />
+  {[[-8.5, -6, 1.3], [8.5, -7, 1.4], [3, -11, 1.5], [-3.5, -12.5, 1.5], [14, -5, 1.2], [-14, -8, 1.3]].map(([x, z, k], i) => <Olive key={i} p={[x, 0, z]} s={k} f={f} seed={i + 3} />)}
+</group>;
+const GR = new THREE.CylinderGeometry(0.008, 0.012, 1, 4), GH = new THREE.SphereGeometry(0.035, 6, 5);
+const Grain: React.FC<{f: number}> = ({f}) => <group>
+  <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.018, 0]} receiveShadow><planeGeometry args={[10, 4.6]} />{pm('ground', '#a8844e', 63, [3, 2])}</mesh>
+  {Array.from({length: 420}).map((_, i) => { const x = -4.6 + rnd(i * 3) * 9.2, z = -1.9 + (i % 12) * 0.34 + (rnd(i * 5) - 0.5) * 0.2, h = 0.78 + rnd(i * 7) * 0.25;
+    return <group key={i} position={[x, 0, z]} rotation={[(rnd(i) - 0.5) * 0.16, 0, (rnd(i * 11) - 0.5) * 0.18 + Math.sin(f / 22 + x * 1.3) * 0.05]}>
+      <mesh geometry={GR} position={[0, h / 2, 0]} scale={[1, h, 1]}>{std(i % 3 ? '#d0a448' : '#b8943c')}</mesh><mesh geometry={GH} position={[0, h + 0.06, 0]} scale={[0.85, 2.6, 0.85]} castShadow>{std(i % 2 ? '#e6bc58' : '#d8a840')}</mesh></group>; })}
+</group>;
+const Sheaf: React.FC = () => <group>
+  {Array.from({length: 26}).map((_, j) => { const a = j * 2.4, r = 0.02 + (j % 5) * 0.018; return <group key={j} position={[Math.cos(a) * r, 0, Math.sin(a) * r]} rotation={[Math.sin(a) * r * 2.6, 0, -Math.cos(a) * r * 2.6]}>
+    <mesh geometry={GR} position={[0, 0.33, 0]} scale={[1, 0.66, 1]}>{std('#d0a448')}</mesh><mesh geometry={GH} position={[0, 0.7, 0]} scale={[0.85, 2.2, 0.85]} castShadow>{std(j % 2 ? '#e6bc58' : '#d8a840')}</mesh></group>; })}
+  <mesh position={[0, 0.34, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.085, 0.018, 6, 18]} />{std('#8a5a30')}</mesh>
+</group>;
+const Altar: React.FC = () => <group>
+  {[[-0.36, 0.16, 0.18], [0.02, 0.17, 0.24], [0.38, 0.15, 0.16], [-0.3, 0.16, -0.18], [0.12, 0.17, -0.2], [0.4, 0.16, -0.16], [-0.2, 0.42, 0.06], [0.2, 0.42, 0.04]].map(([x, y, z], j) =>
+    <mesh key={j} position={[x, y, z]} scale={[0.25, 0.17, 0.23]} rotation={[rnd(j) * 0.4, rnd(j * 3) * 3, rnd(j * 5) * 0.3]} castShadow receiveShadow><dodecahedronGeometry args={[1, 0]} />{std(['#a89a86', '#958874', '#b8aa94'][j % 3], {flatShading: true})}</mesh>)}
+  <mesh position={[0, 0.6, 0.02]} rotation={[0, 0.1, 0.02]} castShadow receiveShadow><boxGeometry args={[0.95, 0.1, 0.62]} />{pm('stone', '#b4a68e', 64)}</mesh>
+</group>;
+const Crook: React.FC = () => { const g = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-0.85, 0], [0, 0.01], [0.6, 0], [0.8, 0.04], [0.9, 0.14], [0.84, 0.24], [0.72, 0.22]].map(([x, z]) => new THREE.Vector3(x, 0.035, z))), 60, 0.032, 8, false), []);
+  return <mesh geometry={g} castShadow receiveShadow>{pm('wood', '#e0cc9c', 65)}</mesh>; };
+const Beam: React.FC<{f: number}> = ({f}) => <group>
+  {[[0.45, 1.5, 0.085], [0.9, 2.5, 0.045]].map(([a, b, o], i) => <mesh key={i} position={[0, 7, 0]}><cylinderGeometry args={[a, b, 14, 28, 1, true]} /><meshBasicMaterial color="#fff2c8" transparent opacity={o * (1 + 0.1 * Math.sin(f / 20 + i))} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>)}
+  <pointLight position={[0, 2.7, 0.9]} color="#fff0c4" intensity={3} distance={9} decay={1.5} />
+</group>;
+
 // small story props placed per shot (bread and water jar for Elijah, firewood, a book, a scrap note)
 // 13 Dec 2026 (Genesis 3): 'tree' = the tree in the midst of the garden (a fruit tree placed per shot, golden fruit);
 // 'serpent' = the serpent of Genesis 3, ONLY ever an animal (a snake coiled on the tree trunk), never a human form.
@@ -296,7 +328,7 @@ const Serpent: React.FC<{f: number}> = ({f}) => {
   </group>;
 };
 const POT = [[0, 0], [0.1, 0], [0.17, 0.08], [0.2, 0.18], [0.17, 0.28], [0.09, 0.35], [0.08, 0.4], [0.12, 0.44], [0.105, 0.44], [0.065, 0.4], [0.07, 0.34]].map(([x, y]) => new THREE.Vector2(x, y));
-export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle' | 'pot' | 'manger' | 'wheel' | 'flowers' | 'lamb' | 'doormarks' | 'river' | 'cross' | 'cloth' | 'washline' | 'coins'; p: V3; s?: number; r?: number};
+export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle' | 'pot' | 'manger' | 'wheel' | 'flowers' | 'lamb' | 'doormarks' | 'river' | 'cross' | 'cloth' | 'washline' | 'coins' | 'pasture' | 'grain' | 'sheaf' | 'altar' | 'crook' | 'beam' | 'warm'; p: V3; s?: number; r?: number};
 export const Props: React.FC<{items: Prop[]; f?: number}> = ({items, f = 0}) => <>
   {items.map((it, i) => <group key={i} position={it.p} scale={it.s ?? 1} rotation={[0, it.r ?? 0, 0]}>
     {it.k === 'bread' && <mesh position={[0, 0.06, 0]} castShadow scale={[1, 0.45, 1]}><sphereGeometry args={[0.16, 14, 10]} />{std('#c88a48')}</mesh>}
@@ -310,6 +342,13 @@ export const Props: React.FC<{items: Prop[]; f?: number}> = ({items, f = 0}) => 
     {it.k === 'doormarks' && <DoorMarks />}
     {it.k === 'river' && <River f={f} />}
     {it.k === 'cross' && <Cross />}
+    {it.k === 'pasture' && <Pasture f={f} />}
+    {it.k === 'grain' && <Grain f={f} />}
+    {it.k === 'sheaf' && <Sheaf />}
+    {it.k === 'altar' && <Altar />}
+    {it.k === 'crook' && <Crook />}
+    {it.k === 'beam' && <Beam f={f} />}
+    {it.k === 'warm' && <pointLight color="#ffb868" intensity={4.5} distance={9} decay={1.5} />}
     {/* 'cloth' (folded robe), 'washline' (a robe drying on a rope), 'coins' (spilled on the floor): 16 Dec 2026, lf03 */}
     {it.k === 'cloth' && [0, 1, 2].map((j) => <mesh key={j} position={[j * 0.012, 0.035 + j * 0.05, 0]} rotation={[0, j * 0.06, 0]} castShadow receiveShadow><boxGeometry args={[0.5 - j * 0.03, 0.05, 0.36 - j * 0.02]} />{pm('cloth', j % 2 ? '#e8dcc0' : '#f2e8d2', 95 + j)}</mesh>)}
     {it.k === 'washline' && <group>

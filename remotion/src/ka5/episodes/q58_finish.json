@@ -1,0 +1,73 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "hook": [
+  [
+   "WE SING THAT",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "THE ANGELS SANG",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "BUT DID THEY?",
+   "#ffffff",
+   3.3
+  ]
+ ],
+ "hook_until": 4.4,
+ "badges": [
+  [
+   16.9,
+   24.4,
+   "LUKE 2:11"
+  ],
+  [
+   27.2,
+   35.9,
+   "LUKE 2:13-14"
+  ]
+ ],
+ "gold": [
+  "ANGELS",
+  "SANG",
+  "BETHLEHEM",
+  "SHEPHERDS",
+  "ANGEL",
+  "GLORY",
+  "TERRIFIED",
+  "SAVIOR",
+  "CHRIST",
+  "LORD",
+  "ARMY",
+  "PRAISING",
+  "PEACE",
+  "GOODWILL",
+  "SAYING",
+  "SUNG",
+  "SONG",
+  "MANGER",
+  "SON",
+  "SAVE"
+ ],
+ "question": [
+  53.2,
+  55.35,
+  "YOUR FAVORITE|CHRISTMAS CAROL?"
+ ],
+ "follow": 55.4,
+ "follow_sub": "for the next Bible story",
+ "night_from": 1.0,
+ "sfx": {
+  "walk": [
+   [
+    50.2,
+    51.7,
+    0.22
+   ]
+  ]
+ }
+}

@@ -1,0 +1,106 @@
+[
+ {
+  "who": "narr",
+  "text": "Every Christmas, we sing that the angels sang. But did they?",
+  "gap": 0.3,
+  "start": 0.24,
+  "end": 4.274,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "It's night near Bethlehem, a small town in Judea. Shepherds watch their sheep.",
+  "gap": 0.3,
+  "start": 4.562,
+  "end": 9.447,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Suddenly an angel stands before them. God's glory shines, and they are terrified.",
+  "gap": 0.3,
+  "start": 9.736,
+  "end": 15.216,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "The angel says, in Luke 2, verse 11:",
+  "gap": 0.12,
+  "start": 15.505,
+  "end": 18.389,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "angel",
+  "text": "For there is born to you this day in the city of David a Savior, who is Christ the Lord.",
+  "gap": 0.35,
+  "start": 18.505,
+  "end": 24.274,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Then a whole army of angels appears. Verses 13 and 14:",
+  "gap": 0.1,
+  "start": 24.611,
+  "end": 29.188,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“…praising God and saying: ‘Glory to God in the highest, And on earth peace, goodwill toward men!’”",
+  "gap": 0.35,
+  "start": 29.284,
+  "end": 35.812,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Luke writes “saying.” Spoken or sung? He doesn't tell us. It could be a song.",
+  "gap": 0.3,
+  "start": 36.149,
+  "end": 41.909,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "But he does tell us why heaven was praising.",
+  "gap": 0.3,
+  "start": 42.197,
+  "end": 44.62,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "That baby in the manger is Christ the Lord. God the Son, born to save us.",
+  "gap": 0.3,
+  "start": 44.909,
+  "end": 50.014,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "And who heard it first? Ordinary shepherds.",
+  "gap": 0.3,
+  "start": 50.303,
+  "end": 52.966,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Which Christmas carol is your favorite?",
+  "gap": 0.3,
+  "start": 53.255,
+  "end": 55.12,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Follow so you don't miss the next one.",
+  "gap": 1.2,
+  "start": 55.409,
+  "end": 57.365,
+  "voice": "elevenlabs"
+ }
+]

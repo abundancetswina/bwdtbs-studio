@@ -45,6 +45,12 @@ export const CAST5: Record<string, C3> = {
   lazarus: {skin: '#a87a56', robe: '#ece4d0', belt: '#cfc4a6', wrap: '#f2ead8', band: '#cfc4a6', beard: '#3a2214', beardStyle: 'short', h: 1.03, hx: 0.97, hy: 1.03},
   // John the Baptist (John 1:29; Matt 3:4, added 16 Dec 2026 for q57): rough camel-hair garment, leather belt, long dark hair and beard
   baptist: {skin: '#94603e', robe: '#8a6238', belt: '#3a2414', hair: '#2a1a10', hairStyle: 'long', beard: '#2a1a10', beardStyle: 'long', h: 1.07, w: 0.98, hx: 0.96, hy: 1.06},
+  // Cain and Abel (Genesis 4, added 17 Dec 2026 for q67): Cain the farmer, broad, dark rust robe, short black hair; Abel the shepherd, slimmer, cream and green, curly hair
+  cain: {skin: '#a06c48', robe: '#7a3a24', under: '#4a2a1c', belt: '#2a1a12', hair: '#17100c', hairStyle: 'short', h: 1.08, w: 1.1, hx: 1.02, hy: 1.02},
+  abel: {skin: '#b07a52', robe: '#e4d8b8', under: '#7a8a4e', belt: '#6a7a3e', hair: '#4a2e1c', hairStyle: 'curly', h: 1.0, w: 0.92, hx: 0.96, hy: 1.03},
+  // an angel (Luke 2, added 17 Dec 2026 for q58): a man in shining white, no wings (Luke mentions none)
+  angel: {skin: '#b88862', robe: '#fffdf4', under: '#f6eed8', belt: '#e6b434', trim: '#e6c460', hair: '#2e1e14', hairStyle: 'short', h: 1.14, w: 0.96, hx: 0.95, hy: 1.08},
+  angelb: {skin: '#8a5a3c', robe: '#fffdf4', under: '#f6eed8', belt: '#e6b434', trim: '#e6c460', hair: '#17100c', hairStyle: 'curly', h: 1.1, w: 0.98, hx: 0.97, hy: 1.05},
   child: {skin: '#8a5a3c', robe: '#efe3c8', under: '#c0532e', belt: '#c0532e', hair: '#1e140e', hairStyle: 'curly', h: 0.64, head: 1.12},
 };
 export const CAST3K = CAST5;

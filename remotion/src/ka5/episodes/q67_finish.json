@@ -1,0 +1,97 @@
+{
+ "mood": "bittersweet",
+ "babble": false,
+ "hook": [
+  [
+   "THE FIRST CHILD",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "IN THE BIBLE",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "KILLED HIS BROTHER",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 3.65,
+ "badges": [
+  [
+   15.2,
+   22.3,
+   "GENESIS 4:7"
+  ],
+  [
+   27.2,
+   33.1,
+   "GENESIS 4:9"
+  ],
+  [
+   34.9,
+   39.7,
+   "GENESIS 4:10"
+  ],
+  [
+   44.5,
+   49.5,
+   "HEBREWS 12:24"
+  ]
+ ],
+ "gold": [
+  "CAIN",
+  "ABEL",
+  "FARMER",
+  "SHEPHERD",
+  "OFFERING",
+  "FURIOUS",
+  "WARNS",
+  "SIN",
+  "DOOR",
+  "RULE",
+  "KEEPER",
+  "BROTHER",
+  "VOICE",
+  "BLOOD",
+  "GROUND",
+  "JESUS",
+  "BETTER",
+  "JUSTICE",
+  "FORGIVENESS"
+ ],
+ "question": [
+  54.4,
+  56.35,
+  "WHAT'S WAITING|AT YOUR DOOR TODAY?"
+ ],
+ "follow": 56.4,
+ "follow_sub": "for the next Bible story",
+ "night_from": 56.3,
+ "sfx": {
+  "walk": [
+   [
+    22.3,
+    23.8,
+    0.2
+   ],
+   [
+    23.8,
+    24.9,
+    0.18
+   ],
+   [
+    26.4,
+    27.2,
+    0.16
+   ],
+   [
+    39.8,
+    42.2,
+    0.16
+   ]
+  ]
+ }
+}
