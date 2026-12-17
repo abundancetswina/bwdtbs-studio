@@ -268,6 +268,7 @@ export const Actor6: React.FC<{who: string; p: V3; rot?: number; f: number; pose
         {[-1, 1].map((d) => !c.wrap && !c.veil && c.hairStyle !== 'long' && <M key={d} g={<sphereGeometry args={[R * 0.2, 12, 10]} />} c={c.skin} p={[d * R * 0.98, -0.01, 0]} s={[0.55, 1, 0.8]} ink={1.1} skin />)}
         {c.beard && <M g={<sphereGeometry args={[R * 0.6, 20, 14]} />} c={c.beard} p={[0, -R * (c.beardStyle === 'long' ? 0.72 : 0.62), R * 0.02]} s={[1.0, c.beardStyle === 'long' ? 1.05 : 0.75, 0.75]} ink={1.04} />}
         {c.hair && c.hairStyle !== 'long' && !c.wrap && <M g={<sphereGeometry args={[R * 1.085, 28, 18, 0, Math.PI * 2, 0, Math.PI * (c.hairStyle === 'curly' ? 0.42 : 0.38)]} />} c={c.hair} p={[0, 0.012, -0.02]} r={[-0.42, 0, 0]} ink={1.03} />}
+        {c.puffs && [-1, 1].map((d) => <group key={'pf' + d} position={[d * R * 0.86, R * 0.98, -R * 0.12]}><M g={<icosahedronGeometry args={[R * 0.46, 2]} />} c={c.hair!} ink={1.06} /><mesh position={[-d * R * 0.24, -R * 0.26, 0]} rotation={[Math.PI / 2, d * 0.75, 0]}><torusGeometry args={[R * 0.2, R * 0.06, 8, 20]} /><Toon c={c.puffs!} /></mesh></group>)}
         {c.hairStyle === 'long' && <>
           {[-1, 1].map((d) => <M key={d} g={<sphereGeometry args={[R * 1.045, 24, 16, d > 0 ? 0 : Math.PI, Math.PI, 0, Math.PI * 0.34]} />} c={c.hair!} p={[d * 0.004, 0.014, -0.01]} r={[-0.38, 0, d * 0.03]} ink={1.03} />)}
         </>}
