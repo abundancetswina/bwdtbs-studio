@@ -59,7 +59,8 @@
   "title": "I keep falling into the same sin.",
   "status": "queued",
   "planned_wednesday": "2026-12-23",
-  "next_steps": "DUE WEDNESDAY 23 DEC 2026 15:00: script Fri 18 Dec; render Sat-Mon; finish + QA + schedule Tue 22 Dec."
+  "next_steps": "DUE WEDNESDAY 23 DEC 2026 15:00. FIRST MODERN EPISODE (V6, approved 17 Dec 2026): Lutho, 23, fixes phones in Paarl; story outline in STORY_V6.md 'Proposed next story'. Fri 18 Dec, after lf03 is finished: script (1 John 1:8-2:2; James 3:9-10, exact NKJV), separate fact-check, Chatterbox voices (cast lutho + brother), shot list with rig 'v6' in the sets shop, street and lounge (EpisodeWide), stills QA. Render Sat-Mon with ka_docs/longform/render_chunks.sh; finish, QA and schedule Tue 22 Dec.",
+  "setting": "modern"
  },
  {
   "id": "lf05",
