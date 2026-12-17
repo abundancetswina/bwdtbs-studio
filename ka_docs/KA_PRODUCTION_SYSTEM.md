@@ -21,6 +21,8 @@
 2. **Voices** (machine): `python3 ka_docs/v5_voice.py lines.json <dir>` (~1 min).
 3. **Shot list** (Claude, the main creative work): `remotion/src/ka5/episodes/<id>.ts`. Each shot sets frames (from `segs.json`), light, set, camera keys, cast keys, focus and dust/burst. Register it in `Root.tsx` (`EPS`).
 4. **Lip sync** (machine): `python3 ka_docs/v5_mouth.py <dir> remotion/src/ka5/episodes/<id>_mouth.json <frames>`.
+   - V6 mouth shapes (17 Dec 2026, free, Rhubarb Lip Sync): from remotion/ run `node ../ka_docs/v6_shapes.mjs <dir> src/ka5/episodes/<id>_shapes.json <frames>`, import the file in the shot list and add `shapes: shapes as any` to the Episode next to `mouth`. Keep v5_mouth.py too (it gives the loudness). Only shots with `rig: 'v6'` use the shapes.
+   - Word timing for voices that give none, e.g. Chatterbox (free, offline, PocketSphinx): `pip install pocketsphinx`, then `python3 ka_docs/v6_words.py <audio> <lines.txt> <out.json>`; its "lines" list goes into el.json. Tested against ElevenLabs timings on q67 + q58: line starts and ends within 0.09 s on average, 0.4 s at worst, so check the cuts.
 5. **Bundle once**: `npx remotion bundle src/index.ts --out-dir <bundle>` (~15 s).
    - Avoid `pose: 'stand', pose2: 'kneel'` on camera: mid-way the robe breaks into a black shape (seen 15 Dec 2026, q56). Start the shot already kneeling.
 6. **Stills QA** (machine + one look): one still per shot at `--scale=0.35`. Check camera collisions, framing and faces before the long render.

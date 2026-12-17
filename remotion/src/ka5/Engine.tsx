@@ -42,6 +42,7 @@ export type Shot = {rig?: 'v5'|'v6'; id: string; frames: number; light: keyof ty
   cam: {pos: KF<V3>; look: KF<V3>; fov?: KF<number>}; cast: Act[]; focus?: KF<V3> | null; ap?: number; blur?: number; bloom?: number;
   dust?: {who: number; until: number}; burst?: {at: number; p: V3}; desc?: string};
 export type Mouth = Record<string, number[]>;
+export type Shapes = Record<string, string>; // one mouth-shape letter per frame and speaker (ka_docs/v6_shapes.mjs); used by rig 'v6' only
 
 const dist = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
@@ -50,8 +51,8 @@ const Dust: React.FC<{f: number; pos: (t: number) => V3; until: number}> = ({f, 
     return <mesh key={i} position={[p[0] - 0.15 - age * 0.012, 0.05 + age * 0.009, p[2] + Math.sin(i) * 0.15]}><sphereGeometry args={[0.05 + k * 0.18, 8, 6]} /><meshBasicMaterial color="#ead8b4" transparent opacity={Math.max(0, 0.5 - k * 0.55)} depthWrite={false} /></mesh>; })}
 </>;
 
-export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mouth}> = ({s, f, start, mouth}) => {
-  const Performer = s.rig==='v6'? Actor6 : Actor5;
+export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mouth; shapes?: Shapes}> = ({s, f, start, mouth, shapes}) => {
+  const Performer: React.FC<any> = s.rig==='v6'? Actor6 : Actor5;
   const L = LIGHT[s.light];
   const p0 = kf(s.cam.pos, f)!, look = kf(s.cam.look, f)!, fov = kf(s.cam.fov, f) ?? 40;
   const pos: V3 = s.fx === 'quake' ? [p0[0] + Math.sin(f * 1.7) * 0.07 + Math.sin(f * 4.1) * 0.03, p0[1] + Math.sin(f * 2.3) * 0.05, p0[2]] : p0;
@@ -68,7 +69,7 @@ export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mout
       const talkO = a.talk && mouth?.[mk] ? mouth[mk][start + f] ?? 0 : undefined;
       return <Performer key={i} who={a.who} p={kf(a.p, f)!} rot={kf(a.rot, f)} f={ff} pose={a.pose} pose2={a.pose2} poseT={kf(a.poseT, f)} arms={kf(a.arms, f)}
         armBlend={a.armTo ? [a.armTo, kf(a.armT, f) ?? 0] : undefined} emo={a.emo} emo2={a.emo2} mixT={kf(a.mix, f)} gaze={kf(a.gaze, f)}
-        headPitch={kf(a.headPitch, f)} headYaw={kf(a.headYaw, f)} lean={kf(a.lean, f)} talkO={talkO} holds={a.holds} tears={kf(a.tears, f)} s={a.s} id={`${s.id}_${i}`} />;
+        headPitch={kf(a.headPitch, f)} headYaw={kf(a.headYaw, f)} lean={kf(a.lean, f)} talkO={talkO} holds={a.holds} tears={kf(a.tears, f)} s={a.s} shape={a.talk && shapes?.[mk] ? [-1, 0, 1].map((k) => shapes[mk][start + f + k] ?? 'X').join('') : undefined} id={`${s.id}_${i}`} />;
     })}
     {s.dust && <Dust f={f} until={s.dust.until} pos={(t) => kf(s.cast[s.dust!.who].p, t)!} />}
     {s.burst && f > s.burst.at && Array.from({length: 8}).map((_, i) => { const a = f - s.burst!.at, k = a / 26, p = s.burst!.p;
@@ -77,12 +78,12 @@ export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mout
   </World></AbsoluteFill>;
 };
 
-export type Episode = {id: string; shots: Shot[]; mouth?: Mouth};
+export type Episode = {id: string; shots: Shot[]; mouth?: Mouth; shapes?: Shapes};
 export const starts = (ep: Episode) => { let t = 0; return ep.shots.map((s) => { const a = t; t += s.frames; return a; }); };
 export const total = (ep: Episode) => ep.shots.reduce((a, s) => a + s.frames, 0);
 
-const Inner: React.FC<{s: Shot; start: number; mouth?: Mouth}> = ({s, start, mouth}) => { const f = useCurrentFrame(); return <ShotView s={s} f={f} start={start} mouth={mouth} />; };
+const Inner: React.FC<{s: Shot; start: number; mouth?: Mouth; shapes?: Shapes}> = ({s, start, mouth, shapes}) => { const f = useCurrentFrame(); return <ShotView s={s} f={f} start={start} mouth={mouth} shapes={shapes} />; };
 export const EpisodeView: React.FC<{ep: Episode}> = ({ep}) => {
   const st = starts(ep);
-  return <AbsoluteFill style={{background: '#000'}}>{ep.shots.map((s, i) => <Sequence key={s.id} from={st[i]} durationInFrames={s.frames}><Inner s={s} start={st[i]} mouth={ep.mouth} /></Sequence>)}</AbsoluteFill>;
+  return <AbsoluteFill style={{background: '#000'}}>{ep.shots.map((s, i) => <Sequence key={s.id} from={st[i]} durationInFrames={s.frames}><Inner s={s} start={st[i]} mouth={ep.mouth} shapes={ep.shapes} /></Sequence>)}</AbsoluteFill>;
 };

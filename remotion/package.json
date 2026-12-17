@@ -17,6 +17,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "remotion": "^4.0.543",
+    "rhubarb-lip-sync-wasm": "^0.1.8",
     "three": "^0.171.0"
   }
 }

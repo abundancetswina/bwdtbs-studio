@@ -42,7 +42,9 @@ const lathe = (prof: [number, number][], folds = 0) => { const g = new THREE.Lat
 
 // ---------- face drawing ----------
 const shadeHex = (h: string, k: number) => { const c = new THREE.Color(h); return '#' + c.multiplyScalar(k).getHexString(); };
-const drawFace = (g: CanvasRenderingContext2D, c: C3, e: EP & {mouthKind: string}, talkO: number, gaze: [number, number], lid: number, tears = 0, f = 0) => {
+// Rhubarb mouth shapes: [half width, opening, upper teeth, tongue up, lower lip under teeth]
+const VIS: Record<string, number[]> = {X: [36, 0, 0, 0, 0], A: [36, 0, 0, 0, 0], B: [42, 15, 1, 0, 0], C: [40, 26, 0.7, 0, 0], D: [43, 42, 0.6, 0, 0], E: [31, 31, 0.25, 0, 0], F: [18, 19, 0, 0, 0], G: [34, 12, 1, 0, 1], H: [38, 29, 0.6, 1, 0]};
+const drawFace = (g: CanvasRenderingContext2D, c: C3, e: EP & {mouthKind: string}, talkO: number, gaze: [number, number], lid: number, tears = 0, f = 0, shape?: string) => {
   const W = 512; g.setTransform(2,0,0,2,0,0);g.clearRect(0, 0, W, W);
   const cx = 256, eyeY = 228, dx = 70, eR = 30;
   // cheeks
@@ -70,7 +72,20 @@ const drawFace = (g: CanvasRenderingContext2D, c: C3, e: EP & {mouthKind: string
   g.strokeStyle = shadeHex(c.skin, 0.62); g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx + 4, 262); g.quadraticCurveTo(cx + 24, 292, cx - 6, 300); g.stroke();
   // mouth
   const mY = 340; const w = 44; g.lineWidth = 9; g.strokeStyle = INK;
-  if(talkO>.055){
+  if (shape && /[A-H]/.test(shape)) { // mouth shapes from ka_docs/v6_shapes.mjs: the frame before, this one and the one after, blended
+    const P = [0.25, 0.5, 0.25].reduce((a, k, i) => { const v = VIS[shape[i]] ?? VIS.X; return a.map((x, j) => x + v[j] * k); }, [0, 0, 0, 0, 0]);
+    const loud = 0.72 + 0.28 * Math.min(1, talkO * 1.3), rw = P[0], h = P[1] * loud, teeth = P[2], tongue = P[3], lip = P[4];
+    if (h < 2.2) { g.lineWidth = 8; g.beginPath(); g.moveTo(cx - rw, mY + 1); g.quadraticCurveTo(cx, mY + 5 + e.smile * 6, cx + rw, mY + 1); g.stroke(); }
+    else {
+      const lips = new Path2D(); lips.moveTo(cx - rw, mY); lips.bezierCurveTo(cx - rw * 0.7, mY - h * 0.95, cx + rw * 0.7, mY - h * 0.95, cx + rw, mY); lips.bezierCurveTo(cx + rw * 0.8, mY + h * 1.45, cx - rw * 0.8, mY + h * 1.45, cx - rw, mY);
+      lips.closePath(); g.fillStyle = '#3a1418'; g.fill(lips); g.save(); g.clip(lips);
+      g.fillStyle = '#c8505a'; g.beginPath(); g.ellipse(cx, mY + h * (1.15 - 0.75 * tongue), rw * 0.62, h * 0.5, 0, 0, 7); g.fill();
+      if (teeth > 0.15) { g.fillStyle = '#fff1d9'; g.beginPath(); g.ellipse(cx, mY - h * 0.72, rw * 0.9, Math.max(3, h * 0.62 * teeth), 0, 0, 7); g.fill(); }
+      g.restore(); g.lineWidth = 6; g.stroke(lips);
+      if (lip > 0.3) { g.strokeStyle = shadeHex(c.skin, 0.55); g.lineWidth = 5; g.beginPath(); g.moveTo(cx - rw * 0.6, mY + h * 0.75); g.quadraticCurveTo(cx, mY + h * 0.4, cx + rw * 0.6, mY + h * 0.75); g.stroke(); g.strokeStyle = INK; }
+    }
+  }
+  else if(talkO>.055){
     const rw=27+talkO*11+5*Math.cos(f*.44),h=2+talkO*27,up=2+e.smile*5
     g.beginPath();g.moveTo(cx-rw,mY-up)
     g.bezierCurveTo(cx-.65*rw,mY-h*1.15,cx+.7*rw,mY-h*1.15,cx+rw,mY-up)
@@ -121,7 +136,7 @@ const drawFace = (g: CanvasRenderingContext2D, c: C3, e: EP & {mouthKind: string
   });
 };
 
-const FaceDecal: React.FC<{c: C3; R: number; f: number; emo: Emo; emo2?: Emo; mixT: number; talk?: boolean; talkO?: number; gaze?: [number, number]; id: string; tears?: number}> = ({c, R, f, emo, emo2, mixT, talk, talkO: tIn, gaze, id, tears}) => {
+const FaceDecal: React.FC<{c: C3; R: number; f: number; emo: Emo; emo2?: Emo; mixT: number; talk?: boolean; talkO?: number; gaze?: [number, number]; id: string; tears?: number; shape?: string}> = ({c, R, f, emo, emo2, mixT, talk, talkO: tIn, gaze, id, tears, shape}) => {
   const {canvas, tex} = useMemo(() => { const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return {canvas: cv, tex: t}; }, [id]);
   const E0 = EMO[emo], E1 = EMO[emo2 ?? emo];
   const m = (k: keyof EP) => (E0[k] as number) + ((E1[k] as number) - (E0[k] as number)) * mixT;
@@ -129,7 +144,7 @@ const FaceDecal: React.FC<{c: C3; R: number; f: number; emo: Emo; emo2?: Emo; mi
   const offset=Array.from(id).reduce((sum,ch)=>(sum*31+ch.charCodeAt(0))%113,0);
   const blink=Math.exp(-Math.pow(((f+offset)%113)-56,2)/3.8);
   const talkO = tIn !== undefined ? tIn : talk ? 0.3 + 0.7 * Math.abs(Math.sin(f * 0.9)) * (0.5 + 0.5 * Math.abs(Math.sin(f * 0.27))) : 0;
-  drawFace(canvas.getContext('2d')!, c, e, talkO, gaze ?? [e.gx, e.gy], e.lid+(1-e.lid)*blink, tears, f);
+  drawFace(canvas.getContext('2d')!, c, e, talkO, gaze ?? [e.gx, e.gy], e.lid+(1-e.lid)*blink, tears, f, shape);
   tex.needsUpdate = true;
   return <mesh><sphereGeometry args={[R * 1.004, 40, 30, Math.PI / 2 - 1.15, 2.3, 0.45, 2.05]} /><meshToonMaterial map={tex} transparent gradientMap={rampSkin()} depthWrite={false} polygonOffset polygonOffsetFactor={-2} /></mesh>;
 };
@@ -146,8 +161,8 @@ const legsFor = (P: Pose3, t: number): {legs: [number, number][]; lean: number; 
 };
 
 export const Actor6: React.FC<{who: string; p: V3; rot?: number; f: number; pose?: Pose3; pose2?: Pose3; poseT?: number; arms?: Arm3; emo?: Emo; emo2?: Emo; mixT?: number;
-  talk?: boolean; talkO?: number; gaze?: [number, number]; s?: number; headYaw?: number; headPitch?: number; lean?: number; id?: string; wind?: number; holds?: 'pouch' | 'bowl' | 'staff'; armBlend?: [Arm3, number]; tears?: number}> =
-  ({who, p, rot = 0, f, pose = 'stand', pose2, poseT = 0, arms = 'down', emo = 'neutral', emo2, mixT = 0, talk, talkO, gaze, s = 1, headYaw = 0, headPitch = 0, lean: leanIn = 0, id: idIn, wind = 1, holds, armBlend, tears}) => {
+  talk?: boolean; talkO?: number; gaze?: [number, number]; s?: number; headYaw?: number; headPitch?: number; lean?: number; id?: string; wind?: number; holds?: 'pouch' | 'bowl' | 'staff'; armBlend?: [Arm3, number]; tears?: number; shape?: string}> =
+  ({who, p, rot = 0, f, pose = 'stand', pose2, poseT = 0, arms = 'down', emo = 'neutral', emo2, mixT = 0, talk, talkO, gaze, s = 1, headYaw = 0, headPitch = 0, lean: leanIn = 0, id: idIn, wind = 1, holds, armBlend, tears, shape}) => {
   const c = CAST5[who]; const id = idIn ?? who; const nod = (talkO ?? 0) * 0.06;
   const H = c.h ?? 1, Wd = c.w ?? 1;
   const A = legsFor(pose, f), B = legsFor(pose2 ?? pose, f), pt = pose2 ? poseT : 0;
@@ -241,7 +256,7 @@ export const Actor6: React.FC<{who: string; p: V3; rot?: number; f: number; pose
           <M g={<sphereGeometry args={[1,12,16]}/>} p={[d*.015,-.02,.045]} s={[.016,.191,.021]} c={shadeHex(c.hair!,1.48)} ink={0}/>
         </group>)}
         <M g={<sphereGeometry args={[R, 36, 28]} />} c={c.skin} s={[1, 1.06, 0.96]} ink={1.028} skin />
-        <group scale={[1, 1.06, 0.96]}><FaceDecal c={c} R={R} f={f} emo={emo} emo2={emo2} mixT={mixT} talk={talk} talkO={talkO} gaze={gaze} id={id} tears={tears} /></group>
+        <group scale={[1, 1.06, 0.96]}><FaceDecal c={c} R={R} f={f} emo={emo} emo2={emo2} mixT={mixT} talk={talk} talkO={talkO} gaze={gaze} id={id} tears={tears} shape={shape} /></group>
         {[-1, 1].map((d) => !c.wrap && !c.veil && c.hairStyle !== 'long' && <M key={d} g={<sphereGeometry args={[R * 0.2, 12, 10]} />} c={c.skin} p={[d * R * 0.98, -0.01, 0]} s={[0.55, 1, 0.8]} ink={1.1} skin />)}
         {c.beard && <M g={<sphereGeometry args={[R * 0.6, 20, 14]} />} c={c.beard} p={[0, -R * (c.beardStyle === 'long' ? 0.72 : 0.62), R * 0.02]} s={[1.0, c.beardStyle === 'long' ? 1.05 : 0.75, 0.75]} ink={1.04} />}
         {c.hair && c.hairStyle !== 'long' && !c.wrap && <M g={<sphereGeometry args={[R * 1.085, 28, 18, 0, Math.PI * 2, 0, Math.PI * (c.hairStyle === 'curly' ? 0.42 : 0.38)]} />} c={c.hair} p={[0, 0.012, -0.02]} r={[-0.42, 0, 0]} ink={1.03} />}
