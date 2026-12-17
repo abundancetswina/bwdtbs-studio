@@ -1,0 +1,61 @@
+{
+ "note": "Free Chatterbox voices (Abundance, 17 Dec 2026: 'free voice', after hearing sample B). Reference clips are synthetic Kokoro voices, so no real person is copied. 'cast' maps a speaker in lines.json to a type; add new speakers here. Anyone missing is voiced as 'man'.",
+ "types": {
+  "narr": {
+   "ref": "narr.wav",
+   "exaggeration": 0.5,
+   "cfg": 0.4
+  },
+  "jesus": {
+   "ref": "jesus.wav",
+   "exaggeration": 0.45,
+   "cfg": 0.4
+  },
+  "man": {
+   "ref": "man.wav"
+  },
+  "oldman": {
+   "ref": "oldman.wav"
+  },
+  "youngman": {
+   "ref": "youngman.wav"
+  },
+  "woman": {
+   "ref": "woman.wav"
+  },
+  "woman2": {
+   "ref": "woman2.wav"
+  },
+  "boy": {
+   "ref": "boy.wav"
+  },
+  "girl": {
+   "ref": "girl.wav"
+  }
+ },
+ "cast": {
+  "narr": "narr",
+  "jesus": "jesus",
+  "noah": "oldman",
+  "abraham": "oldman",
+  "elder": "oldman",
+  "elijah": "oldman",
+  "balaam": "oldman",
+  "joseph": "youngman",
+  "ruler": "youngman",
+  "john": "youngman",
+  "lutho": "youngman",
+  "brother": "boy",
+  "learner": "boy",
+  "learnergirl": "girl",
+  "mary": "woman",
+  "mara": "woman",
+  "eve": "woman",
+  "sarah": "woman2",
+  "ruth": "woman2",
+  "ayesha": "woman2",
+  "angel": "man",
+  "peter": "man",
+  "baptist": "man"
+ }
+}

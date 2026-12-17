@@ -1,0 +1,62 @@
+# But What Does the Bible Say?
+## Two Shorts per day
+
+Read this file and CREW.md at the start of each run. These directions replace the old series/question pairing, three-video count, mandatory skeptic or myth opening, and village-only long-form setting. Keep existing Scripture checks, production lengths, voice budgets, music credits, platform constraints and review process. The 20-second V6 test is a visual reference. Keep daily Shorts at 50–60 seconds and the current long-form target at 7–9 minutes.
+
+Run `python3 pipeline/plan_v6.py` for a read-only proposal. Reconcile it with completed work, current branches, scheduled posts and the day's existing assignments in South African time. Record the day's two IDs in the existing production log before work. On retry, resume those IDs. Do not take a fresh pair. Never schedule the same episode twice. Track each platform separately. Two original productions per day may have different publication dates. Respect the strictest currently confirmed scheduling limit and protect booked long-form slots.
+
+1. **The Bible in order** follows major stories consecutively from the current Genesis position. Continue through Abram and onward. Preserve the earlier Genesis episodes. Stay inside the ancient story. Give one decision, one consequence and one truthful connection to Jesus.
+2. **Walking with Jesus** opens with one story from before His birth, the promised star (Numbers 24:17), then starts at Matthew 1 and moves through Matthew in passage order, including His birth, baptism, encounters, miracles, teaching, parables, death and resurrection. Continue with Mark, Luke and John, emphasising each writer’s distinctive details. When a reserved parable comes up, check deferred items and publication history before adding an ID. Use the correct Gospel. Do not import a Luke-only parable into Matthew.
+
+The second Short includes a present-day scene in the same runtime. When the passage is about Jesus’ early life or John the Baptist, credit the correct person. Ask how we would respond today. Keep the events and speakers in the biblical account intact. Jesus’ direct words must be exact, checked NKJV with reference. No invented modern lines from Jesus. Label the modern application through the narrator or a clear change of setting. Give fictional characters ordinary dialogue. Never disguise the application as an event in Scripture.
+
+Keep both queues at least seven stories ahead by adding the next consecutive passages during planning, using unused IDs across all branches. Preserve published, booked and in-progress items. Retain the deferred questions for future use. Stop and report a missing lane, never fill it with a random extra topic.
+
+## A short that tells a story
+
+Open with an action that could go two ways. Within five seconds, let us see what the person stands to lose. Follow one person rather than explaining every detail. Let the actual passage change the meaning of the opening. In the Gospel Short, reserve roughly the last 15–20 seconds for a present-day decision and the established closing line. Cut back to the opening object. Give viewers a moment to decide before explaining. Settle the biblical event even when you leave the modern question open.
+
+For every first draft, remove the title and listen to the first sentence. Is there a reason to stay? Cross out any explanation the action already shows. Check the preceding and following verses. Keep interpretation distinct from quotation. Never invent a crowd mocking Noah, a family argument, or a promise of a quick breakthrough and present it as biblical history.
+
+### Genesis 6 • The first plank
+
+Open on a measured piece of timber. Let the first cut wait until the narrator reaches the order of events.
+
+*Before Noah ever picks up a tool, something happens. The earth is full of violence. God sees what people have become, and it grieves Him. Then Genesis chapter six tells us something about one man. Noah finds grace in the eyes of the Lord. Listen to the order. We hear about grace before we hear how long the ark must be, how wide it must be, or where the door should go. Now watch Noah measure that first piece of wood. He has heard what God said. And he builds. When I read that, I think of Ephesians chapter two. We are saved by grace through faith in Christ, and we are made for good works. What would your first act of obedience look like today?*
+
+The visual of measuring is a staging choice. Use Genesis 6:5–22 and Ephesians 2:8–10 for checking. Keep the comparison explicitly interpretive.
+
+### Matthew 1 • The screenshot
+
+*That screenshot is one tap away from the whole class. Hold that thought. Matthew chapter one introduces us to Joseph. Mary is expecting a child, and Joseph knows the child isn’t his. We already know what Matthew has told us about the Holy Spirit. Joseph is about to find out. But look at the decision he makes before the angel comes. He plans to end the engagement quietly. He doesn’t want to expose Mary to public shame. Then, in a dream, an angel explains what has happened. Joseph wakes up and takes Mary as his wife. The child will be called Jesus, the One who saves His people from their sins. Now come back to that phone. What would you do if the person in that screenshot were sitting beside you?*
+
+This is the second Matthew story, after the genealogy. Check Matthew 1:18–25. On screen the student closes the class chat and privately checks in with the classmate. Use an embarrassing misunderstanding, never an allegation of harm that needs reporting. Add the established closing line and time the read before recording.
+
+## Wednesday and Sunday long-form
+
+Keep the existing schedule and preserve completed or in-progress work. Begin the modern approach with the next unstarted episode. Lead with one new fictional person. Rotate names, ages, family circumstances, work and locations. Use familiar South African details where they belong. A narrator should introduce a person doing something, then allow dialogue and silence to carry the scene. Ancient settings remain available for biblical scenes and occasional period stories.
+
+### Proposed next story • I keep falling into the same sin
+
+“Meet Lutho. He’s twenty-three, he fixes phones in Paarl, and he’s just recorded his fourth apology to his little brother. He hasn’t sent a single one.”
+
+- **Opening minute.** Play the start of the voice note. Lutho says he was tired. He stops when he hears himself blaming the customer again. A cracked phone on his bench is easier to fix than this.
+- **Minutes 1–3.** Earlier, his brother brought lunch during a crowded shift. Lutho made a joke about his brother’s reading in front of customers. We hear the room laugh. His brother quietly folds up the spare chair.
+- **Minutes 3–5.** Alone after closing, Lutho wants a promise that God has not given up on him. Read 1 John 1:8–2:2 in context. Hold confession, forgiveness and Jesus as advocate together. James 3:9–10 brings him back to what he said about someone made in God’s likeness.
+- **Minutes 5–7.** He stops recording. In person he names what he did without an excuse. His brother says he does not want to come to the shop tomorrow. Lutho accepts that. He arranges to correct the joke in front of the same people.
+- **Ending.** The next morning the spare chair is unfolded. His brother has not yet arrived. Leave the outcome open. Invite one specific act of repair, a short prayer and the usual close.
+
+For later episodes consider Ayesha, an exhausted night-shift supervisor who interprets an unanswered prayer as anger, and Naledi, a first-year student who keeps walking past the church door after months away. Give each story a fresh setting and ending. Avoid treating a clean resolution as proof of faith.
+
+## V6 production checks
+
+Use `rig: 'v6'` on every new principal cast shot in remotion/src/ka5. Existing shots default to V5. Keep the episode engine and finishing tools. V6 adds finger movement, jewellery, expression, hair, costume and footwear detail. Direct the movement for each scene. Never copy the rich ruler’s fixed camera timings into another story. A modern segment requires appropriate clothes, sets and props. Create the minimum reusable modern set and wardrobe before producing that segment. Do not pass an ancient village off as contemporary.
+
+Before production, check the script and shot list together. During an authorised render, inspect hand and prop contact, eye lines, foot planting, expressions, robe intersections, sound, voice timing, reference accuracy and captions. Hold a failed item and report it. Record what actually rendered, what was booked, and what remains pending.
+
+## Modern sets, clothes and free voice (added 17 Dec 2026)
+
+- Sets (`set:` on a shot, code in remotion/src/ka5/Modern.tsx): `lounge`, `bedroom`, `classroom`, `shop` (phone repair), `street`. Still to build when a story needs them: sports field, kitchen, church, taxi rank, hospital. Furniture and city pieces are KayKit packs (CC0) in remotion/public/kaykit; add pieces with `<KK n="..." />`.
+- Modern people (rig 'v6' only, in CAST5): `lutho`, `brother`, `learner`, `learnergirl`, `ayesha`. Any new lead = one line with `pants` (turns the robe off) plus shoes, sleeves, hood, blazer, tie, skirt or stripe. Use a new lead for every long video. `holds: 'phone'` with `arms: 'clutch'` shows a phone.
+- The street is a generic town. Use South African details (minibus taxi, shop names of our own invention) only once they are built.
+- Look test: episode `modern_test` (never post it). Mouth shapes: ka_docs/v6_shapes.mjs. Voices: CREW.md "VOICES: FREE CHATTERBOX".

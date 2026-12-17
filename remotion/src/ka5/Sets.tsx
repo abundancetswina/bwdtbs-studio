@@ -179,8 +179,8 @@ export const Room: React.FC<{f: number; night?: boolean; lamp?: number}> = ({f, 
   const fl = 1 + 0.08 * Math.sin(f / 3.1) + 0.05 * Math.sin(f / 1.7 + 1);
   return <>
     <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[60, 60]} />{pm('ground', '#b49670', 31, [14, 14])}</mesh>
-    <mesh position={[0, 1.6, -2.6]} castShadow receiveShadow><boxGeometry args={[8.5, 3.2, 0.25]} />{pm('plaster', '#e2cba4', 32, [2.8, 1.1])}</mesh>
-    {[-1, 1].map((d) => <mesh key={d} position={[d * 4.1, 1.6, 0.4]} castShadow receiveShadow><boxGeometry args={[0.25, 3.2, 6.2]} />{pm('plaster', '#dcc49c', 33 + d, [2, 1.1])}</mesh>)}
+    <mesh position={[0, 2.6, -2.6]} castShadow receiveShadow><boxGeometry args={[8.5, 5.2, 0.25]} />{pm('plaster', '#e2cba4', 32, [2.8, 1.1])}</mesh>
+    {[-1, 1].map((d) => <mesh key={d} position={[d * 4.1, 2.6, 0.4]} castShadow receiveShadow><boxGeometry args={[0.25, 5.2, 6.2]} />{pm('plaster', '#dcc49c', 33 + d, [2, 1.1])}</mesh>)}
     <group position={[1.7, 1.75, -2.46]}>
       <mesh><planeGeometry args={[0.95, 0.85]} /><meshStandardMaterial color={night ? '#1e2a52' : '#ffe6b0'} emissive={night ? '#34468a' : '#ffd890'} emissiveIntensity={night ? 0.7 : 1.1} /></mesh>
       {[[0, 0.47, 1.1, 0.09], [0, -0.47, 1.1, 0.09], [-0.52, 0, 0.09, 1.0], [0.52, 0, 0.09, 1.0]].map(([x, y, w, h], i) => <mesh key={i} position={[x, y, 0.05]} castShadow><boxGeometry args={[w, h, 0.1]} />{pm('wood', '#6a4628', 35)}</mesh>)}

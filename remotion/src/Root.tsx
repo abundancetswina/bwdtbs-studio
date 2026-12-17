@@ -21,8 +21,9 @@ import {Q67} from './ka5/episodes/q67';
 import {Q58} from './ka5/episodes/q58';
 import {LF02} from './ka5/episodes/lf02';
 import {LF03} from './ka5/episodes/lf03';
+import {MODERN_TEST} from './ka5/episodes/modern_test';
 import {CastSheet} from './ka5/CastSheet';
-const EPS: Record<string, any> = {ryr: RYR, q61: Q61, q53: Q53, q62: Q62, q84: Q84, lf01: LF01, q63: Q63, q54: Q54, q64: Q64, q55: Q55, q65: Q65, q56: Q56, q66: Q66, q57: Q57, q67: Q67, q58: Q58, lf02: LF02, lf03: LF03};
+const EPS: Record<string, any> = {ryr: RYR, q61: Q61, q53: Q53, q62: Q62, q84: Q84, lf01: LF01, q63: Q63, q54: Q54, q64: Q64, q55: Q55, q65: Q65, q56: Q56, q66: Q66, q57: Q57, q67: Q67, modern_test: MODERN_TEST, q58: Q58, lf02: LF02, lf03: LF03};
 
 const fontHandle = delayRender('fonts');
 Promise.all([
