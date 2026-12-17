@@ -1,5 +1,5 @@
 {
- "note": "Series order for 'But What Does the Bible Say?'. status: done | queued. The crew takes the first queued topics each day. | 9 Dec 2026 (Abundance): two lanes. Queued topics alternate series (Genesis in order, then parables, best-known first) and question/myth, so 'the next 2 queued topics in order' = 1 series video (video 1, first slot) + 1 question video (video 2). Keep that alternation when adding topics.",
+ "note": "Read CREW.md and STORY_V6.md. Active order is one series and one gospel per day. Deferred topics retain their numbers. Continue both books before this seven-day buffer runs out.",
  "topics": [
   {
    "n": 1,
@@ -502,15 +502,72 @@
    "format": "A",
    "status": "queued",
    "lane": "series",
-   "notes": "Genesis 6:5-8 ('But Noah found grace in the eyes of the LORD', 6:8), 6:22. No drowning shown. Point to Jesus as the ark of rescue only as an interpretation (1 Peter 3:20-21)."
+   "notes": "Genesis 6:5-8 ('But Noah found grace in the eyes of the LORD', 6:8), 6:22. No drowning shown. Point to Jesus as the ark of rescue only as an interpretation (1 Peter 3:20-21).",
+   "passage": "Genesis 6:5–22",
+   "story": "Noah finds grace before he builds anything. Show the first measured plank."
   },
   {
-   "n": 59,
-   "title": "What did Jesus say happens after we die?",
+   "n": 88,
+   "title": "The names we might leave out",
    "format": "A",
    "status": "queued",
-   "notes": "John 11:25-26; Luke 23:43; John 14:2-3",
-   "lane": "question"
+   "lane": "gospel",
+   "passage": "Matthew 1:1–17",
+   "notes": "Trace Rahab and Ruth in Jesus’ family line. A learner pauses over a blank branch in a family tree. Ask whose story we dismiss."
+  },
+  {
+   "n": 85,
+   "title": "Genesis: The Door Closes",
+   "format": "A",
+   "status": "queued",
+   "lane": "series",
+   "passage": "Genesis 7:1–24",
+   "story": "The door closes. Tell the family's entry, then stay inside the ark. Keep loss off screen."
+  },
+  {
+   "n": 89,
+   "title": "Joseph changes his plan",
+   "format": "A",
+   "status": "queued",
+   "lane": "gospel",
+   "passage": "Matthew 1:18–25",
+   "notes": "Joseph first intends a quiet separation. The dream changes his decision. A private screenshot is ready to forward. What does mercy look like before all the facts are in?"
+  },
+  {
+   "n": 86,
+   "title": "Genesis: The Olive Leaf",
+   "format": "A",
+   "status": "queued",
+   "lane": "series",
+   "passage": "Genesis 8:1–19",
+   "story": "A dove returns with an olive leaf. Why does Noah stay aboard? Follow the waiting through God's command."
+  },
+  {
+   "n": 90,
+   "title": "Two responses to one King",
+   "format": "A",
+   "status": "queued",
+   "lane": "gospel",
+   "passage": "Matthew 2:1–12",
+   "notes": "Contrast Herod’s fear with the visitors’ worship. A teammate earns the captaincy you wanted. What do you do when someone else receives the honour?"
+  },
+  {
+   "n": 87,
+   "title": "Genesis: The First Altar After the Flood",
+   "format": "A",
+   "status": "queued",
+   "lane": "series",
+   "passage": "Genesis 8:20–22",
+   "story": "The first thing Noah builds after leaving the ark is an altar. Let the sound of stones replace the rain."
+  },
+  {
+   "n": 91,
+   "title": "A family leaves in the night",
+   "format": "A",
+   "status": "queued",
+   "lane": "gospel",
+   "passage": "Matthew 2:13–23",
+   "notes": "The family flees and later settles in Nazareth. A new pupil has no school supplies. What would welcome cost? Keep Herod’s violence off screen."
   },
   {
    "n": 69,
@@ -518,7 +575,18 @@
    "format": "A",
    "status": "queued",
    "lane": "series",
-   "notes": "Genesis 9:12-16. God's covenant never to destroy the earth by flood again. Rainbow as a sign of a promise God keeps; 2 Corinthians 1:20 'all the promises of God in Him are Yes'."
+   "notes": "Genesis 9:12-16. God's covenant never to destroy the earth by flood again. Rainbow as a sign of a promise God keeps; 2 Corinthians 1:20 'all the promises of God in Him are Yes'.",
+   "passage": "Genesis 9:8–17",
+   "story": "A bow in the clouds. Be precise about the covenant with living creatures."
+  },
+  {
+   "n": 92,
+   "title": "What would change look like?",
+   "format": "A",
+   "status": "queued",
+   "lane": "gospel",
+   "passage": "Matthew 3:1–12",
+   "notes": "John prepares the way and calls for fruit. A boy apologises for taking a charger. What is still in his bag? Identify John as the speaker."
   },
   {
    "n": 70,
@@ -526,7 +594,18 @@
    "format": "A",
    "status": "queued",
    "lane": "series",
-   "notes": "Genesis 11:1-9 'let us make a name for ourselves' (11:4). History note only if verifiable (Mesopotamian ziggurats existed - fine as background, don't claim this tower was found). Contrast Acts 2 Pentecost: many languages hear the gospel."
+   "notes": "Genesis 11:1-9 'let us make a name for ourselves' (11:4). History note only if verifiable (Mesopotamian ziggurats existed - fine as background, don't claim this tower was found). Contrast Acts 2 Pentecost: many languages hear the gospel.",
+   "passage": "Genesis 11:1–9",
+   "story": "They want a name and fear being scattered. Let a familiar instruction suddenly become unintelligible."
+  },
+  {
+   "n": 93,
+   "title": "Why does John hesitate?",
+   "format": "A",
+   "status": "queued",
+   "lane": "gospel",
+   "passage": "Matthew 3:13–17",
+   "notes": "Jesus comes for baptism. John objects. Contrast the Son’s identity with a teen refreshing a post for approval. Keep the Father's presence off camera."
   },
   {
    "n": 71,
@@ -534,13 +613,32 @@
    "format": "A",
    "status": "queued",
    "lane": "series",
-   "notes": "Genesis 12:1-3 'in you all the families of the earth shall be blessed' (12:3). Ur/Haran geography. Galatians 3:8, 16: the blessing comes through Christ."
+   "notes": "Genesis 12:1-3 'in you all the families of the earth shall be blessed' (12:3). Ur/Haran geography. Galatians 3:8, 16: the blessing comes through Christ.",
+   "passage": "Genesis 12:1–9",
+   "story": "Abram leaves home. Keep the destination and the promise distinct."
+  },
+  {
+   "n": 94,
+   "title": "The shortcut after forty days",
+   "format": "A",
+   "status": "queued",
+   "lane": "gospel",
+   "passage": "Matthew 4:1–11",
+   "notes": "Jesus answers temptation with Scripture. A test paper lands in the class chat. What would obedience cost today?"
+  },
+  {
+   "n": 59,
+   "title": "What did Jesus say happens after we die?",
+   "format": "A",
+   "status": "deferred",
+   "notes": "John 11:25-26; Luke 23:43; John 14:2-3",
+   "lane": "question"
   },
   {
    "n": 72,
    "title": "Parable: The Prodigal Son",
    "format": "A",
-   "status": "queued",
+   "status": "deferred",
    "lane": "series",
    "notes": "Luke 15:11-32. Father runs (15:20). End with a question to viewers: 'Which son are you?'"
   },
@@ -548,7 +646,7 @@
    "n": 73,
    "title": "Parable: The Good Samaritan",
    "format": "A",
-   "status": "queued",
+   "status": "deferred",
    "lane": "series",
    "notes": "Luke 10:25-37. Explain who Samaritans were (respectfully). No graphic violence (robbery shown after the fact). Ask: 'Who is your neighbor?'"
   },
@@ -556,7 +654,7 @@
    "n": 74,
    "title": "Parable: The Lost Sheep",
    "format": "A",
-   "status": "queued",
+   "status": "deferred",
    "lane": "series",
    "notes": "Luke 15:3-7. Joy in heaven over one sinner who repents (15:7)."
   },
@@ -564,7 +662,7 @@
    "n": 75,
    "title": "Parable: The Sower",
    "format": "A",
-   "status": "queued",
+   "status": "deferred",
    "lane": "series",
    "notes": "Matthew 13:3-9, 18-23 (Jesus' own explanation). Ask: 'Which soil are you?'"
   },
@@ -572,7 +670,7 @@
    "n": 76,
    "title": "Parable: The Mustard Seed",
    "format": "A",
-   "status": "queued",
+   "status": "deferred",
    "lane": "series",
    "notes": "Matthew 13:31-32. Don't make botanical claims beyond the text ('the least of all the seeds' is Jesus' comparison for His hearers)."
   },
@@ -580,7 +678,7 @@
    "n": 77,
    "title": "Parable: The Wise and Foolish Builders",
    "format": "A",
-   "status": "queued",
+   "status": "deferred",
    "lane": "series",
    "notes": "Matthew 7:24-27. Ask: 'What are you building on?'"
   },
@@ -588,7 +686,7 @@
    "n": 78,
    "title": "Parable: The Pharisee and the Tax Collector",
    "format": "A",
-   "status": "queued",
+   "status": "deferred",
    "lane": "series",
    "notes": "Luke 18:9-14. Explain both roles respectfully; 'God, be merciful to me a sinner!' (18:13)."
   },
@@ -596,7 +694,7 @@
    "n": 79,
    "title": "Parable: The Unforgiving Servant",
    "format": "A",
-   "status": "queued",
+   "status": "deferred",
    "lane": "series",
    "notes": "Matthew 18:21-35. 'Seventy times seven' (18:22). No violence shown."
   },
@@ -604,7 +702,7 @@
    "n": 80,
    "title": "Parable: The Lost Coin",
    "format": "A",
-   "status": "queued",
+   "status": "deferred",
    "lane": "series",
    "notes": "Luke 15:8-10."
   },
@@ -612,7 +710,7 @@
    "n": 81,
    "title": "Parable: The Rich Fool",
    "format": "A",
-   "status": "queued",
+   "status": "deferred",
    "lane": "series",
    "notes": "Luke 12:16-21. 'Fool! This night your soul will be required of you' (12:20)."
   },
@@ -620,7 +718,7 @@
    "n": 82,
    "title": "Parable: The Talents",
    "format": "A",
-   "status": "queued",
+   "status": "deferred",
    "lane": "series",
    "notes": "Matthew 25:14-30. A talent was a large sum of money (not 'skills'); explain briefly."
   },
@@ -628,7 +726,7 @@
    "n": 83,
    "title": "Parable: The Ten Virgins",
    "format": "A",
-   "status": "queued",
+   "status": "deferred",
    "lane": "series",
    "notes": "Matthew 25:1-13. Explain the wedding custom simply; don't over-specify details the text doesn't give."
   }

@@ -1,6 +1,7 @@
 # BWDTBS daily crew — "But What Does the Bible Say?"
 
-One scheduled run a day makes the day's videos (default 3) and schedules each one on TikTok, Instagram and YouTube Shorts (TikTok 3, Instagram 3, YouTube 2 a day: Buffer allows only 2 YouTube posts per day).
+## V6 daily direction
+Read STORY_V6.md at the start of each run. It supersedes older conflicting guidance on counts, topic order, story format, visual quality, fallback and modern settings. Make two Shorts daily. Never assume both have a YouTube slot. Keep confirmed platform limits and existing bookings.
 Each role below is a step. The Fact-checker is a SEPARATE agent that has not seen the writing, so the work is not grading itself.
 
 ## YOUTUBE: BUFFER NOW ALLOWS ONLY 1 POST A DAY (found 15-16 Dec 2026; overrides every "2 YouTube posts in 24 h" line below and in the task prompt)
@@ -37,20 +38,16 @@ Each role below is a step. The Fact-checker is a SEPARATE agent that has not see
   - ElevenLabs when credits allow (cost + 300 spare): Skeptic = Chad (wiy1Gg8ir59Wz8fJAOFD), Friend/narrator = Jerry B. (zDBYcuJrpuZ6YQ7AgRUw), model eleven_v4, generations_count 1. A 50–60 s video costs about 900 credits.
   - Otherwise the free Kokoro voices (Abundance's pick, 24 Nov 2026): Skeptic = am_puck, Friend/narrator = am_fenrir, made by `python3 pipeline/kokoro_voice.py scripts/qNN` (no credits, no Drive step). Credits never limit the number of videos: the day always gets its full 3.
 
-## CONTENT LANES (Abundance, 9 Dec 2026)
-Two videos a day, two lanes. pipeline/topics.json alternates them (each topic has "lane"), so the next 2 queued topics are 1 series video (video 1, first posting slot) + 1 question/myth video (video 2). Keep the alternation when adding topics; when the question lane runs dry, both videos come from the series lane until new questions are added.
-- SERIES lane: Genesis told in order (creation, Eden, the fall, Cain and Abel, Noah, Babel, Abraham...), then Jesus' parables, best-known first (Prodigal Son, Good Samaritan, Lost Sheep, Sower...). Story hooks: open inside the story, present tense.
-- Names only, no part numbers: each video stands alone with a name like "Genesis: The First Lie" (keeps the 26 Nov no-episode-numbers rule). The caption may say "from the beginning of the Bible" but never "Part 3".
-- POV / "What if YOU..." videos (e.g. living in the Garden of Eden, how we all fall short): framed imagination is allowed. Imagined details are clearly introduced as imagining ("Picture this..."), never presented as what the Bible says; every factual claim carries a verse. "Fall short" videos are hopeful, never shaming, and end with Jesus.
-- Interactive: end parables and POV videos with one question to the viewer (on screen as a pill and in the caption/pinned comment), e.g. "Which son are you?", "Which soil are you?", "What would you miss most about Eden?". Buffer cannot post polls; comments are the interaction.
-- QUESTION lane: the existing question/myth format. Big familiar questions ("Is God real?") never open as-is: open with a mainstream, verifiable fact or a story, then bring the question in.
+## Daily stories
+One Genesis continuation and one Matthew episode with a modern application. Use the two independent queues in pipeline/topics.json. See STORY_V6.md.
 
-## KA v5 "RICH YOUNG RULER" LOOK FOR EVERY DAILY VIDEO (Abundance, 10 Dec 2026, after seeing the Rich Young Ruler test clip, its cast sheet and the true-3D samples side by side: "Rich Young Ruler look". From the 11 Dec run on. Overrides the true-3D and library-scene sections below.)
+## V6 character standard on the existing KA engine
+Set rig to 'v6' for each new performance shot. Keep the production workflow below. Do not change active or completed work.
 - Engine: remotion/src/ka5/ (merged from the robes-look test branch into main on 10 Dec 2026). Workflow: ka_docs/KA_PRODUCTION_SYSTEM.md "Daily episode recipe"; engine notes and measurements: KA_ENGINE.md. Example episode: remotion/src/ka5/episodes/ryr.ts (+ ryr_lines.json, ryr_segs.json, ryr_mouth.json, ryr_finish.json).
 - Every video is an episode: lines.json (spoken lines, NKJV quotes exact) -> v5_voice.py -> shot list episodes/<id>.ts registered in Root.tsx EPS -> v5_mouth.py -> stills QA -> one render of the whole episode (--concurrency=1 --gl=angle, ~42 min per 60 s, run with nohup in the background) -> v5_finish.py (captions, scripture badges, hook title, music, Follow card).
 - Question/myth topics are told the same way: tell them through the Bible passage as a story with the narrator, cast and the scripture badge, keeping the hook, loop, spoken references, Jesus beat and Follow line rules above.
 - Reuse CAST5, Village5/Villa sets and LIGHT presets. Add a character (one line in CAST5) or a set in ka5/Sets.tsx only when the story needs it, and say so in the report. God the Father only as light; Satan never in human form; no graphic violence.
-- Fallback: if an episode cannot be rendered or fails QA after its one re-render, make that video with the library pipeline (make_quick.py) so the day still posts, and report it.
+- If the finished episode fails visual QA, hold that item and report the problem. Do not silently substitute a lower-quality clip.
 
 ## MUSIC BED + CREDIT (Abundance, 11 Dec 2026: "add this to the episodes in background, obviously soft, and credit the author" / "the background matching with the mood")
 - Every KA v5 episode gets a Scott Buckley track (CC BY 4.0) as its music bed, soft under the voice, chosen to MATCH THE MOOD of that video. Set "mood" in <id>_finish.json; ka_docs/v5_finish.py picks the track (it replaces the old synth chord pad; level `music_level` 0.7 (measured: music sits about 7-9 dB under the voice, clearly audible on a phone; 0.15 was inaudible), ducked under speech, fades in/out):
@@ -109,7 +106,7 @@ Reuse the existing scenes in public/lib (library.json) to save usage; build a ne
 - Voices: Chatterbox and other Hugging Face/PyTorch-hosted voices cannot be downloaded in this workspace (blocked hosts); Kokoro stays the free voice.
 
 ## 1. Researcher
-- Take the next `queued` topics from topics.json (3 a day). Check ElevenLabs credits first (~900 per 50–60 s video, keep 300 spare) to decide which videos get ElevenLabs voices and which get Kokoro; say which in the report.
+- Select one queued series and one queued gospel topic using pipeline/plan_v6.py. Check ElevenLabs credits first (~900 per 50–60 s video, keep 300 spare) to decide which videos get ElevenLabs voices and which get Kokoro; say which in the report.
 - For each: read the passage in its chapter, find the 1–2 key verses, fetch the exact NKJV wording from a Bible site (bible.com NKJV = version 114). Note what history supports and where Christians disagree.
 
 ## 2. Writer (hooks)
@@ -138,7 +135,7 @@ Reuse the existing scenes in public/lib (library.json) to save usage; build a ne
 - Buffer organization "My Organization" (6687a54c840657ce002b6240). Channels: TikTok christian_animationss = 6af3495f62b70b94b0e4dbb3; Instagram christiananimationss = 6af34f8e62b70b94b0e55989 (metadata.instagram {type: reel, shouldShareToFeed: true}); YouTube Christian Animation = 6af3392e62b70b94b0e3de75 (metadata.youtube {title: yt_title (≤100 chars, ends with #shorts), categoryId: "27", privacy: public, madeForKids: false, notifySubscribers: true}; text = yt_desc). No first comments (paid feature).
 - FIRST THING each run (before any credits are spent): list Buffer posts with status scheduled. The free plan allows 10 scheduled at once; a full day is 8 (TikTok 3, Instagram 3, YouTube 2). If today's slots already have posts, make nothing today and just report that.
 - YouTube: Buffer allows at most 2 YouTube posts in any rolling 24 hours (seen 25 Nov 2026: posts failed with "daily posting limit for this channel has been reached"). Before scheduling, list the YouTube posts sent or scheduled in the last 24 h and make each new YouTube post at least 24 h 15 min after the post two before it; move a slot later if needed. Count YouTube posts already scheduled for today and fill only what is left, in series order (videos 1 and 2 first). A video that gets no YouTube slot is listed in the report so Abundance can upload it himself if he wants.
-- Times: pipeline/schedule.json, for today's weekday, South Africa time (+02:00). Video 1 → each platform's first slot, video 2 → second, video 3 → third. Mode customScheduled. Each platform gets its own caption, same video link.
+- Times: pipeline/schedule.json, for today's weekday, South Africa time (+02:00). Video 1 → each platform's first slot, video 2 → second. Mode customScheduled. Each platform gets its own caption, same video link.
 - A video the Fact-checker did not PASS goes to Buffer as a draft (saveToDraft) instead.
 - Never delete anything in Buffer, Drive or GitHub history without asking Abundance.
 
@@ -170,7 +167,7 @@ Reuse the existing scenes in public/lib (library.json) to save usage; build a ne
 
 ## LONG-FORM EPISODES (pilot lf01 built 12 Dec 2026)
 - Separate from the daily Shorts. Topics: pipeline/longform_topics.json (lf01 posted 13 Dec 2026; lf02-lf08 queued, one per Sunday from 20 Dec 2026, see the weekly section above). Fictional story characters (Mara, Ruth) are dramatizations, disclosed in the script, never presented as testimony.
-- SETTING: timeless Bible-era village (Abundance chose this 12 Dec 2026 over modern sets), so stories use the approved KA v5 look. Write everyday struggles in village terms (lamp, market stall, debts, well, neighbours), with Bible scenes told in the same world.
+- SETTING: modern everyday life with a new lead in each new long-form story. Use period settings for Bible scenes and occasional intentional period pieces.
 - Format: 10-15 min, 1,700-2,100 spoken words, 1920x1080, 30 fps. Cold open in motion with the title from frame 0, promise, three chapters with real dialogue, mid-story re-hook, Jesus beat, three practical steps, labelled model prayer, reflection question, Subscribe card.
 - Scripture: NKJV exact (bible.com v114), curly quotes, reference spoken first, badge on screen, context explained before application. An independent agent fact-checks the script BEFORE voices; no PASS = Buffer draft only. Deep despair: point to trusted people, pastors, mental health professionals and emergency services or a crisis line.
 - Engine (all in main): composition `EpisodeWide` (Root.tsx, same Episode data as Shorts); LIGHT.NIGHT (moonlight + stars); sets `room` (Mara's lamp-lit house: `lamp` brightness per shot) and `wild` (wilderness with the broom tree near the origin; Horeb cliff and cave around x = 60; `fx`: wind / quake (camera shake) / fire / voice; `glow` = God's presence as light only); per-shot `props` (bread, jar, cup, wood, book, note); CAST5 mara, ruth, elijah. Landscape fov is vertical: use 26-40.
