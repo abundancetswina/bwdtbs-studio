@@ -13,7 +13,8 @@ export type {Emo};
 type V3 = [number, number, number];
 export type C3 = {skin: string; robe: string; under?: string; trim?: string; belt?: string; mantle?: string; hair?: string; hairStyle?: 'short' | 'long' | 'curly';
   beard?: string; beardStyle?: 'short' | 'full' | 'long'; wrap?: string; band?: string; veil?: string; circlet?: boolean; h?: number; w?: number; head?: number; belly?: number; flare?: number; brow?: string;
-  hx?: number; hy?: number; collar?: string; rings?: boolean; stoop?: number};
+  hx?: number; hy?: number; collar?: string; rings?: boolean; stoop?: number;
+  /** modern clothes (rig v6 only): `pants` switches the robe off; robe = the top's colour */ pants?: string; shoes?: string; sleeves?: 'short' | 'long'; hood?: boolean; tie?: string; blazer?: string; skirt?: string; stripe?: string};
 export const CAST5: Record<string, C3> = {
   // Jesus: calm, warm; white tunic, blue mantle over one shoulder, shoulder-length dark hair parted at the centre, full short beard
   jesus: {skin: '#a8744e', robe: '#f1e8d6', mantle: '#3a64a0', belt: '#b89a5a', hair: '#4a2e1a', hairStyle: 'long', beard: '#4a2e1a', beardStyle: 'full', h: 1.1, hx: 0.94, hy: 1.1},
@@ -51,6 +52,12 @@ export const CAST5: Record<string, C3> = {
   // an angel (Luke 2, added 17 Dec 2026 for q58): a man in shining white, no wings (Luke mentions none)
   angel: {skin: '#b88862', robe: '#fffdf4', under: '#f6eed8', belt: '#e6b434', trim: '#e6c460', hair: '#2e1e14', hairStyle: 'short', h: 1.14, w: 0.96, hx: 0.95, hy: 1.08},
   angelb: {skin: '#8a5a3c', robe: '#fffdf4', under: '#f6eed8', belt: '#e6b434', trim: '#e6c460', hair: '#17100c', hairStyle: 'curly', h: 1.1, w: 0.98, hx: 0.97, hy: 1.05},
+  // Modern leads (V6, 17 Dec 2026; rig 'v6' only). Rename and recolour per story: a new lead every time.
+  lutho: {skin: '#6e452e', robe: '#e0a52e', pants: '#34507a', shoes: '#f2f0ea', sleeves: 'long', hood: true, hair: '#15100d', hairStyle: 'short', h: 1.06, w: 0.98, hx: 0.96, hy: 1.04},
+  brother: {skin: '#7a4e34', robe: '#4e9a7a', pants: '#8a7a5e', shoes: '#2c2c32', sleeves: 'short', stripe: '#f2ead8', hair: '#15100d', hairStyle: 'curly', h: 0.93, w: 0.88, hx: 0.95, hy: 1.02},
+  learner: {skin: '#7a4e34', robe: '#f6f4ee', blazer: '#22345c', tie: '#b8322f', pants: '#6a6e76', shoes: '#1c1a1c', sleeves: 'long', hair: '#15100d', hairStyle: 'short', h: 0.94, w: 0.88, hx: 0.95, hy: 1.03},
+  learnergirl: {skin: '#8a5a3c', robe: '#f6f4ee', blazer: '#22345c', tie: '#b8322f', pants: '#8a5a3c', skirt: '#6a6e76', shoes: '#1c1a1c', sleeves: 'long', hair: '#1a120e', hairStyle: 'curly', h: 0.92, w: 0.85, hx: 0.93, hy: 1.04},
+  ayesha: {skin: '#b07a50', robe: '#3f7f9a', pants: '#2e3a52', shoes: '#f2f0ea', sleeves: 'long', veil: '#d8c4d8', h: 0.98, w: 0.94, hx: 0.94, hy: 1.04},
   child: {skin: '#8a5a3c', robe: '#efe3c8', under: '#c0532e', belt: '#c0532e', hair: '#1e140e', hairStyle: 'curly', h: 0.64, head: 1.12},
 };
 export const CAST3K = CAST5;

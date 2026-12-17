@@ -1,4 +1,5 @@
 import {Hand} from './HandsV6';
+import {Phone} from './Modern';
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {EMO, Emo, EP} from '../ka/Actor';
@@ -161,7 +162,7 @@ const legsFor = (P: Pose3, t: number): {legs: [number, number][]; lean: number; 
 };
 
 export const Actor6: React.FC<{who: string; p: V3; rot?: number; f: number; pose?: Pose3; pose2?: Pose3; poseT?: number; arms?: Arm3; emo?: Emo; emo2?: Emo; mixT?: number;
-  talk?: boolean; talkO?: number; gaze?: [number, number]; s?: number; headYaw?: number; headPitch?: number; lean?: number; id?: string; wind?: number; holds?: 'pouch' | 'bowl' | 'staff'; armBlend?: [Arm3, number]; tears?: number; shape?: string}> =
+  talk?: boolean; talkO?: number; gaze?: [number, number]; s?: number; headYaw?: number; headPitch?: number; lean?: number; id?: string; wind?: number; holds?: 'pouch' | 'bowl' | 'staff' | 'phone'; armBlend?: [Arm3, number]; tears?: number; shape?: string}> =
   ({who, p, rot = 0, f, pose = 'stand', pose2, poseT = 0, arms = 'down', emo = 'neutral', emo2, mixT = 0, talk, talkO, gaze, s = 1, headYaw = 0, headPitch = 0, lean: leanIn = 0, id: idIn, wind = 1, holds, armBlend, tears, shape}) => {
   const c = CAST5[who]; const id = idIn ?? who; const nod = (talkO ?? 0) * 0.06;
   const H = c.h ?? 1, Wd = c.w ?? 1;
@@ -193,41 +194,47 @@ export const Actor6: React.FC<{who: string; p: V3; rot?: number; f: number; pose
     const w=armBlend[1]
     armP[1]=[.13-.225*w,.05+.69*w,.12+1.36*w]
   }
-  const robeC = c.robe;
+  const robeC = c.robe, armC = c.blazer ?? c.robe;
   return <group position={p} rotation={[0, rot, 0]} scale={s * H}>
     {/* legs */}
     {legs.map(([a, k], i) => { const d = i === 0 ? 1 : -1;
       return <group key={i} position={[d * 0.085 * Wd, hipY, 0]} rotation={[-a, 0, 0]}>
-        <M g={<capsuleGeometry args={[0.07, T1 - 0.05, 4, 10]} />} c={shadeHex(c.under ?? c.robe, 0.92)} p={[0, -T1 / 2, 0]} ink={1.12} />
+        <M g={<capsuleGeometry args={[c.pants ? 0.086 : 0.07, T1 - 0.05, 4, 14]} />} c={c.pants ?? shadeHex(c.under ?? c.robe, 0.92)} p={[0, -T1 / 2, 0]} ink={c.pants ? 1.06 : 1.12} />
         <group position={[0, -T1, 0]} rotation={[k, 0, 0]}>
-          <M g={<capsuleGeometry args={[0.038, T2 - 0.05, 4, 10]} />} c={shadeHex(c.skin, 0.9)} p={[0, -T2 / 2, 0]} ink={1.2} skin />
-          <group position={[0, -T2, 0]} rotation={[a - k, 0, 0]}>            <M g={<capsuleGeometry args={[.053,.106,4,14]}/>} r={[Math.PI/2,0,0]} s={[1,1,.23]} p={[0,-.022,.05]} c="#482517" ink={1.09}/>
+          {c.pants ? <M g={<cylinderGeometry args={[0.074, 0.078, T2 - 0.02, 14]} />} c={c.pants} p={[0, -T2 / 2 + 0.02, 0]} ink={1.07} /> : <M g={<capsuleGeometry args={[0.038, T2 - 0.05, 4, 10]} />} c={shadeHex(c.skin, 0.9)} p={[0, -T2 / 2, 0]} ink={1.2} skin />}
+          <group position={[0, -T2, 0]} rotation={[a - k, 0, 0]}>{c.pants ? <><M g={<sphereGeometry args={[1, 18, 12]} />} s={[0.066, 0.052, 0.125]} p={[0, 0.006, 0.045]} c={c.shoes ?? '#f2f0ea'} ink={1.06} /><M g={<capsuleGeometry args={[0.058, 0.12, 4, 14]} />} r={[Math.PI / 2, 0, 0]} s={[1.08, 1, 0.3]} p={[0, -0.026, 0.045]} c={shadeHex(c.shoes ?? '#f2f0ea', 0.8)} ink={1.05} /></> : <>            <M g={<capsuleGeometry args={[.053,.106,4,14]}/>} r={[Math.PI/2,0,0]} s={[1,1,.23]} p={[0,-.022,.05]} c="#482517" ink={1.09}/>
             <M g={<sphereGeometry args={[1,18,12]}/>} s={[.045,.029,.095]} p={[0,.007,.047]} c={c.skin} skin ink={1.03}/>
             {[.008,.088].map((z,j)=><mesh key={j} position={[0,-.011,z]} rotation={[0,j?-.16*d:.14*d,0]} scale={[1,.97,1]}><torusGeometry args={[.041,.010,7,20,Math.PI]}/><Toon c="#68351e"/></mesh>)}
-            </group>
+            </>}</group>
         </group>
       </group>; })}
     {/* skirt hangs from the hips; front swings with the knees */}
     <group position={[0, hipY + breathe, 0]} rotation={[sway - (legs[0][0] + legs[1][0]) * 0.12, 0, 0]}>
-      <M g={<primitive object={skirt} attach="geometry" />} c={c.under ?? robeC} ink={1.025} />
-      {c.trim && cur !== 'kneel' && <mesh position={[0, -skirtL + 0.035, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[hem - 0.005, 0.016, 6, 36]} /><Toon c={c.trim} /></mesh>}
+      {!c.pants ? <M g={<primitive object={skirt} attach="geometry" />} c={c.under ?? robeC} ink={1.025} /> : <><M g={<sphereGeometry args={[0.19 * Wd, 22, 14]} />} s={[1, 0.62, 0.92]} p={[0, -0.02, 0]} c={c.skirt ?? c.pants} ink={1.03} />
+        {c.skirt && cur !== 'kneel' && <M g={<cylinderGeometry args={[0.195 * Wd, 0.29 * Wd, 0.36, 28]} />} p={[0, -0.18, 0]} c={c.skirt} ink={1.03} />}</>}
+      {c.trim && !c.pants && cur !== 'kneel' && <mesh position={[0, -skirtL + 0.035, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[hem - 0.005, 0.016, 6, 36]} /><Toon c={c.trim} /></mesh>}
     </group>
     {/* torso (leans from the hips) */}
     <group position={[0, hipY + breathe, 0]} rotation={[lean + (c.stoop ?? 0), 0, Math.sin(f / 31) * 0.015]}>
-      <M g={<primitive object={upper} attach="geometry" />} c={robeC} ink={1.03} />
+      <M g={<primitive object={upper} attach="geometry" />} c={c.blazer ?? robeC} ink={1.03} />
+      {c.blazer && <mesh position={[0, torso * 0.68, 0.176 * Wd]} rotation={[-0.1, 0, Math.PI]} scale={[1, 1, 0.42]}><coneGeometry args={[0.1, torso * 0.62, 20]} /><Toon c={robeC} /></mesh>}
+      {c.tie && <group position={[0, torso * 0.66, 0.222 * Wd]} rotation={[-0.14, 0, 0]}><mesh position={[0, 0.1, 0.002]}><boxGeometry args={[0.04, 0.036, 0.02]} /><Toon c={c.tie} /></mesh><mesh position={[0, -0.03, 0]}><boxGeometry args={[0.044, 0.24, 0.012]} /><Toon c={c.tie} /></mesh></group>}
+      {c.stripe && <mesh position={[0, torso * 0.52, 0]} scale={[1, 1, 1]}><cylinderGeometry args={[0.207 * Wd, 0.212 * Wd, 0.07, 36, 1, true]} /><Toon c={c.stripe} /></mesh>}
+      {c.hood && <><mesh position={[0, torso + 0.015, -0.035]} rotation={[Math.PI / 2 - 0.25, 0, 0]} scale={[1.15, 1, 1.5]} castShadow><torusGeometry args={[0.115, 0.042, 10, 30]} /><Toon c={shadeHex(robeC, 0.9)} /></mesh>
+        <M g={<boxGeometry args={[0.2 * Wd, 0.1, 0.02]} />} p={[0, 0.12, 0.205 * Wd]} c={shadeHex(robeC, 0.9)} ink={1.04} />{[-1, 1].map((q) => <mesh key={q} position={[q * 0.035, torso * 0.78, 0.185 * Wd]} rotation={[-0.2, 0, 0]}><cylinderGeometry args={[0.006, 0.006, 0.13, 6]} /><Toon c="#f2ead8" /></mesh>)}</>}
       {c.trim && <mesh position={[0, torso * 0.5, 0.2 * Wd]} ><boxGeometry args={[0.035, torso * 0.9, 0.02]} /><Toon c={c.trim} /></mesh>}
       {c.trim&&<group position={[0,torso*.5,.2*Wd+.011]}>
         {[-1,1].map(d=><mesh key={d} position={[d*.013,0,.001]}><boxGeometry args={[.002,.411,.001]}/><Toon c="#a76c22"/></mesh>)}
         {Array.from({length:12},(_,i)=><mesh key={i+10} rotation={[0,0,.7854]} position={[0,i*.032-.164,.001]}><boxGeometry args={[.011,.011,.001]}/><Toon c="#ffdb72"/></mesh>)}
       </group>}
-      <mesh position={[0, 0.02, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.2 * Wd + (c.belly ?? 0) * 0.06, 0.028, 8, 36]} /><Toon c={c.belt ?? '#8a6a3a'} /></mesh>
+      <mesh position={[0, 0.02, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.2 * Wd + (c.belly ?? 0) * 0.06, c.pants ? 0.016 : 0.028, 8, 36]} /><Toon c={c.belt ?? (c.pants ? shadeHex(c.blazer ?? robeC, 0.86) : '#8a6a3a')} /></mesh>
       {c.mantle && <group rotation={[0, 0, -0.62]} position={[0, 0.28, 0]}><mesh rotation={[Math.PI / 2, 0, 0]} scale={[1.02, 0.85, 1]}><torusGeometry args={[0.215 * Wd, 0.05, 8, 40]} /><Toon c={c.mantle} /></mesh></group>}
       {/* arms */}
       {armP.map(([out, fw, el], i) => { const d = i === 0 ? -1 : 1;
         return <group key={i} position={[d * sh, torso - 0.07, 0]} rotation={[-fw, 0, d * out]}>
-          <M g={<cylinderGeometry args={[0.05, 0.068, 0.27, 12]} />} c={robeC} p={[0, -0.13, 0]} ink={1.12} />
+          <M g={<cylinderGeometry args={[0.05, 0.068, 0.27, 12]} />} c={armC} p={[0, -0.13, 0]} ink={1.12} />
           <group position={[0, -0.26, 0]} rotation={[-el, 0, 0]}>
-            <M g={<cylinderGeometry args={[0.062, 0.075, 0.09, 12]} />} c={robeC} p={[0, -0.02, 0]} ink={1.1} />
+            {c.sleeves === 'long' ? <M g={<cylinderGeometry args={[0.062, 0.05, 0.19, 14]} />} c={armC} p={[0, -0.085, 0]} ink={1.08} /> : <M g={<cylinderGeometry args={[0.062, 0.075, 0.09, 12]} />} c={armC} p={[0, -0.02, 0]} ink={1.1} />}
             <M g={<capsuleGeometry args={[0.034, 0.15, 4, 10]} />} c={shadeHex(c.skin, 0.95)} p={[0, -0.12, 0]} ink={1.18} skin />
             <Hand d={d} color={c.skin} ring={c.rings} f={f} run={cur==='run'} walk={cur==='walk'} phase={ph}
               grip={(holds&&i===1)||arms==='clutch'} point={arms==='point'&&i===1}
@@ -237,6 +244,7 @@ export const Actor6: React.FC<{who: string; p: V3; rot?: number; f: number; pose
             {c.trim&&[.047,.059].map((v,j)=><mesh key={j} position={[0,-v,0]} rotation={[Math.PI/2,0,0]}><torusGeometry args={[.074,.0035+j*.001,7,22]}/><Toon c={c.trim!}/></mesh>)}
             <group position={[0,-.245,.005]}>
               {i === 1 && holds === 'pouch' && <group position={[0, -0.09, 0.05]}><M g={<sphereGeometry args={[0.075, 14, 10]} />} c="#7a4a26" s={[1, 1.15, 0.9]} ink={1.08} /><mesh position={[0, 0.085, 0]}><cylinderGeometry args={[0.025, 0.035, 0.04, 8]} /><meshStandardMaterial color="#e6b434" metalness={0.8} roughness={0.3} /></mesh></group>}
+              {i === 1 && holds === 'phone' && <group position={[0, -0.1, 0.035]} rotation={[Math.PI + 0.25, 0, 0]}><Phone /></group>}
               {i === 1 && holds === 'bowl' && <M g={<sphereGeometry args={[0.09, 14, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />} c="#a0603a" p={[0, -0.06, 0.06]} ink={1.08} />}
               {i === 1 && holds === 'staff' && <mesh position={[0, -0.1, 0.02]}><cylinderGeometry args={[0.02, 0.02, 1.7, 6]} /><meshStandardMaterial color="#6a4628" /></mesh>}
             </group>

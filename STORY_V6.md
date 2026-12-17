@@ -53,3 +53,10 @@ For later episodes consider Ayesha, an exhausted night-shift supervisor who inte
 Use `rig: 'v6'` on every new principal cast shot in remotion/src/ka5. Existing shots default to V5. Keep the episode engine and finishing tools. V6 adds finger movement, jewellery, expression, hair, costume and footwear detail. Direct the movement for each scene. Never copy the rich ruler’s fixed camera timings into another story. A modern segment requires appropriate clothes, sets and props. Create the minimum reusable modern set and wardrobe before producing that segment. Do not pass an ancient village off as contemporary.
 
 Before production, check the script and shot list together. During an authorised render, inspect hand and prop contact, eye lines, foot planting, expressions, robe intersections, sound, voice timing, reference accuracy and captions. Hold a failed item and report it. Record what actually rendered, what was booked, and what remains pending.
+
+## Modern sets, clothes and free voice (added 17 Dec 2026)
+
+- Sets (`set:` on a shot, code in remotion/src/ka5/Modern.tsx): `lounge`, `bedroom`, `classroom`, `shop` (phone repair), `street`. Still to build when a story needs them: sports field, kitchen, church, taxi rank, hospital. Furniture and city pieces are KayKit packs (CC0) in remotion/public/kaykit; add pieces with `<KK n="..." />`.
+- Modern people (rig 'v6' only, in CAST5): `lutho`, `brother`, `learner`, `learnergirl`, `ayesha`. Any new lead = one line with `pants` (turns the robe off) plus shoes, sleeves, hood, blazer, tie, skirt or stripe. Use a new lead for every long video. `holds: 'phone'` with `arms: 'clutch'` shows a phone.
+- The street is a generic town. Use South African details (minibus taxi, shop names of our own invention) only once they are built.
+- Look test: episode `modern_test` (never post it). Mouth shapes: ka_docs/v6_shapes.mjs. Free voice: ka_docs/v6_voice_chatterbox.py, only after Abundance has approved a voice; until then keep the ElevenLabs and Kokoro rules in CREW.md.
