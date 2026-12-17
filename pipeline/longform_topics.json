@@ -47,9 +47,9 @@
    "Romans 8:1"
   ],
   "notes": "God sees believers clothed in Christ's righteousness and welcomes them because of Jesus; He sees them fully, including their sin, and loves them.",
-  "status": "rendering (started 2026-12-17; chunks on lfwork work/lf03)",
+  "status": "all 13 chunks rendered 2026-12-17 (lfwork work/lf03); needs finishing + QA",
   "planned_sunday": "2026-12-20",
-  "next_steps": "DUE SUNDAY 20 DEC 2026 15:00. Rendering: finished chunks c00-c12 (1000 frames each, last 12000-12480) are on lfwork work/lf03. Fri run (after the Shorts): check out lfwork at /home/claude/lfwork, bundle, run `bash ka_docs/longform/render_chunks.sh lf03 12481 <bundle>` (it skips finished chunks and pushes each new one). Sat run (or Fri if all chunks are done): write lf03_finish.json (copy lf02_finish.json; chapter times: 0:18 promise, 0:46 Chapter 1 The stain, 2:08 Chapter 2 Two men, 3:26 Chapter 3 Clothed, 5:36 three things, 6:15 prayer), v5_finish_wide.py, independent QA agent, one round of shot fixes (splice_fixes.py), encode_under.sh, videos branch, put the chapter times in the description, Buffer schedule Sun 20 Dec 15:00 (needs >= 24 h 15 min after q66, YouTube Sat 14:00; q67 is already on YouTube Mon 21 Dec 16:00).",
+  "next_steps": "DUE SUNDAY 20 DEC 2026 15:00. All 13 chunks (c00-c12, 12,481 frames) are on lfwork work/lf03 with voice.flac + segs.json. Fri run (after the Shorts, before lf04's script): concatenate the chunks (ffmpeg concat -c copy), write lf03_finish.json (copy lf02_finish.json; chapter times: 0:18 promise, 0:46 Chapter 1 The stain, 2:08 Chapter 2 Two men, 3:26 Chapter 3 Clothed, 5:36 three things, 6:15 prayer), v5_finish_wide.py, contact sheet + independent QA agent, one round of shot fixes (splice_fixes.py), encode_under.sh, videos branch, put the chapter times in the description, Buffer schedule Sun 20 Dec 15:00 (needs >= 24 h 15 min after q66, YouTube Sat 14:00; q67 is already on YouTube Mon 21 Dec 16:00).",
   "script": "scripts/longform/lf03_script.json",
   "episode": "remotion/src/ka5/episodes/lf03.ts",
   "generator": "ka_docs/longform/lf03_shots.py"
