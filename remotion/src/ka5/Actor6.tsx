@@ -58,8 +58,10 @@ const drawFace = (g: CanvasRenderingContext2D, c: C3, e: EP & {mouthKind: string
   if (c.beard) {
     g.fillStyle = c.beard; g.strokeStyle = INK; g.lineWidth = 9;
     const bl = c.beardStyle === 'long' ? 512 : c.beardStyle === 'full' ? 450 : 410;
-    g.beginPath(); g.moveTo(cx - 175, 290); g.quadraticCurveTo(cx - 175, bl, cx, bl); g.quadraticCurveTo(cx + 175, bl, cx + 175, 290);
-    g.quadraticCurveTo(cx + 135, 345, cx + 80, 340); g.quadraticCurveTo(cx, 392, cx - 80, 340); g.quadraticCurveTo(cx - 135, 345, cx - 175, 290); g.fill(); g.stroke();
+    // 17 Dec 2026: the beard line follows the mood (dr 0 = smiling, 1 = sad), so a sad man no longer looks like he is grinning
+    const dr = Math.min(1, Math.max(0, 0.4 - e.smile * 0.75)), sy = 290 + 34 * dr, cy = 345 - 22 * dr, my = 340 - 26 * dr;
+    g.beginPath(); g.moveTo(cx - 175, sy); g.quadraticCurveTo(cx - 175, bl, cx, bl); g.quadraticCurveTo(cx + 175, bl, cx + 175, sy);
+    g.quadraticCurveTo(cx + 135, cy, cx + 80, my); g.lineTo(cx + 58, my + 10 * dr); g.quadraticCurveTo(cx, 392 + 12 * dr, cx - 58, my + 10 * dr); g.lineTo(cx - 80, my); g.quadraticCurveTo(cx - 135, cy, cx - 175, sy); g.fill(); g.stroke();
     g.strokeStyle = shadeHex(c.beard, 0.75); g.lineWidth = 4; for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(cx + i * 50, 380); g.quadraticCurveTo(cx + i * 54, 420, cx + i * 48, bl - 30); g.stroke(); }
   }
   if(c.beard){
