@@ -59,4 +59,4 @@ Before production, check the script and shot list together. During an authorised
 - Sets (`set:` on a shot, code in remotion/src/ka5/Modern.tsx): `lounge`, `bedroom`, `classroom`, `shop` (phone repair), `street`. Still to build when a story needs them: sports field, kitchen, church, taxi rank, hospital. Furniture and city pieces are KayKit packs (CC0) in remotion/public/kaykit; add pieces with `<KK n="..." />`.
 - Modern people (rig 'v6' only, in CAST5): `lutho`, `brother`, `learner`, `learnergirl`, `ayesha`. Any new lead = one line with `pants` (turns the robe off) plus shoes, sleeves, hood, blazer, tie, skirt or stripe. Use a new lead for every long video. `holds: 'phone'` with `arms: 'clutch'` shows a phone.
 - The street is a generic town. Use South African details (minibus taxi, shop names of our own invention) only once they are built.
-- Look test: episode `modern_test` (never post it). Mouth shapes: ka_docs/v6_shapes.mjs. Voices: CREW.md "VOICES: FREE CHATTERBOX".
+- Look test: episode `modern_test` (never post it). Mouth shapes: ka_docs/v6_shapes.mjs. Voices: CREW.md "VOICES: JERRY TELLS THE STORY".
