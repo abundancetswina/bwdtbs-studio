@@ -500,20 +500,22 @@
    "n": 68,
    "title": "Genesis: Noah Found Grace",
    "format": "A",
-   "status": "queued",
+   "status": "in_progress",
    "lane": "series",
    "notes": "Genesis 6:5-8 ('But Noah found grace in the eyes of the LORD', 6:8), 6:22. No drowning shown. Point to Jesus as the ark of rescue only as an interpretation (1 Peter 3:20-21).",
    "passage": "Genesis 6:5–22",
-   "story": "Noah finds grace before he builds anything. Show the first measured plank."
+   "story": "Noah finds grace before he builds anything. Show the first measured plank.",
+   "started": "2026-12-18"
   },
   {
    "n": 95,
    "title": "The star they were promised",
    "format": "A",
-   "status": "queued",
+   "status": "in_progress",
    "lane": "gospel",
    "passage": "Numbers 24:15–19",
-   "notes": "Opens the lane before Matthew (Abundance, 17 Dec 2026). Balaam, hired to curse Israel, speaks of a Star out of Jacob (24:17), long before Bethlehem. Say that Christians (and some ancient Jewish readers) have read it as the Messiah; Numbers does not name Jesus and Matthew 2 does not quote it. Present day: waiting on a promise that is taking long. Ends looking toward Matthew 1."
+   "notes": "Opens the lane before Matthew (Abundance, 17 Dec 2026). Balaam, hired to curse Israel, speaks of a Star out of Jacob (24:17), long before Bethlehem. Say that Christians (and some ancient Jewish readers) have read it as the Messiah; Numbers does not name Jesus and Matthew 2 does not quote it. Present day: waiting on a promise that is taking long. Ends looking toward Matthew 1.",
+   "started": "2026-12-18"
   },
   {
    "n": 88,
@@ -738,6 +740,16 @@
    "status": "deferred",
    "lane": "series",
    "notes": "Matthew 25:1-13. Explain the wedding custom simply; don't over-specify details the text doesn't give."
+  },
+  {
+   "n": 96,
+   "title": "Genesis: Abram Lets Lot Choose",
+   "format": "A",
+   "status": "queued",
+   "lane": "series",
+   "passage": "Genesis 13:1–18",
+   "notes": "Genesis 13:8-9 Abram gives Lot first choice of the land to keep peace; Lot chooses the well-watered Jordan plain near Sodom (13:10-13); God then repeats the promise to Abram (13:14-17). Point to Jesus, who did not hold on to what was His (Philippians 2:6-7), as interpretation.",
+   "story": "Two herds, one hill, too little grass. Abram points both ways and lets his nephew choose first."
   }
  ]
 }
