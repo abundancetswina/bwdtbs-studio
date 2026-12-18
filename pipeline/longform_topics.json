@@ -47,12 +47,15 @@
    "Romans 8:1"
   ],
   "notes": "God sees believers clothed in Christ's righteousness and welcomes them because of Jesus; He sees them fully, including their sin, and loves them.",
-  "status": "all 13 chunks rendered 2026-12-17 (lfwork work/lf03); needs finishing + QA",
+  "status": "scheduled 2026-12-20 15:00 (YouTube regularVideo, Buffer 6b24cd1593eccca857b6b612)",
   "planned_sunday": "2026-12-20",
-  "next_steps": "DUE SUNDAY 20 DEC 2026 15:00. All 13 chunks (c00-c12, 12,481 frames) are on lfwork work/lf03 with voice.flac + segs.json. Fri run (after the Shorts, before lf04's script): concatenate the chunks (ffmpeg concat -c copy), write lf03_finish.json (copy lf02_finish.json; chapter times: 0:18 promise, 0:46 Chapter 1 The stain, 2:08 Chapter 2 Two men, 3:26 Chapter 3 Clothed, 5:36 three things, 6:15 prayer), v5_finish_wide.py, contact sheet + independent QA agent, one round of shot fixes (splice_fixes.py), encode_under.sh, videos branch, put the chapter times in the description, Buffer schedule Sun 20 Dec 15:00 (needs >= 24 h 15 min after q66, YouTube Sat 14:00; q67 is already on YouTube Mon 21 Dec 16:00).",
+  "next_steps": "Done. Finished 18 Dec 2026: independent QA 8/10 PUBLISH AFTER FIXES (title subline unreadable, take-away card over a badge); both fixed in finishing only; 91 MB two-pass encode. After it posts, lfwork work/lf03 can be cleaned.",
   "script": "scripts/longform/lf03_script.json",
   "episode": "remotion/src/ka5/episodes/lf03.ts",
-  "generator": "ka_docs/longform/lf03_shots.py"
+  "generator": "ka_docs/longform/lf03_shots.py",
+  "publish": "2026-12-20T15:00:00+02:00",
+  "video": "videos branch lf03.mp4",
+  "buffer_post": "6b24cd1593eccca857b6b612"
  },
  {
   "id": "lf04",

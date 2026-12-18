@@ -61,6 +61,9 @@ export const CAST5: Record<string, C3> = {
   // 18 Dec 2026: Noah (Genesis 6), an old man with a long grey beard and work-worn earth colours; Balaam (Numbers 22-24), a foreign seer from Pethor in a dark plum mantle
   noah: {skin: '#9a6a46', robe: '#8a6a44', under: '#4e5e3a', belt: '#3a2a1a', wrap: '#c4ac7e', band: '#4e5e3a', beard: '#7e787c', beardStyle: 'long', brow: '#6e686c', h: 1.04, w: 1.04, stoop: 0.06},
   balaam: {skin: '#b48058', robe: '#d8c8a4', mantle: '#5a2a4a', belt: '#c8a050', wrap: '#5a2a4a', band: '#e6b434', beard: '#6a6064', beardStyle: 'full', brow: '#5a5054', h: 1.06, hx: 0.96, hy: 1.06},
+  // 18 Dec 2026 (lf04, modern phone shop in Paarl): two customers waiting in the queue
+  customer: {skin: '#8a5a3c', robe: '#c9c2b2', pants: '#3a3a42', shoes: '#2c2c32', sleeves: 'short', stripe: '#6a7a8a', hair: '#15100d', hairStyle: 'short', beard: '#15100d', beardStyle: 'short', h: 1.05, w: 1.06, hx: 1.0, hy: 1.0},
+  customer2: {skin: '#b07a50', robe: '#a84a5a', pants: '#2e3a52', skirt: '#2e3a52', shoes: '#f2f0ea', sleeves: 'long', hair: '#1a120e', hairStyle: 'curly', h: 0.97, w: 0.9, hx: 0.94, hy: 1.04},
   child: {skin: '#8a5a3c', robe: '#efe3c8', under: '#c0532e', belt: '#c0532e', hair: '#1e140e', hairStyle: 'curly', h: 0.64, head: 1.12},
 };
 export const CAST3K = CAST5;

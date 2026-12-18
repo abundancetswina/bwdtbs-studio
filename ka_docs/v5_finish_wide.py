@@ -106,7 +106,8 @@ def draw(im, t):
     if t < tu:
         a = alpha(t, -1, tu, 0.6); l1, l2 = C['title']
         ctext(d, 70, l1, font(78), (255, 255, 255, int(255 * a)), 7, (18, 12, 16, int(255 * a)))
-        ctext(d, 160, l2, font(34, LORA), (255, 214, 120, int(255 * a)), 4, (18, 12, 16, int(220 * a)))
+        if C.get('title_big2'): ctext(d, 162, l2, font(64), (255, 207, 74, int(255 * a)), 7, (18, 12, 16, int(255 * a)))  # 18 Dec 2026 (lf03 QA): a second title line that is part of the question, big and bright
+        else: ctext(d, 160, l2, font(34, LORA), (255, 214, 120, int(255 * a)), 4, (18, 12, 16, int(220 * a)))
     for t0, k, name in C.get('chapters', []):
         if t0 <= t < t0 + 4.2:
             a = alpha(t, t0, t0 + 4.2, 0.5); x0 = 110

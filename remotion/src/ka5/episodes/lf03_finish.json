@@ -66,11 +66,6 @@
    299.2,
    306.2,
    "ROMANS 8:1"
-  ],
-  [
-   343.4,
-   352.6,
-   "HEBREWS 4:16"
   ]
  ],
  "cards": [
@@ -272,5 +267,6 @@
   "MERCY",
   "GRACE",
   "FORGIVE"
- ]
+ ],
+ "title_big2": true
 }
