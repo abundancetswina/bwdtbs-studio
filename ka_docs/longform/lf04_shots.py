@@ -17,7 +17,7 @@ def S(desc, light, cam0, cam1, look0, look1, fov, cast, set=None, **k):
 # ---------------- the shop (counter front edge z = -0.45, counter x -1.3..1.9, shelves of phones on the back wall) ----------------
 LP = [0.3, 0, -1.35]                     # Lutho behind the counter, facing the shop (+z)
 SP = [1.9, 0, 0.5]                       # Siya at the right end of the counter
-CU = [-0.85, 0, 0.55]                    # the customer who reads the receipt
+CU = [-0.85, 0, 0.95]                    # the customer who reads the receipt
 def lutho(p=LP, rot=0, **k): return A('lutho', p, rot, **{'emo': 'neutral', **k})
 def siya(p=SP, rot=-1.15, **k): return A('brother', p, rot, **{'emo': 'joy', **k})
 def cust(p=CU, rot=2.7, **k): return A('customer', p, rot, **{'emo': 'neutral', **k})
@@ -25,13 +25,14 @@ QUEUE = [A('customer2', [-2.3, 0, 1.4], 2.5, emo='neutral', holds='phone', arms=
 def shop(desc, cast, kind='wide', light='DAY', **k):
     cams = {'wide': ([0.3, 1.65, 5.6], [0.3, 1.6, 4.9], [0.3, 1.15, -0.8], [0.3, 1.15, -0.8], 34),
             'lutho': ([0.05, 1.58, 1.55], [0.1, 1.58, 1.25], [0.3, 1.52, -1.35], [0.3, 1.52, -1.35], 26),
-            'bench': ([1.2, 1.3, 0.9], [1.05, 1.25, 0.7], [0.4, 1.0, -0.8], [0.4, 1.0, -0.8], 30),
+            'bench': ([1.7, 1.65, 1.9], [1.55, 1.6, 1.6], [0.3, 1.3, -1.25], [0.3, 1.3, -1.25], 30),
+            'chair': ([1.0, 1.35, 2.7], [1.2, 1.3, 2.3], [2.75, 0.6, 0.0], [2.75, 0.6, 0.0], 32),
             'siya': ([0.75, 1.42, 1.9], [0.85, 1.42, 1.65], [1.9, 1.38, 0.5], [1.9, 1.38, 0.5], 26),
-            'cust': ([-0.6, 1.55, -0.2], [-0.62, 1.55, -0.05], [-0.85, 1.5, 0.55], [-0.85, 1.5, 0.55], 30),
+            'cust': ([-0.55, 1.6, -0.3], [-0.57, 1.6, -0.2], [-0.85, 1.5, 0.95], [-0.85, 1.5, 0.95], 42),
             'room': ([-1.4, 1.5, 3.6], [-1.1, 1.5, 3.2], [0.6, 1.25, -0.6], [0.7, 1.25, -0.6], 32),
             'door': ([2.6, 1.5, 3.4], [2.4, 1.5, 3.0], [1.4, 1.2, 0.2], [1.4, 1.2, 0.2], 30)}
     c0, c1, l0, l1, fov = cams[kind]
-    foc = {'lutho': [0.3, 1.52, -1.35], 'siya': [1.9, 1.38, 0.5], 'cust': [-0.85, 1.5, 0.55]}.get(kind)
+    foc = {'lutho': [0.3, 1.52, -1.35], 'siya': [1.9, 1.38, 0.5], 'cust': [-0.85, 1.5, 0.95]}.get(kind)
     return S(desc, light, c0, c1, l0, l1, fov, cast, set='shop', **({'focus': foc, 'ap': 0.005} if foc else {}), **k)
 def night_shop(desc, cast, kind='lutho', **k): return shop(desc, cast, kind, light='NIGHT', lamp=1.4, **k)
 
@@ -39,8 +40,8 @@ def night_shop(desc, cast, kind='lutho', **k): return shop(desc, cast, kind, lig
 BENCH = [-2.5, 0, -1.25]
 def street(desc, c0, c1, l0, l1, fov, cast, light='NIGHT', **k): return S(desc, light, c0, c1, l0, l1, fov, cast, set='street', **k)
 def step_two(desc, cast, light='NIGHT', **k): return street(desc, [-1.1, 1.45, 3.6], [-1.25, 1.42, 3.1], [-2.1, 1.05, -1.0], [-2.1, 1.05, -1.0], 30, cast, light, **k)
-def step_siya(desc, cast, light='NIGHT', **k): return street(desc, [-1.3, 1.25, 0.9], [-1.4, 1.22, 0.65], [-2.5, 1.0, -1.25], [-2.5, 1.0, -1.25], 26, cast, light, focus=[-2.5, 1.0, -1.25], ap=0.005, **k)
-def step_lutho(desc, cast, light='NIGHT', **k): return street(desc, [-2.6, 1.45, 0.4], [-2.55, 1.45, 0.2], [-1.4, 1.5, -0.55], [-1.4, 1.5, -0.55], 26, cast, light, focus=[-1.4, 1.5, -0.55], ap=0.005, **k)
+def step_siya(desc, cast, light='NIGHT', **k): return street(desc, [-1.3, 1.25, 0.9], [-1.4, 1.22, 0.65], [-2.5, 1.0, -1.25], [-2.5, 1.0, -1.25], 26, cast, light, **k)
+def step_lutho(desc, cast, light='NIGHT', **k): return street(desc, [-2.95, 1.5, -0.55], [-2.9, 1.5, -0.65], [-1.4, 1.5, -0.55], [-1.4, 1.5, -0.55], 36, cast, light, **k)
 SIT = lambda **k: A('brother', BENCH, 0.35, **{'pose': 'sit', 'emo': 'sad', 'headPitch': 0.2, **k})
 STAND = lambda **k: A('lutho', [-1.4, 0, -0.55], -2.3, **{'emo': 'sad', **k})
 
@@ -136,13 +137,13 @@ P[43] = [jesus_walk('2. Remember who stands for you: Jesus, your Advocate'), jes
 P[44] = [step_lutho('3. Repair what you can, without excuses', [STAND(talk=False, emo='neutral')]),
          shop('Put it right in front of the same people', [lutho(emo='neutral', arms='open', talk=False), cust(emo='surprised'), *QUEUE], 'wide')]
 # ---- ending ----
-P[45] = [shop('The next morning, Lutho opens early', [lutho(p=[[0, [-1.6, 0, 1.6]], [90, [2.2, 0, 0.6]]], rot=1.0, pose='walk', emo='neutral')], 'room', light='GOLD'),
-         shop('He unfolds the spare chair and sets it by the counter', [lutho(p=[2.2, 0, 0.6], rot=1.8, emo='neutral', arms='reach', lean=0.1, headPitch=0.3)], 'door', light='GOLD')]
-P[46] = [shop('The chair by the counter. Siya has not come yet.', [], 'door', light='GOLD'),
+P[45] = [shop('The next morning, Lutho opens early', [lutho(p=[[0, [-1.6, 0, 1.6]], [90, [1.2, 0, 0.6]]], rot=1.0, pose='walk', emo='neutral')], 'room', light='GOLD'),
+         shop('He unfolds the spare chair and sets it by the counter', [lutho(p=[1.8, 0, 0.35], rot=1.55, emo='neutral', arms='reach', lean=0.1, headPitch=0.3)], 'wide', light='GOLD')]
+P[46] = [shop('The chair by the counter. Siya has not come yet.', [], 'chair', light='GOLD'),
          shop('Lutho waits behind the counter, looking at the door', [lutho(emo='neutral', emo2='compassion', mix=0.5, gaze=[0.4, 0])], 'lutho', light='GOLD')]
 P[47] = [shop('A prayer', [lutho(emo='compassion', arms='pray', headPitch=0.3)], 'wide', light='GOLD')]
 P[48] = [shop('Prayer: Lutho, eyes closed, behind the counter', [lutho(emo='compassion', arms='pray', headPitch=0.35)], 'lutho', light='GOLD'),
-         shop('The chair waiting by the counter in the morning light', [], 'door', light='GOLD'),
+         shop('The chair waiting by the counter in the morning light', [], 'chair', light='GOLD'),
          jesus_close('Amen: Jesus, hand on His heart', arms='heart')]
 P[49] = [shop('Who do you need to make something right with this week?', [lutho(emo='compassion', gaze=[0.4, 0])], 'wide', light='GOLD'),
          S('Subscribe: Jesus at sunset, open arms', 'SUNSET', [-0.4, 1.55, 2.2], [0.0, 1.61, 1.7], [1.3, 1.5, 0.1], [1.3, 1.62, 0.1], 30, [A('jesus', [1.3, 0, 0.1], -0.74, emo='love', arms=[[0, 'open'], [90, 'offer']])], dusk=True, life=False, focus=[1.3, 1.62, 0.1], ap=0.008, bloom=0.32)]
