@@ -1,0 +1,81 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "hook": [
+  [
+   "HIRED TO CURSE",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "HE BLESSED",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "THEM INSTEAD",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 4.68,
+ "badges": [
+  [
+   14.6,
+   25.2,
+   "NUMBERS 24:17"
+  ],
+  [
+   32.2,
+   39.2,
+   "REVELATION 22:16"
+  ]
+ ],
+ "gold": [
+  "KING",
+  "CURSE",
+  "BLESSED",
+  "NUMBERS",
+  "BALAAM",
+  "TENTS",
+  "MOAB'S",
+  "STAR",
+  "SCEPTER",
+  "JACOB",
+  "ISRAEL",
+  "KING",
+  "JESUS",
+  "ROOT",
+  "DAVID",
+  "MORNING",
+  "WORD",
+  "SON",
+  "TODAY",
+  "AYESHA",
+  "CENTURIES",
+  "KEPT",
+  "WAIT",
+  "MATTHEW"
+ ],
+ "question": [
+  53.8,
+  55.5,
+  "HOW WOULD YOU|WAIT TODAY?"
+ ],
+ "follow": 57.6,
+ "follow_sub": "next: Matthew 1",
+ "sfx": {
+  "walk": [
+   [
+    38.6,
+    42.4,
+    0.16
+   ],
+   [
+    50.3,
+    51.9,
+    0.14
+   ]
+  ]
+ }
+}

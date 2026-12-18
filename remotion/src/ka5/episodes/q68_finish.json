@@ -1,0 +1,86 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "hook": [
+  [
+   "BEFORE NOAH",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "CUTS ONE PLANK",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "THIS HAPPENS FIRST",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 4.05,
+ "badges": [
+  [
+   13.2,
+   18.6,
+   "GENESIS 6:8"
+  ],
+  [
+   27.0,
+   33.9,
+   "GENESIS 6:22"
+  ],
+  [
+   35.8,
+   44.2,
+   "EPHESIANS 2:8"
+  ]
+ ],
+ "gold": [
+  "NOAH",
+  "PLANK",
+  "GENESIS",
+  "VIOLENCE",
+  "GRIEVED",
+  "GRACE",
+  "LORD",
+  "KINDNESS",
+  "FIRST",
+  "ARK",
+  "DOOR",
+  "WORK",
+  "COMMANDED",
+  "OBEDIENCE",
+  "FAITH",
+  "GIFT",
+  "JESUS",
+  "SON",
+  "RESCUE"
+ ],
+ "question": [
+  49.2,
+  51.8,
+  "YOUR FIRST STEP|OF OBEDIENCE TODAY?"
+ ],
+ "follow": 51.97,
+ "follow_sub": "for the next Bible story",
+ "sfx": {
+  "walk": [
+   [
+    21.5,
+    25.6,
+    0.16
+   ],
+   [
+    25.7,
+    27.4,
+    0.16
+   ],
+   [
+    43.8,
+    46.4,
+    0.16
+   ]
+  ]
+ }
+}

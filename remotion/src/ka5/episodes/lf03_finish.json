@@ -1,0 +1,276 @@
+{
+ "title": [
+  "WHEN YOU PRAY,",
+  "WHAT DOES GOD SEE?"
+ ],
+ "title_until": 4.4,
+ "chapters": [
+  [
+   46.98,
+   "CHAPTER 1",
+   "The stain"
+  ],
+  [
+   128.74,
+   "CHAPTER 2",
+   "Two men"
+  ],
+  [
+   206.12,
+   "CHAPTER 3",
+   "Clothed"
+  ],
+  [
+   336.58,
+   "FOR TODAY",
+   "Three small steps"
+  ],
+  [
+   375.03,
+   "A PRAYER",
+   "Seen and still wanted"
+  ]
+ ],
+ "badges": [
+  [
+   111.5,
+   121.5,
+   "HEBREWS 4:13"
+  ],
+  [
+   169.2,
+   171.3,
+   "LUKE 18:13"
+  ],
+  [
+   178.4,
+   184.1,
+   "LUKE 18:14"
+  ],
+  [
+   229.5,
+   236.7,
+   "GALATIANS 3:27"
+  ],
+  [
+   255.6,
+   264.6,
+   "2 CORINTHIANS 5:21"
+  ],
+  [
+   286.0,
+   291.1,
+   "COLOSSIANS 3:3"
+  ],
+  [
+   299.2,
+   306.2,
+   "ROMANS 8:1"
+  ],
+  [
+   343.4,
+   352.6,
+   "HEBREWS 4:16"
+  ]
+ ],
+ "cards": [
+  [
+   340.97,
+   356.1,
+   "1",
+   "COME AS YOU ARE",
+   "Hebrews 4:16"
+  ],
+  [
+   356.65,
+   364.73,
+   "2",
+   "SAY IT PLAINLY",
+   "Luke 18:13"
+  ],
+  [
+   365.28,
+   373.63,
+   "3",
+   "MAKE SOMETHING RIGHT",
+   "One honest sentence"
+  ]
+ ],
+ "question": [
+  405.2,
+  412.4,
+  "WHAT HAS BEEN KEEPING YOU|FROM PRAYING?"
+ ],
+ "subscribe": 412.6,
+ "music": [
+  {
+   "file": "this_too_shall_pass_scott_buckley.mp3",
+   "offset": 40,
+   "from": 0,
+   "to": 242.69
+  },
+  {
+   "file": "resolutions_scott_buckley.mp3",
+   "offset": 20,
+   "from": 242.69,
+   "to": 416.03
+  }
+ ],
+ "music_level": 0.55,
+ "amb": [
+  [
+   0.0,
+   22.7,
+   "room"
+  ],
+  [
+   22.7,
+   26.9,
+   "day"
+  ],
+  [
+   26.9,
+   31.1,
+   "room"
+  ],
+  [
+   31.1,
+   46.98,
+   "day"
+  ],
+  [
+   46.98,
+   65.3,
+   "market"
+  ],
+  [
+   65.3,
+   114.13,
+   "room"
+  ],
+  [
+   114.13,
+   121.67,
+   "night"
+  ],
+  [
+   121.67,
+   132.83,
+   "room"
+  ],
+  [
+   132.83,
+   171.43,
+   "day"
+  ],
+  [
+   171.43,
+   178.63,
+   "room"
+  ],
+  [
+   178.63,
+   196.0,
+   "day"
+  ],
+  [
+   196.0,
+   206.0,
+   "room"
+  ],
+  [
+   206.0,
+   253.07,
+   "day"
+  ],
+  [
+   253.07,
+   258.33,
+   "room"
+  ],
+  [
+   258.33,
+   276.67,
+   "day"
+  ],
+  [
+   276.67,
+   291.33,
+   "room"
+  ],
+  [
+   291.33,
+   296.53,
+   "day"
+  ],
+  [
+   296.53,
+   320.77,
+   "room"
+  ],
+  [
+   320.77,
+   351.3,
+   "day"
+  ],
+  [
+   351.3,
+   356.53,
+   "room"
+  ],
+  [
+   356.53,
+   374.9,
+   "day"
+  ],
+  [
+   374.9,
+   404.83,
+   "room"
+  ],
+  [
+   404.83,
+   416.03,
+   "day"
+  ]
+ ],
+ "walk": [
+  [
+   46.98,
+   50.5,
+   0.2
+  ],
+  [
+   316.4,
+   320.5,
+   0.18
+  ],
+  [
+   325.5,
+   329,
+   0.18
+  ]
+ ],
+ "gold": [
+  "SEE?",
+  "SEES",
+  "KNOWS.",
+  "NAKED",
+  "OPEN",
+  "MERCIFUL",
+  "SINNER!",
+  "JUSTIFIED",
+  "JUSTIFIED.",
+  "PUT",
+  "ROBE",
+  "HIS.",
+  "JESUS",
+  "SIN",
+  "RIGHTEOUSNESS",
+  "CONDEMNATION",
+  "BOLDLY",
+  "MERCY",
+  "GRACE",
+  "FORGIVE"
+ ]
+}

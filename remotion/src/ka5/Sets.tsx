@@ -328,7 +328,7 @@ const Serpent: React.FC<{f: number}> = ({f}) => {
   </group>;
 };
 const POT = [[0, 0], [0.1, 0], [0.17, 0.08], [0.2, 0.18], [0.17, 0.28], [0.09, 0.35], [0.08, 0.4], [0.12, 0.44], [0.105, 0.44], [0.065, 0.4], [0.07, 0.34]].map(([x, y]) => new THREE.Vector2(x, y));
-export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle' | 'pot' | 'manger' | 'wheel' | 'flowers' | 'lamb' | 'doormarks' | 'river' | 'cross' | 'cloth' | 'washline' | 'coins' | 'pasture' | 'grain' | 'sheaf' | 'altar' | 'crook' | 'beam' | 'warm'; p: V3; s?: number; r?: number};
+export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle' | 'pot' | 'manger' | 'wheel' | 'flowers' | 'lamb' | 'doormarks' | 'river' | 'cross' | 'cloth' | 'washline' | 'coins' | 'pasture' | 'grain' | 'sheaf' | 'altar' | 'crook' | 'beam' | 'warm' | 'tent' | 'star' | 'plank' | 'ribs'; p: V3; s?: number; r?: number};
 export const Props: React.FC<{items: Prop[]; f?: number}> = ({items, f = 0}) => <>
   {items.map((it, i) => <group key={i} position={it.p} scale={it.s ?? 1} rotation={[0, it.r ?? 0, 0]}>
     {it.k === 'bread' && <mesh position={[0, 0.06, 0]} castShadow scale={[1, 0.45, 1]}><sphereGeometry args={[0.16, 14, 10]} />{std('#c88a48')}</mesh>}
@@ -348,6 +348,21 @@ export const Props: React.FC<{items: Prop[]; f?: number}> = ({items, f = 0}) => 
     {it.k === 'altar' && <Altar />}
     {it.k === 'crook' && <Crook />}
     {it.k === 'beam' && <Beam f={f} />}
+    {/* 18 Dec 2026 (Genesis 6, Numbers 24): 'tent' = a dark goat-hair tent of Israel's camp; 'star' = one bright star high in the night sky (far away, a sign, not a figure);
+        'plank' = a sawn board for the ark; 'ribs' = the first frame of the ark (a keel with a few ribs) */}
+    {it.k === 'tent' && <group>
+      <mesh position={[0, 0.62, 0]} rotation={[0, 0, 0]} castShadow receiveShadow scale={[1, 1, 1]}><cylinderGeometry args={[0.001, 1.15, 1.25, 4, 1]} />{pm('cloth', '#3a2c22', 120)}</mesh>
+      <mesh position={[0, 0.3, 0.8]} castShadow><boxGeometry args={[0.5, 0.6, 0.04]} /><meshStandardMaterial color="#120c08" roughness={1} /></mesh>
+      <mesh position={[0, 1.35, 0]}><cylinderGeometry args={[0.025, 0.025, 0.3, 6]} />{pm('wood', '#6a4a2a', 121)}</mesh></group>}
+    {it.k === 'star' && <group>
+      <mesh><sphereGeometry args={[0.35, 16, 12]} /><meshBasicMaterial color="#fffbe8" /></mesh>
+      {[1.4, 2.8, 5].map((r, j) => <mesh key={j}><sphereGeometry args={[r, 20, 14]} /><meshBasicMaterial color="#ffeeb0" transparent opacity={[0.22, 0.09, 0.035][j] * (1 + 0.12 * Math.sin(f / 14 + j))} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>)}
+      {[0, 1].map((j) => <mesh key={'r' + j} rotation={[0, 0, j * Math.PI / 2]}><planeGeometry args={[9, 0.12]} /><meshBasicMaterial color="#fff4cc" transparent opacity={0.35} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>)}</group>}
+    {it.k === 'plank' && <mesh position={[0, 0.03, 0]} castShadow receiveShadow><boxGeometry args={[2.4, 0.06, 0.3]} />{pm('wood', '#b08050', 122)}</mesh>}
+    {it.k === 'ribs' && <group>
+      <mesh position={[0, 0.12, 0]} castShadow receiveShadow><boxGeometry args={[9, 0.24, 0.32]} />{pm('wood', '#b08050', 123)}</mesh>
+      {[-3.6, -1.8, 0, 1.8, 3.6].map((x, j) => [-1, 1].map((sd) => <mesh key={j + '_' + sd} position={[x, 0.95, sd * 0.75]} rotation={[sd * 0.5, 0, 0]} castShadow receiveShadow><boxGeometry args={[0.16, 1.8, 0.14]} />{pm('wood', '#a87a4a', 124 + j)}</mesh>))}
+      {[-1, 1].map((sd) => [0.45, 1.05].map((y, k) => <mesh key={'p' + sd + k} position={[0, y, sd * (0.42 + y * 0.52)]} castShadow receiveShadow><boxGeometry args={[8.6, 0.18, 0.06]} />{pm('wood', '#c09060', 130 + k)}</mesh>))}</group>}
     {it.k === 'warm' && <pointLight color="#ffb868" intensity={4.5} distance={9} decay={1.5} />}
     {/* 'cloth' (folded robe), 'washline' (a robe drying on a rope), 'coins' (spilled on the floor): 16 Dec 2026, lf03 */}
     {it.k === 'cloth' && [0, 1, 2].map((j) => <mesh key={j} position={[j * 0.012, 0.035 + j * 0.05, 0]} rotation={[0, j * 0.06, 0]} castShadow receiveShadow><boxGeometry args={[0.5 - j * 0.03, 0.05, 0.36 - j * 0.02]} />{pm('cloth', j % 2 ? '#e8dcc0' : '#f2e8d2', 95 + j)}</mesh>)}

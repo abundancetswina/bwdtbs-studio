@@ -58,6 +58,9 @@ export const CAST5: Record<string, C3> = {
   learner: {skin: '#7a4e34', robe: '#f6f4ee', blazer: '#22345c', tie: '#b8322f', pants: '#6a6e76', shoes: '#1c1a1c', sleeves: 'long', hair: '#15100d', hairStyle: 'short', h: 0.94, w: 0.88, hx: 0.95, hy: 1.03},
   learnergirl: {skin: '#8a5a3c', robe: '#f6f4ee', blazer: '#22345c', tie: '#b8322f', pants: '#8a5a3c', skirt: '#6a6e76', shoes: '#1c1a1c', sleeves: 'long', hair: '#1a120e', hairStyle: 'curly', puffs: '#b8322f', h: 0.92, w: 0.85, hx: 0.93, hy: 1.04},
   ayesha: {skin: '#b07a50', robe: '#3f7f9a', pants: '#2e3a52', shoes: '#f2f0ea', sleeves: 'long', veil: '#d8c4d8', h: 0.98, w: 0.94, hx: 0.94, hy: 1.04},
+  // 18 Dec 2026: Noah (Genesis 6), an old man with a long grey beard and work-worn earth colours; Balaam (Numbers 22-24), a foreign seer from Pethor in a dark plum mantle
+  noah: {skin: '#9a6a46', robe: '#8a6a44', under: '#4e5e3a', belt: '#3a2a1a', wrap: '#c4ac7e', band: '#4e5e3a', beard: '#7e787c', beardStyle: 'long', brow: '#6e686c', h: 1.04, w: 1.04, stoop: 0.06},
+  balaam: {skin: '#b48058', robe: '#d8c8a4', mantle: '#5a2a4a', belt: '#c8a050', wrap: '#5a2a4a', band: '#e6b434', beard: '#6a6064', beardStyle: 'full', brow: '#5a5054', h: 1.06, hx: 0.96, hy: 1.06},
   child: {skin: '#8a5a3c', robe: '#efe3c8', under: '#c0532e', belt: '#c0532e', hair: '#1e140e', hairStyle: 'curly', h: 0.64, head: 1.12},
 };
 export const CAST3K = CAST5;
