@@ -21,6 +21,8 @@ import {Q67} from './ka5/episodes/q67';
 import {Q68} from './ka5/episodes/q68';
 import {Q95} from './ka5/episodes/q95';
 import {Q85} from './ka5/episodes/q85';
+import {MOVE6, MOVE7, MOVECHK} from './ka5/episodes/style_move';
+import {Q85C} from './ka5/episodes/q85c';
 import {Q88} from './ka5/episodes/q88';
 import {LF04} from './ka5/episodes/lf04';
 import {Q58} from './ka5/episodes/q58';
@@ -28,7 +30,8 @@ import {LF02} from './ka5/episodes/lf02';
 import {LF03} from './ka5/episodes/lf03';
 import {MODERN_TEST} from './ka5/episodes/modern_test';
 import {CastSheet} from './ka5/CastSheet';
-const EPS: Record<string, any> = {ryr: RYR, q61: Q61, q53: Q53, q62: Q62, q84: Q84, lf01: LF01, q63: Q63, q54: Q54, q64: Q64, q55: Q55, q65: Q65, q56: Q56, q66: Q66, q57: Q57, q67: Q67, modern_test: MODERN_TEST, q58: Q58, lf02: LF02, lf03: LF03, q68: Q68, q95: Q95, q85: Q85, q88: Q88, lf04: LF04};
+import {CastCompare} from './ka5/CastCompare';
+const EPS: Record<string, any> = {ryr: RYR, q61: Q61, q53: Q53, q62: Q62, q84: Q84, lf01: LF01, q63: Q63, q54: Q54, q64: Q64, q55: Q55, q65: Q65, q56: Q56, q66: Q66, q57: Q57, q67: Q67, modern_test: MODERN_TEST, q58: Q58, lf02: LF02, lf03: LF03, q68: Q68, q95: Q95, q85: Q85, style_move6: MOVE6, style_move7: MOVE7, style_movechk: MOVECHK, q85c: Q85C, q88: Q88, lf04: LF04};
 
 const fontHandle = delayRender('fonts');
 Promise.all([
@@ -46,5 +49,6 @@ export const Root: React.FC = () => (<>
   {/* EpisodeWide (12 Dec 2026): the same KA v5 engine in 16:9 1920x1080 for long-form YouTube episodes */}
   <Composition id="EpisodeWide" component={((p: any) => { (globalThis as any).KAQ = p.q ?? {}; return <EpisodeView ep={EPS[p.ep]} />; }) as any} durationInFrames={total(RYR)} fps={30} width={1920} height={1080}
     defaultProps={{ep: 'lf01'}} calculateMetadata={({props}: any) => ({durationInFrames: total(EPS[props.ep])})} />
+  <Composition id="CastCompare" component={CastCompare as any} durationInFrames={1} fps={30} width={2400} height={1350} defaultProps={{who: 'jesus', mode: 'turn', rig: 'v7'}} />
   <Composition id="CastSheet" component={CastSheet as any} durationInFrames={1} fps={30} width={2400} height={1350} defaultProps={{who: 'jesus', mode: 'turn'}} />
 </>);

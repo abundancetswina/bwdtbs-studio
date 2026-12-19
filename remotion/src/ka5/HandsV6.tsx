@@ -26,7 +26,7 @@ shades.minFilter=shades.magFilter=THREE.LinearFilter;shades.needsUpdate=true
 function Form({rows,color,ink=.0015}: {rows:Ring[];color:string;ink?:number}){
   const geom=useMemo(()=>[surface(rows,0),surface(rows,ink)],[rows])
   React.useEffect(()=>()=>geom.forEach(g=>g.dispose()),[geom])
-  return <><mesh geometry={geom[0]} castShadow><meshToonMaterial color={color} gradientMap={shades}/></mesh>
+  return <><mesh geometry={geom[0]} castShadow={(globalThis as any).KA_HANDSHADOW !== false}><meshToonMaterial color={color} gradientMap={shades}/></mesh>
     <mesh geometry={geom[1]}><meshBasicMaterial side={THREE.BackSide} color="#381d1a"/></mesh></>
 }
 const palm:Ring[]=[[.015,0,.024,.021,0],[0,0,.029,.023,0],[-.033,.002,.042,.024,0],[-.061,0,.045,.022,0],[-.076,0,.041,.017,0],[-.084,0,.031,.008,0],[-.085,0,0,0,0]]
