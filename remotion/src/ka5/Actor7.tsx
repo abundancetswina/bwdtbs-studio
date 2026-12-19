@@ -24,16 +24,16 @@ const INK = '#1c1418';
 const RAMPS: Record<string, THREE.DataTexture> = {};
 const mk = (k: string, v: number[], smooth = false) => { if (RAMPS[k]) return RAMPS[k]; const d = new Uint8Array(v.flatMap((x) => [x, x, x, 255]));
   const t = new THREE.DataTexture(d, v.length, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = smooth ? THREE.LinearFilter : THREE.NearestFilter; t.needsUpdate = true; return (RAMPS[k] = t); };
-const ramp = () => mk('cloth7', [92, 148, 204, 242, 255]); // crisp cel steps with a deeper shadow step (more contrast than v6)
+const ramp = () => mk('cloth7b', [96, 150, 202, 232, 242]); // top step kept under white so cream robes don't clip to yellow // crisp cel steps with a deeper shadow step (more contrast than v6)
 // v7 skin: a wider, smooth ramp (real modelling on the face) + a warm emissive "blood under the skin" tint, so shadows on brown skin stay warm and never turn grey
-const rampSkin = () => mk('skin7', [118, 156, 196, 228, 246, 255], true);
+const rampSkin = () => mk('skin7b', [138, 168, 202, 228, 242, 250], true); // lifted shadow end: detail stays visible in brown skin
 // richer complexion: a little more saturation and depth, same hue (keeps each character's identity)
 const SK: Record<string, string> = {};
 export const rich = (h: string) => { if (SK[h]) return SK[h]; const c = new THREE.Color(h); const hsl = {h: 0, s: 0, l: 0}; c.getHSL(hsl);
   c.setHSL(hsl.h - 0.008, Math.min(0.62, hsl.s * 1.16 + 0.03), hsl.l * 0.94); return (SK[h] = '#' + c.getHexString()); };
 const warm = (h: string) => { const c = new THREE.Color(h); c.offsetHSL(-0.02, 0.12, -0.18); return '#' + c.getHexString(); };
 export const Toon: React.FC<{c: string; side?: THREE.Side; skin?: boolean}> = ({c, side, skin}) => skin
-  ? <meshToonMaterial color={c} gradientMap={rampSkin()} side={side} emissive={warm(c)} emissiveIntensity={0.14} />
+  ? <meshToonMaterial color={c} gradientMap={rampSkin()} side={side} emissive={warm(c)} emissiveIntensity={0.1} />
   : <meshToonMaterial color={c} gradientMap={ramp()} side={side} />;
 // rim (back) light: additive fresnel edge on the side facing the engine's rim light (globalThis.KA_RIM = {c, k, d}); gives the cinematic edge that separates people from the background
 const RIM_V = 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vV = normalize(-mv.xyz); vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * mv; }';
@@ -44,12 +44,18 @@ const RimM: React.FC = () => { const r = (globalThis as any).KA_RIM ?? {c: '#ffd
 const InkM = () => <meshBasicMaterial color={INK} side={THREE.BackSide} />;
 
 // mesh + inverted-hull outline
-const M: React.FC<{g: React.ReactNode; c: string; p?: V3; r?: V3; s?: V3 | number; ink?: number; shadow?: boolean; skin?: boolean; rim?: boolean}> = ({g, c, p, r, s, ink = 1.06, shadow = true, skin, rim = true}) => {
+// debug passes (style test): KAQ.dbg = {noInk, noShadow, noRobe} isolates the outline, cast-shadow and cloth passes
+const DBG = () => ((globalThis as any).KAQ?.dbg ?? {}) as {noInk?: boolean; noShadow?: boolean; noRobe?: boolean};
+// v7.1: `geo` passes a geometry object to the mesh, the outline and the rim each as a prop (one shared <primitive> left the robe stale in continuous renders: the black fan);
+// `lined` shades the inside of open cloth (sleeves, robe) so the black outline shell is never seen through an opening
+const M: React.FC<{g?: React.ReactNode; geo?: THREE.BufferGeometry; c: string; p?: V3; r?: V3; s?: V3 | number; ink?: number; shadow?: boolean; skin?: boolean; rim?: boolean; lined?: boolean}> = ({g, geo, c, p, r, s, ink: ink0 = 1.06, shadow: sh0 = true, skin, rim = true, lined}) => {
+  const ink = DBG().noInk ? 0 : ink0, shadow = DBG().noShadow ? false : sh0;
   const sc = typeof s === 'number' ? [s, s, s] as V3 : s ?? [1, 1, 1];
   return <group position={p} rotation={r}>
-    <mesh scale={sc} castShadow={shadow} receiveShadow={!skin}>{g}<Toon c={c} skin={skin} /></mesh>
-    {rim && (globalThis as any).KA_RIM && <mesh scale={sc.map((v) => v * 1.002) as V3}>{g}<RimM /></mesh>}
-    {ink > 0 && <mesh scale={sc.map((v) => v * ink) as V3}>{g}<InkM /></mesh>}
+    <mesh scale={sc} castShadow={shadow} receiveShadow={!skin} geometry={geo}>{g}<Toon c={c} skin={skin} /></mesh>
+    {lined && <mesh scale={sc} geometry={geo}>{g}<meshToonMaterial color={shadeHex(c, 0.62)} gradientMap={ramp()} side={THREE.BackSide} /></mesh>}
+    {rim && (globalThis as any).KA_RIM && <mesh scale={sc.map((v) => v * 1.002) as V3} geometry={geo}>{g}<RimM /></mesh>}
+    {ink > 0 && <mesh scale={sc.map((v) => v * ink) as V3} geometry={geo}>{g}<InkM /></mesh>}
   </group>;
 };
 const lathe = (prof: [number, number][], folds = 0) => { const g = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y)), 48);
@@ -93,7 +99,7 @@ const drawFace = (g: CanvasRenderingContext2D, c: C3, e: EP & {mouthKind: string
   g.strokeStyle = shadeHex(c.skin, 0.62); g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx + 4, 262); g.quadraticCurveTo(cx + 24, 292, cx - 6, 300); g.stroke();
   // mouth
   const mY = 340; const w = 44; g.lineWidth = 9; g.strokeStyle = INK;
-  if (shape && /[A-H]/.test(shape)) { // mouth shapes from ka_docs/v6_shapes.mjs: the frame before, this one and the one after, blended
+  if (shape) { // v7.1: while a line is spoken the mouth always follows the audio shapes; X/A close the lips (no grin flashing between syllables). Mouth shapes from ka_docs/v6_shapes.mjs: the frame before, this one and the one after, blended
     const P = [0.25, 0.5, 0.25].reduce((a, k, i) => { const v = VIS[shape[i]] ?? VIS.X; return a.map((x, j) => x + v[j] * k); }, [0, 0, 0, 0, 0]);
     const loud = 0.72 + 0.28 * Math.min(1, talkO * 1.3), rw = P[0], h = P[1] * loud, teeth = P[2], tongue = P[3], lip = P[4];
     if (h < 2.2) { g.lineWidth = 8; g.beginPath(); g.moveTo(cx - rw, mY + 1); g.quadraticCurveTo(cx, mY + 5 + e.smile * 6, cx + rw, mY + 1); g.stroke(); }
@@ -158,22 +164,24 @@ const drawFace = (g: CanvasRenderingContext2D, c: C3, e: EP & {mouthKind: string
   });
 };
 
-const FaceDecal: React.FC<{c: C3; R: number; f: number; emo: Emo; emo2?: Emo; mixT: number; talk?: boolean; talkO?: number; gaze?: [number, number]; id: string; tears?: number; shape?: string}> = ({c, R, f, emo, emo2, mixT, talk, talkO: tIn, gaze, id, tears, shape}) => {
+// 'reverent' (v7.1, prayer): softened brows, eyes lowered, mouth at rest
+const EMO7: Record<string, EP> = {...EMO, reverent: {bi: 6, bo: -2, lid: 0.5, low: 0.08, mouth: 'flat', gx: 0, gy: 0.45, smile: 0.08}};
+const FaceDecal: React.FC<{c: C3; R: number; f: number; emo: Emo; emo2?: Emo; mixT: number; talk?: boolean; talkO?: number; gaze?: [number, number]; id: string; tears?: number; shape?: string; eyeLead?: number}> = ({c, R, f, emo, emo2, mixT, talk, talkO: tIn, gaze, id, tears, shape, eyeLead = 0}) => {
   const {canvas, tex} = useMemo(() => { const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return {canvas: cv, tex: t}; }, [id]);
-  const E0 = EMO[emo], E1 = EMO[emo2 ?? emo];
+  const E0 = EMO7[emo] ?? EMO.neutral, E1 = EMO7[emo2 ?? emo] ?? E0;
   const m = (k: keyof EP) => (E0[k] as number) + ((E1[k] as number) - (E0[k] as number)) * mixT;
   const e = {bi: m('bi'), bo: m('bo'), lid: m('lid'), low: m('low'), smile: m('smile'), gx: m('gx'), gy: m('gy'), mouth: '', mouthKind: mixT > 0.5 ? E1.mouth : E0.mouth};
   const offset=Array.from(id).reduce((sum,ch)=>(sum*31+ch.charCodeAt(0))%113,0);
   // v7: blinks at irregular times (2-5 s apart, sometimes a double blink) and on every change of feeling
   const hz=(n:number)=>{const x=Math.sin(n*127.1+offset*3.7)*43758.5;return x-Math.floor(x)};
   let blink=0; for(let k=Math.floor((f+offset)/96)-1;k<=Math.floor((f+offset)/96)+1;k++){const t0=k*96+hz(k)*70;blink=Math.max(blink,Math.exp(-Math.pow((f+offset)-t0,2)/3.2));if(hz(k+50)>.72)blink=Math.max(blink,Math.exp(-Math.pow((f+offset)-t0-9,2)/3.2))}
-  if(emo2&&emo2!==emo)blink=Math.max(blink,Math.exp(-Math.pow((mixT-.45)*14,2)));
+  // (v7.1: the blink tied to a change of feeling was removed: with a slow change it held the eyes half shut for seconds)
   // eye darts (saccades): tiny steps every 0.8-1.6 s, eased, so eyes look alive instead of fixed
   const sk=Math.floor((f+offset)/36),sw=Math.min(1,((f+offset)%36)/4),sv=(k:number,j:number)=>(hz(k*2+j)-.5)*.32;
   const sac:[number,number]=[sv(sk-1,0)+(sv(sk,0)-sv(sk-1,0))*sw,(sv(sk-1,1)+(sv(sk,1)-sv(sk-1,1))*sw)*.6];
   const talkO = tIn !== undefined ? tIn : talk ? 0.3 + 0.7 * Math.abs(Math.sin(f * 0.9)) * (0.5 + 0.5 * Math.abs(Math.sin(f * 0.27))) : 0;
   const gz=gaze ?? [e.gx, e.gy]; const bro:[number,number]=[talkO*6*(hz(Math.floor(f/40)+9)>.5?1:.3),talkO*6*(hz(Math.floor(f/40)+3)>.5?1:.3)];
-  drawFace(canvas.getContext('2d')!, c, e, talkO, [gz[0]+sac[0],gz[1]+sac[1]], e.lid+(1-e.lid)*Math.min(1,blink), tears, f, shape, bro);
+  drawFace(canvas.getContext('2d')!, c, e, talkO, [Math.max(-1,Math.min(1,gz[0]+sac[0]+eyeLead)),gz[1]+sac[1]], e.lid+(1-e.lid)*Math.min(1,blink), tears, f, shape, bro);
   tex.needsUpdate = true;
   return <mesh><sphereGeometry args={[R * 1.004, 40, 30, Math.PI / 2 - 1.15, 2.3, 0.45, 2.05]} /><meshToonMaterial map={tex} transparent gradientMap={rampSkin()} emissive={warm(c.skin)} emissiveIntensity={0.09} depthWrite={false} polygonOffset polygonOffsetFactor={-2} /></mesh>;
 };
@@ -191,61 +199,105 @@ const legsFor = (P: Pose3, t: number): LegS => {
   if (P === 'run') { const p = t * 0.33, k = (q: number) => 0.4 + Math.max(0, 1.65 * Math.sin(q - 1.3));
     return {legs: [[0.95 * Math.sin(p) + 0.2, k(p)], [-0.95 * Math.sin(p) + 0.2, k(p + Math.PI)]], lean: 0.3, bounce: 0.085 * Math.abs(Math.cos(p)), roll: 0.03 * Math.sin(p), twist: 0.16 * Math.sin(p),
       foot: [0.5 * Math.max(0, -Math.sin(p - 0.4)), 0.5 * Math.max(0, Math.sin(p - 0.4))]}; }
-  if (P === 'kneel') return {legs: [[1.45, 1.5], [-0.15, 1.62]], lean: 0.1, bounce: 0, roll: 0, twist: 0, foot: [0, 0.6]};
+  if (P === 'kneel') return {legs: [[1.28, 1.33], [-0.12, 1.62]], // v7.1: forward thigh slopes down so the knee sits under the drape; trailing knee under the hip
+     lean: 0.1, bounce: 0, roll: 0, twist: 0, foot: [0, 0.6]};
   if (P === 'sit') return {legs: [[1.5, 1.5], [1.4, 1.45]], lean: 0, bounce: 0, roll: 0, twist: 0, foot: [0, 0]};
   const w = Math.sin(t / 70); // idle weight shift
   return {legs: [[0.03 + 0.03 * w, Math.max(0, 0.1 * w)], [-0.03 + 0.03 * w, Math.max(0, -0.1 * w)]], lean: 0, bounce: -0.006 * Math.abs(w), roll: 0.022 * w, twist: 0.02 * w, foot: [0, 0]};
 };
+// v7.1 (19 Dec 2026 fix): walk and run are driven by distance travelled, with 2-bone IK. A stance foot is locked in world space
+// (it moves back exactly as fast as the body moves forward), the swing foot arcs forward, hip height comes from what the legs can reach.
+const GAIT = {walk: {S: 1.04, beta: 0.62, lift: 0.1, zc: 0.0, nom: 0.965}, run: {S: 1.7, beta: 0.36, lift: 0.26, zc: -0.12, nom: 0.93}};
+const sstep = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
+type Gait = {legs: [number, number][]; hipY: number; foot: number[]; roll: number; twist: number; swing: number; zf: number[]};
+const gait = (P: 'walk' | 'run', phase: number): Gait => { const G = GAIT[P], L = T1 + T2, legs: [number, number][] = [], foot: number[] = [], tg: [number, number][] = [];
+  [0, 0.5].forEach((o) => { const q = ((phase + o) % 1 + 1) % 1; let z, y, pitch = 0;
+    if (q < G.beta) { z = G.zc + G.S * (G.beta / 2 - q); y = 0; pitch = P === 'walk' ? 0.45 * sstep((q - G.beta + 0.14) / 0.14) : 0.3 * sstep((q - G.beta + 0.1) / 0.1); }
+    else { const s = (q - G.beta) / (1 - G.beta); z = G.zc + G.S * (-G.beta / 2 + G.beta * sstep(s)); y = G.lift * Math.sin(Math.PI * s); pitch = (P === 'walk' ? 0.35 : 0.5) * (1 - s) - 0.15 * Math.sin(Math.PI * s * 0.9); }
+    tg.push([z, y]); foot.push(pitch); });
+  const ank = 0.05; let hip = G.nom * L + ank; tg.forEach(([z, y]) => { const r = L - 0.004; hip = Math.min(hip, y + ank + Math.sqrt(Math.max(0, r * r - z * z))); });
+  tg.forEach(([z, y]) => { const dz = z, dy = hip - (y + ank), D = Math.min(L - 0.004, Math.hypot(dz, dy)); const ph0 = Math.atan2(dz, dy);
+    const al = Math.acos(Math.min(1, Math.max(-1, (T1 * T1 + D * D - T2 * T2) / (2 * T1 * D)))), ga = Math.acos(Math.min(1, Math.max(-1, (T1 * T1 + T2 * T2 - D * D) / (2 * T1 * T2))));
+    legs.push([ph0 + al, Math.PI - ga]); });
+  const zr = (tg[0][0] - tg[1][0]) / G.S; // +: right leg (+x) forward
+  return {legs, hipY: hip, foot, roll: 0.03 * Math.sin(2 * Math.PI * phase), twist: -0.14 * zr, swing: zr, zf: tg.map((t) => t[0])};
+};
 const backOut = (x: number) => { const c1 = 1.4, c3 = c1 + 1, y = x - 1; return 1 + c3 * y * y * y + c1 * y * y; }; // anticipation/overshoot for arm moves
 
 export const Actor7: React.FC<{who: string; p: V3; rot?: number; f: number; pose?: Pose3; pose2?: Pose3; poseT?: number; arms?: Arm3; emo?: Emo; emo2?: Emo; mixT?: number;
-  talk?: boolean; talkO?: number; gaze?: [number, number]; s?: number; headYaw?: number; headPitch?: number; lean?: number; id?: string; wind?: number; holds?: 'pouch' | 'bowl' | 'staff' | 'phone'; armBlend?: [Arm3, number]; tears?: number; shape?: string; rotVel?: number}> =
-  ({who, p, rot = 0, f, pose = 'stand', pose2, poseT = 0, arms = 'down', emo = 'neutral', emo2, mixT = 0, talk, talkO, gaze, s = 1, headYaw = 0, headPitch = 0, lean: leanIn = 0, id: idIn, wind = 1, holds, armBlend: abIn, tears, shape, rotVel = 0}) => {
+  talk?: boolean; talkO?: number; gaze?: [number, number]; s?: number; headYaw?: number; headPitch?: number; lean?: number; id?: string; wind?: number; holds?: 'pouch' | 'bowl' | 'staff' | 'phone'; armBlend?: [Arm3, number]; tears?: number; shape?: string; rotVel?: number;
+  /** world metres walked so far (drives the gait); rl = rotation lead/lag [eyes, head, shoulders, feet] minus pelvis; rv = turn speed now, 4 and 10 frames ago */ dist?: number; rl?: number[]; rv?: number[]}> =
+  ({who, p, rot = 0, f, pose = 'stand', pose2, poseT = 0, arms = 'down', emo = 'neutral', emo2, mixT = 0, talk, talkO, gaze, s = 1, headYaw = 0, headPitch = 0, lean: leanIn = 0, id: idIn, wind = 1, holds, armBlend: abIn, tears, shape, rotVel = 0, dist, rl = [0, 0, 0, 0], rv = [0, 0, 0]}) => {
   const c0 = CAST5[who]; const c: C3 = {...c0, skin: rich(c0.skin)}; const id = idIn ?? who;
   const tk = talkO ?? (talk ? 0.3 + 0.35 * Math.abs(Math.sin(f * 0.21)) : 0); const nod = tk * 0.07;
   const armBlend: [Arm3, number] | undefined = abIn ? [abIn[0], backOut(Math.min(1, Math.max(0, abIn[1])))] : undefined;
   const H = c.h ?? 1, Wd = c.w ?? 1;
-  const A = legsFor(pose, f), B = legsFor(pose2 ?? pose, f), pt = pose2 ? poseT : 0;
+  const phase = (P: Pose3) => (dist !== undefined ? dist / (s * H) : f * 0.031 * (P === 'run' ? 1.7 : 1)) / (P === 'run' ? GAIT.run.S : GAIT.walk.S);
+  const one = (P: Pose3) => { if (P === 'walk' || P === 'run') { const g = gait(P, phase(P)); return {legs: g.legs, lean: P === 'run' ? 0.24 : 0.045, hip: g.hipY, roll: g.roll, twist: g.twist, foot: g.foot, swing: g.swing, zf: g.zf}; }
+    const l = legsFor(P, f); const ext = l.legs.map(([a, k]) => Math.max(T1 * Math.cos(a) + T2 * Math.cos(a - k) + 0.05, T1 * Math.cos(a) + 0.06));
+    return {legs: l.legs, lean: l.lean, hip: Math.max(...ext) + l.bounce, roll: l.roll, twist: l.twist, foot: l.foot, swing: 0, zf: [0, 0]}; };
+  const A = one(pose), B = one(pose2 ?? pose), pt = pose2 ? poseT : 0;
   const legs = A.legs.map((l, i) => [l[0] + (B.legs[i][0] - l[0]) * pt, l[1] + (B.legs[i][1] - l[1]) * pt]);
-  const mixL = (k: 'roll' | 'twist') => A[k] * (1 - pt) + B[k] * pt;
-  const roll = mixL('roll'), twist = mixL('twist'), foot = A.foot.map((v, i) => v * (1 - pt) + B.foot[i] * pt);
+  const mixL = (k: 'roll' | 'twist' | 'swing') => A[k] * (1 - pt) + B[k] * pt;
+  const roll = mixL('roll'), twist = mixL('twist'), swingK = mixL('swing'), foot = A.foot.map((v, i) => v * (1 - pt) + B.foot[i] * pt);
+  const kneelW = (pose === 'kneel' ? 1 - pt : 0) + (pose2 === 'kneel' ? pt : 0);
   const dip = pose2 && pose2 !== pose ? Math.sin(Math.PI * Math.min(1, Math.max(0, pt))) : 0; // a pose change bends the body through it (anticipation)
-  const lean = leanIn + A.lean + (B.lean - A.lean) * pt + dip * 0.18, bounce = A.bounce * (1 - pt) + B.bounce * pt;
+  const lean = leanIn + A.lean + (B.lean - A.lean) * pt + dip * 0.12;
   const turnLead = Math.max(-0.5, Math.min(0.5, rotVel * 7)); // the head leads a turn, the body follows, the robe trails
   // hip height so the lowest point (foot or knee) touches the ground
-  const ext = legs.map(([a, k]) => Math.max(T1 * Math.cos(a) + T2 * Math.cos(a - k) + 0.05, T1 * Math.cos(a) + 0.06));
-  const hipY = Math.max(...ext) + bounce;
-  const breathe = Math.sin(f / 22) * 0.008;
+  const hipY = A.hip * (1 - pt) + B.hip * pt;
+  const breathe = kneelW > 0.9 ? Math.sin(f / 38) * 0.012 : Math.sin(f / 22) * 0.008; // quiet, slower breath while kneeling
   const torso = 0.53, sh = 0.2 * Wd, R = 0.212 * (c.head ?? 1);
   const cur = pt > 0.5 ? pose2 : pose;
   // v7: robe length and hem blend smoothly between poses (no broken robe when someone kneels on camera)
-  const sL = (q?: Pose3) => q === 'run' ? 0.3 : q === 'kneel' ? hipY - 0.02 : q === 'sit' ? 0.38 : hipY - 0.05;
-  const hM = (q?: Pose3) => 0.28 * Wd + (c.flare ?? 0) * 0.085 + (q === 'kneel' ? 0.24 : 0); // v7 legs are longer, so the kneeling robe opens wider to cover the thigh
+  const sL = (q?: Pose3) => q === 'run' ? 0.3 : q === 'kneel' ? hipY - 0.02 : q === 'sit' ? 0.38 : q === 'walk' ? hipY - 0.11 : hipY - 0.05;
+  const hM = (q?: Pose3) => 0.28 * Wd + (c.flare ?? 0) * 0.085 + (q === 'kneel' ? 0.06 : 0); // kneeling: the drape below covers the legs instead of a stiff wide cone
   const skirtL = Math.round((sL(pose) * (1 - pt) + sL(pose2 ?? pose) * pt) * 200) / 200, hem = Math.round((hM(pose) * (1 - pt) + hM(pose2 ?? pose) * pt) * 200) / 200;
-  const sway = Math.sin(f / 9) * 0.015 * wind + Math.sin(f * (cur === 'run' ? 0.33 : 0.19) * 2) * (cur === 'walk' ? 0.02 : cur === 'run' ? 0.035 : 0);
-  const skirt = useMemo(() => lathe(([[0.0, 0], [0.19 * Wd + (c.belly ?? 0) * 0.05, 0], [0.21 * Wd + (c.belly ?? 0) * 0.05, -0.1], [hem * 0.9, -skirtL * 0.68], [hem, -skirtL], [hem - 0.012, -skirtL - 0.018], [0, -skirtL - 0.018]] as [number, number][]).reverse(), 0.1), [Wd, hem, skirtL, c.belly]);
+  const sway = Math.sin(f / 9) * 0.015 * wind * (1 - kneelW);
+  const kw = Math.round(kneelW * 40) / 40;
+  // leg lines in hip space for the walking drape: [hip x, knee z, knee y, ankle z, ankle y]
+  const lw = Math.round((1 - kneelW) * ((pose === 'walk' || pose === 'run' ? 1 - pt : 0) + (pose2 === 'walk' || pose2 === 'run' ? pt : 0)) * 20) / 20;
+  const LG = legs.map(([a2, k2], i) => { const kz = T1 * Math.sin(a2), ky = -T1 * Math.cos(a2); return [(i === 0 ? 1 : -1) * 0.085 * Wd, kz, ky, kz + T2 * Math.sin(a2 - k2), ky - T2 * Math.cos(a2 - k2)].map((v) => Math.round(v * 100) / 100); });
+  const lkey = lw > 0 ? LG.flat().join(',') : '';
+  const skirt = useMemo(() => { const g = lathe(([[0.0, 0], [0.19 * Wd + (c.belly ?? 0) * 0.05, 0], [0.21 * Wd + (c.belly ?? 0) * 0.05, -0.1], [hem * 0.9, -skirtL * 0.68], [hem, -skirtL], [hem - 0.012, -skirtL - 0.018], [0, -skirtL - 0.018]] as [number, number][]).reverse(), 0.1);
+    if (kw > 0) { // kneel drape: the front panel is pushed out over the forward (+x) thigh and knee and hangs down over the shin; the back spreads over the trailing shin on the ground; nothing goes below the ground
+      const P = g.attributes.position, kz = (T1 + 0.16) * kw;
+      for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i); const u = Math.min(1, Math.max(0, -y / (skirtL + 0.02)));
+        const fr = Math.max(0, z) / Math.max(1e-4, Math.hypot(x, z)), side = 0.55 + 0.45 * Math.max(-1, Math.min(1, x / 0.25));
+        const zf = z + Math.max(0, kz * fr * fr * side * Math.min(1, 0.4 + u * 8)); // full drape from just under the belt: the horizontal thigh is covered
+        const bk = Math.max(0, -z) / Math.max(1e-4, Math.hypot(x, z)), zb = -0.3 * kw * bk * bk * Math.min(1, u * 1.6) * (0.55 - 0.45 * Math.max(-1, Math.min(1, x / 0.25)));
+        P.setZ(i, zf + zb); P.setY(i, Math.max(y, -hipY + 0.012)); }
+      g.computeVertexNormals(); }
+    if (lw > 0) { // walking/running: the cloth is pushed out ahead of each knee and shin (it never cuts through the leg) and hangs behind the trailing leg
+      const P = g.attributes.position;
+      for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), r = Math.hypot(x, z); if (r < 1e-4) continue; const al = Math.atan2(z, x); let r2 = r;
+        LG.forEach(([lx, kz, ky, az, ay]) => { if (y > 0 || y < ay) return; const lz = y >= ky ? kz * (y / ky) : kz + (az - kz) * ((y - ky) / (ay - ky));
+          const zz = lz + Math.sign(lz || 1) * 0.075, rl = Math.hypot(lx, zz), d = Math.atan2(Math.sin(al - Math.atan2(zz, lx)), Math.cos(al - Math.atan2(zz, lx))), w = Math.exp(-(d * d) / 0.28) * lw;
+          r2 = Math.max(r2, r + Math.max(0, rl - r) * w); });
+        if (r2 > r) { P.setX(i, x * r2 / r); P.setZ(i, z * r2 / r); } }
+      g.computeVertexNormals(); }
+    return g; }, [Wd, hem, skirtL, c.belly, kw, lkey]);
   const upper = useMemo(() => lathe([[0, 0], [0.185 * Wd + (c.belly ?? 0) * 0.06, 0], [0.19 * Wd + (c.belly ?? 0) * 0.07, 0.14], [0.205 * Wd, 0.33], [sh + 0.012, torso - 0.06], [sh - 0.02, torso - 0.01], [0.1, torso + 0.03], [0.065, torso + 0.05], [0, torso + 0.05]]), [Wd, sh, c.belly]); // v7: tapered waist, broader shoulder line
-  const ph = f * (cur === 'run' ? 0.33 : 0.19);
+  const ph = f * (cur === 'run' ? 0.33 : 0.19); // only hair still uses this clock
   const AP: Record<Arm3, [number, number, number][]> = { // per arm: [out, forward, elbow]
     down: [[0.13, 0.05, 0.12], [0.13, 0.05, 0.12]], open: [[1.0, 0.35, 0.25], [1.0, 0.35, 0.25]], pray: [[0.3, 0.75, 1.75], [0.3, 0.75, 1.75]],
     reach: [[0.2, 1.25, 0.25], [0.2, 1.35, 0.15]], bless: [[0.13, 0.05, 0.12], [0.35, 0.85, 1.2]], heart: [[0.13, 0.05, 0.12], [0.15, 0.55, 2.0]],
     gesture: [[0.13, 0.05, 0.12], [0.45, 0.7 + Math.sin(f / 12) * 0.12, 0.7]],
     offer: [[0.13, 0.05, 0.12], [0.35, 1.05, 0.35]], point: [[0.13, 0.05, 0.12], [0.25, 1.45, 0.05]], clutch: [[0.25, 0.7, 1.65], [0.25, 0.7, 1.65]],
-    swing: [[0.16, (cur === 'run' ? 0.95 : 0.42) * Math.sin(ph), cur === 'run' ? 1.55 + 0.25 * Math.sin(ph) : 0.28 + 0.22 * Math.max(0, Math.sin(ph - 0.6))], [0.16, -(cur === 'run' ? 0.95 : 0.42) * Math.sin(ph), cur === 'run' ? 1.55 - 0.25 * Math.sin(ph) : 0.28 + 0.22 * Math.max(0, -Math.sin(ph - 0.6))]],
+    swing: [[0.15, (cur === 'run' ? 1.0 : 0.5) * swingK, cur === 'run' ? 1.6 + 0.2 * swingK : 0.3 + 0.18 * Math.max(0, swingK)], [0.15, -(cur === 'run' ? 1.0 : 0.5) * swingK, cur === 'run' ? 1.6 - 0.2 * swingK : 0.3 + 0.18 * Math.max(0, -swingK)]], // opposite arm to leg, elbows bent
   };
   const armA = (cur === 'walk' || cur === 'run') && arms === 'down' ? AP.swing : AP[arms];
   const armP = (armBlend ? armA.map((a, i) => a.map((v, k) => v + (AP[armBlend[0]][i][k] - v) * armBlend[1])) : armA.map((a) => [...a])) as [number, number, number][];
-  // v7 speech gestures: while someone talks, the speaking hand lifts and beats with the loudness of the words; the other arm answers a little
-  if (tk > 0 && cur !== 'walk' && cur !== 'run' && arms !== 'pray' && arms !== 'clutch' && !holds) { const g = Math.min(1, tk * 1.4);
-    armP[1] = [armP[1][0] + 0.12 * g, armP[1][1] + 0.38 * g + 0.1 * Math.sin(f / 7) * g, armP[1][2] + 0.55 * g]; armP[0] = [armP[0][0] + 0.05 * g, armP[0][1] + 0.1 * g, armP[0][2] + 0.15 * g]; }
+    // v7.1: no automatic speech gestures (they read as repetitive swings). Gestures come from the shot data: one thought, one gesture, then stillness.
   if (cur === 'stand' && arms === 'down' && !armBlend) armP.forEach((a, i) => { a[1] += 0.03 * Math.sin(f / 70 + i); }); // arms settle with the weight shift
   if(who==='jesus'&&armBlend?.[0]==='offer'){
     const w=armBlend[1]
     armP[1]=[.13-.225*w,.05+.69*w,.12+1.36*w]
   }
   const robeC = c.robe, armC = c.blazer ?? c.robe;
-  return <group position={p} rotation={[0, rot, 0]} scale={s * H}><group rotation={[0, -twist * 0.5, roll]}>
+  return <group position={p} rotation={[0, rot, 0]} scale={s * H}><group rotation={[0, twist, roll]}>
     {/* legs */}
+    <group rotation={new THREE.Euler(-0, -twist, -roll, 'ZYX')}><group rotation={[0, rl[3], 0]}>{/* legs undo the pelvis sway so planted feet stay locked in world space; feet turn last */}
     {legs.map(([a, k], i) => { const d = i === 0 ? 1 : -1;
       return <group key={i} position={[d * 0.085 * Wd, hipY, 0]} rotation={[-a, 0, 0]}>
         <M g={<capsuleGeometry args={[c.pants ? 0.086 : 0.07, T1 - 0.05, 4, 14]} />} c={c.pants ?? shadeHex(c.under ?? c.robe, 0.92)} p={[0, -T1 / 2, 0]} ink={c.pants ? 1.06 : 1.12} />
@@ -256,16 +308,16 @@ export const Actor7: React.FC<{who: string; p: V3; rot?: number; f: number; pose
             {[.008,.088].map((z,j)=><mesh key={j} position={[0,-.011,z]} rotation={[0,j?-.16*d:.14*d,0]} scale={[1,.97,1]}><torusGeometry args={[.041,.010,7,20,Math.PI]}/><Toon c="#68351e"/></mesh>)}
             </>}</group>
         </group>
-      </group>; })}
-    {/* skirt hangs from the hips; front swings with the knees */}
-    <group position={[0, hipY + breathe, 0]} rotation={[sway - (legs[0][0] + legs[1][0]) * 0.12, -turnLead * 0.35, -turnLead * 0.08]}>
-      {!c.pants ? <M g={<primitive object={skirt} attach="geometry" />} c={c.under ?? robeC} ink={1.025} /> : <><M g={<sphereGeometry args={[0.19 * Wd, 22, 14]} />} s={[1, 0.62, 0.92]} p={[0, -0.02, 0]} c={c.skirt ?? c.pants} ink={1.03} />
+      </group>; })}</group></group>
+    {/* skirt hangs from the hips; front trails the knees */}
+    <group position={[0, hipY + breathe, 0]} rotation={[(sway - (legs[0][0] + legs[1][0]) * 0.1) * (1 - kneelW) - (A.zf[0] + A.zf[1]) * 0.0, -rv[1] * 5 + rv[2] * 2.5, -rv[1] * 1.2]}>
+      {!c.pants ? (!DBG().noRobe && <M geo={skirt} c={c.under ?? robeC} ink={1.025} lined />) : <><M g={<sphereGeometry args={[0.19 * Wd, 22, 14]} />} s={[1, 0.62, 0.92]} p={[0, -0.02, 0]} c={c.skirt ?? c.pants} ink={1.03} />
         {c.skirt && cur !== 'kneel' && <M g={<cylinderGeometry args={[0.195 * Wd, 0.29 * Wd, 0.36, 28]} />} p={[0, -0.18, 0]} c={c.skirt} ink={1.03} />}</>}
       {c.trim && !c.pants && cur !== 'kneel' && <mesh position={[0, -skirtL + 0.035, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[hem - 0.005, 0.016, 6, 36]} /><Toon c={c.trim} /></mesh>}
     </group>
     {/* torso (leans from the hips) */}
-    <group position={[0, hipY + breathe, 0]} rotation={[lean + (c.stoop ?? 0), twist - turnLead * 0.25, Math.sin(f / 31) * 0.015 - roll * 1.4]}>
-      <M g={<primitive object={upper} attach="geometry" />} c={c.blazer ?? robeC} ink={1.03} />
+    <group position={[0, hipY + breathe, 0]} rotation={[lean + (c.stoop ?? 0), -twist * 1.9 + rl[2], Math.sin(f / 31) * 0.015 - roll * 1.4]}>{/* shoulders counter-rotate against the pelvis; they lead a turn */}
+      <M geo={upper} c={c.blazer ?? robeC} ink={1.03} />
       {c.blazer && <mesh position={[0, torso * 0.68, 0.176 * Wd]} rotation={[-0.1, 0, Math.PI]} scale={[1, 1, 0.42]}><coneGeometry args={[0.1, torso * 0.62, 20]} /><Toon c={robeC} /></mesh>}
       {c.tie && <group position={[0, torso * 0.66, 0.222 * Wd]} rotation={[-0.14, 0, 0]}><mesh position={[0, 0.1, 0.002]}><boxGeometry args={[0.04, 0.036, 0.02]} /><Toon c={c.tie} /></mesh><mesh position={[0, -0.03, 0]}><boxGeometry args={[0.044, 0.24, 0.012]} /><Toon c={c.tie} /></mesh></group>}
       {c.stripe && <mesh position={[0, torso * 0.52, 0]} scale={[1, 1, 1]}><cylinderGeometry args={[0.207 * Wd, 0.212 * Wd, 0.07, 36, 1, true]} /><Toon c={c.stripe} /></mesh>}
@@ -281,11 +333,11 @@ export const Actor7: React.FC<{who: string; p: V3; rot?: number; f: number; pose
       {/* arms */}
       {armP.map(([out, fw, el], i) => { const d = i === 0 ? -1 : 1;
         return <group key={i} position={[d * sh, torso - 0.07, 0]} rotation={[-fw, 0, d * out]}>
-          <M g={<cylinderGeometry args={[0.05, 0.068, 0.27, 12]} />} c={armC} p={[0, -0.13, 0]} ink={1.12} />
+          <M g={<cylinderGeometry args={[0.05, 0.068, 0.27, 12]} />} c={armC} p={[0, -0.13, 0]} ink={1.12} shadow={false} />
           <group position={[0, -0.26, 0]} rotation={[-el, 0, 0]}>
-            {c.sleeves === 'long' ? <M g={<cylinderGeometry args={[0.062, 0.05, 0.19, 14]} />} c={armC} p={[0, -0.085, 0]} ink={1.08} /> : c.pants ? <M g={<cylinderGeometry args={[0.062, 0.075, 0.09, 12]} />} c={armC} p={[0, -0.02, 0]} ink={1.1} />
-              : <M g={<cylinderGeometry args={[0.064, 0.098, 0.15, 16, 1, true]} />} c={armC} p={[0, -0.05, 0]} r={[0.04 * Math.sin(f / 11 + i), 0, 0]} ink={1.06} />}
-            <M g={<capsuleGeometry args={[0.034, 0.15, 4, 10]} />} c={shadeHex(c.skin, 0.95)} p={[0, -0.12, 0]} ink={1.18} skin />
+            {c.sleeves === 'long' ? <M g={<cylinderGeometry args={[0.062, 0.05, 0.19, 14]} />} c={armC} p={[0, -0.085, 0]} ink={1.08} shadow={false} /> : c.pants ? <M g={<cylinderGeometry args={[0.062, 0.075, 0.09, 12]} />} c={armC} p={[0, -0.02, 0]} ink={1.1} shadow={false} />
+              : <M g={<cylinderGeometry args={[0.064, 0.098, 0.15, 16, 1, true]} />} c={armC} p={[0, -0.05, 0]} r={[0.04 * Math.sin(f / 11 + i), 0, 0]} ink={1.03} lined shadow={false} />}
+            <M g={<capsuleGeometry args={[0.034, 0.15, 4, 10]} />} c={shadeHex(c.skin, 0.95)} p={[0, -0.12, 0]} ink={1.18} skin shadow={false} />
             <Hand d={d} color={c.skin} ring={c.rings} f={f} run={cur==='run'} walk={cur==='walk'} phase={ph}
               grip={(holds&&i===1)||arms==='clutch'} point={arms==='point'&&i===1}
               pray={arms==='pray'?1-(armBlend?.[1]??0):armBlend?.[0]==='pray'?armBlend[1]:0}
@@ -303,7 +355,7 @@ export const Actor7: React.FC<{who: string; p: V3; rot?: number; f: number; pose
       {/* head */}
       <mesh position={[0, torso + 0.07, 0]} castShadow><cylinderGeometry args={[0.056, 0.07, 0.12, 14]} /><Toon c={shadeHex(c.skin, 0.86)} skin /></mesh>
       {c.collar && <mesh position={[0, torso + 0.02, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.1, 0.03, 8, 28]} /><meshStandardMaterial color={c.collar} metalness={0.7} roughness={0.3} /></mesh>}
-      <group position={[0, torso + 0.07 + R * 0.95, 0]} rotation={[headPitch + nod * Math.sin(f * 0.23) + Math.sin(f / 33) * 0.025, headYaw + turnLead + Math.sin(f / 47) * 0.05 - twist * 0.6, Math.sin(f / 29) * 0.025 + tk * 0.07 * Math.sin(f / 41) + ((emo2 ?? emo) === 'compassion' || (emo2 ?? emo) === 'love' ? 0.06 * (emo2 ? mixT : 1) : 0) + roll]} scale={[c.hx ?? 1, c.hy ?? 1, 1]}>
+      <group position={[0, torso + 0.07 + R * 0.95, 0]} rotation={[headPitch + nod * Math.sin(f * 0.23) + Math.sin(f / 33) * 0.025, headYaw + (rl[1] - rl[2]) + Math.sin(f / 47) * 0.04 + twist * 0.9, Math.sin(f / 29) * 0.025 + tk * 0.07 * Math.sin(f / 41) + ((emo2 ?? emo) === 'compassion' || (emo2 ?? emo) === 'love' ? 0.06 * (emo2 ? mixT : 1) : 0) + roll]} scale={[c.hx ?? 1, c.hy ?? 1, 1]}>
         {c.hairStyle === 'long' && <>
           <M g={<sphereGeometry args={[R * 1.05, 28, 18, Math.PI * 0.95, Math.PI * 1.1, 0.15, Math.PI * 0.72]} />} c={c.hair!} p={[0, -0.03, -0.02]} s={[1.06, 1.22, 1.0]} ink={1.03} />
           {[-1, 1].map((d) => <M key={d} g={<capsuleGeometry args={[R * 0.2, R * 1.15, 4, 10]} />} c={c.hair!} p={[d * R * 0.86, -R * 0.62, -R * 0.12]} r={[0.12, 0, d * -0.12]} ink={1.06} />)}
@@ -315,7 +367,7 @@ export const Actor7: React.FC<{who: string; p: V3; rot?: number; f: number; pose
           <M g={<sphereGeometry args={[1,12,16]}/>} p={[d*.015,-.02,.045]} s={[.016,.191,.021]} c={shadeHex(c.hair!,1.48)} ink={0}/>
         </group>)}
         <M g={<sphereGeometry args={[R, 36, 28]} />} c={c.skin} s={[1, 1.06, 0.96]} ink={1.028} skin />
-        <group scale={[1, 1.06, 0.96]}><FaceDecal c={c} R={R} f={f} emo={emo} emo2={emo2} mixT={mixT} talk={talk} talkO={talkO} gaze={gaze} id={id} tears={tears} shape={shape} /></group>
+        <group scale={[1, 1.06, 0.96]}><FaceDecal c={c} R={R} f={f} emo={emo} emo2={emo2} mixT={mixT} talk={talk} talkO={talkO} gaze={gaze} id={id} tears={tears} shape={shape} eyeLead={Math.max(-0.8, Math.min(0.8, -(rl[0] - rl[1]) * 3))} /></group>
         {[-1, 1].map((d) => !c.wrap && !c.veil && c.hairStyle !== 'long' && <M key={d} g={<sphereGeometry args={[R * 0.2, 12, 10]} />} c={c.skin} p={[d * R * 0.98, -0.01, 0]} s={[0.55, 1, 0.8]} ink={1.1} skin />)}
         {c.beard && <M g={<sphereGeometry args={[R * 0.6, 20, 14]} />} c={c.beard} p={[0, -R * (c.beardStyle === 'long' ? 0.72 : 0.62), R * 0.02]} s={[1.0, c.beardStyle === 'long' ? 1.05 : 0.75, 0.75]} ink={1.04} />}
         {c.hair && c.hairStyle !== 'long' && !c.wrap && <M g={<sphereGeometry args={[R * 1.085, 28, 18, 0, Math.PI * 2, 0, Math.PI * (c.hairStyle === 'curly' ? 0.42 : 0.38)]} />} c={c.hair} p={[0, 0.012, -0.02]} r={[-0.42, 0, 0]} ink={1.03} />}
@@ -330,7 +382,7 @@ export const Actor7: React.FC<{who: string; p: V3; rot?: number; f: number; pose
           <M g={<sphereGeometry args={[R * 1.12, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.5]} />} c={c.wrap ?? c.veil!} p={[0, 0.005, -0.025]} r={[-0.3, 0, 0]} ink={1.03} />
           <mesh position={[0, -R * 0.55, -R * 0.35]} castShadow><cylinderGeometry args={[R * 1.02, R * (c.veil ? 1.45 : 1.25), R * (c.veil ? 1.9 : 1.3), 24, 1, true, Math.PI * 0.62, Math.PI * 0.76]} /><Toon c={shadeHex(c.wrap ?? c.veil!, 0.92)} side={THREE.DoubleSide} /></mesh>
           {/* v7: the cloth frames the face with a folded edge and falls to the shoulders on both sides (stronger silhouette) */}
-          {[-1, 1].map((d) => <M key={'dr' + d} g={<capsuleGeometry args={[R * 0.26, R * (c.veil ? 1.5 : 1.0), 4, 12]} />} c={shadeHex(c.wrap ?? c.veil!, 0.96)} p={[d * R * 0.93, -R * (c.veil ? 0.95 : 0.62), -R * 0.22]} r={[0.1 + Math.abs(turnLead) * 0.15, 0, d * (0.12 + 0.02 * Math.sin(f / 13))]} s={[0.42, 1, 1.45]} ink={1.03} />)}
+          {[-1, 1].map((d) => <M key={'dr' + d} g={<capsuleGeometry args={[R * 0.26, R * (c.veil ? 1.5 : 1.0), 4, 12]} />} c={shadeHex(c.wrap ?? c.veil!, 0.96)} p={[d * R * 0.93, -R * (c.veil ? 0.95 : 0.62), -R * 0.22]} r={[0.1 + Math.min(0.3, Math.abs(rv[1]) * 4), -rv[1] * 4 + rv[2] * 2.2, d * (0.12 + 0.02 * Math.sin(f / 13)) - rv[1] * 2.5 + rv[2] * 1.2]} s={[0.42, 1, 1.45]} ink={1.03} />)}
           {c.band && <mesh position={[0, R * 0.42, R * 0.06]} rotation={[Math.PI / 2 - 0.42, 0, 0]}><torusGeometry args={[R * 0.97, R * 0.07, 8, 36]} /><Toon c={c.band} /></mesh>}
         </>}
         {c.circlet && <group position={[0, R * 0.45, 0.01]} rotation={[Math.PI / 2 - 0.3, 0, 0]}><mesh><torusGeometry args={[R * 0.99, R * 0.055, 8, 40]} /><meshStandardMaterial color="#f0c040" metalness={0.7} roughness={0.25} /></mesh>
