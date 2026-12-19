@@ -18,7 +18,7 @@ const shots = (rig: 'v6' | 'v7'): Shot[] => [
     cam: {pos: [[0, [1.6, 1.25, 6.6]], [110, [1.9, 1.2, 6.0]]], look: [0, 1, 0], fov: 42, follow: {i: 0, lead: 12, h: 1.0}},
     cast: [{who: 'john', p: [[0, [-4.0, 0, -0.6]], [110, [0.8, 0, 1.9]]], lin: true, rot: 1.09, pose: 'run', emo: 'joy', headPitch: 0.08}], focus: null},
   {id: 'm3_kneel', frames: 120, light: 'GOLD', set: 'wild', desc: 'kneel: Noah goes down on one knee, settles, then raises his hands to pray; camera 25 degrees off his front',
-    cam: {pos: [[0, [21.35, 1.45, 2.95]], [120, [21.2, 1.2, 2.65]]], look: [[0, [20.0, 1.15, 0]], [120, [20.0, 0.9, 0]]], fov: 38},
+    cam: {pos: [[0, [21.6, 1.4, 3.5]], [120, [21.45, 1.12, 3.2]]], look: [[0, [20.0, 1.05, 0]], [120, [20.0, 0.72, 0]]], fov: 40},
     cast: [{who: 'noah', p: [20, 0, 0], rot: 0, pose: 'stand', pose2: 'kneel', poseT: [[22, 0], [70, 1]], lean: [[62, 0], [74, 0.06], [90, 0]], arms: 'down', armTo: 'pray', armT: [[84, 0], [110, 1]],
       emo: 'neutral', emo2: 'reverent' as any, mix: [[40, 0], [100, 1]], headPitch: [[60, 0], [104, 0.2]]}], focus: null},
   {id: 'm4_turn', frames: 100, light: 'GOLD', set: 'wild', props: [{k: 'grain', p: [-30, 0, -2.6]}], cine: {fg: 'grass'}, desc: 'turn: Ruth turns from the field (eyes, head, shoulders, hips, feet), finds us, then smiles',
