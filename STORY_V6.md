@@ -1,4 +1,11 @@
 # But What Does the Bible Say?
+
+## Editorial direction — 19 December 2026
+
+Read [STORY_ROADMAP.md](STORY_ROADMAP.md) for the 21 daily production pairs, continuation through both Testaments, 12 Sunday survey lessons, Wednesday personal-life stories, and writer-ready examples. This is the current editorial direction for topic selection and supersedes older conflicting story-lane or weekly-topic guidance below. Maintain two Shorts every day (Bible in Order and Walking with Jesus). Follow Jesus' life with Matthew as the backbone and add distinctive Mark, Luke and John passages at appropriate points; identify the actual Gospel and avoid false precision or repeated coverage. Continue into Acts and the letters after the ascension.
+
+Wednesday long-form is Faith in Real Life (relatable modern fictional stories grounded in Scripture); Sunday long-form is The Bible Explained (a sequential educational survey from Genesis to Revelation). Both target 7–15 minutes, normally 7–9 if the render budget is tight. Retain lf03 already booked for 20 Dec and lf04 in progress for 23 Dec. Plan the first Genesis educational long-form for the next free Sunday from 27 Dec, and reserve unstarted personal topics for Wednesdays. Reconcile real bookings and existing IDs before assigning new stories; preserve all published or in-progress work. Keep the existing schedule and platform limits. No new automation or publishing actions are authorized by this editorial file.
+
 ## Two Shorts per day
 
 Read this file and CREW.md at the start of each run. These directions replace the old series/question pairing, three-video count, mandatory skeptic or myth opening, and village-only long-form setting. Keep existing Scripture checks, production lengths, voice budgets, music credits, platform constraints and review process. The 20-second V6 test is a visual reference. Keep daily Shorts at 50–60 seconds and the current long-form target at 7–9 minutes.
