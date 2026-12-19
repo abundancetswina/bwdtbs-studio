@@ -62,8 +62,8 @@ export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mout
   const Performer: React.FC<any> = v7 ? Actor7 : s.rig==='v6'? Actor6 : Actor5;
   const L0 = LIGHT[s.light], C = s.cine ?? {};
   // v7 cinematic light: less flat ambient, a stronger key, a coloured rim light from behind the subject, a contrast grade instead of the washed one
-  const L = v7 && !C.flat ? {sky: {...L0.sky, amb: (L0.sky.amb ?? 1) * 0.8, sunI: (L0.sky.sunI ?? 2.4) * 0.98, fog: [(L0.sky.fog?.[0] ?? 30) * 0.85, (L0.sky.fog?.[1] ?? 100) * 0.9] as [number, number]},
-    grade: L0.grade.replace(/contrast\(([\d.]+)\)/, 'contrast(1.03)').replace(/saturate\(([\d.]+)\)/, (_m, v) => `saturate(${Math.min(0.96, +v * 1.04).toFixed(2)}) sepia(0) hue-rotate(-3deg)`).replace(/brightness\(([\d.]+)\)/, (_m, v) => `brightness(${(+v * 0.93).toFixed(2)})`)} : L0;
+  const L = v7 && !C.flat ? {sky: {...L0.sky, amb: (L0.sky.amb ?? 1) * 0.8, sunI: (L0.sky.sunI ?? 2.4) * (s.light === 'SUNSET' || s.light === 'GOLD' ? 0.9 : 0.98), fog: [(L0.sky.fog?.[0] ?? 30) * 0.85, (L0.sky.fog?.[1] ?? 100) * 0.9] as [number, number]},
+    grade: L0.grade.replace(/contrast\(([\d.]+)\)/, 'contrast(0.99)').replace(/saturate\(([\d.]+)\)/, (_m, v) => `saturate(${Math.min(0.96, +v * 1.04).toFixed(2)}) sepia(0) hue-rotate(-3deg)`).replace(/brightness\(([\d.]+)\)/, (_m, v) => `brightness(${(+v * 0.93).toFixed(2)})`)} : L0;
   const hh = v7 ? C.hand ?? 0.012 : 0;
   const ap = (a: Act, t: number) => kf(a.p, t, !a.lin)!;
   const fl = s.cam.follow, fa = fl ? s.cam.follow && s.cast[fl.i] : undefined;
@@ -75,6 +75,7 @@ export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mout
   const sun = new THREE.Vector3(...((L0.sky.sun ?? [10, 16, 8]) as V3)); const sd = Math.sign(sun.dot(side)) || 1;
   const rd = back.clone().multiplyScalar(0.75).add(side.clone().multiplyScalar(0.65 * sd)).add(new THREE.Vector3(0, 0.55, 0)).normalize();
   const rimC = C.rim ?? (L0.sky.night ? '#9cb6ff' : s.light === 'DAY' ? '#fff3e2' : '#ffdcb4');
+  (globalThis as any).KA_EXPO = v7 ? (L0.sky.night ? 1.0 : 0.86) : undefined; // v7.2: lower exposure so cream cloth keeps detail in sun (v5/v6 keep 1.05)
   (globalThis as any).KA_HANDSHADOW = !v7; // v7: hands cast no shadow (they left dark smudges across the chest when praying); v5/v6 unchanged
   if (v7) (globalThis as any).KA_RIM = {c: rimC, k: C.rimK ?? (L0.sky.night ? 0.7 : 0.75), d: [rd.x, rd.y, rd.z]}; else (globalThis as any).KA_RIM = undefined;
   const P0 = kf(s.cam.pos, 0)!, Lk0 = fa ? l1 : kf(s.cam.look, 0)!, fw = new THREE.Vector3(Lk0[0] - P0[0], Lk0[1] - P0[1], Lk0[2] - P0[2]).normalize(), rt = new THREE.Vector3().crossVectors(fw, new THREE.Vector3(0, 1, 0)).normalize();

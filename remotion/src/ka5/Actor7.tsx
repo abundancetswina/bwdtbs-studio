@@ -264,8 +264,10 @@ export const Actor7: React.FC<{who: string; p: V3; rot?: number; f: number; pose
       const P = g.attributes.position, kz = (T1 + 0.16) * kw;
       for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i); const u = Math.min(1, Math.max(0, -y / (skirtL + 0.02)));
         const fr = Math.max(0, z) / Math.max(1e-4, Math.hypot(x, z)), side = 0.55 + 0.45 * Math.max(-1, Math.min(1, x / 0.25));
-        const zf = z + Math.max(0, kz * fr * fr * side * Math.min(1, 0.4 + u * 8)); // full drape from just under the belt: the horizontal thigh is covered
-        const bk = Math.max(0, -z) / Math.max(1e-4, Math.hypot(x, z)), zb = -0.3 * kw * bk * bk * Math.min(1, u * 1.6) * (0.55 - 0.45 * Math.max(-1, Math.min(1, x / 0.25)));
+        // v7.2: the cloth is pulled tight over the forward knee (a readable knee shape) and relaxes away from it
+        const ka = Math.atan2(0.33, 0.085 * Wd), da = Math.atan2(Math.sin(Math.atan2(z, x) - ka), Math.cos(Math.atan2(z, x) - ka)), kn = Math.exp(-(da * da) / 0.16);
+        const zf = z + Math.max(0, kz * fr * (0.35 + 0.65 * kn) * side * Math.min(1, 0.4 + u * 8)) + 0.09 * kw * kn * Math.sin(Math.PI * Math.min(1, u * 1.3));
+        const bk = Math.max(0, -z) / Math.max(1e-4, Math.hypot(x, z)), zb = -0.17 * kw * bk * bk * Math.min(1, u * 1.6) * (0.55 - 0.45 * Math.max(-1, Math.min(1, x / 0.25)));
         P.setZ(i, zf + zb); P.setY(i, Math.max(y, -hipY + 0.012)); }
       g.computeVertexNormals(); }
     if (lw > 0) { // walking/running: the cloth is pushed out ahead of each knee and shin (it never cuts through the leg) and hangs behind the trailing leg

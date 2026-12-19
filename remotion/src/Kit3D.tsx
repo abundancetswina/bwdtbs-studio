@@ -102,7 +102,7 @@ export const World: React.FC<{f: number; shot: Shot; sky?: keyof typeof SKIES | 
       return <div key={i} style={{position: 'absolute', left: xx, top: y, transform: `scale(${k})`}}>{[[0, 30, 90], [70, 0, 120], [160, 25, 95], [230, 45, 70]].map(([cx, cy, r], j) => <div key={j} style={{position: 'absolute', left: cx, top: cy, width: r, height: r, borderRadius: '50%', background: 'radial-gradient(circle at 40% 35%, #ffffff 55%, #dfe8f2 100%)'}} />)}</div>; })}</AbsoluteFill>}
     {stars && <AbsoluteFill>{Array.from({length: 120}).map((_, i) => <div key={i} style={{position: 'absolute', left: `${rnd(i) * 100}%`, top: `${rnd(i * 3) * 55}%`, width: 3 + rnd(i * 5) * 3, height: 3 + rnd(i * 5) * 3, borderRadius: 9, background: '#fff8e0', opacity: 0.4 + 0.5 * Math.abs(Math.sin(f / 15 + i))}} />)}</AbsoluteFill>}
     <ThreeCanvas width={width} height={height} linear={false} flat={false} shadows={{type: THREE.PCFSoftShadowMap}} gl={{alpha: true, antialias: true, preserveDrawingBuffer: true}}
-      onCreated={({gl}) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; }}>
+      onCreated={({gl}) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = (globalThis as any).KA_EXPO ?? 1.05; }}>
       <CamRig f={f} shot={shot} />
       <fog attach="fog" args={[S.horizon, S.fog?.[0] ?? 30, S.fog?.[1] ?? 110]} />
       <hemisphereLight args={[S.mid, S.night ? '#1a1a2a' : '#6a5a40', S.amb ?? 1]} />
