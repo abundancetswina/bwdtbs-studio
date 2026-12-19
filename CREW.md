@@ -41,7 +41,18 @@ Each role below is a step. The Fact-checker is a SEPARATE agent that has not see
 ## Daily stories
 One Genesis continuation and one Matthew episode with a modern application. Use the two independent queues in pipeline/topics.json. See STORY_V6.md.
 
-## V6 character standard on the existing KA engine
+## V7 CHARACTER STANDARD (Abundance approved 19 Dec 2026: "great bro I love it" ... "yep" to switching the daily videos)
+- Every NEW Short and long video uses `rig: 'v7'` (remotion/src/ka5/Actor7.tsx) on every shot with people. Same cast (CAST5), same identities, complexions and costumes; upgraded execution: natural proportions, richer skin with warm shadows, rim light, sculpted hair, bell sleeves with lined cuffs, head-cloth drapes, irregular blinks and eye darts, brow acting, staged turns (eyes, head, shoulders, hips, feet), mouth shapes that close on M/B/P, no grin between syllables.
+- Work already rendered on v6 stays v6 (lf04 is half-rendered on v6: finish it as it is). v5/v6 episodes render exactly as before (checked pixel for pixel on lf04, q85, q88 after the merge).
+- Walks and runs: give the actor `lin: true` (constant speed) and a straight path; the feet then plant and stay locked on the ground (the gait is driven by distance walked). Keep `rot` pointing along the path.
+- Moving people: `cam.follow: {i, lead, h}` makes the camera look at cast[i]'s chest `lead` frames ahead (space in front of a runner); camera `pos` keys still move the camera.
+- Kneeling: start the shot standing with `pose2: 'kneel'`, poseT over about 50 frames, then `armTo: 'pray'` AFTER the body has settled; emotion `'reverent'` (as any) = lowered eyes, soft brows. The robe drapes over the knee (no robe break any more).
+- Gestures are DATA only (the rig no longer swings the hands while someone talks): one thought, one gesture (`armTo` + `armT` keys timed to the words), then stillness. Use `ka_docs/v6_words.py` on the line's audio to find the word times.
+- Cinematic options per shot (`cine`): `fg: 'grass' | 'rocks' | 'wood'` blurred foreground layer (set `focus` on the subject), `hand` handheld drift (default 0.012 m), `rim`/`rimK` rim-light colour and strength. v7 shots get a rim light, lower exposure (cream cloth keeps detail) and a slightly deeper grade automatically.
+- Renders take about 40% longer than v6 (a 60 s Short about 30-35 min). Check stills as before; `node .dbg_frames.mjs <bundle> <ep> <out> <frames> '{"noRobe":true}'` renders a frame with the robe, outline or cast shadows switched off (noRobe / noInk / noShadow) to diagnose cloth problems.
+- Test material: CastCompare composition (current vs upgraded sheets), episodes style_move7 / style_move6 / q85c (never post them).
+
+## (v6, kept for work in progress) V6 character standard on the existing KA engine
 Set rig to 'v6' for each new performance shot. Keep the production workflow below. Do not change active or completed work.
 - Engine: remotion/src/ka5/ (merged from the robes-look test branch into main on 10 Dec 2026). Workflow: ka_docs/KA_PRODUCTION_SYSTEM.md "Daily episode recipe"; engine notes and measurements: KA_ENGINE.md. Example episode: remotion/src/ka5/episodes/ryr.ts (+ ryr_lines.json, ryr_segs.json, ryr_mouth.json, ryr_finish.json).
 - Every video is an episode: lines.json (spoken lines, NKJV quotes exact) -> v5_voice.py -> shot list episodes/<id>.ts registered in Root.tsx EPS -> v5_mouth.py -> stills QA -> one render of the whole episode (--concurrency=1 --gl=angle, ~42 min per 60 s, run with nohup in the background) -> v5_finish.py (captions, scripture badges, hook title, music, Follow card).
