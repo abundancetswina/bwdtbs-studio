@@ -20,7 +20,7 @@ const shots: Shot[] = [
   {id: 'c02_reveal', frames: 118, light: 'GOLD', set: 'wild', props: [ARK()], cine: {fg: 'rocks'}, desc: '"the ark is finally built": crane up from behind rocks to reveal the whole ark',
     cam: {pos: [[0, [47, 0.7, 9.5]], [118, [51, 6.2, 12.5]]], look: [[0, [36, 1.6, -3]], [118, [28, 3.2, -6]]], fov: 42},
     cast: [noah({p: [32.6, 0, 2.9], rot: 0.6})], focus: [[0, [36, 1.6, -3]], [118, [30, 3, -5]]], ap: 0.003, blur: 0.012, bloom: 0.2},
-  {id: 'c03_speaks', frames: 115, light: 'GOLD', set: 'wild', props: [ARK(), beam(32.3, 1.7)], desc: '"Then God speaks": the camera circles low as Noah turns into the light',
+  {id: 'c03_speaks', frames: 115, light: 'GOLD', set: 'wild', props: [ARK(), beam(32.0, -0.6), {k: 'warm', p: [32.3, 2.6, 1.2]}], desc: '"Then God speaks": the camera circles low as Noah turns into the light',
     cam: {pos: [[0, [34.4, 0.95, 4.6]], [115, [32.0, 1.05, 5.6]]], look: [[0, [32.3, 1.45, 2.6]], [115, [32.3, 1.6, 2.6]]], fov: 36},
     cast: [noah({rot: [[0, 2.6], [50, 0.3]], emo: 'surprised', emo2: 'joy', mix: [[50, 0], [105, 0.5]], headPitch: [[40, 0], [95, -0.22]]})], focus: [32.3, 1.6, 2.6], ap: 0.005, blur: 0.012, bloom: 0.18},
   {id: 'c04_come', frames: 99, light: 'GOLD', set: 'wild', props: [ARK(), {k: 'warm', p: [32.6, 2.4, 4.0]}], desc: 'Genesis 7:1: slow push into a close-up of Noah, hand to his heart',

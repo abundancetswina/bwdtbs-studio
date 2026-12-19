@@ -220,7 +220,7 @@ export const Actor7: React.FC<{who: string; p: V3; rot?: number; f: number; pose
   const cur = pt > 0.5 ? pose2 : pose;
   // v7: robe length and hem blend smoothly between poses (no broken robe when someone kneels on camera)
   const sL = (q?: Pose3) => q === 'run' ? 0.3 : q === 'kneel' ? hipY - 0.02 : q === 'sit' ? 0.38 : hipY - 0.05;
-  const hM = (q?: Pose3) => 0.28 * Wd + (c.flare ?? 0) * 0.085 + (q === 'kneel' ? 0.16 : 0);
+  const hM = (q?: Pose3) => 0.28 * Wd + (c.flare ?? 0) * 0.085 + (q === 'kneel' ? 0.24 : 0); // v7 legs are longer, so the kneeling robe opens wider to cover the thigh
   const skirtL = Math.round((sL(pose) * (1 - pt) + sL(pose2 ?? pose) * pt) * 200) / 200, hem = Math.round((hM(pose) * (1 - pt) + hM(pose2 ?? pose) * pt) * 200) / 200;
   const sway = Math.sin(f / 9) * 0.015 * wind + Math.sin(f * (cur === 'run' ? 0.33 : 0.19) * 2) * (cur === 'walk' ? 0.02 : cur === 'run' ? 0.035 : 0);
   const skirt = useMemo(() => lathe(([[0.0, 0], [0.19 * Wd + (c.belly ?? 0) * 0.05, 0], [0.21 * Wd + (c.belly ?? 0) * 0.05, -0.1], [hem * 0.9, -skirtL * 0.68], [hem, -skirtL], [hem - 0.012, -skirtL - 0.018], [0, -skirtL - 0.018]] as [number, number][]).reverse(), 0.1), [Wd, hem, skirtL, c.belly]);

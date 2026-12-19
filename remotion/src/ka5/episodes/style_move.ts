@@ -10,7 +10,7 @@ const shapes = {balaam: 'X'.repeat(S5) + (qs as any).balaam.slice(B0)};
 
 const shots = (rig: 'v6' | 'v7'): Shot[] => [
   {id: 'm1_walk', frames: 150, light: 'GOLD', set: 'village', life: false, desc: 'walk: Jesus walks along the village street, the camera tracks with Him',
-    cam: {pos: [[0, [-3.5, 1.35, 3.9]], [150, [0.95, 1.4, 3.9]]], look: [[0, [-3.55, 1.05, 0.4]], [150, [0.9, 1.05, 0.4]]], fov: 38},
+    cam: {pos: [[0, [-1.2, 1.3, 4.2]], [150, [2.4, 1.35, 3.6]]], look: [[0, [-3.3, 1.05, 0.4]], [150, [0.6, 1.1, 0.4]]], fov: 38},
     cast: [{who: 'jesus', p: [[0, [-3.6, 0, 0.4]], [150, [0.9, 0, 0.4]]], rot: 1.57, pose: 'walk', emo: 'compassion'}], focus: null},
   {id: 'm2_run', frames: 110, light: 'GOLD', set: 'village', life: false, desc: 'run: John runs toward us down the street',
     cam: {pos: [[0, [1.4, 1.25, 6.2]], [110, [1.3, 1.25, 5.6]]], look: [[0, [-4.0, 1.0, -0.6]], [55, [-1.6, 1.0, 0.65]], [110, [0.8, 1.0, 1.9]]], fov: 40},
