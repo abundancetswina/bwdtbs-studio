@@ -1,4 +1,6 @@
 import {Actor6} from './Actor6';
+import {Actor7} from './Actor7';
+import * as THREE from 'three';
 import {Modern, ModernSet} from './Modern';
 import React from 'react';
 import {AbsoluteFill, Sequence, interpolate, Easing, useCurrentFrame} from 'remotion';
@@ -40,7 +42,9 @@ const VIG = 'radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(14,8,22
 export type Act = {who: string; p: KF<V3>; rot?: KF<number>; pose?: Pose3; pose2?: Pose3; poseT?: KF<number>; arms?: KF<Arm3>; armTo?: Arm3; armT?: KF<number>;
   emo?: Emo; emo2?: Emo; mix?: KF<number>; gaze?: KF<[number, number]>; headPitch?: KF<number>; headYaw?: KF<number>; lean?: KF<number>;
   talk?: boolean; holds?: 'pouch' | 'bowl' | 'staff' | 'phone'; s?: number; fo?: number; id?: string; tears?: KF<number>};
-export type Shot = {rig?: 'v5'|'v6'; id: string; frames: number; light: keyof typeof LIGHT; set?: 'village' | 'villa' | 'eden' | 'room' | 'wild' | ModernSet; fx?: 'wind' | 'quake' | 'fire' | 'voice'; props?: Prop[]; lamp?: KF<number>; glow?: KF<number>; dusk?: boolean; life?: boolean;
+// cine (rig v7 style test, 19 Dec 2026): rim = rim-light colour, rimK = strength, hand = handheld camera drift (m), fg = blurred foreground layer near the camera, flat = keep the old flat grade
+export type Cine = {rim?: string; rimK?: number; hand?: number; fg?: 'grass' | 'rocks' | 'wood' | 'none'; flat?: boolean};
+export type Shot = {rig?: 'v5'|'v6'|'v7'; cine?: Cine; id: string; frames: number; light: keyof typeof LIGHT; set?: 'village' | 'villa' | 'eden' | 'room' | 'wild' | ModernSet; fx?: 'wind' | 'quake' | 'fire' | 'voice'; props?: Prop[]; lamp?: KF<number>; glow?: KF<number>; dusk?: boolean; life?: boolean;
   cam: {pos: KF<V3>; look: KF<V3>; fov?: KF<number>}; cast: Act[]; focus?: KF<V3> | null; ap?: number; blur?: number; bloom?: number;
   dust?: {who: number; until: number}; burst?: {at: number; p: V3}; desc?: string};
 export type Mouth = Record<string, number[]>;
@@ -54,24 +58,44 @@ const Dust: React.FC<{f: number; pos: (t: number) => V3; until: number}> = ({f, 
 </>;
 
 export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mouth; shapes?: Shapes}> = ({s, f, start, mouth, shapes}) => {
-  const Performer: React.FC<any> = s.rig==='v6'? Actor6 : Actor5;
-  const L = LIGHT[s.light];
-  const p0 = kf(s.cam.pos, f)!, look = kf(s.cam.look, f)!, fov = kf(s.cam.fov, f) ?? 40;
+  const v7 = s.rig === 'v7';
+  const Performer: React.FC<any> = v7 ? Actor7 : s.rig==='v6'? Actor6 : Actor5;
+  const L0 = LIGHT[s.light], C = s.cine ?? {};
+  // v7 cinematic light: less flat ambient, a stronger key, a coloured rim light from behind the subject, a contrast grade instead of the washed one
+  const L = v7 && !C.flat ? {sky: {...L0.sky, amb: (L0.sky.amb ?? 1) * 0.72, sunI: (L0.sky.sunI ?? 2.4) * 1.12, fog: [(L0.sky.fog?.[0] ?? 30) * 0.85, (L0.sky.fog?.[1] ?? 100) * 0.9] as [number, number]},
+    grade: L0.grade.replace(/contrast\(([\d.]+)\)/, 'contrast(1.03)').replace(/saturate\(([\d.]+)\)/, (_m, v) => `saturate(${Math.min(1.02, +v * 1.12).toFixed(2)})`).replace(/brightness\(([\d.]+)\)/, (_m, v) => `brightness(${(+v * 0.97).toFixed(2)})`)} : L0;
+  const hh = v7 ? C.hand ?? 0.012 : 0;
+  const p1 = kf(s.cam.pos, f)!, l1 = kf(s.cam.look, f)!, fov = kf(s.cam.fov, f) ?? 40;
+  const p0: V3 = [p1[0] + Math.sin(f * 0.071) * hh + Math.sin(f * 0.19) * hh * 0.25, p1[1] + Math.sin(f * 0.053 + 1) * hh * 0.7, p1[2] + Math.sin(f * 0.037 + 2) * hh * 0.5];
+  const look: V3 = [l1[0] + Math.sin(f * 0.045 + 2) * hh * 1.6, l1[1] + Math.sin(f * 0.061) * hh * 1.1, l1[2]];
   const pos: V3 = s.fx === 'quake' ? [p0[0] + Math.sin(f * 1.7) * 0.07 + Math.sin(f * 4.1) * 0.03, p0[1] + Math.sin(f * 2.3) * 0.05, p0[2]] : p0;
+  const back = new THREE.Vector3(look[0] - pos[0], 0, look[2] - pos[2]).normalize(), side = new THREE.Vector3(-back.z, 0, back.x);
+  const sun = new THREE.Vector3(...((L0.sky.sun ?? [10, 16, 8]) as V3)); const sd = Math.sign(sun.dot(side)) || 1;
+  const rd = back.clone().multiplyScalar(0.75).add(side.clone().multiplyScalar(0.65 * sd)).add(new THREE.Vector3(0, 0.55, 0)).normalize();
+  const rimC = C.rim ?? (L0.sky.night ? '#9cb6ff' : s.light === 'DAY' ? '#fff0d8' : '#ffc27e');
+  if (v7) (globalThis as any).KA_RIM = {c: rimC, k: C.rimK ?? (L0.sky.night ? 0.75 : 0.95), d: [rd.x, rd.y, rd.z]}; else (globalThis as any).KA_RIM = undefined;
+  const P0 = kf(s.cam.pos, 0)!, Lk0 = kf(s.cam.look, 0)!, fw = new THREE.Vector3(Lk0[0] - P0[0], Lk0[1] - P0[1], Lk0[2] - P0[2]).normalize(), rt = new THREE.Vector3().crossVectors(fw, new THREE.Vector3(0, 1, 0)).normalize();
+  const fgAt = (k: number, sideK: number, down: number): V3 => [P0[0] + fw.x * k + rt.x * sideK, Math.max(0, P0[1] + fw.y * k - down), P0[2] + fw.z * k + rt.z * sideK];
   const shot = {from: pos, to: pos, look, fov, frames: 1};
   const focus = s.focus === null ? null : kf(s.focus ?? undefined, f);
   return <AbsoluteFill style={{filter: L.grade}}><World f={f} shot={shot} sky={L.sky} clouds={!L.sky.night && !INDOOR.includes(s.set ?? '')} stars={!!L.sky.night} grade={VIG}>
     {MODERN.includes(s.set ?? '') ? <Modern set={s.set as ModernSet} f={f + start} night={!!L.sky.night} lamp={kf(s.lamp, f) ?? 1} /> : s.set === 'eden' ? <Eden f={f + start} glow={kf(s.glow, f) ?? 0} /> : s.set === 'room' ? <Room f={f + start} night={!!L.sky.night} lamp={kf(s.lamp, f) ?? 1} />
       : s.set === 'wild' ? <Wild f={f + start} fx={s.fx} glow={kf(s.glow, f) ?? 0} /> : <Village5 f={f + start} dusk={s.dusk} life={s.life} />}
     {s.props && <Props items={s.props} f={f + start} lf={f} />}
+    {v7 && <directionalLight position={[look[0] + rd.x * 12, look[1] + rd.y * 12, look[2] + rd.z * 12]} intensity={L0.sky.night ? 1.6 : 2.0} color={rimC} />}
+    {v7 && C.fg && C.fg !== 'none' && [[1.0, -0.5, 0.5], [1.15, 0.55, 0.55], [1.6, -0.85, 0.45]].map(([k, sk, dn], i) => { const q = fgAt(k, sk, dn);
+      return <group key={'fg' + i} position={q} rotation={[0, i * 1.3, 0]}>{C.fg === 'grass' ? Array.from({length: 9}).map((_, j) => <mesh key={j} position={[(j % 3 - 1) * 0.05, 0.16, (Math.floor(j / 3) - 1) * 0.05]} rotation={[0.25 * Math.sin(j * 2.1 + f / 30), 0, 0.3 * Math.cos(j * 1.7)]}><coneGeometry args={[0.018, 0.45 + (j % 4) * 0.08, 4]} /><meshStandardMaterial color={j % 2 ? '#6a7a3a' : '#8a8a48'} roughness={1} /></mesh>)
+        : C.fg === 'rocks' ? <mesh scale={[0.26, 0.18, 0.22]}><dodecahedronGeometry args={[1, 0]} /><meshStandardMaterial color="#8a7458" roughness={1} flatShading /></mesh>
+        : <mesh rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.06, 0.06, 0.9, 8]} /><meshStandardMaterial color="#6a4a2e" roughness={1} /></mesh>}</group>; })}
     {s.set === 'villa' && <Villa f={f} />}
     {s.cast.map((a, i) => {
       const ff = f + (a.fo ?? 0);
       const mk = a.who.split('_')[0]; // costume variants (mara_cloak) share the speaker's mouth track
       const talkO = a.talk && mouth?.[mk] ? mouth[mk][start + f] ?? 0 : undefined;
+      const rv = v7 ? ((kf(a.rot, f) ?? 0) - (kf(a.rot, Math.max(0, f - 2)) ?? 0)) / 2 : 0;
       return <Performer key={i} who={a.who} p={kf(a.p, f)!} rot={kf(a.rot, f)} f={ff} pose={a.pose} pose2={a.pose2} poseT={kf(a.poseT, f)} arms={kf(a.arms, f)}
         armBlend={a.armTo ? [a.armTo, kf(a.armT, f) ?? 0] : undefined} emo={a.emo} emo2={a.emo2} mixT={kf(a.mix, f)} gaze={kf(a.gaze, f)}
-        headPitch={kf(a.headPitch, f)} headYaw={kf(a.headYaw, f)} lean={kf(a.lean, f)} talkO={talkO} holds={a.holds} tears={kf(a.tears, f)} s={a.s} shape={a.talk && shapes?.[mk] ? [-1, 0, 1].map((k) => shapes[mk][start + f + k] ?? 'X').join('') : undefined} id={`${s.id}_${i}`} />;
+        headPitch={kf(a.headPitch, f)} headYaw={kf(a.headYaw, f)} lean={kf(a.lean, f)} talkO={talkO} holds={a.holds} tears={kf(a.tears, f)} s={a.s} shape={a.talk && shapes?.[mk] ? [-1, 0, 1].map((k) => shapes[mk][start + f + k] ?? 'X').join('') : undefined} id={`${s.id}_${i}`} rotVel={rv} />;
     })}
     {s.dust && <Dust f={f} until={s.dust.until} pos={(t) => kf(s.cast[s.dust!.who].p, t)!} />}
     {s.burst && f > s.burst.at && Array.from({length: 8}).map((_, i) => { const a = f - s.burst!.at, k = a / 26, p = s.burst!.p;
