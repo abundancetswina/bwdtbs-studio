@@ -60,6 +60,15 @@ export const CAST5: Record<string, C3> = {
   ayesha: {skin: '#b07a50', robe: '#3f7f9a', pants: '#2e3a52', shoes: '#f2f0ea', sleeves: 'long', veil: '#d8c4d8', h: 0.98, w: 0.94, hx: 0.94, hy: 1.04},
   // 18 Dec 2026: Noah (Genesis 6), an old man with a long grey beard and work-worn earth colours; Balaam (Numbers 22-24), a foreign seer from Pethor in a dark plum mantle
   noah: {skin: '#9a6a46', robe: '#8a6a44', under: '#4e5e3a', belt: '#3a2a1a', wrap: '#c4ac7e', band: '#4e5e3a', beard: '#7e787c', beardStyle: 'long', brow: '#6e686c', h: 1.04, w: 1.04, stoop: 0.06},
+  // 19 Dec 2026 (Genesis 7:7): Noah's wife, his three sons and their wives (Genesis 6:10); Rahab of Jericho (Matthew 1:5, Joshua 2)
+  noahwife: {skin: '#a87450', robe: '#6a5a7a', belt: '#c8a050', veil: '#d8c8a8', h: 0.96, flare: 0.6, hx: 0.93, hy: 1.04},
+  shem: {skin: '#9a6a46', robe: '#5a6e8a', belt: '#3a2a1a', wrap: '#d8c8a0', band: '#5a6e8a', hair: '#2a1a10', hairStyle: 'short', beard: '#2a1a10', beardStyle: 'short', h: 1.04},
+  ham: {skin: '#8a5a3c', robe: '#8a4a2a', belt: '#3a2414', hair: '#17100c', hairStyle: 'curly', beard: '#17100c', beardStyle: 'short', h: 1.06, w: 1.04},
+  japheth: {skin: '#a87450', robe: '#4e7a4a', belt: '#5a3a1a', hair: '#3a2214', hairStyle: 'short', h: 1.02, w: 0.94},
+  wifea: {skin: '#b07a50', robe: '#a8602e', belt: '#e8c060', veil: '#e8d8b0', h: 0.95, flare: 0.6, hx: 0.94, hy: 1.03},
+  wifeb: {skin: '#8a5a3c', robe: '#3e6a6a', belt: '#c8a050', veil: '#d8c0a0', h: 0.97, flare: 0.62, hx: 0.94, hy: 1.04},
+  wifec: {skin: '#a06c48', robe: '#8a6a3a', belt: '#5a3a1a', veil: '#f0e4c8', h: 0.94, flare: 0.6, hx: 0.93, hy: 1.04},
+  rahab: {skin: '#a87450', robe: '#7a2a3a', belt: '#e6b434', veil: '#e0c890', rings: true, h: 0.98, flare: 0.62, hx: 0.94, hy: 1.04},
   balaam: {skin: '#b48058', robe: '#d8c8a4', mantle: '#5a2a4a', belt: '#c8a050', wrap: '#5a2a4a', band: '#e6b434', beard: '#6a6064', beardStyle: 'full', brow: '#5a5054', h: 1.06, hx: 0.96, hy: 1.06},
   // 18 Dec 2026 (lf04, modern phone shop in Paarl): two customers waiting in the queue
   customer: {skin: '#8a5a3c', robe: '#c9c2b2', pants: '#3a3a42', shoes: '#2c2c32', sleeves: 'short', stripe: '#6a7a8a', hair: '#15100d', hairStyle: 'short', beard: '#15100d', beardStyle: 'short', h: 1.05, w: 1.06, hx: 1.0, hy: 1.0},

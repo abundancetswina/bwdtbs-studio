@@ -1,0 +1,114 @@
+[
+ {
+  "who": "narr",
+  "text": "Most people skip the first page of the New Testament. Don't.",
+  "gap": 0.3,
+  "start": 0.25,
+  "end": 3.885,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Matthew's Gospel opens with a family tree. Matthew 1, verse 1:",
+  "gap": 0.12,
+  "start": 4.185,
+  "end": 8.985,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“The book of the genealogy of Jesus Christ, the Son of David, the Son of Abraham:”",
+  "gap": 0.35,
+  "start": 9.105,
+  "end": 14.075,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Then name after name, for generations.",
+  "gap": 0.3,
+  "start": 14.425,
+  "end": 17.645,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "But verse 5 names two women:",
+  "gap": 0.12,
+  "start": 17.945,
+  "end": 20.125,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“Salmon begot Boaz by Rahab, Boaz begot Obed by Ruth…”",
+  "gap": 0.35,
+  "start": 20.245,
+  "end": 24.595,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Rahab was a woman of Jericho, outside Israel, with a past. She trusted Israel's God.",
+  "gap": 0.3,
+  "start": 24.945,
+  "end": 30.895,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Ruth was a widow from Moab who chose God's people.",
+  "gap": 0.3,
+  "start": 31.195,
+  "end": 34.485,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Both became family of Jesus. God didn't leave them out.",
+  "gap": 0.3,
+  "start": 34.785,
+  "end": 38.495,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Jesus, God the Son, came for people just like them.",
+  "gap": 0.45,
+  "start": 38.795,
+  "end": 42.355,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Now come to today. Thandi is drawing her family tree for class. One branch stays empty.",
+  "gap": 0.3,
+  "start": 42.805,
+  "end": 48.355,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "learnergirl",
+  "text": "I'm not putting him on it.",
+  "gap": 0.3,
+  "start": 48.655,
+  "end": 49.815,
+  "voice": "chatterbox"
+ },
+ {
+  "who": "narr",
+  "text": "Whose name would you leave out today?",
+  "gap": 0.3,
+  "start": 50.115,
+  "end": 52.155,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Next, Joseph's hard choice. Follow so you don't miss the next one.",
+  "gap": 1.2,
+  "start": 52.455,
+  "end": 56.88,
+  "voice": "elevenlabs"
+ }
+]

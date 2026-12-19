@@ -328,8 +328,64 @@ const Serpent: React.FC<{f: number}> = ({f}) => {
   </group>;
 };
 const POT = [[0, 0], [0.1, 0], [0.17, 0.08], [0.2, 0.18], [0.17, 0.28], [0.09, 0.35], [0.08, 0.4], [0.12, 0.44], [0.105, 0.44], [0.065, 0.4], [0.07, 0.34]].map(([x, y]) => new THREE.Vector2(x, y));
-export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle' | 'pot' | 'manger' | 'wheel' | 'flowers' | 'lamb' | 'doormarks' | 'river' | 'cross' | 'cloth' | 'washline' | 'coins' | 'pasture' | 'grain' | 'sheaf' | 'altar' | 'crook' | 'beam' | 'warm' | 'tent' | 'star' | 'plank' | 'ribs'; p: V3; s?: number; r?: number};
-export const Props: React.FC<{items: Prop[]; f?: number}> = ({items, f = 0}) => <>
+export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle' | 'pot' | 'manger' | 'wheel' | 'flowers' | 'lamb' | 'doormarks' | 'river' | 'cross' | 'cloth' | 'washline' | 'coins' | 'pasture' | 'grain' | 'sheaf' | 'altar' | 'crook' | 'beam' | 'warm' | 'tent' | 'star' | 'plank' | 'ribs' | 'ark' | 'rain' | 'arkin' | 'pairs' | 'flood' | 'cord' | 'famtree'; p: V3; s?: number; r?: number; o?: number | [number, number][]};
+// 19 Dec 2026 (Genesis 7, Matthew 1): 'ark' = the finished ark (long wooden hull, roof, window band, side door + ramp; `o` 0 = door open, 1 = shut, keyframable);
+// 'rain' = heavy rain falling in a 30 x 30 m column around p; 'arkin' = inside the ark (closed wooden hold, beams, straw, animals in stalls, hanging lamp; camera goes inside);
+// 'pairs' = animals walking two by two toward +x (ox, donkey, sheep pairs); 'flood' = wide water surface at p[1] with slow swell (no people in it); 'cord' = a scarlet cord hanging from a window (Rahab, Joshua 2:18).
+const okf = (o: Prop['o'], f: number) => typeof o === 'number' ? o : !o ? 0 : o.length === 1 ? o[0][1] : (() => { let a = o[0], b = o[o.length - 1]; if (f <= a[0]) return a[1]; if (f >= b[0]) return b[1];
+  for (let i = 0; i < o.length - 1; i++) if (f >= o[i][0] && f <= o[i + 1][0]) { a = o[i]; b = o[i + 1]; break; } const t = (f - a[0]) / Math.max(1, b[0] - a[0]); return a[1] + (b[1] - a[1]) * (t * t * (3 - 2 * t)); })();
+const ArkP: React.FC<{f: number; o: number}> = ({o}) => { const L = 30, W = 7, H = 5;
+  return <group>
+    {[-1, 1].map((sd) => <mesh key={sd} position={[0, H / 2 + 0.3, sd * W / 2]} castShadow receiveShadow><boxGeometry args={[L, H, 0.3]} />{pm('wood', '#8a6038', 140, [6, 1.2])}</mesh>)}
+    {[-1, 1].map((sd) => <mesh key={'e' + sd} position={[sd * L / 2, H / 2 + 0.3, 0]} castShadow receiveShadow><boxGeometry args={[0.3, H, W]} />{pm('wood', '#7e5632', 141, [1.5, 1.2])}</mesh>)}
+    <mesh position={[0, 0.3, 0]} receiveShadow><boxGeometry args={[L, 0.3, W]} />{pm('wood', '#6a4628', 142, [6, 1.5])}</mesh>
+    {Array.from({length: 9}).map((_, j) => [-1, 1].map((sd) => <mesh key={j + '_' + sd} position={[0, 0.75 + j * 0.52, sd * (W / 2 + 0.17)]}><boxGeometry args={[L + 0.1, 0.05, 0.04]} /><meshStandardMaterial color="#4e3420" roughness={1} /></mesh>))}
+    {[-1, 1].map((sd) => <mesh key={'r' + sd} position={[0, H + 1.25, sd * W / 4]} rotation={[sd * -0.48, 0, 0]} castShadow receiveShadow><boxGeometry args={[L + 0.8, 0.22, W / 2 + 0.9]} />{pm('wood', '#6e4a2c', 143, [6, 1])}</mesh>)}
+    {[-1, 1].map((sd) => <mesh key={'w' + sd} position={[0, H + 0.45, sd * (W / 2 - 0.2)]}><boxGeometry args={[L - 1, 0.6, 0.2]} /><meshStandardMaterial color="#1a120c" roughness={1} /></mesh>)}
+    {[-1, 1].map((sd) => <mesh key={'g' + sd} position={[sd * (L / 2 + 0.05), H + 1.0, 0]}><boxGeometry args={[0.25, 1.6, W - 0.6]} />{pm('wood', '#6e4a2c', 144)}</mesh>)}
+    <mesh position={[2, 1.75, W / 2 + 0.16]}><boxGeometry args={[2.0, 2.7, 0.06]} /><meshStandardMaterial color="#120a06" roughness={1} /></mesh>
+    <group position={[1.0, 0.4, W / 2 + 0.2]} rotation={[0, (1 - o) * -1.75, 0]}><mesh position={[1.0, 1.35, 0]} castShadow><boxGeometry args={[2.0, 2.7, 0.14]} />{pm('wood', '#9a6e42', 145)}</mesh>
+      {[0.5, 1.35, 2.2].map((y) => <mesh key={y} position={[1.0, y, 0.09]}><boxGeometry args={[2.0, 0.12, 0.04]} />{pm('wood', '#6a4628', 146)}</mesh>)}</group>
+    <mesh position={[2, 0.32, W / 2 + 2.3]} rotation={[0.19, 0, 0]} castShadow receiveShadow><boxGeometry args={[2.1, 0.12, 4.3]} />{pm('wood', '#a07448', 147)}</mesh>
+    {[-12, -6, 6, 12].map((x) => [-1, 1].map((sd) => <mesh key={x + '' + sd} position={[x, 0.12, sd * (W / 2 - 0.3)]} castShadow><boxGeometry args={[0.8, 0.3, 0.8]} />{pm('stone', '#8a7a62', 148)}</mesh>))}
+  </group>; };
+const RainP: React.FC<{f: number}> = ({f}) => <group>{Array.from({length: 420}).map((_, i) => { const x = (rnd(i) - 0.5) * 30, z = (rnd(i * 3) - 0.5) * 30, y = 16 - ((f * 0.55 + rnd(i * 7) * 16) % 16);
+  return <mesh key={i} position={[x, y, z]} rotation={[0, 0, 0.12]}><boxGeometry args={[0.018, 0.9, 0.018]} /><meshBasicMaterial color="#c8d4e8" transparent opacity={0.45} depthWrite={false} /></mesh>; })}</group>;
+const ArkIn: React.FC<{f: number}> = ({f}) => { const fl = 1 + 0.07 * Math.sin(f / 3.3) + 0.04 * Math.sin(f / 1.9);
+  return <group>
+    <mesh position={[0, 0, 0]} receiveShadow><boxGeometry args={[12, 0.1, 9]} />{pm('wood', '#6a4a2e', 150, [3, 2])}</mesh>
+    <mesh position={[0, 3.4, 0]}><boxGeometry args={[12, 0.1, 9]} />{pm('wood', '#4a3220', 151, [3, 2])}</mesh>
+    <mesh position={[0, 1.7, -4.5]} receiveShadow><boxGeometry args={[12, 3.4, 0.15]} />{pm('wood', '#7a5434', 152, [3, 1])}</mesh>
+    <mesh position={[0, 1.7, 4.5]}><boxGeometry args={[12, 3.4, 0.15]} />{pm('wood', '#5a3c24', 153, [3, 1])}</mesh>
+    {[-1, 1].map((d) => <mesh key={d} position={[d * 6, 1.7, 0]} receiveShadow><boxGeometry args={[0.15, 3.4, 9]} />{pm('wood', '#704c30', 154 + d, [2, 1])}</mesh>)}
+    {[-4.5, -1.5, 1.5, 4.5].map((x) => <mesh key={x} position={[x, 3.15, 0]} castShadow><boxGeometry args={[0.25, 0.3, 9]} />{pm('wood', '#5a3c22', 157)}</mesh>)}
+    {[-4.5, -1.5, 1.5, 4.5].map((x) => <mesh key={'p' + x} position={[x, 1.6, -3.0]} castShadow><boxGeometry args={[0.2, 3.2, 0.2]} />{pm('wood', '#5a3c22', 158)}</mesh>)}
+    {[-3, 0, 3].map((x) => <mesh key={'f' + x} position={[x, 0.55, -2.9]} castShadow><boxGeometry args={[2.8, 0.1, 0.08]} />{pm('wood', '#8a6038', 159)}</mesh>)}
+    {Array.from({length: 60}).map((_, i) => <mesh key={'s' + i} position={[(rnd(i) - 0.5) * 11, 0.07, -4 + rnd(i * 3) * 2.2]} rotation={[0, rnd(i * 5) * 3, 1.5]}><cylinderGeometry args={[0.006, 0.006, 0.35, 3]} /><meshStandardMaterial color="#d8b860" /></mesh>)}
+    <Animal p={[-3.2, 0.05, -3.8]} f={f} kind="ox" rot={0.2} s={0.95} /><Animal p={[3.1, 0.05, -3.8]} f={f + 30} kind="donkey" rot={-0.3} s={0.9} />
+    <group position={[0, 0.05, -3.7]}><Lamb f={f} /></group><group position={[0.6, 0.05, -3.9]} rotation={[0, 2.8, 0]}><Lamb f={f + 20} /></group>
+    <mesh position={[0.6, 2.55, 0.6]}><cylinderGeometry args={[0.006, 0.006, 0.8, 4]} /><meshStandardMaterial color="#2a1a10" /></mesh>
+    <mesh position={[0.6, 2.12, 0.6]} scale={[1, 1.4 * fl, 1]}><sphereGeometry args={[0.05, 10, 8]} /><meshBasicMaterial color="#ffd070" /></mesh>
+    <pointLight position={[0.6, 2.0, 0.6]} color="#ffa850" intensity={9 * fl} distance={12} decay={1.5} castShadow />
+    <pointLight position={[0, 1.6, 3.5]} color="#8a6a50" intensity={2} distance={9} decay={1.6} />
+  </group>; };
+const PairsP: React.FC<{f: number}> = ({f}) => <group>{[['ox', 0], ['donkey', -3.4], ['sheep', -6.4], ['ox', -9.4]].map(([k, x0], i) => { const x = (x0 as number) + f * 0.022, b = Math.sin(f / 5 + i) * 0.02;
+  return <group key={i} position={[x, b, 0]}>{k === 'sheep' ? <><group position={[0, 0, -0.5]}><Lamb f={f + i * 9} /></group><group position={[0.15, 0, 0.5]}><Lamb f={f + i * 13} /></group></>
+    : <><Animal p={[0, 0, -0.75]} f={f + i * 11} kind={k as any} rot={-Math.PI / 2 + 0.05} s={0.9} /><Animal p={[0.25, 0, 0.75]} f={f + i * 17} kind={k as any} rot={-Math.PI / 2 - 0.05} s={0.86} /></>}</group>; })}</group>;
+const FloodP: React.FC<{f: number}> = ({f}) => <group>
+  <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[400, 400]} /><meshStandardMaterial color="#3a5668" roughness={0.25} metalness={0.2} emissive="#0e1e2a" /></mesh>
+  {Array.from({length: 70}).map((_, i) => <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[-60 + ((rnd(i) * 120 + f * 0.04) % 120), 0.03 + Math.sin(f / 18 + i) * 0.04, -50 + rnd(i * 3) * 70]}><planeGeometry args={[2.6 + rnd(i * 5) * 3, 0.07]} /><meshBasicMaterial color="#b8c8d4" transparent opacity={0.35} /></mesh>)}</group>;
+const CordP: React.FC<{f: number}> = ({f}) => <group rotation={[0, 0, Math.sin(f / 23) * 0.04]}><mesh position={[0, -0.9, 0]} castShadow><cylinderGeometry args={[0.025, 0.025, 1.8, 6]} /><meshStandardMaterial color="#c0162a" roughness={0.7} /></mesh>
+  <mesh position={[0, -1.82, 0]}><sphereGeometry args={[0.05, 8, 6]} /><meshStandardMaterial color="#a0101e" /></mesh></group>;
+// 'famtree' = a school family-tree poster flat on a desk (0.6 x 0.42 m): trunk, branches and name boxes, one box left empty (dashed)
+const FamTree: React.FC = () => <group rotation={[-Math.PI / 2, 0, 0]}>
+  <mesh><planeGeometry args={[0.6, 0.42]} /><meshStandardMaterial color="#f6f2e6" roughness={0.9} side={THREE.DoubleSide} /></mesh>
+  {[[0, -0.11, 0.012, 0.16], [-0.09, 0.0, 0.2, 0.01], [0.09, 0.0, 0.2, 0.01], [-0.15, 0.06, 0.01, 0.1], [0.15, 0.06, 0.01, 0.1], [-0.03, 0.06, 0.01, 0.1], [0.03, 0.06, 0.01, 0.1]].map(([x, y, w, h], i) => <mesh key={i} position={[x, y, 0.001]}><planeGeometry args={[w, h]} /><meshBasicMaterial color="#5a3c22" /></mesh>)}
+  {[[0, -0.17], [-0.18, 0.13], [-0.06, 0.13], [0.18, 0.13]].map(([x, y], i) => <group key={'b' + i} position={[x, y, 0.002]}><mesh><planeGeometry args={[0.1, 0.05]} /><meshBasicMaterial color={['#7ab06a', '#e0b050', '#6a9ad0', '#d07a6a'][i]} /></mesh>
+    {[0, 1].map((k) => <mesh key={k} position={[0, 0.008 - k * 0.016, 0.001]}><planeGeometry args={[0.07 - k * 0.02, 0.006]} /><meshBasicMaterial color="#2a2a30" /></mesh>)}</group>)}
+  {Array.from({length: 8}).map((_, k) => { const a = (k / 8) * Math.PI * 2; return <mesh key={'d' + k} position={[0.06 + Math.cos(a) * 0.05, 0.13 + Math.sin(a) * 0.026, 0.002]} rotation={[0, 0, a + Math.PI / 2]}><planeGeometry args={[0.02, 0.004]} /><meshBasicMaterial color="#8a8a90" /></mesh>; })}
+</group>;
+export const Props: React.FC<{items: Prop[]; f?: number; lf?: number}> = ({items, f = 0, lf}) => <>
   {items.map((it, i) => <group key={i} position={it.p} scale={it.s ?? 1} rotation={[0, it.r ?? 0, 0]}>
     {it.k === 'bread' && <mesh position={[0, 0.06, 0]} castShadow scale={[1, 0.45, 1]}><sphereGeometry args={[0.16, 14, 10]} />{std('#c88a48')}</mesh>}
     {it.k === 'jar' && <Jar p={[0, 0, 0]} s={0.55} c="#a85a30" />}
@@ -363,6 +419,13 @@ export const Props: React.FC<{items: Prop[]; f?: number}> = ({items, f = 0}) => 
       <mesh position={[0, 0.12, 0]} castShadow receiveShadow><boxGeometry args={[9, 0.24, 0.32]} />{pm('wood', '#b08050', 123)}</mesh>
       {[-3.6, -1.8, 0, 1.8, 3.6].map((x, j) => [-1, 1].map((sd) => <mesh key={j + '_' + sd} position={[x, 0.95, sd * 0.75]} rotation={[sd * 0.5, 0, 0]} castShadow receiveShadow><boxGeometry args={[0.16, 1.8, 0.14]} />{pm('wood', '#a87a4a', 124 + j)}</mesh>))}
       {[-1, 1].map((sd) => [0.45, 1.05].map((y, k) => <mesh key={'p' + sd + k} position={[0, y, sd * (0.42 + y * 0.52)]} castShadow receiveShadow><boxGeometry args={[8.6, 0.18, 0.06]} />{pm('wood', '#c09060', 130 + k)}</mesh>))}</group>}
+    {it.k === 'ark' && <ArkP f={f} o={okf(it.o, lf ?? f)} />}
+    {it.k === 'rain' && <RainP f={f} />}
+    {it.k === 'arkin' && <ArkIn f={f} />}
+    {it.k === 'pairs' && <PairsP f={lf ?? f} />}
+    {it.k === 'flood' && <FloodP f={f} />}
+    {it.k === 'cord' && <CordP f={f} />}
+    {it.k === 'famtree' && <FamTree />}
     {it.k === 'warm' && <pointLight color="#ffb868" intensity={4.5} distance={9} decay={1.5} />}
     {/* 'cloth' (folded robe), 'washline' (a robe drying on a rope), 'coins' (spilled on the floor): 16 Dec 2026, lf03 */}
     {it.k === 'cloth' && [0, 1, 2].map((j) => <mesh key={j} position={[j * 0.012, 0.035 + j * 0.05, 0]} rotation={[0, j * 0.06, 0]} castShadow receiveShadow><boxGeometry args={[0.5 - j * 0.03, 0.05, 0.36 - j * 0.02]} />{pm('cloth', j % 2 ? '#e8dcc0' : '#f2e8d2', 95 + j)}</mesh>)}

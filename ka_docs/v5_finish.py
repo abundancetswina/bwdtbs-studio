@@ -55,7 +55,7 @@ for i, (t0, notes) in enumerate([] if use_track else mus):
 nf = C.get('night_from', DUR)
 if C.get('breeze', 0) > 0: place(S.breeze(DUR, r, level=0.7), 0, C['breeze'])  # 13 Dec 2026: no constant wind bed by default (Abundance); set "breeze": gain in finish.json only for windy outdoor stories
 place(S.bird_chirps(nf, r, density=0.55), 0, 0.3)
-if nf < DUR: place(S.crickets(DUR - nf, r), nf, 0.22)
+if nf < DUR and C.get('crickets', True): place(S.crickets(DUR - nf, r), nf, 0.22)  # 19 Dec 2026: "crickets": false for a storm at night
 if C.get('babble', True): place(S.babble(min(14, DUR), r, base=150, scale=1.0), 0, 0.05)  # 13 Dec 2026: "babble": false for places with no crowd (Eden)
 sx = C.get('sfx', {})
 if 'run' in sx:
@@ -63,6 +63,15 @@ if 'run' in sx:
 if 'thump' in sx: place(S.push_thump(r), sx['thump'], 0.9)
 for t0, t1, g in sx.get('walk', []):
     for t in np.arange(t0, t1, 0.52): place(S.stroll_step(r, scuff=1.0), t, g)
+# 19 Dec 2026 (Genesis 7): "rain": [[t0, t1, gain]] = heavy rain (dense patter + low wind), "water": [[t0, t1, gain]] = water lapping, "door": [t, ...] = a heavy wooden door swinging shut
+for t0, t1, g in sx.get('rain', []):
+    from scipy.signal import lfilter
+    n = int((t1 - t0) * SR); w = r.standard_normal(n); hiss = lfilter([0.18], [1, -0.82], w) - lfilter([0.05], [1, -0.985], w)  # band-limited hiss
+    drops = np.zeros(n); idx = r.integers(0, n, int((t1 - t0) * 260)); drops[idx] = r.uniform(0.3, 1.0, len(idx)); drops = lfilter([1], [1, -0.93], drops) * r.standard_normal(n) * 0.5
+    rn = hiss + drops; fade = np.minimum(1, np.arange(n) / (1.2 * SR)) * np.minimum(1, (n - np.arange(n)) / (1.0 * SR)); rn = rn / (np.abs(rn).max() + 1e-9) * fade
+    place(rn, t0, g); place(S.breeze(t1 - t0, r, level=0.8, gust=0.3, bright=500), t0, g * 0.6)
+for t0, t1, g in sx.get('water', []): place(S.water_bed(t1 - t0, r, close=0.7), t0, g)
+for t in sx.get('door', []): place(S.creak(1.1, r, rate0=70, rate1=120, scale=1.2), t, 0.35); place(S.push_thump(r), t + 1.1, 1.0)
 for t in sx.get('coins', []):
     for k in range(4): place(S.clink(r, dur=0.12, bright=1.2), t + k * 0.07 + r.uniform(0, 0.03), 0.18)
 for c in cuts[1:-1]: place(S.whoosh(0.45, r, peak=0.22), c - 0.22, 0.14)

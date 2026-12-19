@@ -1,0 +1,111 @@
+{
+ "mood": "bittersweet",
+ "babble": false,
+ "crickets": false,
+ "night_from": 23.2,
+ "hook": [
+  [
+   "NOAH DIDN'T",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "CLOSE THIS DOOR",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "SOMEONE ELSE DID",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 3.6,
+ "badges": [
+  [
+   9.8,
+   16.0,
+   "GENESIS 7:1"
+  ],
+  [
+   27.6,
+   33.2,
+   "GENESIS 7:16"
+  ],
+  [
+   42.9,
+   51.0,
+   "JOHN 10:9"
+  ]
+ ],
+ "gold": [
+  "NOAH",
+  "DOOR",
+  "GENESIS",
+  "ARK",
+  "GOD",
+  "HOUSEHOLD",
+  "WIFE",
+  "SONS",
+  "ANIMALS",
+  "TWO",
+  "SEVEN",
+  "FLOOD",
+  "LORD",
+  "SHUT",
+  "HUNDRED",
+  "LIVED",
+  "JESUS",
+  "SAVED",
+  "SON",
+  "ANYONE"
+ ],
+ "follow": 54.0,
+ "follow_sub": "for the next Bible story",
+ "sfx": {
+  "walk": [
+   [
+    14.8,
+    18.8,
+    0.16
+   ],
+   [
+    40.1,
+    42.5,
+    0.15
+   ],
+   [
+    49.6,
+    52.0,
+    0.12
+   ]
+  ],
+  "rain": [
+   [
+    23.2,
+    31.6,
+    0.5
+   ],
+   [
+    31.6,
+    34.6,
+    0.18
+   ],
+   [
+    37.3,
+    39.8,
+    0.16
+   ]
+  ],
+  "water": [
+   [
+    34.6,
+    37.4,
+    0.45
+   ]
+  ],
+  "door": [
+   29.5
+  ]
+ }
+}

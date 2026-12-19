@@ -1,0 +1,83 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "hook": [
+  [
+   "MOST PEOPLE",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "SKIP THIS PAGE",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "DON'T",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 3.9,
+ "badges": [
+  [
+   7.4,
+   15.6,
+   "MATTHEW 1:1"
+  ],
+  [
+   18.6,
+   26.0,
+   "MATTHEW 1:5"
+  ]
+ ],
+ "gold": [
+  "SKIP",
+  "NEW",
+  "TESTAMENT",
+  "MATTHEW'S",
+  "FAMILY",
+  "TREE",
+  "JESUS",
+  "DAVID",
+  "ABRAHAM",
+  "WOMEN",
+  "RAHAB",
+  "RUTH",
+  "JERICHO",
+  "ISRAEL",
+  "MOAB",
+  "GOD",
+  "SON",
+  "TODAY",
+  "THANDI",
+  "EMPTY",
+  "JOSEPH'S"
+ ],
+ "question": [
+  50.1,
+  52.3,
+  "WHOSE NAME WOULD|YOU LEAVE OUT?"
+ ],
+ "follow": 54.7,
+ "follow_sub": "next: Matthew 1:18-25",
+ "sfx": {
+  "walk": [
+   [
+    9.3,
+    11.7,
+    0.15
+   ],
+   [
+    11.8,
+    14.4,
+    0.14
+   ],
+   [
+    38.8,
+    41.2,
+    0.13
+   ]
+  ]
+ }
+}
