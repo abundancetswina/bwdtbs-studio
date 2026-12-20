@@ -1,0 +1,97 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "THE DOVE CAME BACK",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "WITH A LEAF",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "NOAH STAYED",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 4.1,
+ "badges": [
+  [
+   9.5,
+   15.5,
+   "GENESIS 8:1"
+  ],
+  [
+   24.4,
+   30.4,
+   "GENESIS 8:11"
+  ],
+  [
+   35.7,
+   42.0,
+   "GENESIS 8:16"
+  ],
+  [
+   45.6,
+   51.9,
+   "MATTHEW 24:35"
+  ]
+ ],
+ "gold": [
+  "DOVE",
+  "LEAF",
+  "NOAH",
+  "GENESIS",
+  "FLOOD",
+  "GOD",
+  "REMEMBERED",
+  "ARARAT",
+  "WEEK",
+  "OLIVE",
+  "DRY",
+  "SPEAKS",
+  "ARK",
+  "JESUS",
+  "WORDS",
+  "SON",
+  "WAITING"
+ ],
+ "follow": 56.3,
+ "follow_sub": "next: Genesis 8:20-22",
+ "sfx": {
+  "water": [
+   [
+    4.4,
+    10.4,
+    0.4
+   ],
+   [
+    10.4,
+    16.9,
+    0.3
+   ],
+   [
+    16.9,
+    25.4,
+    0.22
+   ],
+   [
+    25.4,
+    29.3,
+    0.2
+   ]
+  ],
+  "walk": [
+   [
+    42.0,
+    43.6,
+    0.15
+   ]
+  ]
+ }
+}

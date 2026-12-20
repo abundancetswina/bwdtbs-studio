@@ -328,7 +328,7 @@ const Serpent: React.FC<{f: number}> = ({f}) => {
   </group>;
 };
 const POT = [[0, 0], [0.1, 0], [0.17, 0.08], [0.2, 0.18], [0.17, 0.28], [0.09, 0.35], [0.08, 0.4], [0.12, 0.44], [0.105, 0.44], [0.065, 0.4], [0.07, 0.34]].map(([x, y]) => new THREE.Vector2(x, y));
-export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle' | 'pot' | 'manger' | 'wheel' | 'flowers' | 'lamb' | 'doormarks' | 'river' | 'cross' | 'cloth' | 'washline' | 'coins' | 'pasture' | 'grain' | 'sheaf' | 'altar' | 'crook' | 'beam' | 'warm' | 'tent' | 'star' | 'plank' | 'ribs' | 'ark' | 'rain' | 'arkin' | 'pairs' | 'flood' | 'cord' | 'famtree'; p: V3; s?: number; r?: number; o?: number | [number, number][]};
+export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle' | 'pot' | 'manger' | 'wheel' | 'flowers' | 'lamb' | 'doormarks' | 'river' | 'cross' | 'cloth' | 'washline' | 'coins' | 'pasture' | 'grain' | 'sheaf' | 'altar' | 'crook' | 'beam' | 'warm' | 'tent' | 'star' | 'plank' | 'ribs' | 'ark' | 'rain' | 'arkin' | 'pairs' | 'flood' | 'cord' | 'famtree' | 'dove' | 'doveleaf' | 'peaks'; p: V3; s?: number; r?: number; o?: number | [number, number][]};
 // 19 Dec 2026 (Genesis 7, Matthew 1): 'ark' = the finished ark (long wooden hull, roof, window band, side door + ramp; `o` 0 = door open, 1 = shut, keyframable);
 // 'rain' = heavy rain falling in a 30 x 30 m column around p; 'arkin' = inside the ark (closed wooden hold, beams, straw, animals in stalls, hanging lamp; camera goes inside);
 // 'pairs' = animals walking two by two toward +x (ox, donkey, sheep pairs); 'flood' = wide water surface at p[1] with slow swell (no people in it); 'cord' = a scarlet cord hanging from a window (Rahab, Joshua 2:18).
@@ -385,6 +385,24 @@ const FamTree: React.FC = () => <group rotation={[-Math.PI / 2, 0, 0]}>
     {[0, 1].map((k) => <mesh key={k} position={[0, 0.008 - k * 0.016, 0.001]}><planeGeometry args={[0.07 - k * 0.02, 0.006]} /><meshBasicMaterial color="#2a2a30" /></mesh>)}</group>)}
   {Array.from({length: 8}).map((_, k) => { const a = (k / 8) * Math.PI * 2; return <mesh key={'d' + k} position={[0.06 + Math.cos(a) * 0.05, 0.13 + Math.sin(a) * 0.026, 0.002]} rotation={[0, 0, a + Math.PI / 2]}><planeGeometry args={[0.02, 0.004]} /><meshBasicMaterial color="#8a8a90" /></mesh>; })}
 </group>;
+// 20 Dec 2026 (Genesis 8): 'dove' = a white dove; `o` (keyframable 0..1) moves it along its flight line (8 m forward along local +x, rising 2.5 m) with flapping wings;
+// without `o` it sits with folded wings. 'doveleaf' = the same dove carrying a fresh olive leaf in its beak (Genesis 8:11). 'peaks' = rocky mountain tops just above the water (Genesis 8:4-5).
+const DoveP: React.FC<{f: number; o?: Prop['o']; lf: number; leaf?: boolean}> = ({f, o, lf, leaf}) => { const fly = o !== undefined, t = fly ? okf(o, lf) : 0;
+  const fl = fly ? Math.sin(f * 0.9) * 0.9 : 0, bob = fly ? Math.sin(f * 0.9 + 1) * 0.04 : Math.sin(f / 20) * 0.005;
+  return <group position={[t * 8, t * 2.5 + bob, 0]} rotation={[0, 0, fly ? 0.12 : 0]}>
+    <mesh castShadow scale={[1.6, 0.85, 0.85]}><sphereGeometry args={[0.09, 16, 12]} /><meshStandardMaterial color="#f6f4ee" roughness={0.6} /></mesh>
+    <mesh position={[0.13, 0.07, 0]} castShadow><sphereGeometry args={[0.055, 14, 10]} /><meshStandardMaterial color="#f8f6f0" roughness={0.6} /></mesh>
+    <mesh position={[0.19, 0.06, 0]} rotation={[0, 0, -Math.PI / 2]}><coneGeometry args={[0.014, 0.05, 6]} /><meshStandardMaterial color="#c89a7a" /></mesh>
+    {[-1, 1].map((sd) => <mesh key={sd} position={[0.155, 0.085, sd * 0.04]}><sphereGeometry args={[0.009, 6, 5]} /><meshBasicMaterial color="#1a1410" /></mesh>)}
+    <mesh position={[-0.17, 0.01, 0]} rotation={[0, 0, -0.15]} scale={[1, 0.18, 1]} castShadow><boxGeometry args={[0.16, 0.1, 0.11]} /><meshStandardMaterial color="#ecebe4" roughness={0.7} /></mesh>
+    {[-1, 1].map((sd) => <group key={'w' + sd} position={[0.0, 0.05, sd * 0.06]} rotation={[sd * (fly ? fl : -0.15), 0, 0]}>
+      <mesh position={[-0.03, 0, sd * (fly ? 0.13 : 0.02)]} scale={[1, 0.12, 1]} castShadow><boxGeometry args={[fly ? 0.2 : 0.22, 0.1, fly ? 0.26 : 0.06]} /><meshStandardMaterial color="#eeede6" roughness={0.7} /></mesh></group>)}
+    {leaf && <group position={[0.22, 0.05, 0.015]} rotation={[0.3, 0.2, -0.5]}>
+      <mesh scale={[1, 0.25, 0.32]} castShadow><sphereGeometry args={[0.06, 12, 8]} /><meshStandardMaterial color="#6e8a3a" roughness={0.6} /></mesh>
+      <mesh position={[-0.05, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.003, 0.003, 0.05, 4]} /><meshStandardMaterial color="#5a4a2a" /></mesh></group>}
+  </group>; };
+const PeaksP: React.FC = () => <group>{[[0, 0, 7, 3.2], [-14, -6, 5, 2.2], [12, -10, 6, 2.6], [-26, -18, 8, 3.6]].map(([x, z, r, h], i) =>
+  <mesh key={i} position={[x, h / 2 - 0.4, z]} castShadow receiveShadow scale={[1, h / r, 0.8]}><dodecahedronGeometry args={[r, 1]} />{pm('stone', ['#8a7c66', '#7e7260', '#94866e', '#857864'][i], 170 + i)}</mesh>)}</group>;
 export const Props: React.FC<{items: Prop[]; f?: number; lf?: number}> = ({items, f = 0, lf}) => <>
   {items.map((it, i) => <group key={i} position={it.p} scale={it.s ?? 1} rotation={[0, it.r ?? 0, 0]}>
     {it.k === 'bread' && <mesh position={[0, 0.06, 0]} castShadow scale={[1, 0.45, 1]}><sphereGeometry args={[0.16, 14, 10]} />{std('#c88a48')}</mesh>}
@@ -426,6 +444,8 @@ export const Props: React.FC<{items: Prop[]; f?: number; lf?: number}> = ({items
     {it.k === 'flood' && <FloodP f={f} />}
     {it.k === 'cord' && <CordP f={f} />}
     {it.k === 'famtree' && <FamTree />}
+    {(it.k === 'dove' || it.k === 'doveleaf') && <DoveP f={f} o={it.o} lf={lf ?? f} leaf={it.k === 'doveleaf'} />}
+    {it.k === 'peaks' && <PeaksP />}
     {it.k === 'warm' && <pointLight color="#ffb868" intensity={4.5} distance={9} decay={1.5} />}
     {/* 'cloth' (folded robe), 'washline' (a robe drying on a rope), 'coins' (spilled on the floor): 16 Dec 2026, lf03 */}
     {it.k === 'cloth' && [0, 1, 2].map((j) => <mesh key={j} position={[j * 0.012, 0.035 + j * 0.05, 0]} rotation={[0, j * 0.06, 0]} castShadow receiveShadow><boxGeometry args={[0.5 - j * 0.03, 0.05, 0.36 - j * 0.02]} />{pm('cloth', j % 2 ? '#e8dcc0' : '#f2e8d2', 95 + j)}</mesh>)}

@@ -1,0 +1,223 @@
+{
+ "title": [
+  "I KEEP FALLING",
+  "INTO THE SAME SIN"
+ ],
+ "title_until": 4.4,
+ "title_big2": true,
+ "chapters": [
+  [
+   53.5,
+   "CHAPTER 1",
+   "The joke"
+  ],
+  [
+   117.4,
+   "CHAPTER 2",
+   "After closing"
+  ],
+  [
+   280.0,
+   "CHAPTER 3",
+   "No excuses"
+  ],
+  [
+   339.3,
+   "FOR TODAY",
+   "Three things to try"
+  ],
+  [
+   391.9,
+   "A PRAYER",
+   "When it keeps happening"
+  ]
+ ],
+ "badges": [
+  [
+   146.5,
+   153.3,
+   "1 JOHN 1:8"
+  ],
+  [
+   158.9,
+   167.9,
+   "1 JOHN 1:9"
+  ],
+  [
+   180.8,
+   192.2,
+   "1 JOHN 2:1"
+  ],
+  [
+   244.7,
+   258.4,
+   "JAMES 3:9-10"
+  ]
+ ],
+ "cards": [
+  [
+   345.1,
+   356.9,
+   "1",
+   "NAME IT TO GOD",
+   "1 John 1:9"
+  ],
+  [
+   357.4,
+   365.2,
+   "2",
+   "REMEMBER WHO STANDS FOR YOU",
+   "1 John 2:1"
+  ],
+  [
+   365.7,
+   375.9,
+   "3",
+   "REPAIR WITHOUT EXCUSES",
+   "Say it. Accept the cost."
+  ]
+ ],
+ "question": [
+  410.4,
+  417.0,
+  "WHO DO YOU NEED TO|MAKE SOMETHING RIGHT WITH?"
+ ],
+ "subscribe": 417.2,
+ "music": [
+  {
+   "file": "this_too_shall_pass_scott_buckley.mp3",
+   "offset": 40,
+   "from": 0,
+   "to": 167.9
+  },
+  {
+   "file": "resolutions_scott_buckley.mp3",
+   "offset": 20,
+   "from": 167.9,
+   "to": 419.2
+  }
+ ],
+ "music_level": 0.55,
+ "amb": [
+  [
+   0,
+   42.57,
+   "room"
+  ],
+  [
+   42.57,
+   47.97,
+   "night"
+  ],
+  [
+   47.97,
+   107.57,
+   "room"
+  ],
+  [
+   107.57,
+   112.43,
+   "day"
+  ],
+  [
+   112.43,
+   121.13,
+   "room"
+  ],
+  [
+   121.13,
+   124.97,
+   "night"
+  ],
+  [
+   124.97,
+   159.27,
+   "room"
+  ],
+  [
+   159.27,
+   167.8,
+   "wild"
+  ],
+  [
+   167.8,
+   181.17,
+   "room"
+  ],
+  [
+   181.17,
+   221.7,
+   "wild"
+  ],
+  [
+   221.7,
+   285.27,
+   "room"
+  ],
+  [
+   285.27,
+   339.17,
+   "night"
+  ],
+  [
+   339.17,
+   344.97,
+   "day"
+  ],
+  [
+   344.97,
+   351.1,
+   "room"
+  ],
+  [
+   351.1,
+   365.57,
+   "wild"
+  ],
+  [
+   365.57,
+   371.73,
+   "night"
+  ],
+  [
+   371.73,
+   404.9,
+   "room"
+  ],
+  [
+   404.9,
+   410.07,
+   "wild"
+  ],
+  [
+   410.07,
+   414.67,
+   "room"
+  ],
+  [
+   414.67,
+   419.23,
+   "day"
+  ]
+ ],
+ "walk": [],
+ "gold": [
+  "SORRY",
+  "AGAIN",
+  "SIN",
+  "CONFESS",
+  "FAITHFUL",
+  "JUST",
+  "FORGIVE",
+  "CLEANSE",
+  "ADVOCATE",
+  "JESUS",
+  "LIKENESS",
+  "SIMILITUDE",
+  "EXCUSE",
+  "FAIR",
+  "NAME",
+  "REPAIR",
+  "RIGHT"
+ ]
+}

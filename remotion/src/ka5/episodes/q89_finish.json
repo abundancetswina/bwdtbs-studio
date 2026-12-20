@@ -1,0 +1,88 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "hook": [
+  [
+   "ONE TAP",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "AND THE WHOLE CLASS",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "SEES IT",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 4.3,
+ "badges": [
+  [
+   16.9,
+   26.2,
+   "MATTHEW 1:19"
+  ],
+  [
+   28.9,
+   37.3,
+   "MATTHEW 1:21"
+  ],
+  [
+   40.6,
+   44.7,
+   "MATTHEW 1:23"
+  ]
+ ],
+ "gold": [
+  "TAP",
+  "CLASS",
+  "SCREENSHOT",
+  "MATTHEW",
+  "JOSEPH",
+  "MARY",
+  "CHILD",
+  "HOLY",
+  "SPIRIT",
+  "SHAME",
+  "PUBLIC",
+  "DREAM",
+  "ANGEL",
+  "SON",
+  "JESUS",
+  "SAVE",
+  "IMMANUEL",
+  "GOD",
+  "TODAY",
+  "THANDI",
+  "SIPHO"
+ ],
+ "question": [
+  52.6,
+  55.1,
+  "WHAT WOULD|YOU DO?"
+ ],
+ "follow": 55.2,
+ "follow_sub": "next: Matthew 2:1-12",
+ "sfx": {
+  "walk": [
+   [
+    4.6,
+    6.4,
+    0.14
+   ],
+   [
+    37.4,
+    41.0,
+    0.14
+   ],
+   [
+    41.0,
+    44.6,
+    0.12
+   ]
+  ]
+ }
+}

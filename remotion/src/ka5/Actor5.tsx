@@ -69,6 +69,9 @@ export const CAST5: Record<string, C3> = {
   wifeb: {skin: '#8a5a3c', robe: '#3e6a6a', belt: '#c8a050', veil: '#d8c0a0', h: 0.97, flare: 0.62, hx: 0.94, hy: 1.04},
   wifec: {skin: '#a06c48', robe: '#8a6a3a', belt: '#5a3a1a', veil: '#f0e4c8', h: 0.94, flare: 0.6, hx: 0.93, hy: 1.04},
   rahab: {skin: '#a87450', robe: '#7a2a3a', belt: '#e6b434', veil: '#e0c890', rings: true, h: 0.98, flare: 0.62, hx: 0.94, hy: 1.04},
+  // 20 Dec 2026 (Matthew 1:18-25): Joseph and Mary (no earlier episode showed them); a young betrothed couple of Galilee, plain working clothes
+  joseph: {skin: '#9a6a46', robe: '#8a6a44', belt: '#4a3420', wrap: '#e0d2b0', band: '#8a6a44', hair: '#2a1a10', hairStyle: 'short', beard: '#2a1a10', beardStyle: 'short', h: 1.03},
+  mary: {skin: '#a87450', robe: '#3e5a8a', belt: '#d8c8a0', veil: '#e8dcc0', h: 0.95, flare: 0.6, hx: 0.94, hy: 1.03},
   balaam: {skin: '#b48058', robe: '#d8c8a4', mantle: '#5a2a4a', belt: '#c8a050', wrap: '#5a2a4a', band: '#e6b434', beard: '#6a6064', beardStyle: 'full', brow: '#5a5054', h: 1.06, hx: 0.96, hy: 1.06},
   // 18 Dec 2026 (lf04, modern phone shop in Paarl): two customers waiting in the queue
   customer: {skin: '#8a5a3c', robe: '#c9c2b2', pants: '#3a3a42', shoes: '#2c2c32', sleeves: 'short', stripe: '#6a7a8a', hair: '#15100d', hairStyle: 'short', beard: '#15100d', beardStyle: 'short', h: 1.05, w: 1.06, hx: 1.0, hy: 1.0},
