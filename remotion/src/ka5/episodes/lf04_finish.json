@@ -219,5 +219,7 @@
   "NAME",
   "REPAIR",
   "RIGHT"
- ]
+ ],
+ "question_y": 640,
+ "subscribe_y": 720
 }

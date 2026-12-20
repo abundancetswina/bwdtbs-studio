@@ -134,12 +134,14 @@ def draw(im, t):
     qs, qe, qt = C.get('question', [0, 0, ''])
     if qs <= t < qe:
         a = alpha(t, qs, qe, 0.4); lines = qt.split('|'); hh = 90 * len(lines) + 70
-        d.rounded_rectangle([260, 200, W - 260, 200 + hh], 40, fill=(20, 12, 18, int(190 * a)))
-        for i, ln in enumerate(lines): ctext(d, 235 + i * 90, ln, font(64), (255, 207, 74, int(255 * a)) if i == 0 else (255, 255, 255, int(255 * a)))
+        qy = C.get('question_y', 200)  # 20 Dec 2026 (lf04 QA): finish.json can move the card off the face
+        d.rounded_rectangle([260, qy, W - 260, qy + hh], 40, fill=(20, 12, 18, int(190 * a)))
+        for i, ln in enumerate(lines): ctext(d, qy + 35 + i * 90, ln, font(64), (255, 207, 74, int(255 * a)) if i == 0 else (255, 255, 255, int(255 * a)))
     ss = C.get('subscribe', DUR)
     if t >= ss:
-        a = min(1, (t - ss) / 0.5); d.rounded_rectangle([W / 2 - 330, 300, W / 2 + 330, 470], 46, fill=(205, 32, 31, int(240 * a)))
-        ctext(d, 318, 'SUBSCRIBE', font(84), (255, 255, 255, int(255 * a))); ctext(d, 418, 'for the next Bible story', font(34), (255, 236, 236, int(255 * a)))
+        sy = C.get('subscribe_y', 300)  # 20 Dec 2026 (lf04 QA): finish.json can move the card off the face
+        a = min(1, (t - ss) / 0.5); d.rounded_rectangle([W / 2 - 330, sy, W / 2 + 330, sy + 170], 46, fill=(205, 32, 31, int(240 * a)))
+        ctext(d, sy + 18, 'SUBSCRIBE', font(84), (255, 255, 255, int(255 * a))); ctext(d, sy + 118, 'for the next Bible story', font(34), (255, 236, 236, int(255 * a)))
     for t0, t1, ws, who in cues:
         if t0 <= t < t1:
             f = font(50); sp = d.textlength(' ', font=f); wl = [d.textlength(w, font=f) for w in ws]; tw = sum(wl) + sp * (len(ws) - 1)

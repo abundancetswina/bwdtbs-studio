@@ -47,9 +47,9 @@
    "Romans 8:1"
   ],
   "notes": "God sees believers clothed in Christ's righteousness and welcomes them because of Jesus; He sees them fully, including their sin, and loves them.",
-  "status": "scheduled 2026-12-20 15:00 (YouTube regularVideo, Buffer 6b24cd1593eccca857b6b612)",
+  "status": "scheduled 2026-12-20 15:00 (YouTube regularVideo, Buffer 6b24cd1593eccca857b6b612; was in error after an early send attempt on 19 Dec, rescheduled 20 Dec)",
   "planned_sunday": "2026-12-20",
-  "next_steps": "Done. Finished 18 Dec 2026: independent QA 8/10 PUBLISH AFTER FIXES (title subline unreadable, take-away card over a badge); both fixed in finishing only; 91 MB two-pass encode. After it posts, lfwork work/lf03 can be cleaned.",
+  "next_steps": "Done. After it posts, lfwork work/lf03 can be cleaned.",
   "script": "scripts/longform/lf03_script.json",
   "episode": "remotion/src/ka5/episodes/lf03.ts",
   "generator": "ka_docs/longform/lf03_shots.py",
@@ -60,18 +60,22 @@
  {
   "id": "lf04",
   "title": "I keep falling into the same sin.",
-  "status": "script PASS + voices + 84 shots + stills QA done 2026-12-18; chunks c00-c06 (7/13) rendered 2026-12-19",
+  "status": "scheduled 2026-12-23 15:00 (YouTube regularVideo, Buffer 6b277f6b425e7504c48a53f8)",
   "planned_wednesday": "2026-12-23",
-  "next_steps": "DUE WEDNESDAY 23 DEC 2026 15:00. Done 18 Dec: script (fact-check PASS, 0 required + 3 optional fixes), free Chatterbox voices (narr, lutho, brother, customer; 419.9 s, made with ka_docs/v6_voice_chatterbox_resume.py because the one-pass tool ran out of memory), lip sync + mouth shapes, 84 shots (12,577 frames, rig 'v6', sets shop/street/room/wild), registered in Root.tsx, stills QA (18 shots reframed). voice.flac + segs.json are on lfwork work/lf04 (convert to work/lf04/voice.wav on main's work dir before finishing). Sat 19 Dec: chunks c00-c06 rendered and on lfwork work/lf04 (about 14 min each). Sun 20 Dec, after the Shorts: bundle, then `bash ka_docs/longform/render_chunks.sh lf04 12577 <bundle> 6` for the last 6 chunks c07-c12 (it skips chunks already on lfwork; set up the lfwork worktree at /home/claude/lfwork first). Mon 21 Dec: remaining chunks, concat, write lf04_finish.json (copy lf03_finish.json: title ['I KEEP FALLING','INTO THE SAME SIN'] with title_big2, chapters at the chapter-start lines 6, 15, 31 + 41 three things, 47 prayer; badges for 1 John 1:8, 1:9, 2:1 and James 3:9-10; take-away cards; amb 'room' for shop interiors, 'night' street, 'day' wild), v5_finish_wide.py, independent QA, one round of fixes, encode_under.sh with absolute paths, videos branch, Buffer YouTube Wed 23 Dec 15:00 (needs >= 24 h 15 min after q67 Mon 21 Dec 16:00: OK).",
+  "next_steps": "Done 20 Dec 2026: last 6 chunks rendered (c07-c12), concatenated, finished (lf04_finish.json), independent QA 7/10 PUBLISH AFTER FIXES (question card and Subscribe card covered faces -> moved lower with new finish.json keys question_y / subscribe_y; nice-to-have left: overexposed shop close-ups, tight crops, empty-chair shots), two-pass 91 MB, videos branch, Buffer YouTube Wed 23 Dec 15:00. After it posts, lfwork work/lf04 can be cleaned.",
   "setting": "modern",
   "script": "scripts/longform/lf04_script.json",
   "episode": "remotion/src/ka5/episodes/lf04.ts",
-  "generator": "ka_docs/longform/lf04_shots.py"
+  "generator": "ka_docs/longform/lf04_shots.py",
+  "publish": "2026-12-23T15:00:00+02:00",
+  "video": "videos branch lf04.mp4",
+  "buffer_post": "6b277f6b425e7504c48a53f8"
  },
  {
   "id": "lf05",
   "title": "God, are You angry with me?",
-  "status": "queued"
+  "status": "queued",
+  "next_steps": "NOT STARTED. Sun 27 Dec 15:00 is the next long-video slot. Per STORY_V6.md / STORY_ROADMAP.md (19 Dec) Sundays become The Bible Explained (a Genesis survey) and personal topics like this one move to Wednesdays: so plan the first Genesis Bible Explained episode for Sun 27 Dec (new id, unused number) and this topic for Wed 30 Dec. Mon 21 Dec: script + separate fact-check before voices + free Chatterbox voices + shot list (rig v7) + stills; Tue-Thu render chunks; Fri finish + QA + schedule. If it cannot be ready, move it to the next long-video slot and say so."
  },
  {
   "id": "lf06",
