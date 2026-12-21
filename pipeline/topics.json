@@ -561,19 +561,21 @@
    "n": 90,
    "title": "Two responses to one King",
    "format": "A",
-   "status": "queued",
+   "status": "in_progress",
    "lane": "gospel",
    "passage": "Matthew 2:1–12",
-   "notes": "Contrast Herod’s fear with the visitors’ worship. A teammate earns the captaincy you wanted. What do you do when someone else receives the honour?"
+   "notes": "Contrast Herod’s fear with the visitors’ worship. A teammate earns the captaincy you wanted. What do you do when someone else receives the honour?",
+   "assigned": "2026-12-21"
   },
   {
    "n": 87,
    "title": "Genesis: The First Altar After the Flood",
    "format": "A",
-   "status": "queued",
+   "status": "in_progress",
    "lane": "series",
    "passage": "Genesis 8:20–22",
-   "story": "The first thing Noah builds after leaving the ark is an altar. Let the sound of stones replace the rain."
+   "story": "The first thing Noah builds after leaving the ark is an altar. Let the sound of stones replace the rain.",
+   "assigned": "2026-12-21"
   },
   {
    "n": 91,
@@ -791,6 +793,25 @@
    "lane": "gospel",
    "passage": "Matthew 5:1–12",
    "notes": "Jesus sees the crowds, goes up on a mountain and teaches His disciples (5:1-2). Focus on 2-3 Beatitudes (e.g. 5:3, 5:4, 5:9), Jesus' words exact. No prosperity promise. Modern scene: a learner who is always last to be picked; ask who we would notice today."
+  },
+  {
+   "n": 101,
+   "title": "Genesis: The God Who Sees",
+   "format": "A",
+   "status": "queued",
+   "lane": "series",
+   "passage": "Genesis 16:1–16",
+   "notes": "Sarai gives Hagar to Abram; Hagar flees into the wilderness; the Angel of the LORD finds her by a spring (16:7) and she calls Him 'You-Are-the-God-Who-Sees' (16:13). Keep Sarai, Abram and Hagar's choices factual, no invented argument. Angel of the LORD as light/figure without depicting God the Father. Connection: Jesus sees the overlooked (e.g. John 4) - keep interpretive.",
+   "story": "A woman alone at a spring in the desert, running from the only home she has. Someone finds her there."
+  },
+  {
+   "n": 102,
+   "title": "Salt that stays salty",
+   "format": "A",
+   "status": "queued",
+   "lane": "gospel",
+   "passage": "Matthew 5:13–16",
+   "notes": "Right after the Beatitudes, Jesus says 'You are the salt of the earth' and 'You are the light of the world' (5:13-14), lamp on a lampstand (5:15), good works that glorify the Father (5:16). Jesus' words exact. Modern scene: a learner who could quietly hide that she prays before lunch; what does letting light shine look like without showing off (cf. 6:1)?"
   }
  ]
 }
