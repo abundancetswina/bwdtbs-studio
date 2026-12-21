@@ -561,21 +561,23 @@
    "n": 90,
    "title": "Two responses to one King",
    "format": "A",
-   "status": "in_progress",
+   "status": "done",
    "lane": "gospel",
    "passage": "Matthew 2:1–12",
    "notes": "Contrast Herod’s fear with the visitors’ worship. A teammate earns the captaincy you wanted. What do you do when someone else receives the honour?",
-   "assigned": "2026-12-21"
+   "assigned": "2026-12-21",
+   "made": "2026-12-21"
   },
   {
    "n": 87,
    "title": "Genesis: The First Altar After the Flood",
    "format": "A",
-   "status": "in_progress",
+   "status": "done",
    "lane": "series",
    "passage": "Genesis 8:20–22",
    "story": "The first thing Noah builds after leaving the ark is an altar. Let the sound of stones replace the rain.",
-   "assigned": "2026-12-21"
+   "assigned": "2026-12-21",
+   "made": "2026-12-21"
   },
   {
    "n": 91,

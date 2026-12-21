@@ -72,6 +72,13 @@ for t0, t1, g in sx.get('rain', []):
     place(rn, t0, g); place(S.breeze(t1 - t0, r, level=0.8, gust=0.3, bright=500), t0, g * 0.6)
 for t0, t1, g in sx.get('water', []): place(S.water_bed(t1 - t0, r, close=0.7), t0, g)
 for t in sx.get('door', []): place(S.creak(1.1, r, rate0=70, rate1=120, scale=1.2), t, 0.35); place(S.push_thump(r), t + 1.1, 1.0)
+# 21 Dec 2026 (Genesis 8:20): "fire": [[t0, t1, gain]] = an open fire (soft low roar + random crackles)
+for t0, t1, g in sx.get('fire', []):
+    from scipy.signal import lfilter
+    n = int((t1 - t0) * SR); w = r.standard_normal(n); roar = lfilter([0.04], [1, -0.97], w)
+    cr = np.zeros(n); idx = r.integers(0, n, int((t1 - t0) * 9)); cr[idx] = r.uniform(0.2, 1.0, len(idx)); cr = lfilter([1], [1, -0.6], cr) * r.standard_normal(n)
+    fx = roar / (np.abs(roar).max() + 1e-9) * 0.5 + cr / (np.abs(cr).max() + 1e-9) * 0.7; fade = np.minimum(1, np.arange(n) / (0.6 * SR)) * np.minimum(1, (n - np.arange(n)) / (0.6 * SR))
+    place(fx * fade, t0, g)
 for t in sx.get('coins', []):
     for k in range(4): place(S.clink(r, dur=0.12, bright=1.2), t + k * 0.07 + r.uniform(0, 0.03), 0.18)
 for c in cuts[1:-1]: place(S.whoosh(0.45, r, peak=0.22), c - 0.22, 0.14)

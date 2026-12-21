@@ -328,7 +328,7 @@ const Serpent: React.FC<{f: number}> = ({f}) => {
   </group>;
 };
 const POT = [[0, 0], [0.1, 0], [0.17, 0.08], [0.2, 0.18], [0.17, 0.28], [0.09, 0.35], [0.08, 0.4], [0.12, 0.44], [0.105, 0.44], [0.065, 0.4], [0.07, 0.34]].map(([x, y]) => new THREE.Vector2(x, y));
-export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle' | 'pot' | 'manger' | 'wheel' | 'flowers' | 'lamb' | 'doormarks' | 'river' | 'cross' | 'cloth' | 'washline' | 'coins' | 'pasture' | 'grain' | 'sheaf' | 'altar' | 'crook' | 'beam' | 'warm' | 'tent' | 'star' | 'plank' | 'ribs' | 'ark' | 'rain' | 'arkin' | 'pairs' | 'flood' | 'cord' | 'famtree' | 'dove' | 'doveleaf' | 'peaks'; p: V3; s?: number; r?: number; o?: number | [number, number][]};
+export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle' | 'pot' | 'manger' | 'wheel' | 'flowers' | 'lamb' | 'doormarks' | 'river' | 'cross' | 'cloth' | 'washline' | 'coins' | 'pasture' | 'grain' | 'sheaf' | 'altar' | 'crook' | 'beam' | 'warm' | 'tent' | 'star' | 'plank' | 'ribs' | 'ark' | 'rain' | 'arkin' | 'pairs' | 'flood' | 'cord' | 'famtree' | 'dove' | 'doveleaf' | 'peaks' | 'altarfire'; p: V3; s?: number; r?: number; o?: number | [number, number][]};
 // 19 Dec 2026 (Genesis 7, Matthew 1): 'ark' = the finished ark (long wooden hull, roof, window band, side door + ramp; `o` 0 = door open, 1 = shut, keyframable);
 // 'rain' = heavy rain falling in a 30 x 30 m column around p; 'arkin' = inside the ark (closed wooden hold, beams, straw, animals in stalls, hanging lamp; camera goes inside);
 // 'pairs' = animals walking two by two toward +x (ox, donkey, sheep pairs); 'flood' = wide water surface at p[1] with slow swell (no people in it); 'cord' = a scarlet cord hanging from a window (Rahab, Joshua 2:18).
@@ -446,6 +446,13 @@ export const Props: React.FC<{items: Prop[]; f?: number; lf?: number}> = ({items
     {it.k === 'famtree' && <FamTree />}
     {(it.k === 'dove' || it.k === 'doveleaf') && <DoveP f={f} o={it.o} lf={lf ?? f} leaf={it.k === 'doveleaf'} />}
     {it.k === 'peaks' && <PeaksP />}
+    {/* 21 Dec 2026 (Genesis 8:20, q87): 'altarfire' = fire and a column of smoke on top of the 'altar' (place it at the altar's position; only fire and smoke, never an animal) */}
+    {it.k === 'altarfire' && <group position={[0, 0.66, 0]}>
+      {Array.from({length: 12}).map((_, j) => { const a = j * 2.3, rr = 0.05 + (j % 4) * 0.05, fl = 1 + 0.25 * Math.sin(f / 2.7 + j * 1.7) + 0.12 * Math.sin(f / 1.3 + j); return <mesh key={'fl' + j} position={[Math.cos(a) * rr, 0.1 * fl + (j % 4 === 0 ? 0.06 : 0), Math.sin(a) * rr * 0.8]} rotation={[0, 0, Math.sin(f / 4 + j) * 0.12]} scale={[1, fl, 1]}><coneGeometry args={[0.07 - (j % 4) * 0.01, 0.34 - (j % 4) * 0.05, 7]} /><meshBasicMaterial color={['#ffd860', '#ff9a2a', '#ff6a1a', '#ffb84a'][j % 4]} transparent opacity={0.8} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>; })}
+      <mesh position={[0, 0.03, 0]} scale={[1, 0.25, 0.7]}><sphereGeometry args={[0.32, 12, 8]} /><meshBasicMaterial color="#ff8a30" transparent opacity={0.5} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>
+      {Array.from({length: 40}).map((_, j) => { const a = ((f + j * 6) % 240) / 240; return <mesh key={'sm' + j} position={[Math.sin(a * 5 + j) * (0.05 + a * 0.35) + a * a * 1.2, 0.45 + a * 7, Math.cos(a * 4 + j) * (0.05 + a * 0.3)]}><sphereGeometry args={[0.1 + a * 0.5, 12, 10]} /><meshBasicMaterial color="#ece6de" transparent opacity={(1 - a) * 0.12 * Math.min(1, a * 10)} depthWrite={false} /></mesh>; })}
+      <pointLight position={[0, 0.4, 0]} color="#ff9a40" intensity={4 + Math.sin(f / 2.3) * 0.8} distance={7} decay={1.6} />
+    </group>}
     {it.k === 'warm' && <pointLight color="#ffb868" intensity={4.5} distance={9} decay={1.5} />}
     {/* 'cloth' (folded robe), 'washline' (a robe drying on a rope), 'coins' (spilled on the floor): 16 Dec 2026, lf03 */}
     {it.k === 'cloth' && [0, 1, 2].map((j) => <mesh key={j} position={[j * 0.012, 0.035 + j * 0.05, 0]} rotation={[0, j * 0.06, 0]} castShadow receiveShadow><boxGeometry args={[0.5 - j * 0.03, 0.05, 0.36 - j * 0.02]} />{pm('cloth', j % 2 ? '#e8dcc0' : '#f2e8d2', 95 + j)}</mesh>)}

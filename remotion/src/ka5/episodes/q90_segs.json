@@ -1,0 +1,106 @@
+[
+ {
+  "who": "narr",
+  "text": "The class captain is announced. It isn't Sipho. Hold that thought.",
+  "gap": 0.3,
+  "start": 0.25,
+  "end": 4.725,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Matthew 2. Wise men, star-watchers from the East, come to Jerusalem. Verse 2:",
+  "gap": 0.12,
+  "start": 5.025,
+  "end": 11.01,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“…Where is He who has been born King of the Jews? For we have seen His star in the East and have come to worship Him.”",
+  "gap": 0.35,
+  "start": 11.13,
+  "end": 17.41,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "King Herod, ruler of Judea under Rome, hears it. Verse 3:",
+  "gap": 0.12,
+  "start": 17.76,
+  "end": 21.955,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“When Herod the king heard this, he was troubled, and all Jerusalem with him.”",
+  "gap": 0.35,
+  "start": 22.075,
+  "end": 26.49,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "He says he wants to worship too. He doesn't.",
+  "gap": 0.3,
+  "start": 26.84,
+  "end": 29.805,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Herod sends them to Bethlehem, and the star goes before them to the Child. Verse 11:",
+  "gap": 0.12,
+  "start": 30.105,
+  "end": 35.095,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“…they saw the young Child with Mary His mother, and fell down and worshiped Him.”",
+  "gap": 0.35,
+  "start": 35.215,
+  "end": 39.655,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Herod saw a rival. They saw a King to worship: Jesus, God the Son.",
+  "gap": 0.45,
+  "start": 40.005,
+  "end": 45.41,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Now, today. Thandi got the badge Sipho wanted.",
+  "gap": 0.3,
+  "start": 45.86,
+  "end": 49.085,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "learner",
+  "text": "Congratulations, Captain.",
+  "gap": 0.3,
+  "start": 49.385,
+  "end": 50.84,
+  "voice": "chatterbox"
+ },
+ {
+  "who": "narr",
+  "text": "When someone else gets the honour you wanted, what do you do?",
+  "gap": 0.3,
+  "start": 51.14,
+  "end": 54.045,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Follow so you don't miss the next one.",
+  "gap": 1.2,
+  "start": 54.345,
+  "end": 56.645,
+  "voice": "elevenlabs"
+ }
+]

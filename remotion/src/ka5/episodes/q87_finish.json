@@ -1,0 +1,89 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "NOAH LEFT THE ARK",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "THE FIRST THING",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "HE BUILT…",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 4.4,
+ "badges": [
+  [
+   10.4,
+   18.6,
+   "GENESIS 8:20"
+  ],
+  [
+   23.7,
+   31.8,
+   "GENESIS 8:22"
+  ],
+  [
+   45.4,
+   53.3,
+   "EPHESIANS 5:2"
+  ]
+ ],
+ "gold": [
+  "NOAH",
+  "ARK",
+  "HOUSE",
+  "FLOOD",
+  "GENESIS",
+  "ALTAR",
+  "LORD",
+  "WORSHIP",
+  "PROMISE",
+  "HARVEST",
+  "NIGHT",
+  "HEART",
+  "GOD",
+  "PAUL",
+  "JESUS",
+  "CHRIST",
+  "LOVED",
+  "OFFERING",
+  "SON"
+ ],
+ "follow": 56.3,
+ "follow_sub": "next: Genesis 9:8-17",
+ "sfx": {
+  "walk": [
+   [
+    0.4,
+    4.6,
+    0.14
+   ]
+  ],
+  "fire": [
+   [
+    14.5,
+    23.733333333333334,
+    0.22
+   ],
+   [
+    31.366666666666667,
+    40.2,
+    0.18
+   ],
+   [
+    56.13333333333333,
+    59.833333333333336,
+    0.2
+   ]
+  ]
+ }
+}

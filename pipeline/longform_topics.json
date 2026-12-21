@@ -72,10 +72,18 @@
   "buffer_post": "6b277f6b425e7504c48a53f8"
  },
  {
+  "id": "lf09",
+  "status": "in_progress",
+  "series": "The Bible Explained (Sunday)",
+  "slot": "2026-12-27 15:00 (YouTube regularVideo)",
+  "title": "How God Created the World (Genesis 1:1-2:3)",
+  "next_steps": "Mon 21 Dec: script written (scripts/lf09/script.json, remotion/src/ka5/episodes/lf09_lines.json, narrator only, about 1,210 words) + separate fact-check PASS after 2 required + 3 optional fixes; free Chatterbox narrator voice started after the Shorts (work/lf09 on lfwork); shot generator ka_docs/longform/lf09_shots.py (rig v7; wild/flood water, eden, village; God only as light). NEXT: if work/lf09/voice.wav + segs.json are on lfwork: v6_words check, generate lf09.ts, register LF09 in Root.tsx EPS, v5_mouth.py (no on-screen speakers), stills QA on EpisodeWide; Tue 22-Thu 24: render chunks of 4,000 frames (ka_docs/longform/render_chunks.sh); Fri 25: concat + lf09_finish.json (title HOW GOD CREATED THE WORLD, day-counter take-away cards, recap card, quiz card, prayer label, Subscribe; music Resolutions) + v5_finish_wide.py + encode_under.sh + independent QA agent + videos branch + Buffer YouTube regularVideo Sun 27 Dec 15:00 (needs one free Buffer place). If not ready, move to Sun 3 Jan and say so."
+ },
+ {
   "id": "lf05",
   "title": "God, are You angry with me?",
   "status": "queued",
-  "next_steps": "NOT STARTED. Sun 27 Dec 15:00 is the next long-video slot. Per STORY_V6.md / STORY_ROADMAP.md (19 Dec) Sundays become The Bible Explained (a Genesis survey) and personal topics like this one move to Wednesdays: so plan the first Genesis Bible Explained episode for Sun 27 Dec (new id, unused number) and this topic for Wed 30 Dec. Mon 21 Dec: script + separate fact-check before voices + free Chatterbox voices + shot list (rig v7) + stills; Tue-Thu render chunks; Fri finish + QA + schedule. If it cannot be ready, move it to the next long-video slot and say so."
+  "next_steps": "NOT STARTED. Now planned for Wed 30 Dec 15:00 (Faith in Real Life; Sundays are The Bible Explained from 27 Dec, see lf09). STORY_ROADMAP.md: Ayesha reads a rejected job application as divine rejection; her friend helps her tell discipline, suffering and condemnation apart (Rom 8:1, 31-39; Heb 12:5-11). Fri 25 Dec: script + separate fact-check before voices + free Chatterbox voices + shot list (rig v7) + stills; Sat 26-Mon 28: render chunks; Tue 29: finish + independent QA + schedule Wed 30 Dec 15:00. If it cannot be ready, move it to the next Wednesday slot and say so."
  },
  {
   "id": "lf06",

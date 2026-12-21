@@ -25,6 +25,8 @@ import {MOVE6, MOVE7, MOVECHK} from './ka5/episodes/style_move';
 import {Q85C} from './ka5/episodes/q85c';
 import {Q86} from './ka5/episodes/q86';
 import {Q89} from './ka5/episodes/q89';
+import {Q87} from './ka5/episodes/q87';
+import {Q90} from './ka5/episodes/q90';
 import {Q88} from './ka5/episodes/q88';
 import {LF04} from './ka5/episodes/lf04';
 import {Q58} from './ka5/episodes/q58';
@@ -33,7 +35,7 @@ import {LF03} from './ka5/episodes/lf03';
 import {MODERN_TEST} from './ka5/episodes/modern_test';
 import {CastSheet} from './ka5/CastSheet';
 import {CastCompare} from './ka5/CastCompare';
-const EPS: Record<string, any> = {ryr: RYR, q61: Q61, q53: Q53, q62: Q62, q84: Q84, lf01: LF01, q63: Q63, q54: Q54, q64: Q64, q55: Q55, q65: Q65, q56: Q56, q66: Q66, q57: Q57, q67: Q67, modern_test: MODERN_TEST, q58: Q58, lf02: LF02, lf03: LF03, q68: Q68, q95: Q95, q85: Q85, style_move6: MOVE6, style_move7: MOVE7, style_movechk: MOVECHK, q85c: Q85C, q88: Q88, lf04: LF04, q86: Q86, q89: Q89};
+const EPS: Record<string, any> = {ryr: RYR, q61: Q61, q53: Q53, q62: Q62, q84: Q84, lf01: LF01, q63: Q63, q54: Q54, q64: Q64, q55: Q55, q65: Q65, q56: Q56, q66: Q66, q57: Q57, q67: Q67, modern_test: MODERN_TEST, q58: Q58, lf02: LF02, lf03: LF03, q68: Q68, q95: Q95, q85: Q85, style_move6: MOVE6, style_move7: MOVE7, style_movechk: MOVECHK, q85c: Q85C, q88: Q88, lf04: LF04, q86: Q86, q89: Q89, q87: Q87, q90: Q90};
 
 const fontHandle = delayRender('fonts');
 Promise.all([

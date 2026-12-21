@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-14",
- "note": "Refreshed every Monday by the Trends agent. Always include #ButWhatDoesTheBibleSay. TikTok <=5 tags, Instagram <=5, YouTube 3 in the description plus #shorts. Mix 1-2 broad + 1-2 topic tags.",
+ "updated": "2026-12-21",
+ "note": "Refreshed every Monday by the Trends agent. Always include #ButWhatDoesTheBibleSay. TikTok <=5 tags, Instagram <=5, YouTube 3 in the description plus #shorts. Mix 1-2 broad + 1-2 topic tags. | 2026-12-21: broad tags unchanged (still the most-used Christian tags on TikTok/Instagram per current hashtag trackers); added topic tags for Noah, the wise men (Christmas week) and creation.",
  "always": "#ButWhatDoesTheBibleSay",
  "tiktok": {
   "broad": [
@@ -85,6 +85,18 @@
   "cain": [
    "#Genesis",
    "#CainAndAbel"
+  ],
+  "noah": [
+   "#NoahsArk",
+   "#Genesis"
+  ],
+  "wisemen": [
+   "#WiseMen",
+   "#Christmas"
+  ],
+  "creation": [
+   "#Creation",
+   "#Genesis"
   ]
  },
  "sources": [

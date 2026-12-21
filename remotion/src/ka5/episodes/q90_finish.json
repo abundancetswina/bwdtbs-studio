@@ -1,0 +1,84 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "CLASS CAPTAIN",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "IT ISN'T",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "HIM",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 4.4,
+ "badges": [
+  [
+   11.0,
+   18.0,
+   "MATTHEW 2:2"
+  ],
+  [
+   22.0,
+   27.1,
+   "MATTHEW 2:3"
+  ],
+  [
+   35.1,
+   40.3,
+   "MATTHEW 2:11"
+  ]
+ ],
+ "gold": [
+  "CAPTAIN",
+  "SIPHO",
+  "MATTHEW",
+  "WISE",
+  "EAST",
+  "JERUSALEM",
+  "KING",
+  "STAR",
+  "WORSHIP",
+  "HEROD",
+  "TROUBLED",
+  "BETHLEHEM",
+  "CHILD",
+  "MARY",
+  "RIVAL",
+  "JESUS",
+  "GOD",
+  "SON",
+  "TODAY",
+  "THANDI",
+  "HONOUR"
+ ],
+ "question": [
+  51.1,
+  54.0,
+  "WHAT DO|YOU DO?"
+ ],
+ "follow": 54.2,
+ "follow_sub": "next: Matthew 2:13-23",
+ "sfx": {
+  "walk": [
+   [
+    4.9,
+    11.1,
+    0.12
+   ],
+   [
+    29.9,
+    35.2,
+    0.12
+   ]
+  ]
+ }
+}

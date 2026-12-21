@@ -76,6 +76,13 @@ export const CAST5: Record<string, C3> = {
   // 18 Dec 2026 (lf04, modern phone shop in Paarl): two customers waiting in the queue
   customer: {skin: '#8a5a3c', robe: '#c9c2b2', pants: '#3a3a42', shoes: '#2c2c32', sleeves: 'short', stripe: '#6a7a8a', hair: '#15100d', hairStyle: 'short', beard: '#15100d', beardStyle: 'short', h: 1.05, w: 1.06, hx: 1.0, hy: 1.0},
   customer2: {skin: '#b07a50', robe: '#a84a5a', pants: '#2e3a52', skirt: '#2e3a52', shoes: '#f2f0ea', sleeves: 'long', hair: '#1a120e', hairStyle: 'curly', h: 0.97, w: 0.9, hx: 0.94, hy: 1.04},
+  // 21 Dec 2026 (Matthew 2:1-12, q90): King Herod (older, royal purple and gold, circlet, rings, greying beard); three of the wise men from the East
+  // (Matthew gives no number: three appear on screen, never said); the young Child Jesus (Matthew 2:11, a small child, not a newborn; same complexion as Jesus)
+  herod: {skin: '#b88a62', robe: '#4a2a5e', trim: '#e6b434', belt: '#e6b434', under: '#2e1a3e', mantle: '#7a1a2e', collar: '#e6b434', rings: true, hair: '#5a5254', hairStyle: 'short', beard: '#6a6264', beardStyle: 'full', brow: '#4a4244', circlet: true, h: 1.04, w: 1.06, belly: 1, hx: 1.0, hy: 1.02},
+  magi1: {skin: '#8a5a3c', robe: '#1e4a6e', mantle: '#c8962e', trim: '#e6c460', belt: '#e6b434', wrap: '#f0e2c0', band: '#c8962e', beard: '#2a1a10', beardStyle: 'full', h: 1.07, hx: 0.97, hy: 1.06},
+  magi2: {skin: '#b48058', robe: '#6a1e3a', mantle: '#2e6a5e', trim: '#e6c460', belt: '#e6b434', wrap: '#2e6a5e', band: '#e6c460', beard: '#9a9aa0', beardStyle: 'long', brow: '#8a8a90', h: 1.03, stoop: 0.05},
+  magi3: {skin: '#6e452e', robe: '#e8d8b0', mantle: '#8a3a1e', trim: '#e6c460', belt: '#8a3a1e', wrap: '#8a3a1e', band: '#e6b434', hair: '#15100d', beard: '#15100d', beardStyle: 'short', h: 1.05, w: 0.94},
+  childjesus: {skin: '#a8744e', robe: '#f1e8d6', belt: '#3a64a0', hair: '#4a2e1a', hairStyle: 'curly', h: 0.5, w: 0.9, head: 1.18},
   child: {skin: '#8a5a3c', robe: '#efe3c8', under: '#c0532e', belt: '#c0532e', hair: '#1e140e', hairStyle: 'curly', h: 0.64, head: 1.12},
 };
 export const CAST3K = CAST5;
