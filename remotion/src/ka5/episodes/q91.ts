@@ -19,13 +19,13 @@ const walkX = (who: string, x0: number, x1: number, z: number, n: number, o: Par
 
 const raw: Shot[] = [
   {id: 's01_new', frames: 120, light: 'DAY', set: 'classroom', props: [BOOK(2.1), BOOK(-2.1)], desc: 'Hook "Today, in a classroom, a new boy sits down.": close on Kagiso at a bare desk, eyes down',
-    cam: {pos: [[0, [0.35, 1.2, 0.75]], [120, [0.33, 1.2, 0.6]]], look: [0, 1.08, -1.3], fov: 36},
+    cam: {pos: [[0, [0.35, 1.28, 0.95]], [120, [0.33, 1.28, 0.8]]], look: [0, 1.3, -1.3], fov: 38},
     cast: [kagiso({emo: 'neutral', emo2: 'anxious', mix: [[20, 0], [90, 0.6]], headPitch: [[0, 0.1], [60, 0.45]]})], focus: [0, 1.1, -1.3], ap: 0.006, blur: 0.012},
   {id: 's02_notice', frames: 119, light: 'DAY', set: 'classroom', props: [BOOK(2.1), BOOK(-2.1)], desc: '"No bag, no pen, no books. Everyone notices.": wide, the two classmates have books on their desks; they glance at the empty desk between them',
     cam: {pos: [[0, [3.9, 1.45, 1.5]], [119, [3.7, 1.45, 1.3]]], look: [[0, [-0.5, 0.95, -1.3]], [119, [-0.5, 0.95, -1.3]]], fov: 48},
     cast: [kagiso(), sipho({rot: [[0, 0], [40, -0.6]], gaze: [-0.3, 0]} as any), thandi({rot: [[0, 0.2], [50, 0.7]]} as any)], focus: null},
   {id: 's03_sleep', frames: 111, light: 'NIGHT', set: 'room', lamp: 0.9, desc: '"Matthew 2. The wise men have gone.": a house at night by a low lamp; Joseph asleep sitting by the wall; Mary and the young Child rest nearby',
-    cam: {pos: [[0, [-0.6, 1.35, 3.1]], [111, [-0.7, 1.3, 2.7]]], look: [[0, [-0.8, 0.7, -1.3]], [111, [-0.8, 0.7, -1.3]]], fov: 48},
+    cam: {pos: [[0, [-0.7, 1.35, 3.3]], [111, [-0.7, 1.3, 3.0]]], look: [[0, [-0.7, 0.75, -1.4]], [111, [-0.7, 0.75, -1.4]]], fov: 54},
     cast: [joseph(), mary(), child()], focus: null},
   {id: 's04_angel', frames: 129, light: 'NIGHT', set: 'room', lamp: 1.1, desc: '"An angel speaks to Joseph, Mary\'s husband, in a dream. Verse 13:": an angel in white stands over the sleeping Joseph, soft light around him',
     cam: {pos: [[0, [-2.7, 1.45, -0.1]], [129, [-2.5, 1.45, -0.05]]], look: [[0, [-0.3, 1.25, 0.0]], [129, [-0.3, 1.3, 0.0]]], fov: 46},

@@ -583,22 +583,24 @@
    "n": 91,
    "title": "A family leaves in the night",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "lane": "gospel",
    "passage": "Matthew 2:13–23",
    "notes": "The family flees and later settles in Nazareth. A new pupil has no school supplies. What would welcome cost? Keep Herod’s violence off screen.",
-   "assigned": "2026-12-22"
+   "assigned": "2026-12-22",
+   "made": "2026-12-22"
   },
   {
    "n": 69,
    "title": "Genesis: The Rainbow Promise",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "lane": "series",
    "notes": "Genesis 9:12-16. God's covenant never to destroy the earth by flood again. Rainbow as a sign of a promise God keeps; 2 Corinthians 1:20 'all the promises of God in Him are Yes'.",
    "passage": "Genesis 9:8–17",
    "story": "A bow in the clouds. Be precise about the covenant with living creatures.",
-   "assigned": "2026-12-22"
+   "assigned": "2026-12-22",
+   "made": "2026-12-22"
   },
   {
    "n": 92,
