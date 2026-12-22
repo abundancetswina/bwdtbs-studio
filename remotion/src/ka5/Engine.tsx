@@ -34,6 +34,8 @@ export const LIGHT: Record<string, {sky: Sky; grade: string}> = {
   GOLD: {sky: {top: '#4a62b0', mid: '#e8b090', horizon: '#ffe0b0', sun: [-12, 8, 10], sunColor: '#ffd8a0', sunI: 2.9, amb: 1.85, fog: [28, 100]}, grade: 'brightness(1.17) contrast(0.84) saturate(0.84)'},
   // NIGHT (12 Dec 2026, long-form): cold moonlight, stars; warm practical lights (lamps) come from the set
   NIGHT: {sky: {top: '#0c1230', mid: '#1e2a52', horizon: '#34406a', sun: [8, 12, 6], sunColor: '#a8bcff', sunI: 1.6, amb: 0.95, fog: [14, 70], night: true}, grade: 'brightness(1.25) contrast(0.92) saturate(0.88)'},
+  // STORM (22 Dec 2026, Genesis 9 q69): heavy grey clouds, dim cold daylight, no rain (add the 'rain' prop if a story needs it)
+  STORM: {sky: {top: '#3e4552', mid: '#6c7380', horizon: '#9aa0a6', sun: [-9, 13, 10], sunColor: '#c8ccd4', sunI: 1.7, amb: 1.55, fog: [22, 80]}, grade: 'brightness(1.12) contrast(0.9) saturate(0.7)'},
   SUNSET: {sky: {top: '#34306e', mid: '#d0786a', horizon: '#ffbe7a', sun: [-16, 3.2, 7], sunColor: '#ffa050', sunI: 3.2, amb: 1.6, fog: [16, 70]}, grade: 'brightness(1.45) contrast(0.84) saturate(0.8)'},
 };
 const MODERN = ['lounge', 'bedroom', 'classroom', 'street', 'shop'], INDOOR = ['room', 'lounge', 'bedroom', 'classroom', 'shop'];

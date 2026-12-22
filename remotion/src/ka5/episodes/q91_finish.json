@@ -1,0 +1,86 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "NEW BOY",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "NO BAG.",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "NO BOOKS.",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 4.4,
+ "badges": [
+  [
+   15.6,
+   25.0,
+   "MATTHEW 2:13"
+  ],
+  [
+   28.2,
+   33.6,
+   "MATTHEW 2:14"
+  ],
+  [
+   50.7,
+   53.9,
+   "MATTHEW 25:35"
+  ]
+ ],
+ "gold": [
+  "TODAY",
+  "CLASSROOM",
+  "BAG",
+  "BOOKS",
+  "MATTHEW",
+  "WISE",
+  "ANGEL",
+  "JOSEPH",
+  "MARY",
+  "DREAM",
+  "ARISE",
+  "CHILD",
+  "EGYPT",
+  "HEROD",
+  "NIGHT",
+  "JESUS",
+  "GOD",
+  "SON",
+  "HOME",
+  "NAZARETH",
+  "GALILEE",
+  "KAGISO",
+  "STRANGER"
+ ],
+ "question": [
+  53.6,
+  55.8,
+  "WHO IS NEW|NEAR YOU?"
+ ],
+ "follow": 55.89,
+ "follow_sub": "next: Matthew 3:1-12",
+ "sfx": {
+  "walk": [
+   [
+    28.5,
+    33.6,
+    0.12
+   ],
+   [
+    38.0,
+    43.0,
+    0.12
+   ]
+  ]
+ }
+}

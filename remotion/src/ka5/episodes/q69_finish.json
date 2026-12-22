@@ -1,0 +1,71 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "DARK CLOUDS",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "OVER NOAH",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "AGAIN…",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 4.4,
+ "badges": [
+  [
+   16.2,
+   23.5,
+   "GENESIS 9:13"
+  ],
+  [
+   30.6,
+   36.0,
+   "GENESIS 9:15"
+  ],
+  [
+   43.4,
+   51.0,
+   "2 CORINTHIANS 1:20"
+  ]
+ ],
+ "gold": [
+  "NOAH",
+  "CLOUDS",
+  "RAINED",
+  "FORTY",
+  "GENESIS",
+  "FLOOD",
+  "GOD",
+  "COVENANT",
+  "PROMISE",
+  "RAINBOW",
+  "SIGN",
+  "EARTH",
+  "BIRDS",
+  "CATTLE",
+  "REMEMBER",
+  "REMEMBERS",
+  "WATERS",
+  "NEVER",
+  "PAUL",
+  "PROMISES",
+  "YES",
+  "AMEN",
+  "JESUS",
+  "SON"
+ ],
+ "follow": 55.29,
+ "follow_sub": "next: Genesis 11:1-9",
+ "sfx": {
+  "walk": []
+ }
+}

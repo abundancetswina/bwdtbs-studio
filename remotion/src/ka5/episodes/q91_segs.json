@@ -1,0 +1,106 @@
+[
+ {
+  "who": "narr",
+  "text": "Today, in a classroom, a new boy sits down. No bag, no pen, no books. Everyone notices.",
+  "gap": 0.3,
+  "start": 0.25,
+  "end": 7.665,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Matthew 2. The wise men have gone. An angel speaks to Joseph, Mary's husband, in a dream. Verse 13:",
+  "gap": 0.12,
+  "start": 7.965,
+  "end": 15.845,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“…Arise, take the young Child and His mother, flee to Egypt, and stay there until I bring you word; for Herod will seek the young Child to destroy Him.”",
+  "gap": 0.35,
+  "start": 15.965,
+  "end": 24.655,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Joseph doesn't wait for morning. Verse 14:",
+  "gap": 0.12,
+  "start": 25.005,
+  "end": 28.375,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“When he arose, he took the young Child and His mother by night and departed for Egypt…”",
+  "gap": 0.35,
+  "start": 28.495,
+  "end": 33.275,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Jesus, God the Son, now a child far from home.",
+  "gap": 0.3,
+  "start": 33.625,
+  "end": 37.685,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "When Herod dies, Joseph settles them in a small town called Nazareth, in Galilee.",
+  "gap": 0.4,
+  "start": 37.985,
+  "end": 42.615,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Back in the classroom, Kagiso has nothing.",
+  "gap": 0.3,
+  "start": 43.015,
+  "end": 45.715,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "learner",
+  "text": "Here. I've got two.",
+  "gap": 0.3,
+  "start": 46.015,
+  "end": 47.33,
+  "voice": "chatterbox"
+ },
+ {
+  "who": "narr",
+  "text": "Jesus said, in Matthew 25, verse 35:",
+  "gap": 0.12,
+  "start": 47.63,
+  "end": 50.96,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“…I was a stranger and you took Me in…”",
+  "gap": 0.35,
+  "start": 51.08,
+  "end": 53.31,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Who is the stranger near you?",
+  "gap": 0.4,
+  "start": 53.66,
+  "end": 55.49,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Follow so you don't miss the next one.",
+  "gap": 1.2,
+  "start": 55.89,
+  "end": 58.165,
+  "voice": "elevenlabs"
+ }
+]

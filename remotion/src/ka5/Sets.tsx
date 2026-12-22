@@ -328,7 +328,7 @@ const Serpent: React.FC<{f: number}> = ({f}) => {
   </group>;
 };
 const POT = [[0, 0], [0.1, 0], [0.17, 0.08], [0.2, 0.18], [0.17, 0.28], [0.09, 0.35], [0.08, 0.4], [0.12, 0.44], [0.105, 0.44], [0.065, 0.4], [0.07, 0.34]].map(([x, y]) => new THREE.Vector2(x, y));
-export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle' | 'pot' | 'manger' | 'wheel' | 'flowers' | 'lamb' | 'doormarks' | 'river' | 'cross' | 'cloth' | 'washline' | 'coins' | 'pasture' | 'grain' | 'sheaf' | 'altar' | 'crook' | 'beam' | 'warm' | 'tent' | 'star' | 'plank' | 'ribs' | 'ark' | 'rain' | 'arkin' | 'pairs' | 'flood' | 'cord' | 'famtree' | 'dove' | 'doveleaf' | 'peaks' | 'altarfire'; p: V3; s?: number; r?: number; o?: number | [number, number][]};
+export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle' | 'pot' | 'manger' | 'wheel' | 'flowers' | 'lamb' | 'doormarks' | 'river' | 'cross' | 'cloth' | 'washline' | 'coins' | 'pasture' | 'grain' | 'sheaf' | 'altar' | 'crook' | 'beam' | 'warm' | 'tent' | 'star' | 'plank' | 'ribs' | 'ark' | 'rain' | 'arkin' | 'pairs' | 'flood' | 'cord' | 'famtree' | 'dove' | 'doveleaf' | 'peaks' | 'altarfire' | 'rainbow' | 'donkey'; p: V3; s?: number; r?: number; o?: number | [number, number][]};
 // 19 Dec 2026 (Genesis 7, Matthew 1): 'ark' = the finished ark (long wooden hull, roof, window band, side door + ramp; `o` 0 = door open, 1 = shut, keyframable);
 // 'rain' = heavy rain falling in a 30 x 30 m column around p; 'arkin' = inside the ark (closed wooden hold, beams, straw, animals in stalls, hanging lamp; camera goes inside);
 // 'pairs' = animals walking two by two toward +x (ox, donkey, sheep pairs); 'flood' = wide water surface at p[1] with slow swell (no people in it); 'cord' = a scarlet cord hanging from a window (Rahab, Joshua 2:18).
@@ -401,6 +401,8 @@ const DoveP: React.FC<{f: number; o?: Prop['o']; lf: number; leaf?: boolean}> = 
       <mesh scale={[1, 0.25, 0.32]} castShadow><sphereGeometry args={[0.06, 12, 8]} /><meshStandardMaterial color="#6e8a3a" roughness={0.6} /></mesh>
       <mesh position={[-0.05, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.003, 0.003, 0.05, 4]} /><meshStandardMaterial color="#5a4a2a" /></mesh></group>}
   </group>; };
+const RAINBOW = ['#ff4a3a', '#ff9a2a', '#ffe23a', '#5ad04a', '#3aa0ff', '#4a5aff', '#9a4aff'];
+const RainbowP: React.FC<{o: number}> = ({o}) => <group>{RAINBOW.map((c, j) => <mesh key={j}><torusGeometry args={[34 - j * 0.7, 0.38, 6, 120, Math.PI]} /><meshBasicMaterial color={c} transparent opacity={0.32 * o} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>)}</group>;
 const PeaksP: React.FC = () => <group>{[[0, 0, 7, 3.2], [-14, -6, 5, 2.2], [12, -10, 6, 2.6], [-26, -18, 8, 3.6]].map(([x, z, r, h], i) =>
   <mesh key={i} position={[x, h / 2 - 0.4, z]} castShadow receiveShadow scale={[1, h / r, 0.8]}><dodecahedronGeometry args={[r, 1]} />{pm('stone', ['#8a7c66', '#7e7260', '#94866e', '#857864'][i], 170 + i)}</mesh>)}</group>;
 export const Props: React.FC<{items: Prop[]; f?: number; lf?: number}> = ({items, f = 0, lf}) => <>
@@ -446,6 +448,10 @@ export const Props: React.FC<{items: Prop[]; f?: number; lf?: number}> = ({items
     {it.k === 'famtree' && <FamTree />}
     {(it.k === 'dove' || it.k === 'doveleaf') && <DoveP f={f} o={it.o} lf={lf ?? f} leaf={it.k === 'doveleaf'} />}
     {it.k === 'peaks' && <PeaksP />}
+    {/* 22 Dec 2026 (Genesis 9:13, q69): 'rainbow' = a soft rainbow arc in the sky (radius 34 m at p, faces +z; `o` 0..1 = how strongly it shows, keyframable);
+        'donkey' = one standing/walking donkey (Matthew 2:14 journey; `s` scales; walks toward +x at 0.03 m/frame when o > 0) */}
+    {it.k === 'rainbow' && <RainbowP o={it.o === undefined ? 1 : okf(it.o, lf ?? f)} />}
+    {it.k === 'donkey' && <group position={[(typeof it.o === 'number' && it.o > 0 ? (lf ?? f) * 0.03 * it.o : 0), 0, 0]}><Animal p={[0, 0, 0]} f={f} kind="donkey" rot={-Math.PI / 2} s={1} /></group>}
     {/* 21 Dec 2026 (Genesis 8:20, q87): 'altarfire' = fire and a column of smoke on top of the 'altar' (place it at the altar's position; only fire and smoke, never an animal) */}
     {it.k === 'altarfire' && <group position={[0, 0.66, 0]}>
       {Array.from({length: 12}).map((_, j) => { const a = j * 2.3, rr = 0.05 + (j % 4) * 0.05, fl = 1 + 0.25 * Math.sin(f / 2.7 + j * 1.7) + 0.12 * Math.sin(f / 1.3 + j); return <mesh key={'fl' + j} position={[Math.cos(a) * rr, 0.1 * fl + (j % 4 === 0 ? 0.06 : 0), Math.sin(a) * rr * 0.8]} rotation={[0, 0, Math.sin(f / 4 + j) * 0.12]} scale={[1, fl, 1]}><coneGeometry args={[0.07 - (j % 4) * 0.01, 0.34 - (j % 4) * 0.05, 7]} /><meshBasicMaterial color={['#ffd860', '#ff9a2a', '#ff6a1a', '#ffb84a'][j % 4]} transparent opacity={0.8} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>; })}
