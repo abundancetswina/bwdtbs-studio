@@ -586,7 +586,8 @@
    "status": "queued",
    "lane": "gospel",
    "passage": "Matthew 2:13–23",
-   "notes": "The family flees and later settles in Nazareth. A new pupil has no school supplies. What would welcome cost? Keep Herod’s violence off screen."
+   "notes": "The family flees and later settles in Nazareth. A new pupil has no school supplies. What would welcome cost? Keep Herod’s violence off screen.",
+   "assigned": "2026-12-22"
   },
   {
    "n": 69,
@@ -596,7 +597,8 @@
    "lane": "series",
    "notes": "Genesis 9:12-16. God's covenant never to destroy the earth by flood again. Rainbow as a sign of a promise God keeps; 2 Corinthians 1:20 'all the promises of God in Him are Yes'.",
    "passage": "Genesis 9:8–17",
-   "story": "A bow in the clouds. Be precise about the covenant with living creatures."
+   "story": "A bow in the clouds. Be precise about the covenant with living creatures.",
+   "assigned": "2026-12-22"
   },
   {
    "n": 92,
@@ -814,6 +816,25 @@
    "lane": "gospel",
    "passage": "Matthew 5:13–16",
    "notes": "Right after the Beatitudes, Jesus says 'You are the salt of the earth' and 'You are the light of the world' (5:13-14), lamp on a lampstand (5:15), good works that glorify the Father (5:16). Jesus' words exact. Modern scene: a learner who could quietly hide that she prays before lunch; what does letting light shine look like without showing off (cf. 6:1)?"
+  },
+  {
+   "n": 103,
+   "title": "Genesis: A New Name, Abraham",
+   "format": "A",
+   "status": "queued",
+   "lane": "series",
+   "passage": "Genesis 17:1–27",
+   "notes": "Abram is 99; God says 'I am Almighty God; walk before Me and be blameless' (17:1), renames him Abraham, 'father of many nations' (17:5), Sarai becomes Sarah, covenant sign of circumcision (keep it off screen and described plainly), Isaac promised (17:19-21). Connection: Galatians 3:16/29 the promise to Abraham's Seed fulfilled in Christ - keep interpretive.",
+   "story": "An old man face down in the dust hears a new name spoken over him."
+  },
+  {
+   "n": 104,
+   "title": "Not to destroy, but to fulfill",
+   "format": "A",
+   "status": "queued",
+   "lane": "gospel",
+   "passage": "Matthew 5:17–20",
+   "notes": "Jesus: 'Do not think that I came to destroy the Law or the Prophets. I did not come to destroy but to fulfill' (5:17); righteousness exceeding the scribes and Pharisees (5:20). Jesus' words exact. Modern scene: a learner who thinks keeping school rules perfectly is the whole point, until he sees the heart behind them. Avoid any slur on Jewish people; scribes and Pharisees described fairly."
   }
  ]
 }
