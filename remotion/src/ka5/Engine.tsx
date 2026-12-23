@@ -46,7 +46,7 @@ export type Act = {who: string; p: KF<V3>; rot?: KF<number>; pose?: Pose3; pose2
   talk?: boolean; holds?: 'pouch' | 'bowl' | 'staff' | 'phone' | 'brick' | 'charger'; s?: number; fo?: number; id?: string; tears?: KF<number>; /** linear (constant-speed) path, for walks and runs */ lin?: boolean};
 // cine (rig v7 style test, 19 Dec 2026): rim = rim-light colour, rimK = strength, hand = handheld camera drift (m), fg = blurred foreground layer near the camera, flat = keep the old flat grade
 export type Cine = {rim?: string; rimK?: number; hand?: number; fg?: 'grass' | 'rocks' | 'wood' | 'none'; flat?: boolean};
-export type Shot = {rig?: 'v5'|'v6'|'v7'; cine?: Cine; id: string; frames: number; light: keyof typeof LIGHT; set?: 'village' | 'villa' | 'eden' | 'room' | 'wild' | ModernSet; fx?: 'wind' | 'quake' | 'fire' | 'voice'; props?: Prop[]; lamp?: KF<number>; glow?: KF<number>; dusk?: boolean; life?: boolean;
+export type Shot = {rig?: 'v5'|'v6'|'v7'; eden?: 'plants' | 'sea'; cine?: Cine; id: string; frames: number; light: keyof typeof LIGHT; set?: 'village' | 'villa' | 'eden' | 'room' | 'wild' | ModernSet; fx?: 'wind' | 'quake' | 'fire' | 'voice'; props?: Prop[]; lamp?: KF<number>; glow?: KF<number>; dusk?: boolean; life?: boolean;
   cam: {pos: KF<V3>; look: KF<V3>; fov?: KF<number>; /** look at cast[i]'s chest, `lead` frames ahead (leaves space in front of a moving person) */ follow?: {i: number; lead?: number; h?: number; side?: number}}; cast: Act[]; focus?: KF<V3> | null; ap?: number; blur?: number; bloom?: number;
   dust?: {who: number; until: number}; burst?: {at: number; p: V3}; desc?: string};
 export type Mouth = Record<string, number[]>;
@@ -85,7 +85,7 @@ export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mout
   const shot = {from: pos, to: pos, look, fov, frames: 1};
   const focus = s.focus === null ? null : kf(s.focus ?? undefined, f);
   return <AbsoluteFill style={{filter: L.grade}}><World f={f} shot={shot} sky={L.sky} clouds={!L.sky.night && !INDOOR.includes(s.set ?? '')} stars={!!L.sky.night} grade={VIG}>
-    {MODERN.includes(s.set ?? '') ? <Modern set={s.set as ModernSet} f={f + start} night={!!L.sky.night} lamp={kf(s.lamp, f) ?? 1} /> : s.set === 'eden' ? <Eden f={f + start} glow={kf(s.glow, f) ?? 0} /> : s.set === 'room' ? <Room f={f + start} night={!!L.sky.night} lamp={kf(s.lamp, f) ?? 1} />
+    {MODERN.includes(s.set ?? '') ? <Modern set={s.set as ModernSet} f={f + start} night={!!L.sky.night} lamp={kf(s.lamp, f) ?? 1} /> : s.set === 'eden' ? <Eden f={f + start} glow={kf(s.glow, f) ?? 0} life={s.eden} /> : s.set === 'room' ? <Room f={f + start} night={!!L.sky.night} lamp={kf(s.lamp, f) ?? 1} />
       : s.set === 'wild' ? <Wild f={f + start} fx={s.fx} glow={kf(s.glow, f) ?? 0} /> : <Village5 f={f + start} dusk={s.dusk} life={s.life} />}
     {s.props && <Props items={s.props} f={f + start} lf={f} />}
     {v7 && <directionalLight position={[look[0] + rd.x * 12, look[1] + rd.y * 12, look[2] + rd.z * 12]} intensity={L0.sky.night ? 1.4 : 1.5} color={rimC} />}

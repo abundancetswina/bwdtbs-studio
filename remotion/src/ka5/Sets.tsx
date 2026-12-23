@@ -153,7 +153,8 @@ const Butterflies: React.FC<{f: number; c: V3}> = ({f, c}) => <>
     return <group key={i} position={[c[0] + Math.sin(t * 0.7 + i) * (2 + i * 0.4), c[1] + 0.6 + Math.sin(t * 1.3 + i) * 0.35, c[2] + Math.cos(t * 0.5 + i * 2) * (1.5 + i * 0.3)]} rotation={[0, t, 0]}>
       {[-1, 1].map((s) => <mesh key={s} position={[s * 0.05, 0, 0]} rotation={[0, 0, s * fl]}><planeGeometry args={[0.1, 0.08]} /><meshBasicMaterial color={['#f2c840', '#f4f0f8', '#7ab0f0', '#f09040'][i % 4]} side={THREE.DoubleSide} /></mesh>)}</group>; })}
 </>;
-export const Eden: React.FC<{f: number; glow?: number}> = ({f, glow = 0}) => <>
+// 23 Dec 2026 (lf09 QA): `life` 'plants' = no animals, birds or butterflies (creation day 3); 'sea' = birds and fish in the river, no land animals (day 5)
+export const Eden: React.FC<{f: number; glow?: number; life?: 'plants' | 'sea'}> = ({f, glow = 0, life}) => <>
   <Ground kind="grass" size={240} rep={50} color="#c8f0a8" />
   <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.025, -3.4]} receiveShadow><planeGeometry args={[140, 2.8]} /><meshStandardMaterial color="#58a8cc" roughness={0.12} metalness={0.15} emissive="#1e5a7a" emissiveIntensity={0.35} /></mesh>
   {Array.from({length: 26}).map((_, i) => <mesh key={'r' + i} rotation={[-Math.PI / 2, 0, 0]} position={[-30 + ((i * 2.7 + f * 0.03) % 60), 0.03, -3.4 + (rnd(i) - 0.5) * 2.2]}><planeGeometry args={[0.7, 0.04]} /><meshBasicMaterial color="#e8f8ff" transparent opacity={0.55} /></mesh>)}
@@ -164,10 +165,12 @@ export const Eden: React.FC<{f: number; glow?: number}> = ({f, glow = 0}) => <>
   {[-22, -13, 11, 23].map((x, i) => <Cypress key={i} p={[x, 0, -16 - (i % 2) * 3]} s={1.1} f={f} />)}
   <Flowers x0={-16} x1={16} z0={-1.6} z1={4} f={f} n={140} /><Flowers x0={-16} x1={16} z0={-6} z1={-5} f={f} n={60} seed={7} />
   <Tufts x0={-25} x1={25} z={-1.9} n={80} f={f} /><Tufts x0={-25} x1={25} z={-4.9} n={80} seed={4} f={f} />
-  <Animal p={[-4.2, 0, -5.6]} f={f} kind="ox" rot={0.7} s={1.0} /><Animal p={[7.2, 0, -5.2]} f={f} kind="donkey" rot={-0.9} s={0.95} />
-  <Butterflies f={f} c={[0, 0, 1]} />
+  {!life && <><Animal p={[-4.2, 0, -5.6]} f={f} kind="ox" rot={0.7} s={1.0} /><Animal p={[7.2, 0, -5.2]} f={f} kind="donkey" rot={-0.9} s={0.95} /></>}
+  {life !== 'plants' && <Butterflies f={f} c={[0, 0, 1]} />}
+  {life === 'sea' && Array.from({length: 14}).map((_, i) => { const ph = ((f * 0.9 + i * 37) % 160) / 160, x = -12 + i * 1.9 + Math.sin(f / 30 + i) * 0.8, jump = ph > 0.86 ? Math.sin((ph - 0.86) / 0.14 * Math.PI) : 0;
+    return <mesh key={'fish' + i} position={[x + ph * 1.5, 0.05 + jump * 0.6, -3.4 + (rnd(i * 7) - 0.5) * 1.6]} rotation={[0, i % 2 ? 0 : Math.PI, jump ? (ph - 0.93) * 6 : 0]} scale={[1, 0.38, 0.32]}><sphereGeometry args={[0.16, 10, 8]} /><meshStandardMaterial color={i % 3 ? '#c8d0d8' : '#e09050'} roughness={0.35} metalness={0.3} /></mesh>; })}
   <Hill p={[-28, -3, -55]} r={32} h={14} c="#a8d088" /><Hill p={[22, -4, -62]} r={36} h={16} c="#98c080" /><Hill p={[-2, -6, -90]} r={46} h={20} c="#a0b8a0" />
-  <Birds f={f} y={8} />
+  {life !== 'plants' && <Birds f={f} y={8} />}
   {glow > 0 && [[-3, -9], [0.5, -7.5], [4, -10]].map(([x, z], i) => <mesh key={'g' + i} position={[x, 7, z]} rotation={[0, 0, (i - 1) * 0.12]}>
     <cylinderGeometry args={[0.8 + i * 0.2, 2.6 + i * 0.4, 16, 24, 1, true]} /><meshBasicMaterial color="#fff2c8" transparent opacity={glow * (0.16 + 0.04 * Math.sin(f / 20 + i))} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>)}
 </>;
