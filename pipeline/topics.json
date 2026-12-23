@@ -609,7 +609,8 @@
    "status": "queued",
    "lane": "gospel",
    "passage": "Matthew 3:1–12",
-   "notes": "John prepares the way and calls for fruit. A boy apologises for taking a charger. What is still in his bag? Identify John as the speaker."
+   "notes": "John prepares the way and calls for fruit. A boy apologises for taking a charger. What is still in his bag? Identify John as the speaker.",
+   "assigned": "2026-12-23"
   },
   {
    "n": 70,
@@ -619,7 +620,8 @@
    "lane": "series",
    "notes": "Genesis 11:1-9 'let us make a name for ourselves' (11:4). History note only if verifiable (Mesopotamian ziggurats existed - fine as background, don't claim this tower was found). Contrast Acts 2 Pentecost: many languages hear the gospel.",
    "passage": "Genesis 11:1–9",
-   "story": "They want a name and fear being scattered. Let a familiar instruction suddenly become unintelligible."
+   "story": "They want a name and fear being scattered. Let a familiar instruction suddenly become unintelligible.",
+   "assigned": "2026-12-23"
   },
   {
    "n": 93,
@@ -837,6 +839,25 @@
    "lane": "gospel",
    "passage": "Matthew 5:17–20",
    "notes": "Jesus: 'Do not think that I came to destroy the Law or the Prophets. I did not come to destroy but to fulfill' (5:17); righteousness exceeding the scribes and Pharisees (5:20). Jesus' words exact. Modern scene: a learner who thinks keeping school rules perfectly is the whole point, until he sees the heart behind them. Avoid any slur on Jewish people; scribes and Pharisees described fairly."
+  },
+  {
+   "n": 105,
+   "title": "Genesis: Is Anything Too Hard for the LORD?",
+   "format": "A",
+   "status": "queued",
+   "lane": "series",
+   "passage": "Genesis 18:1–15",
+   "notes": "Three visitors at Mamre; Abraham hurries to serve them; the promise of a son within a year; Sarah laughs inside the tent; 'Is anything too hard for the LORD?' (18:14). God the Father never shown as a figure: the visitors appear as men (the text calls them men; one is 'the LORD' speaking) - stage them reverently, do not present a theory of who they are as fact. Connection: Luke 1:37 to Mary, 'with God nothing will be impossible' - keep interpretive.",
+   "story": "An old man runs in the noon heat toward three strangers."
+  },
+  {
+   "n": 106,
+   "title": "Before you bring your gift",
+   "format": "A",
+   "status": "queued",
+   "lane": "gospel",
+   "passage": "Matthew 5:21–26",
+   "notes": "Jesus on anger and contempt (5:22) and 'first be reconciled to your brother, and then come and offer your gift' (5:24). Jesus' words exact NKJV. Modern scene: a learner about to sing in the school assembly remembers the friend he mocked; the narrator introduces it. No invented lines from Jesus."
   }
  ]
 }
