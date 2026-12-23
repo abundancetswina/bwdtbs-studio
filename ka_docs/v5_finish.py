@@ -123,11 +123,12 @@ def draw(im, t):
     if qs <= t < qe:
         a = min(1, (t - qs) / 0.3, (qe - t) / 0.3); ov = Image.new('RGBA', im.size); od = ImageDraw.Draw(ov)
         lines = qt.split('|'); hh = 120 * len(lines) + 60
-        od.rounded_rectangle([70, 230, W - 70, 230 + hh], 46, fill=(20, 12, 18, int(170 * a)))
+        qy = C.get('question_y', 230)  # 23 Dec 2026: move the card off a face (q92)
+        od.rounded_rectangle([70, qy, W - 70, qy + hh], 46, fill=(20, 12, 18, int(170 * a)))
         for i, ln in enumerate(lines):
             sz = 92; f = font(sz); w = od.textlength(ln, font=f)
             while w > W - 200: sz -= 4; f = font(sz); w = od.textlength(ln, font=f)
-            od.text(((W - w) / 2, 255 + i * 120), ln, font=f, fill=(255, 207, 74, int(255 * a)) if i == 0 else (255, 255, 255, int(255 * a)))
+            od.text(((W - w) / 2, qy + 25 + i * 120), ln, font=f, fill=(255, 207, 74, int(255 * a)) if i == 0 else (255, 255, 255, int(255 * a)))
         im.alpha_composite(ov); d = ImageDraw.Draw(im)
     fs = C.get('follow', DUR)
     if t >= fs:

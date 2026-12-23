@@ -225,7 +225,7 @@ const gait = (P: 'walk' | 'run', phase: number): Gait => { const G = GAIT[P], L 
 const backOut = (x: number) => { const c1 = 1.4, c3 = c1 + 1, y = x - 1; return 1 + c3 * y * y * y + c1 * y * y; }; // anticipation/overshoot for arm moves
 
 export const Actor7: React.FC<{who: string; p: V3; rot?: number; f: number; pose?: Pose3; pose2?: Pose3; poseT?: number; arms?: Arm3; emo?: Emo; emo2?: Emo; mixT?: number;
-  talk?: boolean; talkO?: number; gaze?: [number, number]; s?: number; headYaw?: number; headPitch?: number; lean?: number; id?: string; wind?: number; holds?: 'pouch' | 'bowl' | 'staff' | 'phone'; armBlend?: [Arm3, number]; tears?: number; shape?: string; rotVel?: number;
+  talk?: boolean; talkO?: number; gaze?: [number, number]; s?: number; headYaw?: number; headPitch?: number; lean?: number; id?: string; wind?: number; holds?: 'pouch' | 'bowl' | 'staff' | 'phone' | 'brick' | 'charger'; armBlend?: [Arm3, number]; tears?: number; shape?: string; rotVel?: number;
   /** world metres walked so far (drives the gait); rl = rotation lead/lag [eyes, head, shoulders, feet] minus pelvis; rv = turn speed now, 4 and 10 frames ago */ dist?: number; rl?: number[]; rv?: number[]}> =
   ({who, p, rot = 0, f, pose = 'stand', pose2, poseT = 0, arms = 'down', emo = 'neutral', emo2, mixT = 0, talk, talkO, gaze, s = 1, headYaw = 0, headPitch = 0, lean: leanIn = 0, id: idIn, wind = 1, holds, armBlend: abIn, tears, shape, rotVel = 0, dist, rl = [0, 0, 0, 0], rv = [0, 0, 0]}) => {
   const c0 = CAST5[who]; const c: C3 = {...c0, skin: rich(c0.skin)}; const id = idIn ?? who;
@@ -348,6 +348,9 @@ export const Actor7: React.FC<{who: string; p: V3; rot?: number; f: number; pose
             {c.trim&&[.047,.059].map((v,j)=><mesh key={j} position={[0,-v,0]} rotation={[Math.PI/2,0,0]}><torusGeometry args={[.074,.0035+j*.001,7,22]}/><Toon c={c.trim!}/></mesh>)}
             <group position={[0,-.245,.005]}>
               {i === 1 && holds === 'pouch' && <group position={[0, -0.09, 0.05]}><M g={<sphereGeometry args={[0.075, 14, 10]} />} c="#7a4a26" s={[1, 1.15, 0.9]} ink={1.08} /><mesh position={[0, 0.085, 0]}><cylinderGeometry args={[0.025, 0.035, 0.04, 8]} /><meshStandardMaterial color="#e6b434" metalness={0.8} roughness={0.3} /></mesh></group>}
+              {/* 23 Dec 2026 (Genesis 11:3, q70): a baked mud brick in the right hand */}
+              {i === 1 && holds === 'brick' && <group position={[0, -0.11, 0.05]} rotation={[0.2, 0, 0]}><mesh castShadow><boxGeometry args={[0.2, 0.07, 0.11]} /><meshStandardMaterial color="#a8643a" roughness={0.95} /></mesh></group>}
+              {i === 1 && holds === 'charger' && <group position={[0, -0.1, 0.04]}><mesh castShadow><boxGeometry args={[0.05, 0.05, 0.044]} /><meshStandardMaterial color="#f2f2ee" roughness={0.4} /></mesh><mesh position={[0, -0.07, 0]}><cylinderGeometry args={[0.004, 0.004, 0.12, 5]} /><meshStandardMaterial color="#f2f2ee" /></mesh></group>}
               {i === 1 && holds === 'phone' && <group position={[0, -0.1, 0.035]} rotation={[Math.PI + 0.25, 0, 0]}><Phone /></group>}
               {i === 1 && holds === 'bowl' && <M g={<sphereGeometry args={[0.09, 14, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />} c="#a0603a" p={[0, -0.06, 0.06]} ink={1.08} />}
               {i === 1 && holds === 'staff' && <mesh position={[0, -0.1, 0.02]}><cylinderGeometry args={[0.02, 0.02, 1.7, 6]} /><meshStandardMaterial color="#6a4628" /></mesh>}

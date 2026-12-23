@@ -1,0 +1,84 @@
+{
+ "mood": "hopeful",
+ "babble": true,
+ "crickets": false,
+ "hook": [
+  [
+   "A TOWER",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "TO THE SKY.",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "THEN NOBODY",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "UNDERSTANDS.",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 4.4,
+ "badges": [
+  [
+   16.25,
+   22.1,
+   "GENESIS 11:4"
+  ],
+  [
+   25.55,
+   32.3,
+   "GENESIS 11:7"
+  ],
+  [
+   44.75,
+   51.4,
+   "PHILIPPIANS 2:9"
+  ]
+ ],
+ "gold": [
+  "CITY",
+  "TOWER",
+  "SKY",
+  "GENESIS",
+  "FLOOD",
+  "LANGUAGE",
+  "MESOPOTAMIA",
+  "BRICKS",
+  "NAME",
+  "LORD",
+  "CONFUSE",
+  "BUILDER",
+  "SCATTERS",
+  "BABEL",
+  "PAUL",
+  "JESUS",
+  "GOD",
+  "SON",
+  "EXALTED",
+  "GREATEST",
+  "GAVE"
+ ],
+ "follow": 55.43,
+ "follow_sub": "next: Genesis 12:1-9",
+ "sfx": {
+  "walk": [
+   [
+    0.0,
+    3.3,
+    0.1
+   ],
+   [
+    35.3,
+    39.3,
+    0.12
+   ]
+  ]
+ }
+}

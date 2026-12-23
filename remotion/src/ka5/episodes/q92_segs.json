@@ -1,0 +1,114 @@
+[
+ {
+  "who": "narr",
+  "text": "Today, in a classroom, Sipho says sorry for taking Thandi's charger. It's still in his bag.",
+  "gap": 0.3,
+  "start": 0.25,
+  "end": 6.525,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Matthew 3. In the wilderness of Judea, near the Jordan River, a man named John the Baptist is preaching. Verse 2:",
+  "gap": 0.12,
+  "start": 6.825,
+  "end": 14.515,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“Repent, for the kingdom of heaven is at hand!”",
+  "gap": 0.35,
+  "start": 14.635,
+  "end": 17.935,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Repent means to turn around. Crowds confess their sins and are baptized.",
+  "gap": 0.3,
+  "start": 18.285,
+  "end": 23.205,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "But to many religious leaders coming to his baptism, John says, verse 8:",
+  "gap": 0.12,
+  "start": 23.505,
+  "end": 28.125,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“Therefore bear fruits worthy of repentance…”",
+  "gap": 0.35,
+  "start": 28.245,
+  "end": 31.105,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Real turning shows up in what you do.",
+  "gap": 0.3,
+  "start": 31.455,
+  "end": 33.995,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "And John points past himself, to Jesus. Verse 11:",
+  "gap": 0.12,
+  "start": 34.295,
+  "end": 38.575,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“…He who is coming after me is mightier than I, whose sandals I am not worthy to carry.”",
+  "gap": 0.35,
+  "start": 38.695,
+  "end": 43.945,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Jesus, God the Son, is the One who is coming.",
+  "gap": 0.4,
+  "start": 44.295,
+  "end": 47.955,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Back in the classroom, Sipho unzips his bag.",
+  "gap": 0.3,
+  "start": 48.355,
+  "end": 51.355,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "learner",
+  "text": "Here. I'm sorry. It was in here the whole time.",
+  "gap": 1.4,
+  "start": 51.655,
+  "end": 54.573,
+  "voice": "chatterbox"
+ },
+ {
+  "who": "narr",
+  "text": "What is still in your bag?",
+  "gap": 0.4,
+  "start": 55.973,
+  "end": 57.523,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Follow so you don't miss the next one.",
+  "gap": 1.2,
+  "start": 57.923,
+  "end": 59.938,
+  "voice": "elevenlabs"
+ }
+]

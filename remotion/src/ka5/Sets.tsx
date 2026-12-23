@@ -328,7 +328,7 @@ const Serpent: React.FC<{f: number}> = ({f}) => {
   </group>;
 };
 const POT = [[0, 0], [0.1, 0], [0.17, 0.08], [0.2, 0.18], [0.17, 0.28], [0.09, 0.35], [0.08, 0.4], [0.12, 0.44], [0.105, 0.44], [0.065, 0.4], [0.07, 0.34]].map(([x, y]) => new THREE.Vector2(x, y));
-export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle' | 'pot' | 'manger' | 'wheel' | 'flowers' | 'lamb' | 'doormarks' | 'river' | 'cross' | 'cloth' | 'washline' | 'coins' | 'pasture' | 'grain' | 'sheaf' | 'altar' | 'crook' | 'beam' | 'warm' | 'tent' | 'star' | 'plank' | 'ribs' | 'ark' | 'rain' | 'arkin' | 'pairs' | 'flood' | 'cord' | 'famtree' | 'dove' | 'doveleaf' | 'peaks' | 'altarfire' | 'rainbow' | 'donkey'; p: V3; s?: number; r?: number; o?: number | [number, number][]};
+export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle' | 'pot' | 'manger' | 'wheel' | 'flowers' | 'lamb' | 'doormarks' | 'river' | 'cross' | 'cloth' | 'washline' | 'coins' | 'pasture' | 'grain' | 'sheaf' | 'altar' | 'crook' | 'beam' | 'warm' | 'tent' | 'star' | 'plank' | 'ribs' | 'ark' | 'rain' | 'arkin' | 'pairs' | 'flood' | 'cord' | 'famtree' | 'dove' | 'doveleaf' | 'peaks' | 'altarfire' | 'rainbow' | 'donkey' | 'tower' | 'bricks' | 'bag' | 'charger'; p: V3; s?: number; r?: number; o?: number | [number, number][]};
 // 19 Dec 2026 (Genesis 7, Matthew 1): 'ark' = the finished ark (long wooden hull, roof, window band, side door + ramp; `o` 0 = door open, 1 = shut, keyframable);
 // 'rain' = heavy rain falling in a 30 x 30 m column around p; 'arkin' = inside the ark (closed wooden hold, beams, straw, animals in stalls, hanging lamp; camera goes inside);
 // 'pairs' = animals walking two by two toward +x (ox, donkey, sheep pairs); 'flood' = wide water surface at p[1] with slow swell (no people in it); 'cord' = a scarlet cord hanging from a window (Rahab, Joshua 2:18).
@@ -405,6 +405,17 @@ const RAINBOW = ['#ff4a3a', '#ff9a2a', '#ffe23a', '#5ad04a', '#3aa0ff', '#4a5aff
 const RainbowP: React.FC<{o: number}> = ({o}) => <group>{RAINBOW.map((c, j) => <mesh key={j}><torusGeometry args={[34 - j * 0.7, 0.38, 6, 120, Math.PI]} /><meshBasicMaterial color={c} transparent opacity={0.32 * o} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>)}</group>;
 const PeaksP: React.FC = () => <group>{[[0, 0, 7, 3.2], [-14, -6, 5, 2.2], [12, -10, 6, 2.6], [-26, -18, 8, 3.6]].map(([x, z, r, h], i) =>
   <mesh key={i} position={[x, h / 2 - 0.4, z]} castShadow receiveShadow scale={[1, h / r, 0.8]}><dodecahedronGeometry args={[r, 1]} />{pm('stone', ['#8a7c66', '#7e7260', '#94866e', '#857864'][i], 170 + i)}</mesh>)}</group>;
+const TowerP: React.FC<{o: number}> = ({o}) => { // a stepped mud-brick tower of Shinar (inspired by Mesopotamian ziggurats; not a claim about the real one), o = how far it is built (0..1)
+  const T = [[26, 7], [20, 6.5], [15, 6], [11, 5.5], [7.5, 5], [4.8, 4.5]]; let y = 0; const n = Math.max(1, Math.ceil(o * T.length));
+  return <group>{T.slice(0, n).map(([w, h], i) => { const y0 = y; y += h; const top = i === n - 1, hh = top ? h * (0.35 + 0.65 * ((o * T.length) - i > 1 ? 1 : Math.max(0, o * T.length - i))) : h;
+    return <group key={i}>
+      <mesh position={[0, y0 + hh / 2, 0]} castShadow receiveShadow><boxGeometry args={[w, hh, w * 0.8]} />{pm('stone', ['#c49a6c', '#ba9062', '#c8a070', '#b48a5e', '#c09668', '#cca474'][i], 180 + i, [w / 3, hh / 2])}</mesh>
+      <mesh position={[0, y0 + hh - 0.15, 0]} castShadow receiveShadow><boxGeometry args={[w + 0.5, 0.3, w * 0.8 + 0.5]} />{pm('stone', '#a07a54', 196 + i)}</mesh>
+      {i === 0 && <mesh position={[0, 3.2, w * 0.4 + 3.5]} rotation={[0.62, 0, 0]} castShadow receiveShadow><boxGeometry args={[3, 0.5, 12]} />{pm('stone', '#a88460', 199, [1, 4])}</mesh>}
+      {top && Array.from({length: 7}).map((_, j) => <mesh key={'sc' + j} position={[-w / 2 + (j / 6) * w, y0 + hh + 1.2, w * 0.4 + 0.2]} castShadow><cylinderGeometry args={[0.07, 0.08, 2.6 + (j % 2) * 0.8, 5]} />{pm('wood', '#6a4a2a', 195)}</mesh>)}
+    </group>; })}</group>; };
+const BricksP: React.FC = () => <group>{Array.from({length: 30}).map((_, j) => { const l = Math.floor(j / 10), k = j % 10, x = (k % 5) * 0.24 - 0.48, z = Math.floor(k / 5) * 0.14 - 0.07;
+  return <mesh key={j} position={[x + (l % 2) * 0.06, 0.04 + l * 0.085, z]} rotation={[0, (rnd(j) - 0.5) * 0.08, 0]} castShadow receiveShadow><boxGeometry args={[0.22, 0.08, 0.12]} /><meshStandardMaterial color={['#a8643a', '#b4703f', '#9c5c36'][j % 3]} roughness={0.95} /></mesh>; })}</group>;
 export const Props: React.FC<{items: Prop[]; f?: number; lf?: number}> = ({items, f = 0, lf}) => <>
   {items.map((it, i) => <group key={i} position={it.p} scale={it.s ?? 1} rotation={[0, it.r ?? 0, 0]}>
     {it.k === 'bread' && <mesh position={[0, 0.06, 0]} castShadow scale={[1, 0.45, 1]}><sphereGeometry args={[0.16, 14, 10]} />{std('#c88a48')}</mesh>}
@@ -451,6 +462,21 @@ export const Props: React.FC<{items: Prop[]; f?: number; lf?: number}> = ({items
     {/* 22 Dec 2026 (Genesis 9:13, q69): 'rainbow' = a soft rainbow arc in the sky (radius 34 m at p, faces +z; `o` 0..1 = how strongly it shows, keyframable);
         'donkey' = one standing/walking donkey (Matthew 2:14 journey; `s` scales; walks toward +x at 0.03 m/frame when o > 0) */}
     {it.k === 'rainbow' && <RainbowP o={it.o === undefined ? 1 : okf(it.o, lf ?? f)} />}
+    {/* 23 Dec 2026 (Genesis 11, q70): 'tower' = a stepped mud-brick tower with ramps and scaffold poles on the top tier (`o` 0..1 = how far it is built; about 34 m tall when finished); 'bricks' = a stack of baked bricks (11:3) */}
+    {it.k === 'tower' && <TowerP o={it.o === undefined ? 1 : okf(it.o, lf ?? f)} />}
+    {it.k === 'bricks' && <BricksP />}
+    {/* 23 Dec 2026 (q92 modern classroom): 'bag' = a school backpack standing on a desk or the floor (`o` 0..1 = how far the zip is open: a dark gap appears);
+        'charger' = a white phone charger (plug + coiled cable) lying on a desk */}
+    {it.k === 'bag' && <group>
+      <mesh position={[0, 0.22, 0]} castShadow receiveShadow><boxGeometry args={[0.34, 0.42, 0.18]} /><meshStandardMaterial color="#2c4a7a" roughness={0.85} /></mesh>
+      <mesh position={[0, 0.43, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[0.09, 0.09, 0.34, 12, 1, false, 0, Math.PI]} /><meshStandardMaterial color="#2c4a7a" roughness={0.85} side={THREE.DoubleSide} /></mesh>
+      <mesh position={[0, 0.16, 0.095]} castShadow><boxGeometry args={[0.24, 0.18, 0.04]} /><meshStandardMaterial color="#24406c" roughness={0.85} /></mesh>
+      {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.11, 0.25, -0.1]} castShadow><boxGeometry args={[0.04, 0.36, 0.02]} /><meshStandardMaterial color="#1a2a48" /></mesh>)}
+      {okf(it.o, lf ?? f) > 0.02 && <mesh position={[0, 0.5, 0]}><boxGeometry args={[0.3 * okf(it.o, lf ?? f), 0.012, 0.06]} /><meshBasicMaterial color="#0c0c10" /></mesh>}</group>}
+    {it.k === 'charger' && <group>
+      <mesh position={[0, 0.022, 0]} castShadow><boxGeometry args={[0.05, 0.044, 0.05]} /><meshStandardMaterial color="#f2f2ee" roughness={0.4} /></mesh>
+      {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.01, 0.022, -0.035]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.003, 0.003, 0.02, 5]} /><meshStandardMaterial color="#c8c8c8" metalness={0.8} /></mesh>)}
+      <mesh position={[0.07, 0.006, 0.02]} rotation={[Math.PI / 2, 0, 0]} castShadow><torusGeometry args={[0.045, 0.004, 5, 24]} /><meshStandardMaterial color="#f2f2ee" roughness={0.4} /></mesh></group>}
     {it.k === 'donkey' && <group position={[(typeof it.o === 'number' && it.o > 0 ? (lf ?? f) * 0.03 * it.o : 0), 0, 0]}><Animal p={[0, 0, 0]} f={f} kind="donkey" rot={-Math.PI / 2} s={1} /></group>}
     {/* 21 Dec 2026 (Genesis 8:20, q87): 'altarfire' = fire and a column of smoke on top of the 'altar' (place it at the altar's position; only fire and smoke, never an animal) */}
     {it.k === 'altarfire' && <group position={[0, 0.66, 0]}>

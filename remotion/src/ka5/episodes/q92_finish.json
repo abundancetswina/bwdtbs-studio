@@ -1,0 +1,96 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "HE SAID SORRY.",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "IT'S STILL",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "IN HIS BAG.",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 4.4,
+ "badges": [
+  [
+   14.35,
+   18.4,
+   "MATTHEW 3:2"
+  ],
+  [
+   27.95,
+   31.6,
+   "MATTHEW 3:8"
+  ],
+  [
+   38.4,
+   44.4,
+   "MATTHEW 3:11"
+  ]
+ ],
+ "gold": [
+  "TODAY",
+  "CLASSROOM",
+  "SIPHO",
+  "THANDI",
+  "CHARGER",
+  "BAG",
+  "MATTHEW",
+  "WILDERNESS",
+  "JUDEA",
+  "JORDAN",
+  "JOHN",
+  "BAPTIST",
+  "REPENT",
+  "TURN",
+  "BAPTIZED",
+  "FRUITS",
+  "JESUS",
+  "GOD",
+  "SON",
+  "SORRY"
+ ],
+ "question": [
+  55.9,
+  57.6,
+  "WHAT IS STILL|IN YOUR BAG?"
+ ],
+ "follow": 57.92,
+ "follow_sub": "next: Matthew 3:13-17",
+ "sfx": {
+  "walk": [
+   [
+    23.5,
+    28.2,
+    0.12
+   ],
+   [
+    34.3,
+    38.6,
+    0.1
+   ],
+   [
+    44.3,
+    47.9,
+    0.1
+   ]
+  ],
+  "water": [
+   [
+    6.8,
+    48.3,
+    0.12
+   ]
+  ]
+ },
+ "question_y": 30
+}
