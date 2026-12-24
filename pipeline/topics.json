@@ -632,7 +632,8 @@
    "status": "queued",
    "lane": "gospel",
    "passage": "Matthew 3:13–17",
-   "notes": "Jesus comes for baptism. John objects. Contrast the Son’s identity with a teen refreshing a post for approval. Keep the Father's presence off camera."
+   "notes": "Jesus comes for baptism. John objects. Contrast the Son’s identity with a teen refreshing a post for approval. Keep the Father's presence off camera.",
+   "assigned": "2026-12-24"
   },
   {
    "n": 71,
@@ -642,7 +643,8 @@
    "lane": "series",
    "notes": "Genesis 12:1-3 'in you all the families of the earth shall be blessed' (12:3). Ur/Haran geography. Galatians 3:8, 16: the blessing comes through Christ.",
    "passage": "Genesis 12:1–9",
-   "story": "Abram leaves home. Keep the destination and the promise distinct."
+   "story": "Abram leaves home. Keep the destination and the promise distinct.",
+   "assigned": "2026-12-24"
   },
   {
    "n": 94,
@@ -860,6 +862,25 @@
    "lane": "gospel",
    "passage": "Matthew 5:21–26",
    "notes": "Jesus on anger and contempt (5:22) and 'first be reconciled to your brother, and then come and offer your gift' (5:24). Jesus' words exact NKJV. Modern scene: a learner about to sing in the school assembly remembers the friend he mocked; the narrator introduces it. No invented lines from Jesus."
+  },
+  {
+   "n": 107,
+   "title": "Genesis: Will You Destroy the Righteous with the Wicked?",
+   "format": "A",
+   "status": "queued",
+   "lane": "series",
+   "passage": "Genesis 18:16–33",
+   "notes": "Abraham stands before the LORD and pleads for Sodom, asking 'Shall not the Judge of all the earth do right?' (18:25), down to ten righteous (18:32). God the Father never shown as a figure (light or voice only); the two men go on toward Sodom. No depiction of Sodom's sin. Connection: Jesus intercedes for us (Hebrews 7:25; Romans 8:34) - keep interpretive.",
+   "story": "An old man walks his guests to the edge of the hill and does not turn back home."
+  },
+  {
+   "n": 108,
+   "title": "Deal with it before it grows",
+   "format": "A",
+   "status": "queued",
+   "lane": "gospel",
+   "passage": "Matthew 5:27–30",
+   "notes": "Jesus says sin begins in the heart (5:28) and calls for radical seriousness (5:29-30: hyperbole, not literal self-harm - say so clearly and gently, never show it). Keep it family-friendly: speak of 'looking with desire', no sexual imagery. Jesus' words exact NKJV. Modern scene: a learner uninstalls an app he keeps going back to late at night; the narrator introduces it. No invented lines from Jesus."
   }
  ]
 }
