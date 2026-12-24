@@ -102,8 +102,8 @@ for s in segs:
     if cur: ch.append(cur)
     for k, c in enumerate(ch):
         d = span * sum(syl(w) for w in c) / tot; ws = [w.upper() for w in c]
-        if q and k == 0: ws[0] = '“' + ws[0]
-        if q and k == len(ch) - 1: ws[-1] = ws[-1] + '”'
+        if q and k == 0 and not ws[0].startswith('“'): ws[0] = '“' + ws[0]  # 24 Dec 2026: no double marks when lines.json already quotes Scripture
+        if q and k == len(ch) - 1 and not ws[-1].endswith('”'): ws[-1] = ws[-1] + '”'
         cues.append((t, t + d, ws, s['who'])); t += d
 GOLD = set(w.upper() for w in C.get('gold', []))
 fc = {}

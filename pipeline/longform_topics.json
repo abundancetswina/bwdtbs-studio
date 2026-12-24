@@ -73,17 +73,20 @@
  },
  {
   "id": "lf09",
-  "status": "in_progress",
+  "status": "scheduled 2026-12-27 15:00 (YouTube regularVideo, Buffer 6b2c94c02880381f1930e2f4)",
   "series": "The Bible Explained (Sunday)",
   "slot": "2026-12-27 15:00 (YouTube regularVideo)",
   "title": "How God Created the World (Genesis 1:1-2:3)",
-  "next_steps": "Mon 21 + Tue 22 Dec DONE: script PASS, Chatterbox voice, 84-shot list, all 14 chunks rendered (lfwork work/lf09). Wed 23 Dec DONE (after the Shorts): chunks concatenated, lf09_finish.json written (title, DAY 1-7 cards, 10 badges, recap + quick-question cards, prayer label, question + Subscribe moved off Jesus' face), finished; independent QA 8.1/10 PUBLISH AFTER FIXES -> one targeted re-render: day 3 shots s021-s023 (frames 3228-3913; land animal and birds removed: new Eden option eden: 'plants') and day 5 shots s029-s030 (frames 4783-5053; no land animals, fish in the river: eden: 'sea'; smaller doves) spliced into chunks c03-c05; re-finished and two-pass encoded to out/lf09.mp4 (see run notes for size). Left as they are (minor): one line at 219.7 s reads fast (3.98 words/s); day 6 and day 7 card contrast; recap card touches Eve's hair; day 4 shows stars but no clear sun/moon. NEXT (Thu 24 Dec run, FIRST after the Buffer check): lf09.mp4 is on the videos branch if the 23 Dec run pushed it (check; if not, rebuild from lfwork work/lf09 + the fixes as described and re-run v5_finish_wide.py + encode_under.sh); book Buffer YouTube regularVideo Sun 27 Dec 15:00 (+02:00), categoryId 27, public, not for kids, notifySubscribers true, isAiGenerated false, description with hook, chapters, every reference, music credit, AI line, 3 hashtags. Buffer had 0 free places on 23 Dec after the Shorts; places free as 23 Dec posts go out. If it cannot be booked, move to Sun 3 Jan and say so."
+  "next_steps": "Done 24 Dec 2026: lf09.mp4 was already on the videos branch (91.6 MB); booked Buffer YouTube regularVideo Sun 27 Dec 15:00 (categoryId 27, public, not for kids, notifySubscribers true, isAiGenerated false) with chapter timestamps from lf09_finish.json. After it posts, lfwork work/lf09 can be cleaned.",
+  "buffer_post": "6b2c94c02880381f1930e2f4",
+  "publish": "2026-12-27T15:00:00+02:00",
+  "video": "videos branch lf09.mp4"
  },
  {
   "id": "lf05",
   "title": "God, are You angry with me?",
   "status": "queued",
-  "next_steps": "NOT STARTED. Now planned for Wed 30 Dec 15:00 (Faith in Real Life; Sundays are The Bible Explained from 27 Dec, see lf09). STORY_ROADMAP.md: Ayesha reads a rejected job application as divine rejection; her friend helps her tell discipline, suffering and condemnation apart (Rom 8:1, 31-39; Heb 12:5-11). Fri 25 Dec: script + separate fact-check before voices + free Chatterbox voices + shot list (rig v7) + stills; Sat 26-Mon 28: render chunks; Tue 29: finish + independent QA + schedule Wed 30 Dec 15:00. If it cannot be ready, move it to the next Wednesday slot and say so."
+  "next_steps": "NOT STARTED (checked 24 Dec 2026). Planned for Wed 30 Dec 15:00 (Faith in Real Life). STORY_ROADMAP.md: Ayesha reads a rejected job application as divine rejection; her friend helps her tell discipline, suffering and condemnation apart (Rom 8:1, 31-39; Heb 12:5-11). Fri 25 Dec: script + separate fact-check before voices + free Chatterbox voices + shot list (rig v7) + stills; Sat 26-Mon 28: render chunks; Tue 29: finish + independent QA + schedule Wed 30 Dec 15:00 (Buffer: places free up as the 24-25 Dec posts go out). If it cannot be ready, move it to the next Wednesday slot and say so."
  },
  {
   "id": "lf06",
