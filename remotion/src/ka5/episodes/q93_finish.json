@@ -1,0 +1,91 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "REFRESH.",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "STILL",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "3 LIKES.",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 4.6,
+ "badges": [
+  [
+   14.9,
+   18.9,
+   "MATTHEW 3:14"
+  ],
+  [
+   21.0,
+   26.8,
+   "MATTHEW 3:15"
+  ],
+  [
+   36.3,
+   41.0,
+   "MATTHEW 3:17"
+  ]
+ ],
+ "gold": [
+  "TODAY",
+  "BEDROOM",
+  "THANDI",
+  "LIKES",
+  "MATTHEW",
+  "JORDAN",
+  "JESUS",
+  "JOHN",
+  "BAPTIST",
+  "BAPTIZED",
+  "STOP",
+  "SPIRIT",
+  "DOVE",
+  "HEAVEN",
+  "BELOVED",
+  "SON",
+  "GOD",
+  "LOVE",
+  "EARN",
+  "APPROVAL"
+ ],
+ "question": [
+  55.9,
+  58.3,
+  "WHOSE APPROVAL|ARE YOU REFRESHING FOR?"
+ ],
+ "question_y": 30,
+ "follow": 58.58,
+ "follow_sub": "next: Matthew 4:1-11",
+ "sfx": {
+  "walk": [
+   [
+    10.7,
+    14.0,
+    0.1
+   ],
+   [
+    37.5,
+    41.2,
+    0.1
+   ]
+  ],
+  "water": [
+   [
+    6.4,
+    49.2,
+    0.12
+   ]
+  ]
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "75 YEARS OLD.",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "LEAVING",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "EVERYTHING.",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 4.4,
+ "badges": [
+  [
+   13.4,
+   19.9,
+   "GENESIS 12:1"
+  ],
+  [
+   25.2,
+   29.4,
+   "GENESIS 12:3"
+  ],
+  [
+   30.8,
+   34.7,
+   "GENESIS 12:4"
+  ]
+ ],
+ "gold": [
+  "ABRAM",
+  "SEVENTY-FIVE",
+  "EVERYTHING",
+  "GENESIS",
+  "HARAN",
+  "MESOPOTAMIA",
+  "LORD",
+  "WHERE",
+  "PROMISE",
+  "FAMILIES",
+  "BLESSED",
+  "DEPARTED",
+  "SARAI",
+  "LOT",
+  "CANAAN",
+  "ALTAR",
+  "GALATIANS",
+  "PAUL",
+  "JESUS",
+  "GOD",
+  "SON",
+  "NATION",
+  "WHO"
+ ],
+ "question": [
+  53.6,
+  56.6,
+  "HE DIDN'T KNOW WHERE.|HE KNEW WHO."
+ ],
+ "question_y": 30,
+ "follow": 56.9,
+ "follow_sub": "next: Genesis 13",
+ "sfx": {
+  "walk": [
+   [
+    4.8,
+    9.3,
+    0.1
+   ],
+   [
+    31.0,
+    34.3,
+    0.12
+   ],
+   [
+    34.4,
+    39.3,
+    0.12
+   ],
+   [
+    56.7,
+    61.0,
+    0.1
+   ]
+  ]
+ }
+}

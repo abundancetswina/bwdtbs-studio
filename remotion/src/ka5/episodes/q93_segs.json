@@ -1,0 +1,98 @@
+[
+ {
+  "who": "narr",
+  "text": "Today, in her bedroom, Thandi refreshes her post again. Still three likes.",
+  "gap": 0.3,
+  "start": 0.25,
+  "end": 6.105,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Matthew 3. At the Jordan River, Jesus comes to John the Baptist to be baptized. John tries to stop Him. Verse 14:",
+  "gap": 0.12,
+  "start": 6.405,
+  "end": 14.995,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "baptist",
+  "text": "“I need to be baptized by You, and are You coming to me?”",
+  "gap": 0.35,
+  "start": 15.115,
+  "end": 18.262,
+  "voice": "chatterbox"
+ },
+ {
+  "who": "narr",
+  "text": "Jesus answers, verse 15:",
+  "gap": 0.12,
+  "start": 18.612,
+  "end": 21.132,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "jesus",
+  "text": "“Permit it to be so now, for thus it is fitting for us to fulfill all righteousness.”",
+  "gap": 0.35,
+  "start": 21.252,
+  "end": 26.301,
+  "voice": "chatterbox"
+ },
+ {
+  "who": "narr",
+  "text": "John baptizes Him. As Jesus comes up from the water, He sees the Spirit of God descending like a dove. Then a voice from heaven, verse 17:",
+  "gap": 0.12,
+  "start": 26.651,
+  "end": 36.391,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“This is My beloved Son, in whom I am well pleased.”",
+  "gap": 0.4,
+  "start": 36.511,
+  "end": 40.531,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Notice when it comes: before one sermon, before one miracle. Jesus, God the Son, never had to earn that love.",
+  "gap": 0.4,
+  "start": 40.931,
+  "end": 48.901,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Back in her bedroom, Thandi turns the phone face down.",
+  "gap": 0.3,
+  "start": 49.301,
+  "end": 52.471,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "learnergirl",
+  "text": "Okay. That's enough checking for today.",
+  "gap": 1.0,
+  "start": 52.771,
+  "end": 54.957,
+  "voice": "chatterbox"
+ },
+ {
+  "who": "narr",
+  "text": "Whose approval are you refreshing for?",
+  "gap": 0.4,
+  "start": 55.957,
+  "end": 58.177,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Follow so you don't miss the next one.",
+  "gap": 1.2,
+  "start": 58.577,
+  "end": 60.692,
+  "voice": "elevenlabs"
+ }
+]
