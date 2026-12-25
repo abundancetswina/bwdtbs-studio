@@ -81,6 +81,8 @@ export const CAST5: Record<string, C3> = {
   // 18 Dec 2026 (lf04, modern phone shop in Paarl): two customers waiting in the queue
   customer: {skin: '#8a5a3c', robe: '#c9c2b2', pants: '#3a3a42', shoes: '#2c2c32', sleeves: 'short', stripe: '#6a7a8a', hair: '#15100d', hairStyle: 'short', beard: '#15100d', beardStyle: 'short', h: 1.05, w: 1.06, hx: 1.0, hy: 1.0},
   customer2: {skin: '#b07a50', robe: '#a84a5a', pants: '#2e3a52', skirt: '#2e3a52', shoes: '#f2f0ea', sleeves: 'long', hair: '#1a120e', hairStyle: 'curly', h: 0.97, w: 0.9, hx: 0.94, hy: 1.04},
+  // 25 Dec 2026 (lf05): Nomsa, Ayesha's friend (the story needs a second modern woman who reads clearly as a woman; customer2 read as a man in the lf05 stills)
+  nomsa: {skin: '#7a4e34', robe: '#c8503a', pants: '#2e3a52', skirt: '#3a3a48', shoes: '#2c2c32', sleeves: 'long', hair: '#15100d', hairStyle: 'long', h: 0.97, w: 0.9, flare: 0.5, hx: 0.94, hy: 1.04},
   // 21 Dec 2026 (Matthew 2:1-12, q90): King Herod (older, royal purple and gold, circlet, rings, greying beard); three of the wise men from the East
   // (Matthew gives no number: three appear on screen, never said); the young Child Jesus (Matthew 2:11, a small child, not a newborn; same complexion as Jesus)
   herod: {skin: '#b88a62', robe: '#4a2a5e', trim: '#e6b434', belt: '#e6b434', under: '#2e1a3e', mantle: '#7a1a2e', collar: '#e6b434', rings: true, hair: '#5a5254', hairStyle: 'short', beard: '#6a6264', beardStyle: 'full', brow: '#4a4244', circlet: true, h: 1.04, w: 1.06, belly: 1, hx: 1.0, hy: 1.02},

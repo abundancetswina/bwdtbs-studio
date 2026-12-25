@@ -1,0 +1,312 @@
+{
+ "id": "lf05",
+ "title": "God, Are You Angry With Me? | An Animated Bible Story",
+ "status": "FACT_CHECK_PASS_2026-12-25 (0 required, 2 optional applied)",
+ "fictional": true,
+ "setting": "modern (near Mitchells Plain, Cape Town): street at night outside her work, Ayesha's lounge, street at dusk; Bible-time scene John 9 (village). Her workplace is never shown inside.",
+ "format": {
+  "length": "7-9 min",
+  "cast": [
+   "narr",
+   "ayesha",
+   "friend",
+   "jesus"
+  ]
+ },
+ "word_count": 1168,
+ "reference_urls": [
+  "https://www.bible.com/bible/114/HEB.12.NKJV",
+  "https://www.bible.com/bible/114/JHN.9.NKJV",
+  "https://www.bible.com/bible/114/ROM.8.NKJV"
+ ],
+ "notes": [
+  "Hebrews 12:6 and 12:11, John 9:2 (the disciples, read by the narrator) and 9:3 (Jesus), Romans 8:1 (partial, trailing …), 8:31, 8:32, 8:38-39 quoted.",
+  "Hebrews 12:6 quotes Proverbs 3:12; NKJV prints the second line capitalised ('And scourges') as poetry; written as running text here.",
+  "Hebrews: author not named; written to (Jewish) Christians under pressure (Heb 10:32-34; 12:3-4).",
+  "Romans 8:1 NKJV continues 'who do not walk according to the flesh, but according to the Spirit' (that clause is absent from many manuscripts); quoted partially with trailing ….",
+  "Fictional people: Ayesha (CAST5 ayesha), her friend Nomsa (CAST5 customer2, speaker 'friend'), Faadiel (mentioned only). Jesus speaks only John 9:3; no modern lines.",
+  "Mitchells Plain: a large township on the Cape Flats, Cape Town. Her warehouse is never shown inside (no set for it); the street set stands for the road outside."
+ ],
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Meet Ayesha. She's thirty-four, she supervises the night shift at a warehouse near Mitchells Plain, and at four in the morning, on her break outside, she has just opened an email that starts with the word Unfortunately.",
+   "gap": 1.0
+  },
+  {
+   "who": "ayesha",
+   "text": "Unfortunately. Of course. Of course it's unfortunately.",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "She applied for the day manager job. Daylight hours. Weekends with her mother. She prayed about it every night for two months.",
+   "gap": 1.0
+  },
+  {
+   "who": "ayesha",
+   "text": "So that's my answer, then. You're angry with me.",
+   "gap": 1.35
+  },
+  {
+   "who": "narr",
+   "text": "Ayesha's story, and everyone in it, is made up. But maybe you've been there. Something goes wrong, and the first thing you hear in your head is: God is punishing me. So is He? Is every closed door a sign that God is angry with you? Stay with Ayesha. The Bible gives a clearer answer than the voice in her head.",
+   "gap": 2.6
+  },
+  {
+   "who": "narr",
+   "text": "Chapter one. The list.",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "Ayesha gets home as the sun comes up. She doesn't sleep. She sits on the couch and makes a list in her head of everything she has done wrong this year.",
+   "gap": 1.0
+  },
+  {
+   "who": "ayesha",
+   "text": "I missed church in November. I shouted at Faadiel. I said I'd pray more and I didn't. There. That's why.",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "It feels honest. It even feels humble. But notice what she has done. She has taken one rejected application and turned it into a verdict on her whole life.",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "At ten her friend Nomsa knocks on the door with two coffees.",
+   "gap": 1.0
+  },
+  {
+   "who": "friend",
+   "text": "You didn't answer my messages. What happened?",
+   "gap": 1.0
+  },
+  {
+   "who": "ayesha",
+   "text": "I didn't get it. And I think God is telling me something. I think He's done with me.",
+   "gap": 1.0
+  },
+  {
+   "who": "friend",
+   "text": "Done with you? Over a job?",
+   "gap": 1.0
+  },
+  {
+   "who": "ayesha",
+   "text": "Over everything. The job is just how He's saying it.",
+   "gap": 1.35
+  },
+  {
+   "who": "narr",
+   "text": "Chapter two. Three different things.",
+   "gap": 1.35
+  },
+  {
+   "who": "narr",
+   "text": "Nomsa sits down. She doesn't argue. She asks a question.",
+   "gap": 1.0
+  },
+  {
+   "who": "friend",
+   "text": "Can I show you something? I think you're putting three different things in one box.",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "The first thing is discipline. The book of Hebrews, written to early Christians who were under pressure, compares God to a good father. Hebrews 12, verse 6:",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "“For whom the LORD loves He chastens, and scourges every son whom He receives.”",
+   "gap": 1.35
+  },
+  {
+   "who": "narr",
+   "text": "Notice the key word there. Loves. In Hebrews, discipline is something a father does for a child he has already received. It's training, not rejection. And verse 11 is honest about how it feels:",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "“Now no chastening seems to be joyful for the present, but painful; nevertheless, afterward it yields the peaceable fruit of righteousness to those who have been trained by it.”",
+   "gap": 1.35
+  },
+  {
+   "who": "friend",
+   "text": "So even if this is God training you, it's because you're His. Not because He's finished with you.",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "The second thing is suffering. Not every hard thing is a punishment. In John's Gospel, chapter 9, Jesus and His disciples pass a man who was born blind. The disciples assume someone must be to blame. Verse 2:",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "“Rabbi, who sinned, this man or his parents, that he was born blind?”",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "Jesus answers, verse 3:",
+   "gap": 1.0
+  },
+  {
+   "who": "jesus",
+   "text": "“Neither this man nor his parents sinned, but that the works of God should be revealed in him.”",
+   "gap": 1.35
+  },
+  {
+   "who": "narr",
+   "text": "The disciples were sure the hard thing had to be someone's fault. Jesus said no. Then He healed the man. For us, sometimes a closed door is just a closed door, in a broken world, and God is still at work in it.",
+   "gap": 1.0
+  },
+  {
+   "who": "ayesha",
+   "text": "So I'm not being punished?",
+   "gap": 1.0
+  },
+  {
+   "who": "friend",
+   "text": "There's a third thing. And this is the one you're really afraid of.",
+   "gap": 1.35
+  },
+  {
+   "who": "narr",
+   "text": "The third thing is condemnation. A final verdict. Guilty, rejected, sent away. And here the Bible is very clear for everyone who belongs to Jesus. Paul's letter to the Romans, chapter 8, verse 1:",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "“There is therefore now no condemnation to those who are in Christ Jesus…”",
+   "gap": 1.35
+  },
+  {
+   "who": "narr",
+   "text": "No condemnation. Not less. Not some. None. Discipline is real. Suffering is real. But for the one who trusts in Jesus, condemnation is off the table.",
+   "gap": 1.6
+  },
+  {
+   "who": "ayesha",
+   "text": "Then why does it feel like He's angry?",
+   "gap": 1.0
+  },
+  {
+   "who": "friend",
+   "text": "Because you're tired. Because you wanted it so badly. Feelings are real, Ayesha. They just don't get the last word. God does.",
+   "gap": 1.6
+  },
+  {
+   "who": "narr",
+   "text": "Chapter three. The cross is the evidence.",
+   "gap": 1.35
+  },
+  {
+   "who": "narr",
+   "text": "Here is how Paul answers the question, is God against me? He doesn't point to how your week went. He points to the cross. Romans 8, verse 31:",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "“What then shall we say to these things? If God is for us, who can be against us?”",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "And verse 32:",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "“He who did not spare His own Son, but delivered Him up for us all, how shall He not with Him also freely give us all things?”",
+   "gap": 1.35
+  },
+  {
+   "who": "narr",
+   "text": "Jesus is the eternal Son of God, God Himself made man. He took the judgment our sin deserved, so that God's people would never face it. If God gave His Son for you, a rejected job application cannot mean He has stopped loving you.",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "Paul finishes the chapter like this. Verses 38 and 39:",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "“For I am persuaded that neither death nor life, nor angels nor principalities nor powers, nor things present nor things to come, nor height nor depth, nor any other created thing, shall be able to separate us from the love of God which is in Christ Jesus our Lord.”",
+   "gap": 2.0
+  },
+  {
+   "who": "narr",
+   "text": "Nomsa doesn't promise Ayesha a better job next month. She doesn't know that. Neither do we.",
+   "gap": 1.0
+  },
+  {
+   "who": "friend",
+   "text": "I don't know why you didn't get it. But I know what the cross says about you.",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "Ayesha is quiet for a long time. Then she picks up her phone and opens the email again. This time she reads it to the end. There's a line she missed. They want to keep her CV on file.",
+   "gap": 1.6
+  },
+  {
+   "who": "ayesha",
+   "text": "Okay. It's a no. It's not a verdict.",
+   "gap": 2.0
+  },
+  {
+   "who": "narr",
+   "text": "If a closed door has you asking whether God is angry with you, here are three things to try this week.",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "One. Name what actually happened. Not the whole list in your head. Just the one thing. A job. A message. A diagnosis. Write it down.",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "Two. Ask the three questions. Is God training me here? Is this suffering in a broken world? Or am I afraid this is condemnation? If you trust in Jesus, say Romans 8, verse 1, out loud.",
+   "gap": 1.0
+  },
+  {
+   "who": "narr",
+   "text": "Three. Tell one person, like Ayesha told Nomsa. Don't carry the verdict alone. A friend, a pastor, someone you trust.",
+   "gap": 1.6
+  },
+  {
+   "who": "narr",
+   "text": "If you'd like to pray, here is a model prayer. Use your own words if you prefer.",
+   "gap": 1.35
+  },
+  {
+   "who": "narr",
+   "text": "Father, I'm tired, and I'm disappointed. I wanted this. When it feels like You're against me, help me look at the cross. Thank You that in Jesus there is no condemnation. Train me where I need training. Comfort me where it simply hurts. And keep me close to You. In Jesus' name, amen.",
+   "gap": 2.0
+  },
+  {
+   "who": "narr",
+   "text": "The next evening, Ayesha locks her front door and walks down the street to her night shift. The street lights are coming on. Nothing has changed. Except the voice in her head isn't the loudest one any more.",
+   "gap": 2.0
+  },
+  {
+   "who": "narr",
+   "text": "So here's a question for you. What closed door have you been reading as God's anger? Tell us in the comments.",
+   "gap": 1.35
+  },
+  {
+   "who": "narr",
+   "text": "Subscribe for a new episode every Wednesday and Sunday.",
+   "gap": 1.2
+  }
+ ],
+ "post": {
+  "yt_title": "God, Are You Angry With Me? | An Animated Bible Story",
+  "yt_desc": "Ayesha supervises the night shift at a warehouse near Mitchells Plain. At four in the morning she opens an email that starts with \"Unfortunately\", and decides God must be angry with her. Is every closed door a sign of God's anger? Her friend Nomsa helps her tell three different things apart: discipline, suffering and condemnation.\n\nAyesha, Nomsa and their story are fictional.\n\n📖 Scripture (NKJV):\nHebrews 12:6 · Hebrews 12:11\nJohn 9:2-3\nRomans 8:1 · Romans 8:31-32 · Romans 8:38-39\n\nChapters: (added with the final timings)\n\nWhat closed door have you been reading as God's anger? Tell us in the comments.\n\n🎵 Music: \"This Too Shall Pass\" and \"Resolutions\" by Scott Buckley (scottbuckley.com.au), CC BY 4.0\nAnimated and voiced with AI tools. Every Scripture quote checked word for word against the NKJV.\n\n#ButWhatDoesTheBibleSay #Jesus #Bible",
+  "pinned": "What closed door have you been reading as God's anger? New episodes every Wednesday and Sunday."
+ }
+}
