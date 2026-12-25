@@ -1,0 +1,98 @@
+[
+ {
+  "who": "narr",
+  "text": "Abram is about to give away the best land. On purpose.",
+  "gap": 0.3,
+  "start": 0.25,
+  "end": 4.345,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Genesis, the Bible's first book, chapter 13. Abram and his nephew Lot have outgrown the land.",
+  "gap": 0.3,
+  "start": 4.645,
+  "end": 11.375,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Abram could choose first. Verse 9:",
+  "gap": 0.12,
+  "start": 11.675,
+  "end": 14.265,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "abram",
+  "text": "“Is not the whole land before you? Please separate from me. If you take the left, then I will go to the right…”",
+  "gap": 0.35,
+  "start": 14.385,
+  "end": 21.2,
+  "voice": "chatterbox"
+ },
+ {
+  "who": "narr",
+  "text": "Lot looks east. Verse 10:",
+  "gap": 0.12,
+  "start": 21.55,
+  "end": 23.97,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“And Lot lifted his eyes and saw all the plain of Jordan, that it was well watered everywhere…”",
+  "gap": 0.35,
+  "start": 24.09,
+  "end": 29.68,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "He pitches his tent as far as Sodom, a wicked city. Abram stays in Canaan.",
+  "gap": 0.3,
+  "start": 30.03,
+  "end": 35.42,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Then the LORD tells Abram to look in every direction. Verse 15:",
+  "gap": 0.12,
+  "start": 35.72,
+  "end": 40.39,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“…for all the land which you see I give to you and your descendants forever.”",
+  "gap": 0.4,
+  "start": 40.51,
+  "end": 45.04,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Paul's letter to the Philippians, chapter 2, says Jesus, who is God, humbled Himself.",
+  "gap": 0.4,
+  "start": 45.44,
+  "end": 51.13,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Lot chose what looked best. Abram trusted the One who gives.",
+  "gap": 0.4,
+  "start": 51.53,
+  "end": 55.89,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Follow so you don't miss the next one.",
+  "gap": 1.2,
+  "start": 56.29,
+  "end": 58.565,
+  "voice": "elevenlabs"
+ }
+]

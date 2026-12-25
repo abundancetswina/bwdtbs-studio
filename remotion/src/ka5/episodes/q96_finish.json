@@ -1,0 +1,89 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "THE BEST LAND.",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "GIVEN",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "AWAY.",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 4.4,
+ "badges": [
+  [
+   14.38,
+   21.2,
+   "GENESIS 13:9"
+  ],
+  [
+   24.09,
+   29.68,
+   "GENESIS 13:10"
+  ],
+  [
+   40.51,
+   45.04,
+   "GENESIS 13:15"
+  ]
+ ],
+ "gold": [
+  "ABRAM",
+  "BEST",
+  "LAND",
+  "PURPOSE",
+  "GENESIS",
+  "LOT",
+  "NEPHEW",
+  "CHOOSE",
+  "FIRST",
+  "EAST",
+  "JORDAN",
+  "WATERED",
+  "SODOM",
+  "WICKED",
+  "CANAAN",
+  "LORD",
+  "DESCENDANTS",
+  "FOREVER",
+  "PHILIPPIANS",
+  "PAUL",
+  "JESUS",
+  "GOD",
+  "HUMBLED",
+  "TRUSTED",
+  "GIVES"
+ ],
+ "question": [
+  51.53,
+  55.89,
+  "LOT CHOSE WHAT LOOKED BEST.|ABRAM TRUSTED THE ONE WHO GIVES."
+ ],
+ "question_y": 30,
+ "follow": 56.29,
+ "follow_sub": "next: Genesis 14",
+ "sfx": {
+  "walk": [
+   [
+    4.7,
+    8.6,
+    0.1
+   ],
+   [
+    30.1,
+    35.6,
+    0.1
+   ]
+  ]
+ }
+}

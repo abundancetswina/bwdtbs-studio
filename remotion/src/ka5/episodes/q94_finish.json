@@ -1,0 +1,88 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "TEST LEAKED.",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "OPEN",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "IT?",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 5.9,
+ "badges": [
+  [
+   16.87,
+   20.68,
+   "MATTHEW 4:3"
+  ],
+  [
+   24.49,
+   31.08,
+   "MATTHEW 4:4"
+  ],
+  [
+   38.11,
+   42.69,
+   "MATTHEW 4:11"
+  ]
+ ],
+ "gold": [
+  "TODAY",
+  "SIPHO",
+  "TEST",
+  "LEAKED",
+  "MATTHEW",
+  "GOSPEL",
+  "SPIRIT",
+  "JESUS",
+  "WILDERNESS",
+  "DEVIL",
+  "FORTY",
+  "HUNGRY",
+  "SON",
+  "GOD",
+  "STONES",
+  "BREAD",
+  "WRITTEN",
+  "WORD",
+  "SHORTCUT",
+  "SCRIPTURE",
+  "ANGELS",
+  "FATHER",
+  "DELETING",
+  "STUDY"
+ ],
+ "question": [
+  55.08,
+  57.15,
+  "WHAT SHORTCUT IS WAITING|ON YOUR PHONE?"
+ ],
+ "question_y": 30,
+ "follow": 57.54,
+ "follow_sub": "next: Matthew 4:18-22",
+ "sfx": {
+  "walk": [
+   [
+    6.4,
+    10.9,
+    0.1
+   ],
+   [
+    38.1,
+    40.7,
+    0.1
+   ]
+  ]
+ }
+}
