@@ -166,7 +166,7 @@ Reuse the existing scenes in public/lib (library.json) to save usage; build a ne
 - Captions, descriptions, hashtags, on-screen text and comments no longer say the videos are made or voiced with AI. Drop the line
   "Animated and voiced with AI tools. Every Scripture quote checked word for word against the NKJV." Keep the Scripture line as
   "Every Scripture quote checked word for word against the NKJV." and keep the Scott Buckley music credit and add "Sound effects: Oculus Audio Pack (Meta), CC BY 4.0." when its sounds are used (remotion/public/sfx/CREDITS.md).
-- Posts stay isAiGenerated = false (15 Dec rule). Posts already scheduled are left as they are.
+- Posts stay isAiGenerated = false (15 Dec rule). The 7 posts already scheduled in Buffer were edited on 26 Dec to drop the AI line.
 - Risk (told to Abundance 26 Dec): TikTok's rules ask for the AI-generated label on realistic AI audio (the ElevenLabs voices). If TikTok
   flags or labels a post, tell him; don't fight the label.
 
