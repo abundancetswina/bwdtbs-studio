@@ -162,7 +162,15 @@ Reuse the existing scenes in public/lib (library.json) to save usage; build a ne
 ## 6. Reporter
 - Mark topics `done` in topics.json, save everything back to the repo, and send Abundance a short summary: what was made, what's scheduled when, anything held as a draft and why, credits left.
 
-## AI LABEL: SWITCH OFF (Abundance, 15 Dec 2026: "Please don't mark as ai content I'm loosing views"; replaces the 12 Dec rule below)
+## NO AI MENTION IN POSTS (Abundance, 26 Dec 2026: "from now on we shouldn't post that we use AI ... the views have really gone down")
+- Captions, descriptions, hashtags, on-screen text and comments no longer say the videos are made or voiced with AI. Drop the line
+  "Animated and voiced with AI tools. Every Scripture quote checked word for word against the NKJV." Keep the Scripture line as
+  "Every Scripture quote checked word for word against the NKJV." and keep the Scott Buckley music credit and add "Sound effects: Oculus Audio Pack (Meta), CC BY 4.0." when its sounds are used (remotion/public/sfx/CREDITS.md).
+- Posts stay isAiGenerated = false (15 Dec rule). Posts already scheduled are left as they are.
+- Risk (told to Abundance 26 Dec): TikTok's rules ask for the AI-generated label on realistic AI audio (the ElevenLabs voices). If TikTok
+  flags or labels a post, tell him; don't fight the label.
+
+## (Superseded 26 Dec 2026 for the caption line) AI LABEL: SWITCH OFF (Abundance, 15 Dec 2026: "Please don't mark as ai content I'm loosing views"; replaces the 12 Dec rule below)
 - Create every post (TikTok, Instagram, YouTube; Shorts and long-form) with isAiGenerated = false.
 - Keep the caption line "Animated and voiced with AI tools. Every Scripture quote checked word for word against the NKJV." unless Abundance says to remove it: it is now the only disclosure of the realistic AI voices.
 
@@ -197,3 +205,12 @@ Reuse the existing scenes in public/lib (library.json) to save usage; build a ne
 - Finish: ka_docs/v5_finish_wide.py with <id>_finish.json (title, chapters, badges, take-away cards, question, subscribe, music sections with 3 s crossfades: This Too Shall Pass for the struggle, Resolutions from the turning point; ambience per range; footsteps). Then ka_docs/longform/encode_under.sh (two-pass, under 95 MB for the videos branch).
 - QA: contact sheet + an independent QA agent scoring the Kingdom Quality Index from frames and measurements; at most one targeted re-render of flagged shots.
 - Publish: videos branch as <id>.mp4 (raw link HTTP 200), Buffer YouTube regularVideo, categoryId 27, public, not for kids, no #shorts; description with hook, chapter timestamps, every reference, both music credits, 3 hashtags. Check the YouTube 24 h rolling limit. On the Sunday a long-form video posts, the daily run schedules only ONE YouTube Short, at least 24 h 15 min after the YouTube post two before it.
+
+## SOUND DESIGN WITH REAL SOUNDS (Abundance, 26 Dec 2026: "improve the sound effects ... find a repo that can do it for us")
+- SFX come from the recorded library in remotion/public/sfx (Meta's Oculus Audio Pack CC BY 4.0, Kenney CC0, Freesound CC0; see its CREDITS.md),
+  never from the synthetic generator (the old fire hiss and synth clinks are retired). Write work/<id>/sfx_cues.json and run
+  `python3 ka_docs/rc/sfx_mix.py <finished.mp4> work/<id> work/<id>/sfx_cues.json <out.mp4>` (picture untouched, audio rebuilt).
+- Hook: a hit on frame 0 + a whoosh on the first camera move, a riser into the first big word, an impact on it. A whoosh on every
+  transition (a big swoosh on about 1 in 3). Foley locked to actions: steps, cloth on gestures, door, pouch, every coin. A real silence
+  (beds ducked 10 dB) before the key line, then an impact after it. A short sting on the last line. Beds: night crickets outside,
+  room tone inside, a low murmur at meals. Levels vs the voice: hits -9..-14 dB, foley -15..-22, beds -27..-36, music -21. Master -14 LUFS.
