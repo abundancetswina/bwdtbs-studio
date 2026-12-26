@@ -19,6 +19,8 @@ export const CARDS: Record<string, CardLook> = {
   john: {skin: '#f4d0aa', robe: '#ece0c4', sash: '#d0602e', hair: '#5a3420', hairStyle: 'curly', build: 'adult', seed: 7},
   james: {skin: '#e6ba8e', robe: '#2e8a86', sash: '#e8dcc0', hair: '#2a1a10', hairStyle: 'short', beard: '#2a1a10', beardStyle: 'full', seed: 9},
   andrew: {skin: '#d8a476', robe: '#c8742a', sash: '#5a3a1a', hair: '#2a1a10', hairStyle: 'short', beard: '#2a1a10', beardStyle: 'short', seed: 13},
+  jamesa: {skin: '#e2b088', robe: '#5a6e9a', sash: '#d8b060', hair: '#3a2414', hairStyle: 'curly', beard: '#3a2414', beardStyle: 'short', build: 'adult', seed: 33}, // James son of Alphaeus
+  potter: {skin: '#d4a070', robe: '#8a6a4a', sash: '#c8a050', cloth: '#e8dcc0', beard: '#4a3020', beardStyle: 'full', build: 'stout', seed: 31},
   philip: {skin: '#eec49c', robe: '#b03a3a', sash: '#e8d8b0', hair: '#8a5a2a', hairStyle: 'curly', beard: '#8a5a2a', beardStyle: 'short', seed: 23},
   bartholomew: {skin: '#c8946a', robe: '#3a7a4a', sash: '#d8c070', cloth: '#f0e6cc', beard: '#1a120c', beardStyle: 'full', build: 'stout', seed: 25},
   simon: {skin: '#dcaa7c', robe: '#2a3a6a', sash: '#c04a2a', hair: '#1a120c', hairStyle: 'short', beard: '#1a120c', beardStyle: 'full', seed: 27},
@@ -31,6 +33,7 @@ export const CARDS: Record<string, CardLook> = {
   guard: {skin: '#d6a074', robe: '#8a2e22', sash: '#3a2a1a', cloth: '#5a4a3a', band: '#8a2e22', beard: '#1e140e', beardStyle: 'short', seed: 25},
   woman: {skin: '#ecbe94', robe: '#7a5a8a', sash: '#c8a050', veil: '#ece0c8', seed: 27},
 };
+CARDS.priest = CARDS.priest2; // the chief priest who speaks in Matthew 27:4 (same face as priest2, own mouth track "priest")
 const INK = '#241726';
 const C3 = (h: string) => new THREE.Color(h);
 const mul = (h: string, k: [number, number, number]) => { const c = C3(h); c.r *= k[0]; c.g *= k[1]; c.b *= k[2]; return '#' + c.getHexString(); };
@@ -80,7 +83,7 @@ const ell = (g: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: 
 const ARMS: Record<string, [number, number, number, number, number, number]> = {
   down: [10, 24, 0.96, 10, 24, 0.96], open: [58, -30, 0.95, 58, -30, 0.95], pray: [-22, 70, 0.6, -22, 70, 0.6], reach: [80, -10, 1, 12, 6, 1], bless: [150, -40, 0.85, 12, 6, 1],
   heart: [-35, 80, 0.62, 12, 6, 1], gesture: [48, 40, 0.8, 10, 6, 1], swing: [10, 6, 1, 10, 6, 1], offer: [40, 30, 0.82, 40, 30, 0.82], point: [95, 0, 1, 12, 6, 1],
-  clutch: [-24, 80, 0.55, -24, 80, 0.55], hold: [26, 40, 0.75, 10, 6, 1], fist: [70, 40, 0.8, 10, 6, 1],
+  clutch: [-24, 80, 0.55, -24, 80, 0.55], gather: [32, 12, 0.95, 26, 14, 0.95], hold: [26, 40, 0.75, 10, 6, 1], fist: [70, 40, 0.8, 10, 6, 1],
 };
 const lerpA = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t);
 // facial expression set (our names -> drawing recipe)

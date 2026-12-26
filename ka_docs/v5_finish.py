@@ -94,7 +94,8 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'loudnorm=I=-14
 syl = lambda w: max(1, len(re.findall(r'[aeiouy]+', w.lower().strip('.,?!:;"'))))
 cues = []
 for s in segs:
-    words = s['text'].split(); tot = sum(syl(w) for w in words); t = s['start']; span = s['end'] - s['start']; q = s['who'] != 'narr'
+    import re as _re; _tx = _re.sub(r'"([^"]*)"', r'“\1”', s['text']).replace("'s ", "’s ")  # 26 Dec 2026: straight quotes -> curly, one mark only
+    words = _tx.split(); tot = sum(syl(w) for w in words); t = s['start']; span = s['end'] - s['start']; q = not s['who'].startswith('narr')  # 26 Dec 2026: narr_rc too (Bible check: narration must never look like a quote)
     ch, cur = [], []
     for w in words:
         cur.append(w)
@@ -118,7 +119,7 @@ def draw(im, t):
     d = ImageDraw.Draw(im)
     if t < C.get('hook_until', 0):  # hook title from frame 0
         for i, (line, col, at) in enumerate(C['hook']):
-            if t >= at: k = min(1, (t - at) / 0.15); text_c(d, 300 + i * 130, line, int(112 * (0.85 + 0.15 * k)), col, 11)
+            if t >= at: k = min(1, (t - at) / 0.15); text_c(d, C.get('hook_y', 300) + i * int(130 * C.get('hook_scale', 1)), line, int(112 * C.get('hook_scale', 1) * (0.85 + 0.15 * k)), col, 11)
     qs, qe, qt = C.get('question', [0, 0, ''])
     if qs <= t < qe:
         a = min(1, (t - qs) / 0.3, (qe - t) / 0.3); ov = Image.new('RGBA', im.size); od = ImageDraw.Draw(ov)

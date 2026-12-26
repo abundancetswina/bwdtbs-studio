@@ -132,7 +132,7 @@ export const Coins: React.FC<{p: V3; n: number; f: number; t0?: number; dt?: num
   const {camera} = useThree();
   const L = lf ?? f, start = t0 ?? 0;
   const heap = useMemo(() => Array.from({length: 30}).map((_, i) => { const r = 0.02 + Math.sqrt(i / 30) * 0.13, a = i * 2.39996; return [Math.cos(a) * r, 0.004 + (i < 8 ? 0.008 : 0) + (i < 3 ? 0.008 : 0), Math.sin(a) * r * 0.85] as V3; }), []);
-  const mat = useMemo(() => new THREE.MeshStandardMaterial({color: '#e8ecf4', metalness: 1, roughness: 0.3, envMap: envTex(), envMapIntensity: 0.62, side: THREE.DoubleSide, emissive: new THREE.Color('#3a3a40')}), []);
+  const mat = useMemo(() => new THREE.MeshStandardMaterial({color: '#e8ecf4', metalness: 1, roughness: 0.42, envMap: envTex(), envMapIntensity: 0.5, side: THREE.DoubleSide, emissive: new THREE.Color('#3a3a40')}), []);
   const edge = useMemo(() => new THREE.MeshStandardMaterial({color: '#9aa0ac', metalness: 1, roughness: 0.3, envMap: envTex(), envMapIntensity: 1.2}), []);
   const yawS = Math.atan2(camera.position.x - p[0], camera.position.z - p[2]);
   const released = Math.max(0, Math.min(30, Math.floor((L - start) / dt) + 1));
@@ -264,7 +264,96 @@ export const Upper: React.FC<{f: number}> = ({f}) => <>
     <mesh castShadow scale={[1, 0.15, 1]}><cylinderGeometry args={[0.16, 0.16, 0.2, 18]} /><meshStandardMaterial color="#e6c890" roughness={1} /></mesh>
     <mesh position={[0.35, 0.07, 0.15]} castShadow><cylinderGeometry args={[0.05, 0.035, 0.13, 10]} /><meshStandardMaterial color="#8a5a3a" /></mesh></group>)}
   <mesh position={[0, 0.45, -1.15]}><cylinderGeometry args={[0.09, 0.07, 0.12, 14]} /><meshStandardMaterial color="#b0803e" metalness={0.4} /></mesh>
-  {[[-2.4, -1.5], [0, -1.6], [2.4, -1.5], [-2.1, 1.4], [2.1, 1.4]].map(([x, z], i) => <Lamp key={'lp' + i} p={[x, 0.4, z]} f={f} light={0.85} seed={i * 2} />)}
+  {[[-2.4, -1.5], [0.9, -1.55], [2.4, -1.5], [-2.1, 1.4], [2.1, 1.4]].map(([x, z], i) => <Lamp key={'lp' + i} p={[x, 0.4, z]} f={f} light={0.85} seed={i * 2} />)}
   {[[-5.8, -4.8], [5.8, -4.8]].map(([x, z], i) => <group key={'st' + i} position={[x, 0, z]}><ICyl p={[0, 0.7, 0]} r0={0.06} h={1.4} c="#5a3a22" /><Lamp p={[0, 1.45, 0]} f={f} light={2.4} seed={i * 5 + 1} /></group>)}
   <IB p={[5.2, 0.6, -5.4]} s={[1.0, 1.2, 0.8]} c="#ffffff" map={T.wood('#6a4428')} />
 </>;
+
+// ---------- v4 additions (26 Dec 2026): in-world signs, the temple treasury hall, the potter's field, a coin spray ----------
+// Sign: a painted board / plaque / paper with bold text (Ricks Clips puts the joke or the fact into the world as a label).
+// kind: 'wood' plank, 'stone' plaque, 'paper' receipt. Billboards toward the camera unless r is given.
+const signTex = (text: string, kind: string, w: number, h: number) => canvasTex('sg' + kind + text, Math.round(256 * w / h), 256, (g, W, H) => {
+  const bg = kind === 'paper' ? '#f4ecd6' : kind === 'stone' ? '#e6dcc4' : '#9a6a3c';
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  if (kind === 'wood') { for (let y = 0; y < H; y += 9) { g.strokeStyle = 'rgba(60,34,16,0.25)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, y + rnd(y) * 4); g.bezierCurveTo(W / 3, y + 6, W * 0.6, y - 6, W, y + rnd(y + 1) * 4); g.stroke(); } }
+  if (kind === 'paper') { g.strokeStyle = 'rgba(0,0,0,0.12)'; for (let y = 40; y < H; y += 34) { g.beginPath(); g.moveTo(14, y); g.lineTo(W - 14, y); g.stroke(); } }
+  g.strokeStyle = '#241726'; g.lineWidth = 10; g.strokeRect(5, 5, W - 10, H - 10);
+  const lines = text.split('\n'); const fs = Math.min(H * 0.62 / lines.length, W * 1.5 / Math.max(...lines.map((l) => l.length)));
+  g.font = `900 ${fs}px Poppins, Arial Black, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  lines.forEach((l, i) => { const y = H / 2 + (i - (lines.length - 1) / 2) * fs * 1.1;
+    g.fillStyle = kind === 'wood' ? '#fff3dc' : kind === 'paper' ? (l.includes('FINAL') ? '#c0282a' : '#241726') : '#5a3a18'; g.fillText(l, W / 2, y); });
+});
+export const Sign: React.FC<{p: V3; w?: number; h?: number; text: string; kind?: 'wood' | 'stone' | 'paper'; r?: number; tilt?: number; spin?: number}> = ({p, w = 1.2, h = 0.4, text, kind = 'wood', r, tilt = 0, spin = 0}) => {
+  const {camera} = useThree(); const yaw = r ?? Math.atan2(camera.position.x - p[0], camera.position.z - p[2]);
+  const tex = signTex(text, kind, w, h);
+  return <group position={p} rotation={[tilt, yaw + spin, 0]}>
+    <mesh><planeGeometry args={[w, h]} /><meshBasicMaterial map={tex} toneMapped={false} side={THREE.DoubleSide} /></mesh>
+    <mesh position={[0, 0, -0.012]} scale={[1.04, 1.08, 1]}><planeGeometry args={[w, h]} /><meshBasicMaterial color="#160e08" side={THREE.DoubleSide} /></mesh>
+    {kind === 'wood' && <><mesh position={[-w * 0.38, -h * 0.5 - 0.5, -0.02]}><boxGeometry args={[0.07, 1.0, 0.07]} /><meshStandardMaterial color="#5a3a22" /></mesh>
+      <mesh position={[w * 0.38, -h * 0.5 - 0.5, -0.02]}><boxGeometry args={[0.07, 1.0, 0.07]} /><meshStandardMaterial color="#5a3a22" /></mesh></>}
+  </group>;
+};
+// coin spray: a thrown bag bursts at `at` (frame) from `o`, coins fly out and roll across the floor (y = 0), settling in a fan
+export const CoinSpray: React.FC<{o: V3; at: number; f: number; n?: number; dir?: number}> = ({o, at, f, n = 30, dir = 0}) => {
+  const mat = useMemo(() => new THREE.MeshStandardMaterial({color: '#e8ecf4', metalness: 1, roughness: 0.3, envMap: envTex(), envMapIntensity: 0.62, side: THREE.DoubleSide, emissive: new THREE.Color('#3a3a40')}), []);
+  const age = f - at; if (age < 0) return null;
+  return <>{Array.from({length: n}).map((_, i) => { const h = hhC(i + 3), a = dir + (h - 0.5) * 2.2, sp = 1.4 + hhC(i + 40) * 2.4, up = 0.25 + hhC(i + 80) * 0.7;
+    const tt = age / 30; const tl = Math.min(tt, up * 2 / 9.8); const fly = tt < up * 2 / 9.8;
+    const roll = Math.max(0, tt - tl), d = sp * tl + (sp * 0.5) * (1 - Math.exp(-roll * 2.2)) / 2.2 * 2.2;
+    const x = o[0] + Math.sin(a) * d, z = o[2] + Math.cos(a) * d, y = fly ? Math.max(0.004, o[1] + up * tt - 4.9 * tt * tt) : 0.004;
+    return <group key={i} position={[x, y, z]} rotation={[fly ? tt * 14 + i : Math.PI / 2 * 0 , i, fly ? tt * 9 : (roll < 0.5 ? Math.sin(roll * 20) * (0.5 - roll) : 0)]}>
+      <mesh material={mat} castShadow><cylinderGeometry args={[0.05, 0.05, 0.009, 24]} /></mesh></group>; })}</>;
+};
+// static silver heap on a surface (for shots after the count)
+export const CoinPile: React.FC<{p: V3; n?: number}> = ({p, n = 30}) => {
+  const mat = useMemo(() => new THREE.MeshStandardMaterial({color: '#e8ecf4', metalness: 1, roughness: 0.3, envMap: envTex(), envMapIntensity: 0.62, emissive: new THREE.Color('#3a3a40')}), []);
+  return <group position={p}>{Array.from({length: n}).map((_, i) => { const r = 0.02 + Math.sqrt(i / n) * 0.13, a = i * 2.39996;
+    return <mesh key={i} material={mat} position={[Math.cos(a) * r, 0.004 + (i < 8 ? 0.008 : 0) + (i < 3 ? 0.008 : 0), Math.sin(a) * r * 0.85]} rotation={[(hhC(i) - 0.5) * 0.08, i, 0]}><cylinderGeometry args={[0.03, 0.03, 0.006, 24]} /></mesh>; })}</group>;
+};
+// temple: the treasury hall of Herod's temple (Royal Stoa style): polished stone floor, tall columns with gilded capitals, gold
+// trim, hanging lamps, the treasury chest with its trumpet-shaped slot, a carved screen, morning light shafts through high windows
+export const TempleIn: React.FC<{f: number}> = ({f}) => <>
+  <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[18, 18]} /><meshStandardMaterial map={T.bigAshlar('#efe4cc', [4, 4])} roughness={0.35} metalness={0.05} /></mesh>
+  <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}><planeGeometry args={[90, 90]} /><meshStandardMaterial color="#6a5a44" /></mesh>
+  <IB p={[0, 3.5, -8]} s={[18, 7, 0.5]} c="#ffffff" map={T.bigAshlar('#e8dcbe', [4, 2])} />
+  {[-1, 1].map((sd) => <IB key={'sw' + sd} p={[sd * 9, 3.5, 0]} s={[0.5, 7, 18]} c="#ffffff" map={T.bigAshlar('#e8dcbe', [4, 2])} />)}
+  <IB p={[0, 3.5, 9]} s={[18, 7, 0.5]} c="#ffffff" map={T.bigAshlar('#e8dcbe', [4, 2])} />
+  <mesh position={[0, 7.0, 0]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[18, 18]} /><meshStandardMaterial map={T.plaster('#e8d4a8', [4, 4])} emissive="#5a4630" emissiveIntensity={0.5} side={THREE.DoubleSide} /></mesh>
+  <pointLight position={[0, 5.5, 0]} color="#ffd8a8" intensity={10} distance={16} decay={1.3} />
+  {Array.from({length: 12}).map((_, i) => { const sd = i < 6 ? -1 : 1, k = i % 6; return <group key={'tc' + i}>
+    <ICyl p={[sd * 5.6, 2.9, -6.5 + k * 2.6]} r0={0.34} r1={0.3} h={5.8} c="#faf4e6" map={T.plaster('#f6eedc')} seg={20} />
+    <IB p={[sd * 5.6, 5.95, -6.5 + k * 2.6]} s={[0.95, 0.3, 0.95]} c="#e8c25a" e="#6a4a10" ei={0.25} /><IB p={[sd * 5.6, 0.12, -6.5 + k * 2.6]} s={[0.85, 0.24, 0.85]} c="#e8dcc4" /></group>; })}
+  <IB p={[-5.6, 6.3, 0]} s={[1.0, 0.5, 16]} c="#e8c25a" e="#6a4a10" ei={0.2} /><IB p={[5.6, 6.3, 0]} s={[1.0, 0.5, 16]} c="#e8c25a" e="#6a4a10" ei={0.2} />
+  {/* high windows with cool morning light shafts */}
+  {[-3, 0, 3].map((x, i) => <group key={'wn' + i}><IB p={[x, 5.4, -7.72]} s={[1.0, 1.6, 0.05]} c="#bcd4ff" e="#7a9ae8" ei={1.0} ink={0.02} />
+    <mesh position={[x, 3.0, -5.6]} rotation={[0.62, 0, 0]}><planeGeometry args={[1.0, 6.5]} /><meshBasicMaterial color="#cfe0ff" transparent opacity={0.09} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} /></mesh></group>)}
+  <directionalLight position={[2, 9, -6]} intensity={1.2} color="#cfdcff" />
+  {/* the treasury chest */}
+  <group position={[2.2, 0, -4.6]}>
+    <IB p={[0, 0.45, 0]} s={[1.3, 0.9, 0.8]} c="#ffffff" map={T.wood('#7a4a26')} />
+    <IB p={[0, 0.92, 0]} s={[1.4, 0.06, 0.9]} c="#d8b048" e="#5a3a08" ei={0.2} />
+    <mesh position={[0, 1.12, 0]}><cylinderGeometry args={[0.2, 0.06, 0.36, 18, 1, true]} /><meshStandardMaterial color="#d0a840" metalness={0.7} roughness={0.35} side={THREE.DoubleSide} /></mesh>
+  </group>
+  <Sign p={[2.2, 1.65, -4.55]} w={1.3} h={0.32} text="TREASURY" kind="stone" r={0} />
+  {[[-3.5, 3.8, -3], [3.5, 3.8, -1], [-3.5, 3.8, 2.5], [3.5, 3.8, 4]].map(([x, y, z], i) => <group key={'hl' + i}>
+    <mesh position={[x, y + 1.0, z]}><cylinderGeometry args={[0.008, 0.008, 2.0, 4]} /><meshBasicMaterial color="#2a1a10" /></mesh>
+    <Lamp p={[x, y, z]} f={f} light={1.4} seed={i * 3 + 1} /></group>)}
+  <Brazier p={[-2.6, 0, -4.2]} f={f} seed={9} />
+</>;
+// field: the potter's field outside the city: dry clay ground, broken pottery, a disused potter's wheel, low stone walls, olive
+// trees and the city wall far off, bright morning (Matthew 27:7)
+export const Field: React.FC<{f: number}> = ({f}) => {
+  const shards = useMemo(() => Array.from({length: 46}).map((_, i) => ({x: (rnd(i) - 0.5) * 9, z: (rnd(i + 50) - 0.5) * 9 - 1, r: rnd(i + 90) * 6, s: 0.06 + rnd(i + 130) * 0.12, c: ['#b0603a', '#c47a4a', '#9a4e2e'][i % 3]})), []);
+  return <>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[120, 120]} /><meshStandardMaterial map={T.plaster('#c9a77a', [24, 24])} roughness={1} /></mesh>
+    {shards.map((q, i) => <mesh key={i} position={[q.x, 0.02, q.z]} rotation={[-Math.PI / 2 + 0.2, 0, q.r]} castShadow><circleGeometry args={[q.s, 3 + (i % 3), 0, Math.PI * (0.6 + rnd(i) * 0.6)]} /><meshStandardMaterial color={q.c} side={THREE.DoubleSide} /></mesh>)}
+    {[[-2.4, -1.5], [2.8, -2.6], [-1.2, 2.2]].map(([x, z], i) => <mesh key={'pot' + i} position={[x, 0.22, z]} rotation={[0.4 + i, i, 1.3]} castShadow scale={[1, 1.3, 1]}><sphereGeometry args={[0.24, 14, 10, 0, Math.PI * 1.4]} /><meshStandardMaterial color="#b86a3e" side={THREE.DoubleSide} /></mesh>)}
+    <group position={[1.6, 0, 0.6]}><ICyl p={[0, 0.35, 0]} r0={0.05} h={0.7} c="#6a4a2e" /><ICyl p={[0, 0.72, 0]} r0={0.38} h={0.08} c="#8a6a48" /><ICyl p={[0, 0.06, 0]} r0={0.42} h={0.08} c="#5a3a22" /></group>
+    {[[-6, 0, 6], [6, 0, -4]].map(([x, , z], i) => <IB key={'lw' + i} p={[x, 0.4, z]} s={[0.6, 0.8, 9]} c="#ffffff" map={T.ashlar('#d8c49a', [2, 1])} r={i ? 0.3 : -0.2} />)}
+    {[[-8, -10], [7, -12], [-12, -18], [10, -20], [-4, -16]].map(([x, z], i) => <group key={'ol' + i} position={[x, 0, z]}>
+      <ICyl p={[0, 0.9, 0]} r0={0.16} r1={0.22} h={1.8} c="#6a5440" />
+      <mesh position={[0, 2.3, 0]} scale={[1.5, 1, 1.4]} castShadow><sphereGeometry args={[1.1, 12, 9]} /><meshStandardMaterial color="#7a8a4a" roughness={1} /></mesh></group>)}
+    <IB p={[0, 3, -48]} s={[90, 6, 2]} c="#ffffff" map={T.bigAshlar('#e0cc9e', [12, 1])} />
+    <Temple p={[14, 0, -70]} f={f} s={0.7} />
+  </>;
+};

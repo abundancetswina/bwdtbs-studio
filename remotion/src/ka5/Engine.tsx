@@ -9,7 +9,7 @@ import {Actor5, Arm3, Pose3, Emo} from './Actor5';
 import {Village5, Villa, Eden, Room, Wild, Mount, Props, Prop} from './Sets';
 import {Post} from '../ka4/Post';
 import {Card} from '../rc/Card';
-import {JStreet, Court, Upper, Coins} from '../rc/World';
+import {JStreet, Court, Upper, Coins, TempleIn, Field, Sign, CoinSpray, CoinPile} from '../rc/World';
 
 // KA v5 production engine (8 Dec 2026). A daily episode is DATA: a list of shots (camera keys, light preset, set,
 // cast with pose/emotion/arm keys). The engine renders them; nothing is rebuilt per video.
@@ -40,12 +40,15 @@ export const LIGHT: Record<string, {sky: Sky; grade: string}> = {
   NIGHTCITY: {sky: {top: '#0a1232', mid: '#1c2c5c', horizon: '#3a4a7a', sun: [-10, 14, -6], sunColor: '#b0c4ff', sunI: 1.5, amb: 1.0, fog: [40, 260], night: true}, grade: 'brightness(1.22) contrast(0.95) saturate(0.95)'},
   // RC looks (26 Dec 2026): brighter, more saturated night for the card style (lifted, violet shadows; warm practicals from the set)
   RCNIGHT: {sky: {top: '#101848', mid: '#2a3a7a', horizon: '#5a5a9a', sun: [-10, 14, -6], sunColor: '#b8c4ff', sunI: 1.9, amb: 1.35, fog: [40, 260], night: true}, grade: 'brightness(1.16) contrast(1.03) saturate(1.2)'},
+  // RCDAY (26 Dec 2026, v4): bright warm morning for the card style (the potter's field, a dawn street)
+  RCDAY: {sky: {top: '#3a7ad8', mid: '#9cc8f0', horizon: '#ffe8c8', sun: [-9, 13, 10], sunColor: '#fff0d0', sunI: 2.6, amb: 1.8, fog: [40, 160]}, grade: 'brightness(1.08) contrast(1.02) saturate(1.18)'},
+  RCDAWN: {sky: {top: '#4a5ab0', mid: '#e8a898', horizon: '#ffd8a8', sun: [-14, 5, 8], sunColor: '#ffc890', sunI: 2.4, amb: 1.6, fog: [30, 140]}, grade: 'brightness(1.1) contrast(1.02) saturate(1.15)'},
   RCIN: {sky: {top: '#1a1430', mid: '#3a2a4a', horizon: '#5a3a4a', sun: [8, 12, 6], sunColor: '#c8b8ff', sunI: 0.8, amb: 1.2, fog: [20, 90], night: true}, grade: 'brightness(1.12) contrast(1.04) saturate(1.22)'},
   // STORM (22 Dec 2026, Genesis 9 q69): heavy grey clouds, dim cold daylight, no rain (add the 'rain' prop if a story needs it)
   STORM: {sky: {top: '#3e4552', mid: '#6c7380', horizon: '#9aa0a6', sun: [-9, 13, 10], sunColor: '#c8ccd4', sunI: 1.7, amb: 1.55, fog: [22, 80]}, grade: 'brightness(1.12) contrast(0.9) saturate(0.7)'},
   SUNSET: {sky: {top: '#34306e', mid: '#d0786a', horizon: '#ffbe7a', sun: [-16, 3.2, 7], sunColor: '#ffa050', sunI: 3.2, amb: 1.6, fog: [16, 70]}, grade: 'brightness(1.45) contrast(0.84) saturate(0.8)'},
 };
-const MODERN = ['lounge', 'bedroom', 'classroom', 'street', 'shop'], INDOOR = ['room', 'lounge', 'bedroom', 'classroom', 'shop', 'court', 'upper'];
+const MODERN = ['lounge', 'bedroom', 'classroom', 'street', 'shop'], INDOOR = ['room', 'lounge', 'bedroom', 'classroom', 'shop', 'court', 'upper', 'temple'];
 const VIG = 'radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(14,8,22,0.3) 100%)';
 
 export type Act = {who: string; p: KF<V3>; rot?: KF<number>; pose?: Pose3; pose2?: Pose3; poseT?: KF<number>; arms?: KF<Arm3>; armTo?: Arm3; armT?: KF<number>;
@@ -53,7 +56,7 @@ export type Act = {who: string; p: KF<V3>; rot?: KF<number>; pose?: Pose3; pose2
   talk?: boolean; holds?: 'pouch' | 'bowl' | 'staff' | 'phone' | 'brick' | 'charger'; s?: number; fo?: number; id?: string; tears?: KF<number>; /** linear (constant-speed) path, for walks and runs */ lin?: boolean};
 // cine (rig v7 style test, 19 Dec 2026): rim = rim-light colour, rimK = strength, hand = handheld camera drift (m), fg = blurred foreground layer near the camera, flat = keep the old flat grade
 export type Cine = {rim?: string; rimK?: number; hand?: number; fg?: 'grass' | 'rocks' | 'wood' | 'none'; flat?: boolean};
-export type Shot = {rig?: 'v5'|'v6'|'v7'|'card'; cut?: boolean; xin?: number; arrive?: number | false; coins?: {p: V3; n?: KF<number>; t0?: number; dt?: number}; tint?: string; eden?: 'plants' | 'sea'; cine?: Cine; id: string; frames: number; light: keyof typeof LIGHT; set?: 'village' | 'villa' | 'eden' | 'room' | 'wild' | 'mount' | 'jstreet' | 'court' | 'upper' | ModernSet; fx?: 'wind' | 'quake' | 'fire' | 'voice'; props?: Prop[]; lamp?: KF<number>; glow?: KF<number>; dusk?: boolean; life?: boolean;
+export type Shot = {rig?: 'v5'|'v6'|'v7'|'card'; cut?: boolean; xin?: number; arrive?: number | false; signs?: {p: KF<V3>; w?: number; h?: number; text: KF<string>; kind?: 'wood' | 'stone' | 'paper'; r?: number; tilt?: KF<number>; spin?: KF<number>}[]; spray?: {o: V3; at: number; n?: number; dir?: number}; pile?: V3; coins?: {p: V3; n?: KF<number>; t0?: number; dt?: number}; tint?: string; eden?: 'plants' | 'sea'; cine?: Cine; id: string; frames: number; light: keyof typeof LIGHT; set?: 'village' | 'villa' | 'eden' | 'room' | 'wild' | 'mount' | 'jstreet' | 'court' | 'upper' | 'temple' | 'field' | ModernSet; fx?: 'wind' | 'quake' | 'fire' | 'voice'; props?: Prop[]; lamp?: KF<number>; glow?: KF<number>; dusk?: boolean; life?: boolean;
   cam: {pos: KF<V3>; look: KF<V3>; fov?: KF<number>; /** look at cast[i]'s chest, `lead` frames ahead (leaves space in front of a moving person) */ follow?: {i: number; lead?: number; h?: number; side?: number}}; cast: Act[]; focus?: KF<V3> | null; ap?: number; blur?: number; bloom?: number;
   dust?: {who: number; until: number}; burst?: {at: number; p: V3}; desc?: string};
 export type Mouth = Record<string, number[]>;
@@ -72,8 +75,8 @@ export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mout
   const v7 = s.rig === 'v7';
   const Performer: React.FC<any> = s.rig === 'card' ? Card : v7 ? Actor7 : s.rig==='v6'? Actor6 : Actor5;
   (globalThis as any).RC_TINT = s.tint;
-  (globalThis as any).RC_FIRES = s.set === 'court' ? [[-3.2, -2.5], [3.4, -3.2], [0.2, 3.6]] : s.set === 'upper' ? [[0, -1.6], [-2.4, -1.5], [2.4, -1.5]] : s.set === 'jstreet' ? [[-1.9, 9.25], [1.9, 0.25], [-1.9, -8.75], [1.9, -17.75]] : [];
-  (globalThis as any).RC_RIM = s.rig === 'card' ? (s.set === 'upper' ? 'rgba(130,160,255,0.66)' : INDOOR.includes(s.set ?? '') ? 'rgba(255,186,110,0.62)' : 'rgba(176,196,255,0.58)') : undefined;
+  (globalThis as any).RC_FIRES = s.set === 'court' ? [[-3.2, -2.5], [3.4, -3.2], [0.2, 3.6]] : s.set === 'upper' ? [[0, -1.6], [-2.4, -1.5], [2.4, -1.5]] : s.set === 'temple' ? [[-2.6, -4.2], [-3.5, -3], [3.5, -1], [-3.5, 2.5], [3.5, 4]] : s.set === 'jstreet' ? [[-1.9, 9.25], [1.9, 0.25], [-1.9, -8.75], [1.9, -17.75]] : [];
+  (globalThis as any).RC_RIM = s.rig === 'card' ? (s.light === 'RCDAY' || s.light === 'RCDAWN' ? 'rgba(255,238,205,0.6)' : s.set === 'upper' ? 'rgba(130,160,255,0.66)' : INDOOR.includes(s.set ?? '') ? 'rgba(255,186,110,0.62)' : 'rgba(176,196,255,0.58)') : undefined;
   const L0 = LIGHT[s.light], C = s.cine ?? {};
   // v7 cinematic light: less flat ambient, a stronger key, a coloured rim light from behind the subject, a contrast grade instead of the washed one
   const L = v7 && !C.flat ? {sky: {...L0.sky, amb: (L0.sky.amb ?? 1) * 0.8, sunI: (L0.sky.sunI ?? 2.4) * (s.light === 'SUNSET' || s.light === 'GOLD' ? 0.9 : 0.98), fog: [(L0.sky.fog?.[0] ?? 30) * 0.85, (L0.sky.fog?.[1] ?? 100) * 0.9] as [number, number]},
@@ -105,8 +108,11 @@ export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mout
   const focus = s.focus === null ? null : kf(s.focus ?? undefined, f);
   return <AbsoluteFill style={{filter: L.grade, transform: roll ? `rotate(${roll.toFixed(3)}deg) scale(1.045)` : undefined}}><World f={f} shot={shot} sky={L.sky} clouds={!L.sky.night && !INDOOR.includes(s.set ?? '')} stars={!!L.sky.night} grade={VIG}>
     {MODERN.includes(s.set ?? '') ? <Modern set={s.set as ModernSet} f={f + start} night={!!L.sky.night} lamp={kf(s.lamp, f) ?? 1} /> : s.set === 'eden' ? <Eden f={f + start} glow={kf(s.glow, f) ?? 0} life={s.eden} /> : s.set === 'room' ? <Room f={f + start} night={!!L.sky.night} lamp={kf(s.lamp, f) ?? 1} />
-      : s.set === 'wild' ? <Wild f={f + start} fx={s.fx} glow={kf(s.glow, f) ?? 0} /> : s.set === 'mount' ? <Mount f={f + start} glow={kf(s.glow, f) ?? 0} /> : s.set === 'jstreet' ? <JStreet f={f + start} /> : s.set === 'court' ? <Court f={f + start} /> : s.set === 'upper' ? <Upper f={f + start} /> : <Village5 f={f + start} dusk={s.dusk} life={s.life} />}
+      : s.set === 'wild' ? <Wild f={f + start} fx={s.fx} glow={kf(s.glow, f) ?? 0} /> : s.set === 'mount' ? <Mount f={f + start} glow={kf(s.glow, f) ?? 0} /> : s.set === 'jstreet' ? <JStreet f={f + start} /> : s.set === 'court' ? <Court f={f + start} /> : s.set === 'upper' ? <Upper f={f + start} /> : s.set === 'temple' ? <TempleIn f={f + start} /> : s.set === 'field' ? <Field f={f + start} /> : <Village5 f={f + start} dusk={s.dusk} life={s.life} />}
     {s.props && <Props items={s.props} f={f + start} lf={f} />}
+    {s.signs?.map((g, i) => <Sign key={'sg' + i} p={kf(g.p as any, f) as V3} w={g.w} h={g.h} text={(kf(g.text as any, f) ?? '') as string} kind={g.kind} r={g.r} tilt={kf(g.tilt as any, f) ?? 0} spin={kf(g.spin as any, f) ?? 0} />)}
+    {s.spray && <CoinSpray o={s.spray.o} at={s.spray.at} f={f} n={s.spray.n} dir={s.spray.dir} />}
+    {s.pile && <CoinPile p={s.pile} />}
     {s.coins && <Coins p={s.coins.p} n={kf(s.coins.n, f) ?? 0} f={f + start} lf={f} t0={s.coins.t0} dt={s.coins.dt} />}
     {v7 && <directionalLight position={[look[0] + rd.x * 12, look[1] + rd.y * 12, look[2] + rd.z * 12]} intensity={L0.sky.night ? 1.4 : 1.5} color={rimC} />}
     {v7 && C.fg && C.fg !== 'none' && [[1.0, -0.5, 0.5], [1.15, 0.55, 0.55], [1.6, -0.85, 0.45]].map(([k, sk, dn], i) => { const q = fgAt(k, sk, dn);

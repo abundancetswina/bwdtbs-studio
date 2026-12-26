@@ -34,3 +34,15 @@ Status log (newest last):
   no joke/twist; judas_v3.md fixes it), s04 ends without the priests, no in-world signs/extras/smoke, Caiaphas turban reads as a
   wrap, upper room moon rim too weak, CTA lands over Jesus' last line. Motion gate passes (moving 98.3, local 92.8, 0 hard cuts).
 - lf05 c03 pushed to lfwork; c04 (8000-10499) rendering.
+
+## 26 Dec — v4 (new script, full workflow, first time end to end)
+- Script: work/rc_scripts/judas_v3.md. Bible check (script): FIX -> 3 fixes applied (best friend -> Jesus; "tell" labelled; refund -> bringing the money back).
+- Voice: free Kokoro cast (narr_rc am_puck, judas bm_lewis, jesus am_michael, priest bm_george), 63.3 s. Abundance: "the free voices actually quite good".
+- New in the engine: temple treasury hall (ceiling, columns, gilded capitals, TREASURY chest), potter's field, in-world signs (wood /
+  stone / paper; text can animate, e.g. the 1..30 coin counter), a coin spray on the floor, a static coin pile, RCDAY/RCDAWN light,
+  potter + James son of Alphaeus cards (full twelve), a "gather" arm pose. Path checker caught one walker crossing a broken jar.
+- Round 1: executive REWORK 5.6 (best SFX yet; hook framing, s21 night sky, s04 empty table, s22 stiff priests, Judas' smile, signs
+  cropped, question card on the last line). Bible check (cut): FIX: narration captions were wrapped in quote marks (finisher treated
+  narr_rc as a character) and straight quotes doubled -> fixed in ka_docs/v5_finish.py for every future video; s21 temple showed a
+  night sky -> ceiling and front wall added. All 10 quotes and 7 badges exact.
+- Round 2 fixes applied; full-res render running.

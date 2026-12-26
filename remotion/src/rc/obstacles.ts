@@ -12,6 +12,11 @@ export const OBSTACLES: Record<string, {obs: Ob[]; walls?: {xMin?: number; xMax?
     {name: 'lamp stand W', c: [-5.8, -4.8], r: 0.3}, {name: 'lamp stand E', c: [5.8, -4.8], r: 0.3},
     {name: 'amphora', c: [-6.2, 3.4], r: 0.4}, {name: 'amphora', c: [-6.2, 2.6], r: 0.4}, {name: 'amphora', c: [6.2, -3.0], r: 0.4}, {name: 'chest', box: [4.7, 5.7, -5.8, -5.0]},
   ], walls: {xMin: -6.7, xMax: 6.7, zMin: -5.7}},
+  temple: {obs: [
+    {name: 'treasury chest', box: [1.45, 2.95, -5.05, -4.15]}, {name: 'brazier', c: [-2.6, -4.2], r: 0.55},
+    ...[-6.5, -3.9, -1.3, 1.3, 3.9, 6.5].flatMap((z) => [{name: 'column W', c: [-5.6, z] as [number, number], r: 0.5}, {name: 'column E', c: [5.6, z] as [number, number], r: 0.5}]),
+  ], walls: {xMin: -8.6, xMax: 8.6, zMin: -7.6}},
+  field: {obs: [{name: "potter's wheel", c: [1.6, 0.6], r: 0.5}, {name: 'broken jar', c: [-2.4, -1.5], r: 0.3}, {name: 'broken jar', c: [2.8, -2.6], r: 0.3}, {name: 'broken jar', c: [-1.2, 2.2], r: 0.3}]},
   jstreet: {obs: [
     {name: 'jar+crate', c: [-1.45, 5.1], r: 0.55}, {name: 'jar+crate', c: [1.7, -5.9], r: 0.55}, {name: 'jar+crate', c: [-1.3, -13.9], r: 0.55},
   ], walls: {xMin: -1.9, xMax: 1.9}},

@@ -1,0 +1,89 @@
+{
+ "mood": "bittersweet",
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "30 SILVER COINS.",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "NOBODY WOULD",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "KEEP THEM.",
+   "#ffcf4a",
+   0.0
+  ]
+ ],
+ "hook_until": 2.6,
+ "badges": [
+  [
+   4.8,
+   12.5,
+   "MATTHEW 26:15"
+  ],
+  [
+   15.6,
+   21.0,
+   "MATTHEW 26:21"
+  ],
+  [
+   21.1,
+   22.45,
+   "MATTHEW 26:22"
+  ],
+  [
+   23.8,
+   28.3,
+   "MATTHEW 26:25"
+  ],
+  [
+   34.5,
+   41.5,
+   "MATTHEW 27:4"
+  ],
+  [
+   46.9,
+   50.75,
+   "MATTHEW 27:6"
+  ],
+  [
+   52.95,
+   57.25,
+   "MATTHEW 27:7"
+  ]
+ ],
+ "gold": [
+  "JUDAS",
+  "JESUS",
+  "SELL",
+  "THIRTY",
+  "SILVER",
+  "NEGOTIATOR",
+  "BETRAY",
+  "RABBI",
+  "TELL",
+  "MONEY",
+  "SINNED",
+  "RETURNS",
+  "TEMPLE",
+  "BLOOD",
+  "FIELD",
+  "STRANGERS",
+  "SALE"
+ ],
+ "question": [
+  0,
+  0,
+  ""
+ ],
+ "follow": 99,
+ "follow_sub": "next: Peter, the same night",
+ "sfx": {},
+ "hook_y": 150,
+ "hook_scale": 0.72
+}
