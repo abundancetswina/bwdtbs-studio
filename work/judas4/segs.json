@@ -1,0 +1,205 @@
+[
+ {
+  "who": "narr_rc",
+  "text": "Judas walks into the chief priests' room to sell Jesus.",
+  "gap": 0.18,
+  "start": 0.25,
+  "end": 2.997
+ },
+ {
+  "who": "narr_rc",
+  "text": "You see, he's one of Jesus' twelve.",
+  "gap": 0.18,
+  "start": 3.177,
+  "end": 4.687
+ },
+ {
+  "who": "judas",
+  "text": "\"What are you willing to give me if I deliver Him to you?\"",
+  "gap": 0.18,
+  "start": 4.867,
+  "end": 7.673
+ },
+ {
+  "who": "narr_rc",
+  "text": "Matthew 26, verse 15: \"And they counted out to him thirty pieces of silver.\"",
+  "gap": 0.18,
+  "start": 7.853,
+  "end": 12.407
+ },
+ {
+  "who": "narr_rc",
+  "text": "Worst negotiator in Jerusalem.",
+  "gap": 0.18,
+  "start": 12.587,
+  "end": 14.194
+ },
+ {
+  "who": "narr_rc",
+  "text": "At supper, Jesus says:",
+  "gap": 0.18,
+  "start": 14.374,
+  "end": 15.464
+ },
+ {
+  "who": "jesus",
+  "text": "\"Assuredly, I say to you, one of you will betray Me.\"",
+  "gap": 0.18,
+  "start": 15.644,
+  "end": 19.027
+ },
+ {
+  "who": "narr_rc",
+  "text": "Matthew 26, verse 21.",
+  "gap": 0.18,
+  "start": 19.207,
+  "end": 20.963
+ },
+ {
+  "who": "narr_rc",
+  "text": "Each asks, \"Lord, is it I?\"",
+  "gap": 0.18,
+  "start": 21.143,
+  "end": 22.395
+ },
+ {
+  "who": "narr_rc",
+  "text": "Judas swaps one word.",
+  "gap": 0.18,
+  "start": 22.575,
+  "end": 23.682
+ },
+ {
+  "who": "judas",
+  "text": "\"Rabbi, is it I?\"",
+  "gap": 0.18,
+  "start": 23.862,
+  "end": 25.089
+ },
+ {
+  "who": "jesus",
+  "text": "\"You have said it.\"",
+  "gap": 0.18,
+  "start": 25.269,
+  "end": 26.179
+ },
+ {
+  "who": "narr_rc",
+  "text": "Matthew 26, verse 25.",
+  "gap": 0.18,
+  "start": 26.359,
+  "end": 28.217
+ },
+ {
+  "who": "narr_rc",
+  "text": "Small word. Many readers see a tell.",
+  "gap": 0.18,
+  "start": 28.397,
+  "end": 29.952
+ },
+ {
+  "who": "narr_rc",
+  "text": "By morning Jesus is condemned. Judas runs back.",
+  "gap": 0.18,
+  "start": 30.132,
+  "end": 32.889
+ },
+ {
+  "who": "narr_rc",
+  "text": "Wait, he's bringing the money back?",
+  "gap": 0.18,
+  "start": 33.069,
+  "end": 34.389
+ },
+ {
+  "who": "judas",
+  "text": "\"I have sinned by betraying innocent blood.\"",
+  "gap": 0.18,
+  "start": 34.569,
+  "end": 37.234
+ },
+ {
+  "who": "priest",
+  "text": "\"What is that to us? You see to it!\"",
+  "gap": 0.18,
+  "start": 37.414,
+  "end": 39.778
+ },
+ {
+  "who": "narr_rc",
+  "text": "Matthew 27, verse 4.",
+  "gap": 0.18,
+  "start": 39.958,
+  "end": 41.44
+ },
+ {
+  "who": "narr_rc",
+  "text": "The temple doesn't take returns.",
+  "gap": 0.18,
+  "start": 41.62,
+  "end": 43.177
+ },
+ {
+  "who": "narr_rc",
+  "text": "He throws the silver down in the temple.",
+  "gap": 0.18,
+  "start": 43.357,
+  "end": 45.037
+ },
+ {
+  "who": "narr_rc",
+  "text": "The priests pick up their own payment.",
+  "gap": 0.18,
+  "start": 45.217,
+  "end": 46.771
+ },
+ {
+  "who": "narr_rc",
+  "text": "It's \"the price of blood.\" Not treasury money.",
+  "gap": 0.18,
+  "start": 46.951,
+  "end": 49.008
+ },
+ {
+  "who": "narr_rc",
+  "text": "Matthew 27, verse 6.",
+  "gap": 0.18,
+  "start": 49.188,
+  "end": 50.687
+ },
+ {
+  "who": "narr_rc",
+  "text": "Wait, the buyers say their own money's too dirty?",
+  "gap": 0.18,
+  "start": 50.867,
+  "end": 52.822
+ },
+ {
+  "who": "narr_rc",
+  "text": "They buy \"the potter's field, to bury strangers in.\"",
+  "gap": 0.18,
+  "start": 53.002,
+  "end": 55.42
+ },
+ {
+  "who": "narr_rc",
+  "text": "Matthew 27, verse 7.",
+  "gap": 0.18,
+  "start": 55.6,
+  "end": 57.168
+ },
+ {
+  "who": "narr_rc",
+  "text": "You see, Judas can hand back the coins, but not the sale.",
+  "gap": 0.18,
+  "start": 57.348,
+  "end": 60.079
+ },
+ {
+  "who": "narr_rc",
+  "text": "And the silver that bought a friend buys dirt for strangers.",
+  "gap": 0.18,
+  "start": 60.259,
+  "end": 63.113
+ }
+]

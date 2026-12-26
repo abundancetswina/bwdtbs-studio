@@ -5,7 +5,9 @@ import os, sys, json, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 VOICE = {'narr': ('am_fenrir', 1.0), 'ruler': ('am_puck', 1.0), 'jesus': ('am_michael', 0.94), 'peter': ('am_echo', 1.02), 'andrew': ('am_liam', 1.0), 'philip': ('am_eric', 1.0),
          # long-form (12 Dec 2026): women and the angel
-         'mara': ('af_heart', 0.96), 'ruth': ('af_bella', 0.97), 'angel': ('am_onyx', 0.9)}
+         'mara': ('af_heart', 0.96), 'ruth': ('af_bella', 0.97), 'angel': ('am_onyx', 0.9),
+         # RC Shorts (26 Dec 2026): a bright storyteller and distinct character voices (free; for tests and characters)
+         'narr_rc': ('am_puck', 1.06), 'judas': ('bm_lewis', 1.02), 'priest': ('bm_george', 0.95)}
 D = os.path.expanduser('~/.cache/kokoro'); k = Kokoro(D + '/kokoro-v1.0.onnx', D + '/voices-v1.0.bin')
 L = json.load(open(sys.argv[1])); out = sys.argv[2]; sr = 24000; t = 0.25; parts = [np.zeros(int(sr * 0.25))]; segs = []
 for ln in L:
