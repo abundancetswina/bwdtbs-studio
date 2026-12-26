@@ -6,6 +6,7 @@
 // clay oil lamps and charcoal braziers. Every solid gets a black ink outline (inverted hull) like a drawn cartoon.
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
+import {useThree} from '@react-three/fiber';
 
 type V3 = [number, number, number];
 const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -75,15 +76,28 @@ export const ICyl: React.FC<{p: V3; r0: number; r1?: number; h: number; c?: stri
   {ink > 0 && <mesh material={INK}><cylinderGeometry args={[(r1 ?? r0) + ink / 2, r0 + ink / 2, h + ink, seg]} /></mesh>}
 </group>;
 // ---------- fire: layered flickering flame tongues, glow, rising embers and a flickering warm point light ----------
+const drawFlame = (g: CanvasRenderingContext2D, f: number, seed: number) => {
+  const W = 256, H = 384; g.clearRect(0, 0, W, H);
+  const tongue = (cx: number, base: number, w: number, h: number, ph: number, c: string) => {
+    const sway = Math.sin(f * 0.21 + ph) * w * 0.35 + Math.sin(f * 0.53 + ph * 2) * w * 0.15, hh = h * (0.86 + 0.14 * Math.sin(f * 0.37 + ph * 3));
+    g.beginPath(); g.moveTo(cx - w, base); g.bezierCurveTo(cx - w * 1.05, base - hh * 0.45, cx - w * 0.2 + sway * 0.5, base - hh * 0.7, cx + sway, base - hh);
+    g.bezierCurveTo(cx + w * 0.25 + sway * 0.5, base - hh * 0.68, cx + w * 1.05, base - hh * 0.45, cx + w, base); g.quadraticCurveTo(cx, base + w * 0.5, cx - w, base); g.closePath(); g.fillStyle = c; g.fill(); };
+  const base = H - 40;
+  tongue(W / 2 - 34, base, 34, 170, seed + 1, '#ff5a14'); tongue(W / 2 + 36, base, 32, 160, seed + 2.2, '#ff5a14');
+  tongue(W / 2, base, 64, 300, seed, '#ff7a1a'); tongue(W / 2 + 4, base, 46, 230, seed + 0.7, '#ffb02a'); tongue(W / 2 + 2, base + 4, 28, 140, seed + 1.4, '#fff0b0');
+};
 export const Fire: React.FC<{p: V3; f: number; s?: number; light?: number; seed?: number}> = ({p, f, s = 1, light = 1, seed = 0}) => {
-  const fl = 1 + 0.18 * Math.sin(f * 0.53 + seed) + 0.11 * Math.sin(f * 1.31 + seed * 2) + 0.07 * Math.sin(f * 2.7 + seed);
+  const {camera} = useThree();
+  const cv = useMemo(() => { const c = document.createElement('canvas'); c.width = 256; c.height = 384; return c; }, []);
+  const tex = useMemo(() => { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; }, [cv]);
+  drawFlame(cv.getContext('2d')!, f, seed); tex.needsUpdate = true;
+  const yaw = Math.atan2(camera.position.x - p[0], camera.position.z - p[2]);
+  const fl = 1 + 0.14 * Math.sin(f * 0.53 + seed) + 0.09 * Math.sin(f * 1.31 + seed * 2) + 0.06 * Math.sin(f * 2.7 + seed);
   return <group position={p} scale={s}>
-    {[0, 1, 2, 3, 4, 5].map((i) => { const a = i * 1.05 + seed, h = (0.55 + 0.25 * Math.sin(f * 0.4 + i * 1.7 + seed)) * (i === 0 ? 1.25 : 0.85);
-      return <mesh key={i} position={[Math.cos(a) * 0.07, h / 2, Math.sin(a) * 0.07]} rotation={[Math.sin(f * 0.3 + i) * 0.18, a, Math.cos(f * 0.37 + i * 2) * 0.18]}>
-        <coneGeometry args={[0.1 + (i === 0 ? 0.05 : 0), h, 7]} /><meshBasicMaterial color={i === 0 ? '#ffe9a0' : i % 2 ? '#ff9a2a' : '#ff6a1a'} transparent opacity={0.85} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh>; })}
-    {[0.35, 0.6, 1.0].map((r, i) => <mesh key={'g' + i} position={[0, 0.3, 0]}><sphereGeometry args={[r * fl, 14, 10]} /><meshBasicMaterial color="#ff8a30" transparent opacity={[0.22, 0.1, 0.045][i]} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh>)}
-    {Array.from({length: 10}).map((_, i) => { const t = ((f + i * 13 + seed * 7) % 60) / 60; return <mesh key={'e' + i} position={[Math.sin(i * 2.3 + f * 0.05) * 0.25 * t, 0.3 + t * 1.6, Math.cos(i * 1.7) * 0.2 * t]}>
-      <sphereGeometry args={[0.018, 6, 4]} /><meshBasicMaterial color="#ffc060" transparent opacity={1 - t} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh>; })}
+    <mesh position={[0, 0.42, 0]} rotation={[0, yaw, 0]}><planeGeometry args={[0.6, 0.9]} /><meshBasicMaterial map={tex} transparent depthWrite={false} toneMapped={false} /></mesh>
+    {[0.32, 0.6, 1.0].map((r, i) => <mesh key={'g' + i} position={[0, 0.32, 0]}><sphereGeometry args={[r * fl, 14, 10]} /><meshBasicMaterial color="#ff8a30" transparent opacity={[0.16, 0.07, 0.03][i]} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh>)}
+    {Array.from({length: 12}).map((_, i) => { const t = ((f + i * 11 + seed * 7) % 54) / 54; return <mesh key={'e' + i} position={[Math.sin(i * 2.3 + f * 0.05) * 0.22 * t, 0.35 + t * 1.5, Math.cos(i * 1.7) * 0.18 * t]}>
+      <sphereGeometry args={[0.014, 6, 4]} /><meshBasicMaterial color="#ffc060" transparent opacity={1 - t} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh>; })}
     <pointLight position={[0, 0.6, 0]} color="#ff9a48" intensity={22 * light * fl} distance={9} decay={1.6} castShadow={false} />
   </group>;
 };
@@ -103,20 +117,55 @@ export const Brazier: React.FC<{p: V3; f: number; seed?: number}> = ({p, f, seed
   <mesh position={[0, 0.95, 0]}><cylinderGeometry args={[0.33, 0.33, 0.04, 16]} /><meshBasicMaterial color="#ff5a1a" toneMapped={false} /></mesh>
   <Fire p={[0, 0.95, 0]} f={f} s={0.9} seed={seed} />
 </group>;
-// thirty silver coins counted out one by one onto a table: `n` coins have landed (0..30, may be fractional for the falling one)
-export const Coins: React.FC<{p: V3; n: number; f: number}> = ({p, n, f}) => {
-  const items = Array.from({length: 30}).map((_, i) => { const row = Math.floor(i / 6), k = i % 6; return [(k - 2.5) * 0.075 + (row % 2) * 0.03, 0.006 + Math.floor(i / 12) * 0.008, (row - 2) * 0.075 + rnd(i) * 0.01] as V3; });
+// thirty silver coins poured out of a leather pouch onto the table: each coin is released at t0 + i*dt (frames), falls with gravity,
+// spins, bounces once, slides into the heap and lies flat; mirror-like silver with a warm environment reflection and star sparkles
+const ENV: {t?: THREE.Texture} = {};
+const envTex = () => { if (ENV.t) return ENV.t; const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d')!;
+  const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#3a2a40'); gr.addColorStop(0.45, '#c8a080'); gr.addColorStop(0.55, '#6a4030'); gr.addColorStop(1, '#2a1810'); g.fillStyle = gr; g.fillRect(0, 0, 512, 256);
+  for (const [x, y, r, col] of [[120, 90, 40, '#fff0c8'], [330, 100, 26, '#ffd090'], [430, 70, 18, '#ffffff'], [60, 120, 14, '#ffe0b0']] as [number, number, number, string][]) { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, col); q.addColorStop(1, 'rgba(255,220,160,0)'); g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; ENV.t = t; return t; };
+const starTex = () => { const k = 'star'; if (TC[k]) return TC[k]; const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!;
+  const q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(0.15, 'rgba(255,250,230,0.8)'); q.addColorStop(1, 'rgba(255,240,200,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 128);
+  g.fillStyle = 'rgba(255,255,255,0.95)'; for (const r of [0, Math.PI / 2]) { g.save(); g.translate(64, 64); g.rotate(r); g.beginPath(); g.moveTo(-62, 0); g.quadraticCurveTo(0, -4, 62, 0); g.quadraticCurveTo(0, 4, -62, 0); g.fill(); g.restore(); }
+  const t = new THREE.CanvasTexture(c); TC[k] = t; return t; };
+export const Coins: React.FC<{p: V3; n: number; f: number; t0?: number; dt?: number; lf?: number; pour?: V3}> = ({p, f, t0, dt = 2.6, lf, pour = [0.22, 0.42, -0.05]}) => {
+  const {camera} = useThree();
+  const L = lf ?? f, start = t0 ?? 0;
+  const heap = useMemo(() => Array.from({length: 30}).map((_, i) => { const r = 0.02 + Math.sqrt(i / 30) * 0.13, a = i * 2.39996; return [Math.cos(a) * r, 0.004 + (i < 8 ? 0.008 : 0) + (i < 3 ? 0.008 : 0), Math.sin(a) * r * 0.85] as V3; }), []);
+  const mat = useMemo(() => new THREE.MeshStandardMaterial({color: '#e8ecf4', metalness: 1, roughness: 0.18, envMap: envTex(), envMapIntensity: 0.95}), []);
+  const edge = useMemo(() => new THREE.MeshStandardMaterial({color: '#9aa0ac', metalness: 1, roughness: 0.3, envMap: envTex(), envMapIntensity: 1.2}), []);
+  const yawS = Math.atan2(camera.position.x - p[0], camera.position.z - p[2]);
+  const released = Math.max(0, Math.min(30, Math.floor((L - start) / dt) + 1));
+  const shake = released > 0 && released < 30 ? Math.sin(L * 1.7) * 0.05 : 0;
   return <group position={p}>
-    {items.map((q, i) => { if (i > n) return null; const fall = Math.min(1, Math.max(0, n - i)); const y = q[1] + (1 - fall) * 0.45, bounce = fall < 1 ? 0 : Math.max(0, Math.sin((n - i - 1) * 20)) * 0.0;
-      const spin = (1 - fall) * 9 + i; const glint = (Math.sin(f * 0.25 + i * 1.7) > 0.96) ? 1 : 0;
-      return <group key={i} position={[q[0], y + bounce, q[2]]} rotation={[fall < 1 ? spin : 0.05 * rnd(i), rnd(i * 3) * 6, 0]}>
-        <mesh castShadow><cylinderGeometry args={[0.032, 0.032, 0.007, 22]} /><meshStandardMaterial color="#b8bcc6" metalness={0.55} roughness={0.32} emissive="#202228" /></mesh>
-        <mesh material={INK}><cylinderGeometry args={[0.036, 0.036, 0.009, 22]} /></mesh>
-        <mesh position={[0, 0.0042, 0]}><cylinderGeometry args={[0.02, 0.02, 0.001, 18]} /><meshStandardMaterial color="#8a8e98" metalness={0.6} roughness={0.4} /></mesh>
-        {glint ? <mesh position={[0.01, 0.01, 0]}><sphereGeometry args={[0.01, 8, 6]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.9} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh> : null}
+    {/* the pouch, tipped over the table while the coins pour */}
+    <group position={[pour[0] + 0.03, pour[1] + 0.06, pour[2]]} rotation={[0, 0, (released > 0 ? (released < 30 ? 2.1 : 1.6) : 0.4) + shake]}>
+      <mesh castShadow scale={[1, 1.15, 0.9]}><sphereGeometry args={[0.07, 18, 14]} /><meshStandardMaterial color="#7a5230" roughness={0.9} /></mesh>
+      <mesh position={[0, 0.085, 0]}><cylinderGeometry args={[0.025, 0.04, 0.05, 12]} /><meshStandardMaterial color="#6a4528" roughness={0.9} /></mesh>
+      <mesh position={[0, 0.07, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.035, 0.006, 6, 18]} /><meshStandardMaterial color="#d8b060" metalness={0.5} roughness={0.4} /></mesh>
+      <mesh material={INK} scale={[1.07, 1.22, 0.97]}><sphereGeometry args={[0.07, 18, 14]} /></mesh>
+    </group>
+    {heap.map((q, i) => { const tr = start + i * dt; if (L < tr) return null; const age = L - tr;
+      const fallT = 9, g = 2 * pour[1] / (fallT * fallT); // frames to reach the table
+      let x: number, y: number, z: number, rx: number, rz: number;
+      const h = hhC(i), vx = (q[0] - pour[0]) / (fallT + 6), vz = (q[2] - pour[2]) / (fallT + 6);
+      if (age < fallT) { x = pour[0] + vx * age; z = pour[2] + vz * age; y = pour[1] - 0.5 * g * age * age; rx = age * (0.5 + h * 0.6); rz = age * 0.3; }
+      else if (age < fallT + 6) { const k = (age - fallT) / 6, bounce = Math.sin(k * Math.PI) * 0.035 * (1 - k); x = pour[0] + vx * age; z = pour[2] + vz * age; y = q[1] + bounce; rx = (fallT * (0.5 + h * 0.6)) * (1 - k) + (h - 0.5) * 0.3 * k; rz = 0.4 * (1 - k); }
+      else { const k = Math.min(1, (age - fallT - 6) / 8); x = q[0]; z = q[2]; y = q[1]; rx = (h - 0.5) * 0.06 * (1 - k * 0.5); rz = 0; }
+      const spark = ((L + i * 37) % 41) < 4 && age > fallT;
+      return <group key={i} position={[x, y, z]}>
+        <group rotation={[rx, h * 6, rz]}>
+          <mesh castShadow material={mat}><cylinderGeometry args={[0.03, 0.03, 0.006, 28]} /></mesh>
+          <mesh position={[0, 0.0034, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.024, 0.0265, 28]} /><meshStandardMaterial color="#6a707a" metalness={1} roughness={0.35} envMap={envTex()} side={THREE.DoubleSide} /></mesh>
+          <mesh position={[0, 0.0036, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.011, 18]} /><meshStandardMaterial color="#8a909a" metalness={1} roughness={0.45} envMap={envTex()} /></mesh>
+          <mesh material={edge} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.0295, 0.0028, 5, 28]} /></mesh>
+        </group>
+        {spark && <mesh position={[0.01, 0.012, 0.01]} rotation={[0, yawS, ((L + i) % 4) * 0.4]}><planeGeometry args={[0.09, 0.09]} /><meshBasicMaterial map={starTex()} transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh>}
       </group>; })}
+    <pointLight position={[0.1, 0.5, 0.25]} color="#ffe6c0" intensity={0.9} distance={2.5} decay={1.4} />
   </group>;
 };
+const hhC = (i: number) => { const x = Math.sin(i * 57.3 + 9.1) * 43758.5453; return x - Math.floor(x); };
 // ---------- a first-century house front (two storeys, flat roof with parapet, door, small windows, outside stair) ----------
 export const House: React.FC<{p: V3; w?: number; h?: number; d?: number; r?: number; seed?: number; lit?: boolean; f: number; stair?: boolean}> = ({p, w = 5, h = 5.2, d = 5, r = 0, seed = 0, lit = false, f, stair = false}) => {
   const tone = ['#e6d2a8', '#dcc69a', '#e8d8b8', '#d4bc90'][seed % 4];
