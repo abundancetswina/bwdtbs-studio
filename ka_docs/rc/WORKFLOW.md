@@ -20,6 +20,7 @@
 | 10 | **Marketer** | ka_docs/rc/MARKETER.md | caption, YouTube title, cover frame, hashtags, first comment, slot | no AI wording; hook-first line 1 |
 | 11 | **Approve / post** | Abundance during the sprint; after he approves the look in SPRINT.md, the executive's APPROVE + both Bible PASSes are enough | Buffer posts (TikTok, Instagram, YouTube) | Buffer cap 10, YouTube 1 a day |
 | 12 | **Learn** | marketer, every Saturday | Buffer metrics -> pipeline/performance.csv + 3-line note to Abundance | double down on the best hook formula |
+| 13 | **Improver** | fresh agent, ka_docs/rc/IMPROVER.md | the run's verdicts + numbers -> 1-3 safe tool improvements, and proposals for gaps in ka_docs/rc/PROPOSALS.md | lane B needs Abundance's yes |
 
 ## Gaps this workflow closes (added beyond the brief)
 - **Character sheet / continuity**: the cast is fixed in code (CARDS). The director may add a new person only once, then reuse them.
@@ -33,5 +34,3 @@
 ## Log
 Each video gets a block in SPRINT.md (during the sprint) or pipeline/run_log.csv: script verdict, executive rounds and scores,
 Bible verdicts, what was posted where and when.
-
-| 13 | **Improver** | fresh agent, ka_docs/rc/IMPROVER.md | the run's verdicts + numbers -> 1-3 safe tool improvements, and proposals for gaps in ka_docs/rc/PROPOSALS.md | lane B needs Abundance's yes |
