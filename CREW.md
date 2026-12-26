@@ -225,5 +225,13 @@ Reuse the existing scenes in public/lib (library.json) to save usage; build a ne
 - Every Short follows ka_docs/rc/WORKFLOW.md: pick -> story writer -> Bible checker (script) -> voice -> director -> animate ->
   sound -> executive (max 3 rounds) -> Bible checker (cut) -> marketer -> approve/post -> learn. The writer, both Bible checks
   and the executive are separate fresh agents. Nothing is voiced before the script's Bible PASS; nothing is posted before the cut's.
+- Step 13, IMPROVER (Abundance, 26 Dec 2026): after every run a fresh agent follows ka_docs/rc/IMPROVER.md: small safe tool
+  improvements it may make itself; any gap, new step, spend, look/tone/posting change goes to ka_docs/rc/PROPOSALS.md and needs
+  Abundance's yes in chat first.
 - Tone (Abundance, 26 Dec 2026: "Yes"): wry jokes about people's behaviour are welcome (e.g. "Worst negotiator in Jerusalem",
   "Wait, he wants a refund?"), never about God, Jesus or Scripture.
+
+## VOICES FOR RC SHORTS (Abundance, 26 Dec 2026: "the free voices actually quite good")
+- RC Shorts use the free Kokoro voices for everyone (ka_docs/v5_voice.py: narr_rc = am_puck 1.06, jesus = am_michael 0.94,
+  judas = bm_lewis, priest = bm_george, others from the same file). No ElevenLabs credits for Shorts unless Abundance asks;
+  ElevenLabs stays for his own cloned voice on the testimony long videos once he sends the recording.
