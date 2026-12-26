@@ -46,3 +46,15 @@ Status log (newest last):
   narr_rc as a character) and straight quotes doubled -> fixed in ka_docs/v5_finish.py for every future video; s21 temple showed a
   night sky -> ceiling and front wall added. All 10 quotes and 7 badges exact.
 - Round 2 fixes applied; full-res render running.
+
+## APPROVED by Abundance — 26 Dec 2026 (in chat: "the one tomorrow is going in the animation I've just told you")
+LOOK: the RC card style of Judas demo v4 (work/judas4/Judas demo v4.mp4): rig 'card', remotion/src/rc (Card.tsx, World.tsx),
+RC light presets (RCIN, RCNIGHT, RCDAY, RCDAWN), moving dissolves, in-world signs, real recorded SFX (ka_docs/rc/sfx_mix.py),
+free Kokoro voices (narr_rc, jesus, judas, priest and the rest of ka_docs/v5_voice.py), references on screen only.
+DAILY SHORTS RESUME from 27 Dec 2026 at ONE RC Short a day (not two) while the style is new; alternate the Old Testament in order
+(next: pipeline/topics.json q111 Genesis 20) and the life of Jesus in order (next: q112 Matthew 5:38-42). Every Short follows
+ka_docs/rc/WORKFLOW.md (writer -> Bible check -> voice -> director + check_paths -> preview + qa_motion -> sound -> executive (max 3
+rounds) -> Bible check of the cut -> marketer -> post). Post only after both Bible PASSes; if the executive still says REWORK after
+round 3, post only if every hard gate passes and the average is at least 6.5, and list the open fixes in the report; otherwise keep
+it as a Buffer draft. Render inside the working turn (background renders are stopped when a turn ends); one heavy job at a time.
+Reuse sets, cast and props; add a new set only when the story needs one. Ask Abundance before going back to two a day.
