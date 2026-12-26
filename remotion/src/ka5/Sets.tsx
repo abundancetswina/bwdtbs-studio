@@ -153,6 +153,34 @@ const Butterflies: React.FC<{f: number; c: V3}> = ({f, c}) => <>
     return <group key={i} position={[c[0] + Math.sin(t * 0.7 + i) * (2 + i * 0.4), c[1] + 0.6 + Math.sin(t * 1.3 + i) * 0.35, c[2] + Math.cos(t * 0.5 + i * 2) * (1.5 + i * 0.3)]} rotation={[0, t, 0]}>
       {[-1, 1].map((s) => <mesh key={s} position={[s * 0.05, 0, 0]} rotation={[0, 0, s * fl]}><planeGeometry args={[0.1, 0.08]} /><meshBasicMaterial color={['#f2c840', '#f4f0f8', '#7ab0f0', '#f09040'][i % 4]} side={THREE.DoubleSide} /></mesh>)}</group>; })}
 </>;
+// 26 Dec 2026 (upgrade sprint, Matthew 5:1-2): `mount` = a green Galilean hillside: a broad rounded hill (top about y = 4 at z = -6), grass and
+// wildflowers on its slope, olive trees and rocks, golden grass all around, distant hills; the Sea of Galilee shines below on the +z side (far
+// behind the camera when it looks up the hill). Use `mountY(x, z)` from this file to stand or sit people on the slope.
+export const mountY = (x: number, z: number) => { const d = Math.hypot(x, z + 6) / 16; return d >= 1 ? 0 : Math.max(0, -2 + 6 * Math.sqrt(1 - d * d)); };
+export const Mount: React.FC<{f: number; glow?: number}> = ({f, glow = 0}) => <>
+  <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -61]} receiveShadow><planeGeometry args={[300, 178]} /><meshStandardMaterial map={tex('grass', 50)} color="#d8e8a0" roughness={1} /></mesh>
+  <mesh rotation={[-Math.PI / 2 + 0.12, 0, 0]} position={[0, -0.3, 30.5]} receiveShadow><planeGeometry args={[300, 5.2]} /><meshStandardMaterial color="#b8a47a" roughness={0.9} /></mesh>
+  <Hill p={[0, -2, -6]} r={16} h={6} c="#b8e090" />
+  {Array.from({length: 260}).map((_, i) => { const a = rnd(i * 3 + 1) * 6.28, r = 2 + rnd(i * 7 + 2) * 12.5, x = Math.cos(a) * r, z = -6 + Math.sin(a) * r, y = mountY(x, z), h = 0.16 + rnd(i * 5) * 0.14;
+    return <group key={i} position={[x, y, z]} rotation={[0, 0, Math.sin(f / 16 + i) * 0.08]}>
+      <mesh position={[0, h / 2, 0]}><cylinderGeometry args={[0.012, 0.012, h, 4]} />{std('#4a8a30')}</mesh>
+      <mesh position={[0, h, 0]}><sphereGeometry args={[0.05, 8, 6]} /><meshStandardMaterial color={['#e83a2a', '#f2c840', '#f4f0f8', '#e8708a', '#f09040'][i % 5]} roughness={0.6} /></mesh></group>; })}
+  {Array.from({length: 140}).map((_, i) => { const a = rnd(i * 11 + 5) * 6.28, r = 1 + rnd(i * 13 + 3) * 14, x = Math.cos(a) * r, z = -6 + Math.sin(a) * r, y = mountY(x, z);
+    return <mesh key={'g' + i} position={[x, y + 0.1, z]} rotation={[Math.sin(f / 21 + i) * 0.1, a, 0]}><coneGeometry args={[0.06, 0.32, 4]} />{std(['#6a9a3a', '#7aa844', '#8ab04e'][i % 3], {flatShading: true})}</mesh>; })}
+  {[[-0.6, -5.4, 1.0], [5.5, -2.0, 0.7], [-6.0, -1.0, 0.8], [3.0, -9.5, 0.9]].map(([x, z, k], i) => <Rock key={'r' + i} p={[x, mountY(x, z) + 0.15 * k, z]} s={[k * 1.4, k * 0.6, k]} c={['#b8a88a', '#a89878', '#c4b494'][i % 3]} seed={i + 20} />)}
+  {[[-9, 2, 1.1], [9.5, 1, 1.0], [-12, -10, 1.2], [11, -12, 1.1], [-4, -15, 1.0], [6, -17, 1.2]].map(([x, z, k], i) => <Olive key={'o' + i} p={[x, mountY(x, z), z]} s={k} f={f} seed={i + 3} />)}
+  {[-26, -18, 18, 27].map((x, i) => <Cypress key={'c' + i} p={[x, 0, -24 - (i % 2) * 4]} s={1.1} f={f} />)}
+  <Hill p={[-40, -4, -60]} r={36} h={16} c="#a8c880" /><Hill p={[34, -5, -70]} r={42} h={18} c="#98b878" /><Hill p={[0, -8, -110]} r={60} h={24} c="#a0b098" />
+  <group position={[0, -0.6, 30]} rotation={[0, Math.PI, 0]}>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -103]} receiveShadow><planeGeometry args={[480, 200]} /><meshStandardMaterial color="#5a9ab8" roughness={0.14} metalness={0.2} emissive="#2a5a74" emissiveIntensity={0.35} /></mesh>
+    {Array.from({length: 120}).map((_, i) => <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[-90 + ((rnd(i) * 180 + f * 0.03) % 180), 0.04, -6 - rnd(i * 3) * 90]}><planeGeometry args={[1.2 + rnd(i * 5) * 3, 0.06]} /><meshBasicMaterial color="#fff4dc" transparent opacity={0.5} /></mesh>)}
+    {[[-14, -30], [8, -46], [26, -24], [-34, -60]].map(([x, z], i) => <group key={'b' + i} position={[x + Math.sin(f / 90 + i) * 0.6, 0, z]}><mesh position={[0, 0.3, 0]} castShadow><boxGeometry args={[3.6, 0.5, 1.2]} />{std('#6a4a2c')}</mesh><mesh position={[0, 2.2, 0]}><cylinderGeometry args={[0.05, 0.05, 3.6, 5]} />{std('#5a3c22')}</mesh><mesh position={[0.7, 2.1, 0]}><planeGeometry args={[1.4, 2.6]} /><meshStandardMaterial color="#efe4cc" side={THREE.DoubleSide} /></mesh></group>)}
+    <Hill p={[0, -3, -200]} r={120} h={18} c="#8aa088" />
+  </group>
+  <Birds f={f} y={10} />
+  {glow > 0 && [[-1.5, -8], [1.5, -7]].map(([x, z], i) => <mesh key={'gl' + i} position={[x, 11, z]} rotation={[0, 0, (i - 0.5) * 0.15]}>
+    <cylinderGeometry args={[0.8, 3.0, 16, 24, 1, true]} /><meshBasicMaterial color="#fff2c8" transparent opacity={glow * (0.12 + 0.03 * Math.sin(f / 20 + i))} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>)}
+</>;
 // 23 Dec 2026 (lf09 QA): `life` 'plants' = no animals, birds or butterflies (creation day 3); 'sea' = birds and fish in the river, no land animals (day 5)
 export const Eden: React.FC<{f: number; glow?: number; life?: 'plants' | 'sea'}> = ({f, glow = 0, life}) => <>
   <Ground kind="grass" size={240} rep={50} color="#c8f0a8" />
