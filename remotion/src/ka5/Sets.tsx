@@ -331,7 +331,7 @@ const Serpent: React.FC<{f: number}> = ({f}) => {
   </group>;
 };
 const POT = [[0, 0], [0.1, 0], [0.17, 0.08], [0.2, 0.18], [0.17, 0.28], [0.09, 0.35], [0.08, 0.4], [0.12, 0.44], [0.105, 0.44], [0.065, 0.4], [0.07, 0.34]].map(([x, y]) => new THREE.Vector2(x, y));
-export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle' | 'pot' | 'manger' | 'wheel' | 'flowers' | 'lamb' | 'doormarks' | 'river' | 'cross' | 'cloth' | 'washline' | 'coins' | 'pasture' | 'grain' | 'sheaf' | 'altar' | 'crook' | 'beam' | 'warm' | 'tent' | 'star' | 'plank' | 'ribs' | 'ark' | 'rain' | 'arkin' | 'pairs' | 'flood' | 'cord' | 'famtree' | 'dove' | 'doveleaf' | 'peaks' | 'altarfire' | 'rainbow' | 'donkey' | 'tower' | 'bricks' | 'bag' | 'charger'; p: V3; s?: number; r?: number; o?: number | [number, number][]};
+export type Prop = {k: 'bread' | 'jar' | 'wood' | 'book' | 'note' | 'cup' | 'tree' | 'serpent' | 'branch' | 'stone' | 'bundle' | 'pot' | 'manger' | 'wheel' | 'flowers' | 'lamb' | 'doormarks' | 'river' | 'cross' | 'cloth' | 'washline' | 'coins' | 'pasture' | 'grain' | 'sheaf' | 'altar' | 'crook' | 'beam' | 'warm' | 'tent' | 'star' | 'plank' | 'ribs' | 'ark' | 'rain' | 'arkin' | 'pairs' | 'flood' | 'cord' | 'famtree' | 'dove' | 'doveleaf' | 'peaks' | 'altarfire' | 'rainbow' | 'donkey' | 'tower' | 'bricks' | 'bag' | 'charger' | 'boat' | 'net' | 'lake'; p: V3; s?: number; r?: number; o?: number | [number, number][]};
 // 19 Dec 2026 (Genesis 7, Matthew 1): 'ark' = the finished ark (long wooden hull, roof, window band, side door + ramp; `o` 0 = door open, 1 = shut, keyframable);
 // 'rain' = heavy rain falling in a 30 x 30 m column around p; 'arkin' = inside the ark (closed wooden hold, beams, straw, animals in stalls, hanging lamp; camera goes inside);
 // 'pairs' = animals walking two by two toward +x (ox, donkey, sheep pairs); 'flood' = wide water surface at p[1] with slow swell (no people in it); 'cord' = a scarlet cord hanging from a window (Rahab, Joshua 2:18).
@@ -476,6 +476,25 @@ export const Props: React.FC<{items: Prop[]; f?: number; lf?: number}> = ({items
       <mesh position={[0, 0.16, 0.095]} castShadow><boxGeometry args={[0.24, 0.18, 0.04]} /><meshStandardMaterial color="#24406c" roughness={0.85} /></mesh>
       {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.11, 0.25, -0.1]} castShadow><boxGeometry args={[0.04, 0.36, 0.02]} /><meshStandardMaterial color="#1a2a48" /></mesh>)}
       {okf(it.o, lf ?? f) > 0.02 && <mesh position={[0, 0.5, 0]}><boxGeometry args={[0.3 * okf(it.o, lf ?? f), 0.012, 0.06]} /><meshBasicMaterial color="#0c0c10" /></mesh>}</group>}
+    {/* 26 Dec 2026 (q98, Matthew 4:18-22): 'lake' = the Sea of Galilee: a calm lake surface that starts about 3 m in front of p (toward -z) and runs to the far hills, with a strip of wet shore;
+        'boat' = a small wooden fishing boat, about 6 m, floating (r turns it; it bobs gently); 'net' = a round casting net spread on the water with cork floats (o 0..1 = how far it has sunk) */}
+    {it.k === 'lake' && <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.025, -103]} receiveShadow><planeGeometry args={[420, 200]} /><meshStandardMaterial color="#4a86a0" roughness={0.18} metalness={0.15} emissive="#163e52" emissiveIntensity={0.3} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, -2.4]} receiveShadow><planeGeometry args={[420, 1.4]} /><meshStandardMaterial color="#8a7458" roughness={0.6} /></mesh>
+      {Array.from({length: 90}).map((_, i) => <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[-70 + ((rnd(i) * 140 + f * 0.03) % 140), 0.035 + Math.sin(f / 20 + i) * 0.01, -4 - rnd(i * 3) * 60]}><planeGeometry args={[0.9 + rnd(i * 5) * 2.2, 0.05]} /><meshBasicMaterial color="#e4f2f8" transparent opacity={0.45} /></mesh>)}
+      {Array.from({length: 40}).map((_, i) => <mesh key={'w' + i} rotation={[-Math.PI / 2, 0, 0]} position={[-40 + i * 2 + Math.sin(f / 25 + i) * 0.3, 0.03, -3.05 + Math.sin(f / 15 + i * 1.7) * 0.12]}><planeGeometry args={[1.6, 0.08]} /><meshBasicMaterial color="#f4fbff" transparent opacity={0.6} /></mesh>)}</group>}
+    {it.k === 'boat' && <group position={[0, 0.05 + Math.sin(f / 22) * 0.04, 0]} rotation={[Math.sin(f / 31) * 0.02, 0, Math.sin(f / 26) * 0.025]}>
+      <mesh position={[0, 0.12, 0]} castShadow receiveShadow><boxGeometry args={[4.6, 0.16, 1.3]} />{pm('wood', '#6a4a2c', 151, [3, 1])}</mesh>
+      {[-1, 1].map((sd) => <mesh key={sd} position={[0, 0.48, sd * 0.78]} rotation={[sd * 0.32, 0, 0]} castShadow receiveShadow><boxGeometry args={[4.8, 0.7, 0.08]} />{pm('wood', '#7e5832', 152 + sd, [3, 1])}</mesh>)}
+      {[-1, 1].map((sd) => <group key={'e' + sd} position={[sd * 2.55, 0.5, 0]}><mesh rotation={[0, 0, -sd * 0.5]} castShadow><boxGeometry args={[0.6, 0.75, 1.5]} />{pm('wood', '#73502e', 155, [1, 1])}</mesh></group>)}
+      {[-1, 1].map((sd) => <mesh key={'g' + sd} position={[0, 0.85, sd * 0.9]} castShadow><boxGeometry args={[5.0, 0.07, 0.1]} />{pm('wood', '#4e3420', 156)}</mesh>)}
+      {[-1.2, 0.3, 1.5].map((x, j) => <mesh key={'b' + j} position={[x, 0.55, 0]} castShadow receiveShadow><boxGeometry args={[0.28, 0.06, 1.6]} />{pm('wood', '#8a6038', 157 + j)}</mesh>)}
+      <mesh position={[0.9, 0.62, 0.3]} castShadow><sphereGeometry args={[0.32, 10, 8]} /><meshStandardMaterial color="#b8a27a" roughness={1} wireframe /></mesh>
+      <mesh position={[0.9, 0.6, 0.3]} castShadow scale={[1.3, 0.45, 1]}><sphereGeometry args={[0.3, 10, 8]} /><meshStandardMaterial color="#9a8462" roughness={1} /></mesh></group>}
+    {it.k === 'net' && <group position={[0, 0.045 - okf(it.o, lf ?? f) * 0.02, 0]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[1.5, 24, 0, Math.PI * 2]} /><meshBasicMaterial color="#d8c8a0" wireframe transparent opacity={0.85 - okf(it.o, lf ?? f) * 0.4} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.2, 1.5, 24, 6]} /><meshBasicMaterial color="#c8b48a" wireframe transparent opacity={0.6} /></mesh>
+      {Array.from({length: 16}).map((_, j) => { const a = j / 16 * Math.PI * 2; return <mesh key={j} position={[Math.cos(a) * 1.5, 0.02 + Math.sin(f / 9 + j) * 0.01, Math.sin(a) * 1.5]} castShadow><sphereGeometry args={[0.05, 8, 6]} /><meshStandardMaterial color="#c8a050" roughness={0.8} /></mesh>; })}</group>}
     {it.k === 'charger' && <group>
       <mesh position={[0, 0.022, 0]} castShadow><boxGeometry args={[0.05, 0.044, 0.05]} /><meshStandardMaterial color="#f2f2ee" roughness={0.4} /></mesh>
       {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.01, 0.022, -0.035]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.003, 0.003, 0.02, 5]} /><meshStandardMaterial color="#c8c8c8" metalness={0.8} /></mesh>)}

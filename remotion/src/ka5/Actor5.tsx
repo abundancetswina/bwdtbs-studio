@@ -73,6 +73,8 @@ export const CAST5: Record<string, C3> = {
   // 20 Dec 2026 (Matthew 1:18-25): Joseph and Mary (no earlier episode showed them); a young betrothed couple of Galilee, plain working clothes
   joseph: {skin: '#9a6a46', robe: '#8a6a44', belt: '#4a3420', wrap: '#e0d2b0', band: '#8a6a44', hair: '#2a1a10', hairStyle: 'short', beard: '#2a1a10', beardStyle: 'short', h: 1.03},
   mary: {skin: '#a87450', robe: '#3e5a8a', belt: '#d8c8a0', veil: '#e8dcc0', h: 0.95, flare: 0.6, hx: 0.94, hy: 1.03},
+  // 26 Dec 2026 (q97, Genesis 14:18): Melchizedek, king of Salem and priest of God Most High: cream robe, royal purple mantle, gold trim and circlet, grey beard
+  melchizedek: {skin: '#b07a52', robe: '#f4eee0', mantle: '#5a2a6a', trim: '#e6c460', belt: '#e6b434', collar: '#e6c460', circlet: true, beard: '#c8c4c8', beardStyle: 'full', brow: '#b8b4b8', hair: '#c8c4c8', hairStyle: 'short', h: 1.06, hx: 0.96, hy: 1.06},
   balaam: {skin: '#b48058', robe: '#d8c8a4', mantle: '#5a2a4a', belt: '#c8a050', wrap: '#5a2a4a', band: '#e6b434', beard: '#6a6064', beardStyle: 'full', brow: '#5a5054', h: 1.06, hx: 0.96, hy: 1.06},
   // 24 Dec 2026 (Genesis 12:1-9, q71): Abram (75, greying beard, wealthy herdsman's deep red-brown mantle over a cream robe), Sarai his wife, Lot his nephew
   abram: {skin: '#9e6c48', robe: '#d6c8a8', mantle: '#7a3a2a', belt: '#3a2a1a', wrap: '#e2d4b4', band: '#7a3a2a', beard: '#8a8488', beardStyle: 'long', brow: '#6e686c', h: 1.05, w: 1.02, stoop: 0.03},

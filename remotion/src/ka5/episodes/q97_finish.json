@@ -1,0 +1,89 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "TWO KINGS.",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "BREAD",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "OR A DEAL?",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 5.45,
+ "badges": [
+  [
+   15.91,
+   22.56,
+   "GENESIS 14:18"
+  ],
+  [
+   30.9,
+   35.34,
+   "GENESIS 14:23"
+  ],
+  [
+   44.8,
+   49.82,
+   "HEBREWS 7:17"
+  ]
+ ],
+ "gold": [
+  "KINGS",
+  "ABRAM",
+  "BREAD",
+  "DEAL",
+  "GENESIS",
+  "LOT",
+  "PRIEST-KING",
+  "MELCHIZEDEK",
+  "SALEM",
+  "WINE",
+  "GOD",
+  "MOST",
+  "HIGH",
+  "TENTH",
+  "SODOM",
+  "SPOILS",
+  "NOTHING",
+  "RICH",
+  "BLESSING",
+  "HEBREWS",
+  "JESUS",
+  "PRIEST",
+  "FOREVER",
+  "SON",
+  "OFFER"
+ ],
+ "question": [
+  54.15,
+  56.27,
+  "WHOSE OFFER ARE YOU|REACHING FOR?"
+ ],
+ "question_y": 30,
+ "follow": 56.36,
+ "follow_sub": "next: Genesis 15",
+ "sfx": {
+  "walk": [
+   [
+    0.3,
+    2.4,
+    0.1
+   ],
+   [
+    6.0,
+    10.0,
+    0.1
+   ]
+  ]
+ }
+}

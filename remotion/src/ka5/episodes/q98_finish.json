@@ -1,0 +1,103 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "ONE",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "SENTENCE.",
+   "#ffcf4a",
+   0.0
+  ],
+  [
+   "NETS DOWN.",
+   "#ffffff",
+   0.0
+  ]
+ ],
+ "hook_until": 4.72,
+ "badges": [
+  [
+   15.43,
+   19.27,
+   "MATTHEW 4:18"
+  ],
+  [
+   21.65,
+   24.59,
+   "MATTHEW 4:19"
+  ],
+  [
+   24.64,
+   28.86,
+   "MATTHEW 4:20"
+  ],
+  [
+   35.47,
+   40.26,
+   "MATTHEW 4:22"
+  ]
+ ],
+ "gold": [
+  "BROTHERS",
+  "NET",
+  "LAKE",
+  "LIVING",
+  "MATTHEW",
+  "GOSPEL",
+  "JESUS",
+  "GALILEE",
+  "SIMON",
+  "PETER",
+  "ANDREW",
+  "FISHERMEN",
+  "FOLLOW",
+  "FISHERS",
+  "IMMEDIATELY",
+  "NETS",
+  "JAMES",
+  "JOHN",
+  "ZEBEDEE",
+  "BOAT",
+  "FATHER",
+  "SON",
+  "GOD",
+  "HIMSELF",
+  "TODAY",
+  "THANDI",
+  "SATURDAY",
+  "THERE",
+  "LEAVE"
+ ],
+ "question": [
+  52.91,
+  56.07,
+  "WHAT MIGHT JESUS BE CALLING|YOU TO LEAVE BEHIND TODAY?"
+ ],
+ "question_y": 30,
+ "follow": 56.16,
+ "follow_sub": "next: Matthew 5:1-12",
+ "sfx": {
+  "walk": [
+   [
+    28.598,
+    35.353,
+    0.1
+   ],
+   [
+    35.471,
+    39.461,
+    0.1
+   ],
+   [
+    39.853,
+    45.088,
+    0.1
+   ]
+  ]
+ }
+}
