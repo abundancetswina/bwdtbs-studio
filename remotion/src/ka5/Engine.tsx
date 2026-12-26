@@ -73,7 +73,7 @@ export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mout
   const Performer: React.FC<any> = s.rig === 'card' ? Card : v7 ? Actor7 : s.rig==='v6'? Actor6 : Actor5;
   (globalThis as any).RC_TINT = s.tint;
   (globalThis as any).RC_FIRES = s.set === 'court' ? [[-3.2, -2.5], [3.4, -3.2], [0.2, 3.6]] : s.set === 'upper' ? [[0, -1.6], [-2.4, -1.5], [2.4, -1.5]] : s.set === 'jstreet' ? [[-1.9, 9.25], [1.9, 0.25], [-1.9, -8.75], [1.9, -17.75]] : [];
-  (globalThis as any).RC_RIM = s.rig === 'card' ? (INDOOR.includes(s.set ?? '') ? 'rgba(255,186,110,0.62)' : 'rgba(176,196,255,0.58)') : undefined;
+  (globalThis as any).RC_RIM = s.rig === 'card' ? (s.set === 'upper' ? 'rgba(130,160,255,0.66)' : INDOOR.includes(s.set ?? '') ? 'rgba(255,186,110,0.62)' : 'rgba(176,196,255,0.58)') : undefined;
   const L0 = LIGHT[s.light], C = s.cine ?? {};
   // v7 cinematic light: less flat ambient, a stronger key, a coloured rim light from behind the subject, a contrast grade instead of the washed one
   const L = v7 && !C.flat ? {sky: {...L0.sky, amb: (L0.sky.amb ?? 1) * 0.8, sunI: (L0.sky.sunI ?? 2.4) * (s.light === 'SUNSET' || s.light === 'GOLD' ? 0.9 : 0.98), fog: [(L0.sky.fog?.[0] ?? 30) * 0.85, (L0.sky.fog?.[1] ?? 100) * 0.9] as [number, number]},

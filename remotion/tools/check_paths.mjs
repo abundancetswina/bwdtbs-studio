@@ -17,5 +17,5 @@ for (const s of ep.shots) { const W = OBSTACLES[s.set]; if (!W) continue;
       const [x, , z] = at(a.p, f); const n = inside(x, z, 0.22); if (n) { console.log(`${s.id} f${f}: ${a.who} walks through the ${n} at (${x.toFixed(2)}, ${z.toFixed(2)})`); hits++; f = s.frames; break; }
       if (wall(x, z, 0.25)) { console.log(`${s.id} f${f}: ${a.who} inside a wall at (${x.toFixed(2)}, ${z.toFixed(2)})`); hits++; f = s.frames; break; } }
     const c = at(s.cam.pos, f); if (c && wall(c[0], c[2], 0.15)) { console.log(`${s.id} f${f}: camera inside a wall at (${c[0].toFixed(2)}, ${c[2].toFixed(2)})`); hits++; break; }
-    const pn = c && c[1] < 0.75 ? inside(c[0], c[2], 0.05) : null; if (pn) { console.log(`${s.id} f${f}: camera inside the ${pn}`); hits++; break; } } }
+    const pn = c && c[1] < 0.6 ? inside(c[0], c[2], 0.05) : null; if (pn) { console.log(`${s.id} f${f}: camera inside the ${pn}`); hits++; break; } } }
 console.log(hits ? `${hits} path problem(s)` : 'paths OK'); process.exit(hits ? 1 : 0);

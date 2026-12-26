@@ -107,7 +107,7 @@ export const Lamp: React.FC<{p: V3; f: number; light?: number; seed?: number}> =
     <mesh castShadow scale={[1, 0.45, 0.8]}><sphereGeometry args={[0.09, 14, 10]} /><meshStandardMaterial color="#b0703e" roughness={0.8} /></mesh>
     <mesh position={[0.1, 0.01, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.022, 0.03, 0.08, 8]} /><meshStandardMaterial color="#a0643a" /></mesh>
     <mesh position={[0.15, 0.06 * fl, 0]} scale={[0.6, fl, 0.6]}><coneGeometry args={[0.025, 0.1, 6]} /><meshBasicMaterial color="#ffd88a" toneMapped={false} /></mesh>
-    <mesh position={[0.15, 0.06, 0]}><sphereGeometry args={[0.12 * fl, 10, 8]} /><meshBasicMaterial color="#ffa850" transparent opacity={0.16} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh>
+    <mesh position={[0.15, 0.06, 0]}><sphereGeometry args={[0.09 * fl, 10, 8]} /><meshBasicMaterial color="#ffa850" transparent opacity={0.12} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh>
     <pointLight position={[0.15, 0.15, 0]} color="#ffb060" intensity={4.2 * light * fl} distance={5} decay={1.7} />
   </group>; };
 // iron brazier on three legs with a charcoal fire
@@ -132,7 +132,7 @@ export const Coins: React.FC<{p: V3; n: number; f: number; t0?: number; dt?: num
   const {camera} = useThree();
   const L = lf ?? f, start = t0 ?? 0;
   const heap = useMemo(() => Array.from({length: 30}).map((_, i) => { const r = 0.02 + Math.sqrt(i / 30) * 0.13, a = i * 2.39996; return [Math.cos(a) * r, 0.004 + (i < 8 ? 0.008 : 0) + (i < 3 ? 0.008 : 0), Math.sin(a) * r * 0.85] as V3; }), []);
-  const mat = useMemo(() => new THREE.MeshStandardMaterial({color: '#e8ecf4', metalness: 1, roughness: 0.24, envMap: envTex(), envMapIntensity: 0.8}), []);
+  const mat = useMemo(() => new THREE.MeshStandardMaterial({color: '#e8ecf4', metalness: 1, roughness: 0.3, envMap: envTex(), envMapIntensity: 0.62, side: THREE.DoubleSide, emissive: new THREE.Color('#3a3a40')}), []);
   const edge = useMemo(() => new THREE.MeshStandardMaterial({color: '#9aa0ac', metalness: 1, roughness: 0.3, envMap: envTex(), envMapIntensity: 1.2}), []);
   const yawS = Math.atan2(camera.position.x - p[0], camera.position.z - p[2]);
   const released = Math.max(0, Math.min(30, Math.floor((L - start) / dt) + 1));
@@ -152,7 +152,7 @@ export const Coins: React.FC<{p: V3; n: number; f: number; t0?: number; dt?: num
       if (age < fallT) { x = pour[0] + vx * age; z = pour[2] + vz * age; y = pour[1] - 0.5 * g * age * age; rx = age * (0.5 + h * 0.6); rz = age * 0.3; }
       else if (age < fallT + 6) { const k = (age - fallT) / 6, bounce = Math.sin(k * Math.PI) * 0.035 * (1 - k); x = pour[0] + vx * age; z = pour[2] + vz * age; y = q[1] + bounce; rx = (fallT * (0.5 + h * 0.6)) * (1 - k) + (h - 0.5) * 0.3 * k; rz = 0.4 * (1 - k); }
       else { const k = Math.min(1, (age - fallT - 6) / 8); x = q[0]; z = q[2]; y = q[1]; rx = (h - 0.5) * 0.06 * (1 - k * 0.5); rz = 0; }
-      const spark = ((L + i * 37) % 41) < 4 && age > fallT;
+      const spark = ((L + i * 37) % 67) < 2 && age > fallT + 6;
       return <group key={i} position={[x, y, z]}>
         <group rotation={[rx, h * 6, rz]}>
           <mesh castShadow material={mat}><cylinderGeometry args={[0.03, 0.03, 0.006, 28]} /></mesh>
@@ -264,7 +264,7 @@ export const Upper: React.FC<{f: number}> = ({f}) => <>
     <mesh castShadow scale={[1, 0.15, 1]}><cylinderGeometry args={[0.16, 0.16, 0.2, 18]} /><meshStandardMaterial color="#e6c890" roughness={1} /></mesh>
     <mesh position={[0.35, 0.07, 0.15]} castShadow><cylinderGeometry args={[0.05, 0.035, 0.13, 10]} /><meshStandardMaterial color="#8a5a3a" /></mesh></group>)}
   <mesh position={[0, 0.45, -1.15]}><cylinderGeometry args={[0.09, 0.07, 0.12, 14]} /><meshStandardMaterial color="#b0803e" metalness={0.4} /></mesh>
-  {[[-2.4, -1.5], [0, -1.6], [2.4, -1.5], [-2.1, 1.4], [2.1, 1.4]].map(([x, z], i) => <Lamp key={'lp' + i} p={[x, 0.4, z]} f={f} light={1.6} seed={i * 2} />)}
+  {[[-2.4, -1.5], [0, -1.6], [2.4, -1.5], [-2.1, 1.4], [2.1, 1.4]].map(([x, z], i) => <Lamp key={'lp' + i} p={[x, 0.4, z]} f={f} light={0.85} seed={i * 2} />)}
   {[[-5.8, -4.8], [5.8, -4.8]].map(([x, z], i) => <group key={'st' + i} position={[x, 0, z]}><ICyl p={[0, 0.7, 0]} r0={0.06} h={1.4} c="#5a3a22" /><Lamp p={[0, 1.45, 0]} f={f} light={2.4} seed={i * 5 + 1} /></group>)}
   <IB p={[5.2, 0.6, -5.4]} s={[1.0, 1.2, 0.8]} c="#ffffff" map={T.wood('#6a4428')} />
 </>;

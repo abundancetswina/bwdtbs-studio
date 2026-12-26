@@ -29,3 +29,8 @@ Status log (newest last):
   APPROVE/REWORK, max 3 rounds) + `ka_docs/rc/qa_motion.py` (motion gate + contact sheet).
 - v2 QA: moving 95.8%, local 88.9% (fail), moving area 15% (fail), hard cuts 10 (fail). Target for v3: pass.
 - Writer agent drafts: work/rc_scripts/judas_v3.md, prodigal.md (all NKJV quotes verified against Bible Gateway).
+- v3 sent to Abundance (work/judas/out/Judas demo RC look v3.mp4). Executive round 1: REWORK 5.3 (8 fixes, all applied);
+  round 2 on the finished cut: REWORK 5.9. Open: frame 0 is a title card (must be the scene), the old script (spoken "verse N",
+  no joke/twist; judas_v3.md fixes it), s04 ends without the priests, no in-world signs/extras/smoke, Caiaphas turban reads as a
+  wrap, upper room moon rim too weak, CTA lands over Jesus' last line. Motion gate passes (moving 98.3, local 92.8, 0 hard cuts).
+- lf05 c03 pushed to lfwork; c04 (8000-10499) rendering.

@@ -18,10 +18,14 @@ export const CARDS: Record<string, CardLook> = {
   peter: {skin: '#e8b890', robe: '#3a6a9a', sash: '#8a6a3a', cloth: '#e2d2aa', band: '#2a4a74', beard: '#8a7a70', beardStyle: 'full', brow: '#6a5a52', build: 'stout', seed: 5},
   john: {skin: '#f4d0aa', robe: '#ece0c4', sash: '#d0602e', hair: '#5a3420', hairStyle: 'curly', build: 'adult', seed: 7},
   james: {skin: '#e6ba8e', robe: '#2e8a86', sash: '#e8dcc0', hair: '#2a1a10', hairStyle: 'short', beard: '#2a1a10', beardStyle: 'full', seed: 9},
-  andrew: {skin: '#d8a476', robe: '#6a7e3a', sash: '#3a2a1a', cloth: '#e2d2aa', band: '#5a6e3a', beard: '#2a1a10', beardStyle: 'short', seed: 13},
+  andrew: {skin: '#d8a476', robe: '#c8742a', sash: '#5a3a1a', hair: '#2a1a10', hairStyle: 'short', beard: '#2a1a10', beardStyle: 'short', seed: 13},
+  philip: {skin: '#eec49c', robe: '#b03a3a', sash: '#e8d8b0', hair: '#8a5a2a', hairStyle: 'curly', beard: '#8a5a2a', beardStyle: 'short', seed: 23},
+  bartholomew: {skin: '#c8946a', robe: '#3a7a4a', sash: '#d8c070', cloth: '#f0e6cc', beard: '#1a120c', beardStyle: 'full', build: 'stout', seed: 25},
+  simon: {skin: '#dcaa7c', robe: '#2a3a6a', sash: '#c04a2a', hair: '#1a120c', hairStyle: 'short', beard: '#1a120c', beardStyle: 'full', seed: 27},
+  thaddaeus: {skin: '#f0caa4', robe: '#8a7a3a', sash: '#3a5a8a', hair: '#4a2a18', hairStyle: 'curly', beard: '#4a2a18', beardStyle: 'short', build: 'tall', seed: 29},
   thomas: {skin: '#dcaa80', robe: '#9a4e2a', sash: '#d8b060', hair: '#1e140e', hairStyle: 'short', beard: '#1e140e', beardStyle: 'short', seed: 15},
   matthew: {skin: '#ecc096', robe: '#7a5a8a', sash: '#c8a050', cloth: '#efe3c8', band: '#6a4a7a', beard: '#4a2a18', beardStyle: 'short', seed: 17},
-  caiaphas: {skin: '#f0c8a0', robe: '#f4eef6', robe2: '#3a5aa8', sash: '#e0b030', turban: '#faf6fc', trim: '#e0b030', beard: '#c8c4cc', beardStyle: 'long', brow: '#a8a4ac', build: 'stout', seed: 19, quirk: true},
+  caiaphas: {skin: '#f0c8a0', robe: '#4e2a72', robe2: '#d8b040', sash: '#e0b030', turban: '#efe4c4', trim: '#e0b030', beard: '#5e5a64', beardStyle: 'long', brow: '#4e4a54', build: 'stout', seed: 19, quirk: true},
   priest2: {skin: '#e2b48a', robe: '#ece2ca', robe2: '#8a2e44', sash: '#d0a840', turban: '#f2e8d4', trim: '#d0a840', beard: '#2a1a10', beardStyle: 'long', seed: 21},
   priest3: {skin: '#d6a47a', robe: '#e2d8be', robe2: '#2e6a6a', sash: '#d0a840', turban: '#ece0c8', trim: '#d0a840', beard: '#6a6064', beardStyle: 'full', build: 'stout', seed: 23},
   guard: {skin: '#d6a074', robe: '#8a2e22', sash: '#3a2a1a', cloth: '#5a4a3a', band: '#8a2e22', beard: '#1e140e', beardStyle: 'short', seed: 25},
@@ -74,7 +78,7 @@ const ell = (g: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: 
 
 // arm poses as [shoulder->hand angle (deg, 0 = straight down, + = outward), bend (deg), reach (0..1 of max)], near arm then far arm
 const ARMS: Record<string, [number, number, number, number, number, number]> = {
-  down: [10, 6, 1, 10, 6, 1], open: [58, -30, 0.95, 58, -30, 0.95], pray: [-22, 70, 0.6, -22, 70, 0.6], reach: [80, -10, 1, 12, 6, 1], bless: [150, -40, 0.85, 12, 6, 1],
+  down: [10, 24, 0.96, 10, 24, 0.96], open: [58, -30, 0.95, 58, -30, 0.95], pray: [-22, 70, 0.6, -22, 70, 0.6], reach: [80, -10, 1, 12, 6, 1], bless: [150, -40, 0.85, 12, 6, 1],
   heart: [-35, 80, 0.62, 12, 6, 1], gesture: [48, 40, 0.8, 10, 6, 1], swing: [10, 6, 1, 10, 6, 1], offer: [40, 30, 0.82, 40, 30, 0.82], point: [95, 0, 1, 12, 6, 1],
   clutch: [-24, 80, 0.55, -24, 80, 0.55], hold: [26, 40, 0.75, 10, 6, 1], fist: [70, 40, 0.8, 10, 6, 1],
 };
@@ -127,7 +131,8 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   // ---------- arms (thin strokes, ink-dot hands) ----------
   const Aa = ARMS[o.arms ?? 'down'] ?? ARMS.down, Ab = o.armBlend ? ARMS[o.armBlend[0]] ?? Aa : Aa;
   const A = lerpA(Aa, Ab, o.armBlend ? Math.min(1, Math.max(0, o.armBlend[1])) : 0);
-  const swing = walk ? Math.sin(ph) * 28 : 0;
+  const swing = walk ? Math.sin(ph) * 16 : 0;
+  if (o.holds === 'pouch' && (o.arms ?? 'down') === 'down' && !o.armBlend) { A[0] = -6; A[1] = 34; A[2] = 0.64; } // the money pouch stays tucked at the hip
   // talking hands: while the mouth is open the near hand beats with the words (lifts and settles), like Ricks Clips' gesture on every quoted line
   const talking = !!o.shape && o.shape[1] !== 'X' && !walk && ['down', 'open', undefined].includes(o.arms as any);
   const beat = talking ? Math.max(0, Math.sin(f / 7 + seed)) * 0.6 + 0.25 : 0;
@@ -271,7 +276,7 @@ export const Card: React.FC<CardProps> = (o) => {
   drawCard(cv.getContext('2d')!, L, o, face, side); tex.needsUpdate = true;
   const yaw = Math.atan2(toCam.x, toCam.z), Ht = (o.s ?? 1) * 2.15; // 1000 design units = 2.15 m (adult about 1.65 m)
   // Ricks Clips keeps faces clean: the scene tint reaches the cards at only 35%. Nearby fires add a warm flicker (no darkening)
-  const G = globalThis as any, tc = new THREE.Color('#ffffff').lerp(new THREE.Color(o.tint ?? G.RC_TINT ?? '#ffffff'), 0.35);
+  const G = globalThis as any, tc = new THREE.Color('#ffffff').lerp(new THREE.Color(o.tint ?? G.RC_TINT ?? '#ffffff'), 0.0); // faces never take the scene tint (Ricks rule)
   const fires: [number, number][] = G.RC_FIRES ?? []; let warm = 0;
   for (const [x, z] of fires) { const d = Math.hypot(o.p[0] - x, o.p[2] - z); warm += Math.min(0.32, 1.1 / (d * d + 0.8)); }
   if (warm > 0) { const fl = 0.82 + 0.1 * Math.sin(o.f * 0.9 + o.p[0] * 3) + 0.08 * Math.sin(o.f * 2.3 + o.p[2]); tc.lerp(new THREE.Color('#ffc890'), Math.min(0.4, warm * fl)); }
