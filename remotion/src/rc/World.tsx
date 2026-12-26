@@ -1,0 +1,221 @@
+// RC world (upgrade sprint, 26 Dec 2026): inked, painted 3D sets for the card actors, built from what first-century
+// Jerusalem looked like: pale limestone ("Jerusalem stone") houses of two storeys with flat roofs and parapets (Deut 22:8),
+// outside stairs, small high windows, wooden doors and arches; stepped, narrow streets; Herod's Temple on its platform with
+// the huge margined ashlar retaining walls, a white and gold facade and colonnades; the wealthy Upper City with courtyard
+// mansions (columns, mosaic floors, red and ochre fresco panels like the Herodian Quarter finds); Passover at full moon;
+// clay oil lamps and charcoal braziers. Every solid gets a black ink outline (inverted hull) like a drawn cartoon.
+import React, {useMemo} from 'react';
+import * as THREE from 'three';
+
+type V3 = [number, number, number];
+const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const TC: Record<string, THREE.Texture> = {};
+const canvasTex = (key: string, w: number, h: number, draw: (g: CanvasRenderingContext2D, w: number, h: number) => void, rep: [number, number] = [1, 1]) => {
+  const k = key + rep.join('x'); if (TC[k]) return TC[k];
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d')!; draw(g, w, h);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; TC[k] = t; return t;
+};
+const shade = (hex: string, k: number) => { const c = new THREE.Color(hex).multiplyScalar(k); return '#' + c.getHexString(); };
+// Herodian margined ashlars: big blocks with a sunken margin and a raised boss
+const ashlarDraw = (base: string, big = false) => (g: CanvasRenderingContext2D, w: number, h: number) => {
+  g.fillStyle = shade(base, 0.62); g.fillRect(0, 0, w, h);
+  const rows = big ? 4 : 6; const rh = h / rows; let s = big ? 3 : 1;
+  for (let r = 0; r < rows; r++) { let x = -(rnd(r + s) * 120); while (x < w) { const bw = (big ? 220 : 120) + rnd(x + r * 13 + s) * (big ? 160 : 90); const k = 0.9 + rnd(x * 0.3 + r) * 0.2;
+      g.fillStyle = shade(base, k * 0.92); g.fillRect(x + 3, r * rh + 3, bw - 6, rh - 6);
+      g.fillStyle = shade(base, k); g.fillRect(x + (big ? 16 : 9), r * rh + (big ? 14 : 8), bw - (big ? 32 : 18), rh - (big ? 28 : 16));
+      for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(0,0,0,${0.04 + rnd(i + x + r) * 0.05})`; g.fillRect(x + rnd(i * 3 + x) * bw, r * rh + rnd(i * 7 + r) * rh, 2 + rnd(i) * 6, 2 + rnd(i * 5) * 5); }
+      x += bw; } }
+  const grd = g.createLinearGradient(0, 0, 0, h); grd.addColorStop(0, 'rgba(255,255,255,0.05)'); grd.addColorStop(1, 'rgba(60,40,20,0.18)'); g.fillStyle = grd; g.fillRect(0, 0, w, h);
+};
+const plasterDraw = (base: string) => (g: CanvasRenderingContext2D, w: number, h: number) => {
+  g.fillStyle = base; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 90; i++) { const x = rnd(i) * w, y = rnd(i * 3) * h, r = 20 + rnd(i * 5) * 80, gr = g.createRadialGradient(x, y, 0, x, y, r), k = 0.85 + rnd(i * 7) * 0.25;
+    gr.addColorStop(0, shade(base, k) + '66'); gr.addColorStop(1, shade(base, k) + '00'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  for (let i = 0; i < 40; i++) { g.strokeStyle = 'rgba(40,24,12,0.12)'; g.lineWidth = 1.5; g.beginPath(); const x = rnd(i * 11) * w, y = rnd(i * 13) * h; g.moveTo(x, y); g.lineTo(x + (rnd(i) - 0.5) * 40, y + rnd(i * 2) * 50); g.stroke(); }
+};
+const frescoDraw = (g: CanvasRenderingContext2D, w: number, h: number) => { // red and ochre panels with a dado, like the Upper City mansions
+  g.fillStyle = '#efe0c0'; g.fillRect(0, 0, w, h); const pw = w / 3;
+  for (let i = 0; i < 3; i++) { g.fillStyle = i % 2 ? '#a8382a' : '#c8902e'; g.fillRect(i * pw + 14, h * 0.18, pw - 28, h * 0.5); g.strokeStyle = '#2a1a10'; g.lineWidth = 6; g.strokeRect(i * pw + 14, h * 0.18, pw - 28, h * 0.5);
+    g.strokeStyle = '#efe0c0'; g.lineWidth = 3; g.strokeRect(i * pw + 30, h * 0.18 + 16, pw - 60, h * 0.5 - 32); }
+  g.fillStyle = '#5a2a1e'; g.fillRect(0, h * 0.74, w, h * 0.26); for (let i = 0; i < 12; i++) { g.fillStyle = i % 2 ? '#7a3a24' : '#8a6a3a'; g.fillRect(i * w / 12 + 6, h * 0.78, w / 12 - 12, h * 0.18); }
+  g.fillStyle = '#2a1a10'; g.fillRect(0, h * 0.72, w, 8);
+};
+const mosaicDraw = (g: CanvasRenderingContext2D, w: number, h: number) => { // black, white and red tesserae with a rosette, Herodian style
+  g.fillStyle = '#e8dcc4'; g.fillRect(0, 0, w, h); const t = 8;
+  for (let y = 0; y < h; y += t) for (let x = 0; x < w; x += t) { const k = 0.9 + rnd(x * 7 + y) * 0.15; g.fillStyle = shade('#e8dcc4', k); g.fillRect(x + 0.5, y + 0.5, t - 1, t - 1); }
+  g.strokeStyle = '#2a2420'; g.lineWidth = 14; g.strokeRect(24, 24, w - 48, h - 48); g.strokeStyle = '#a8382a'; g.lineWidth = 8; g.strokeRect(48, 48, w - 96, h - 96);
+  g.save(); g.translate(w / 2, h / 2); for (let i = 0; i < 12; i++) { g.rotate(Math.PI / 6); g.beginPath(); g.ellipse(0, 60, 22, 60, 0, 0, Math.PI * 2); g.fillStyle = i % 2 ? '#2a2420' : '#a8382a'; g.fill(); } g.restore();
+};
+const woodDraw = (base: string) => (g: CanvasRenderingContext2D, w: number, h: number) => {
+  g.fillStyle = base; g.fillRect(0, 0, w, h); const n = 6;
+  for (let i = 0; i < n; i++) { g.fillStyle = shade(base, 0.85 + rnd(i) * 0.3); g.fillRect(i * w / n + 2, 0, w / n - 4, h);
+    for (let k = 0; k < 18; k++) { g.strokeStyle = 'rgba(30,15,5,0.22)'; g.lineWidth = 1.5; g.beginPath(); const x = i * w / n + rnd(i * 31 + k) * w / n; g.moveTo(x, 0); g.bezierCurveTo(x + 6, h * 0.3, x - 6, h * 0.6, x + 3, h); g.stroke(); } }
+};
+const cobbleDraw = (base: string) => (g: CanvasRenderingContext2D, w: number, h: number) => {
+  g.fillStyle = shade(base, 0.55); g.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 64) for (let x = (y / 64) % 2 ? -50 : 0; x < w; x += 100) { g.fillStyle = shade(base, 0.85 + rnd(x + y) * 0.3); g.beginPath(); g.roundRect(x + 5, y + 5, 90, 54, 12); g.fill(); }
+};
+export const T = {
+  ashlar: (c = '#e2cfa4', rep: [number, number] = [1, 1]) => canvasTex('ash' + c, 1024, 512, ashlarDraw(c), rep),
+  bigAshlar: (c = '#d8c49a', rep: [number, number] = [1, 1]) => canvasTex('bash' + c, 1024, 512, ashlarDraw(c, true), rep),
+  plaster: (c = '#e6d4b0', rep: [number, number] = [1, 1]) => canvasTex('pl' + c, 512, 512, plasterDraw(c), rep),
+  fresco: (rep: [number, number] = [1, 1]) => canvasTex('fresco', 1024, 512, frescoDraw, rep),
+  mosaic: (rep: [number, number] = [1, 1]) => canvasTex('mosaic', 512, 512, mosaicDraw, rep),
+  wood: (c = '#7a5232', rep: [number, number] = [1, 1]) => canvasTex('wd' + c, 512, 512, woodDraw(c), rep),
+  cobble: (c = '#c8b48c', rep: [number, number] = [1, 1]) => canvasTex('cb' + c, 512, 512, cobbleDraw(c), rep),
+};
+const INK = new THREE.MeshBasicMaterial({color: '#160e08', side: THREE.BackSide});
+// inked box: a toon-lit box plus a slightly larger black back-face shell
+export const IB: React.FC<{p: V3; s: V3; c?: string; map?: THREE.Texture; r?: number; ink?: number; e?: string; ei?: number}> = ({p, s, c = '#ffffff', map, r = 0, ink = 0.035, e, ei}) => <group position={p} rotation={[0, r, 0]}>
+  <mesh castShadow receiveShadow><boxGeometry args={s} /><meshStandardMaterial color={c} map={map} roughness={0.92} emissive={e ?? '#000'} emissiveIntensity={ei ?? 0} /></mesh>
+  {ink > 0 && <mesh material={INK}><boxGeometry args={[s[0] + ink, s[1] + ink, s[2] + ink]} /></mesh>}
+</group>;
+export const ICyl: React.FC<{p: V3; r0: number; r1?: number; h: number; c?: string; map?: THREE.Texture; seg?: number; ink?: number}> = ({p, r0, r1, h, c = '#fff', map, seg = 16, ink = 0.03}) => <group position={p}>
+  <mesh castShadow receiveShadow><cylinderGeometry args={[r1 ?? r0, r0, h, seg]} /><meshStandardMaterial color={c} map={map} roughness={0.9} /></mesh>
+  {ink > 0 && <mesh material={INK}><cylinderGeometry args={[(r1 ?? r0) + ink / 2, r0 + ink / 2, h + ink, seg]} /></mesh>}
+</group>;
+// ---------- fire: layered flickering flame tongues, glow, rising embers and a flickering warm point light ----------
+export const Fire: React.FC<{p: V3; f: number; s?: number; light?: number; seed?: number}> = ({p, f, s = 1, light = 1, seed = 0}) => {
+  const fl = 1 + 0.18 * Math.sin(f * 0.53 + seed) + 0.11 * Math.sin(f * 1.31 + seed * 2) + 0.07 * Math.sin(f * 2.7 + seed);
+  return <group position={p} scale={s}>
+    {[0, 1, 2, 3, 4, 5].map((i) => { const a = i * 1.05 + seed, h = (0.55 + 0.25 * Math.sin(f * 0.4 + i * 1.7 + seed)) * (i === 0 ? 1.25 : 0.85);
+      return <mesh key={i} position={[Math.cos(a) * 0.07, h / 2, Math.sin(a) * 0.07]} rotation={[Math.sin(f * 0.3 + i) * 0.18, a, Math.cos(f * 0.37 + i * 2) * 0.18]}>
+        <coneGeometry args={[0.1 + (i === 0 ? 0.05 : 0), h, 7]} /><meshBasicMaterial color={i === 0 ? '#ffe9a0' : i % 2 ? '#ff9a2a' : '#ff6a1a'} transparent opacity={0.85} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh>; })}
+    {[0.35, 0.6, 1.0].map((r, i) => <mesh key={'g' + i} position={[0, 0.3, 0]}><sphereGeometry args={[r * fl, 14, 10]} /><meshBasicMaterial color="#ff8a30" transparent opacity={[0.22, 0.1, 0.045][i]} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh>)}
+    {Array.from({length: 10}).map((_, i) => { const t = ((f + i * 13 + seed * 7) % 60) / 60; return <mesh key={'e' + i} position={[Math.sin(i * 2.3 + f * 0.05) * 0.25 * t, 0.3 + t * 1.6, Math.cos(i * 1.7) * 0.2 * t]}>
+      <sphereGeometry args={[0.018, 6, 4]} /><meshBasicMaterial color="#ffc060" transparent opacity={1 - t} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh>; })}
+    <pointLight position={[0, 0.6, 0]} color="#ff9a48" intensity={22 * light * fl} distance={9} decay={1.6} castShadow={false} />
+  </group>;
+};
+// clay oil lamp (Herodian, wheel-made with a spout) with a small flame
+export const Lamp: React.FC<{p: V3; f: number; light?: number; seed?: number}> = ({p, f, light = 1, seed = 0}) => { const fl = 1 + 0.12 * Math.sin(f * 0.9 + seed) + 0.08 * Math.sin(f * 2.1 + seed);
+  return <group position={p}>
+    <mesh castShadow scale={[1, 0.45, 0.8]}><sphereGeometry args={[0.09, 14, 10]} /><meshStandardMaterial color="#b0703e" roughness={0.8} /></mesh>
+    <mesh position={[0.1, 0.01, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.022, 0.03, 0.08, 8]} /><meshStandardMaterial color="#a0643a" /></mesh>
+    <mesh position={[0.15, 0.06 * fl, 0]} scale={[0.6, fl, 0.6]}><coneGeometry args={[0.025, 0.1, 6]} /><meshBasicMaterial color="#ffd88a" toneMapped={false} /></mesh>
+    <mesh position={[0.15, 0.06, 0]}><sphereGeometry args={[0.12 * fl, 10, 8]} /><meshBasicMaterial color="#ffa850" transparent opacity={0.16} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh>
+    <pointLight position={[0.15, 0.15, 0]} color="#ffb060" intensity={4.2 * light * fl} distance={5} decay={1.7} />
+  </group>; };
+// iron brazier on three legs with a charcoal fire
+export const Brazier: React.FC<{p: V3; f: number; seed?: number}> = ({p, f, seed = 0}) => <group position={p}>
+  {[0, 1, 2].map((i) => <mesh key={i} position={[Math.cos(i * 2.09) * 0.22, 0.4, Math.sin(i * 2.09) * 0.22]} rotation={[Math.sin(i * 2.09) * 0.2, 0, -Math.cos(i * 2.09) * 0.2]}><cylinderGeometry args={[0.025, 0.025, 0.85, 6]} /><meshStandardMaterial color="#2a2420" metalness={0.6} roughness={0.5} /></mesh>)}
+  <ICyl p={[0, 0.86, 0]} r0={0.22} r1={0.36} h={0.2} c="#3a2e26" />
+  <mesh position={[0, 0.95, 0]}><cylinderGeometry args={[0.33, 0.33, 0.04, 16]} /><meshBasicMaterial color="#ff5a1a" toneMapped={false} /></mesh>
+  <Fire p={[0, 0.95, 0]} f={f} s={0.9} seed={seed} />
+</group>;
+// thirty silver coins counted out one by one onto a table: `n` coins have landed (0..30, may be fractional for the falling one)
+export const Coins: React.FC<{p: V3; n: number; f: number}> = ({p, n, f}) => {
+  const items = Array.from({length: 30}).map((_, i) => { const row = Math.floor(i / 6), k = i % 6; return [(k - 2.5) * 0.075 + (row % 2) * 0.03, 0.006 + Math.floor(i / 12) * 0.008, (row - 2) * 0.075 + rnd(i) * 0.01] as V3; });
+  return <group position={p}>
+    {items.map((q, i) => { if (i > n) return null; const fall = Math.min(1, Math.max(0, n - i)); const y = q[1] + (1 - fall) * 0.45, bounce = fall < 1 ? 0 : Math.max(0, Math.sin((n - i - 1) * 20)) * 0.0;
+      const spin = (1 - fall) * 9 + i; const glint = (Math.sin(f * 0.25 + i * 1.7) > 0.96) ? 1 : 0;
+      return <group key={i} position={[q[0], y + bounce, q[2]]} rotation={[fall < 1 ? spin : 0.05 * rnd(i), rnd(i * 3) * 6, 0]}>
+        <mesh castShadow><cylinderGeometry args={[0.032, 0.032, 0.007, 22]} /><meshStandardMaterial color="#b8bcc6" metalness={0.55} roughness={0.32} emissive="#202228" /></mesh>
+        <mesh material={INK}><cylinderGeometry args={[0.036, 0.036, 0.009, 22]} /></mesh>
+        <mesh position={[0, 0.0042, 0]}><cylinderGeometry args={[0.02, 0.02, 0.001, 18]} /><meshStandardMaterial color="#8a8e98" metalness={0.6} roughness={0.4} /></mesh>
+        {glint ? <mesh position={[0.01, 0.01, 0]}><sphereGeometry args={[0.01, 8, 6]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.9} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh> : null}
+      </group>; })}
+  </group>;
+};
+// ---------- a first-century house front (two storeys, flat roof with parapet, door, small windows, outside stair) ----------
+export const House: React.FC<{p: V3; w?: number; h?: number; d?: number; r?: number; seed?: number; lit?: boolean; f: number; stair?: boolean}> = ({p, w = 5, h = 5.2, d = 5, r = 0, seed = 0, lit = false, f, stair = false}) => {
+  const tone = ['#e6d2a8', '#dcc69a', '#e8d8b8', '#d4bc90'][seed % 4];
+  return <group position={p} rotation={[0, r, 0]}>
+    <IB p={[0, h / 2, 0]} s={[w, h, d]} c="#ffffff" map={T.ashlar(tone, [w / 4, h / 3])} />
+    <IB p={[0, h + 0.25, 0]} s={[w + 0.12, 0.5, d + 0.12]} c={shade(tone, 0.92)} map={T.plaster(tone)} />
+    <IB p={[0, h + 0.03, d / 2 + 0.1]} s={[w + 0.3, 0.12, 0.25]} c="#6a4a2c" ink={0.02} />
+    <group position={[-w * 0.15, 0, d / 2 + 0.02]}>
+      <IB p={[0, 1.05, 0]} s={[1.05, 2.1, 0.06]} c="#ffffff" map={T.wood('#6a4428')} ink={0.03} />
+      <IB p={[0, 2.2, 0.04]} s={[1.4, 0.18, 0.14]} c="#c8b088" ink={0.02} />
+      {lit && <><mesh position={[0, 1.05, 0.05]}><planeGeometry args={[0.2, 1.9]} /><meshBasicMaterial color="#ffb060" transparent opacity={0.5} toneMapped={false} /></mesh><pointLight position={[0, 1.4, 0.8]} color="#ffa050" intensity={6} distance={6} decay={1.6} /></>}
+    </group>
+    {[-0.3, 0.25].map((x, i) => <group key={i} position={[x * w, h * 0.72, d / 2 + 0.02]}>
+      <IB p={[0, 0, 0]} s={[0.55, 0.7, 0.05]} c={lit && i === 1 ? '#ffb468' : '#1a120c'} e={lit && i === 1 ? '#ff9a40' : undefined} ei={lit && i === 1 ? 1.4 : 0} ink={0.02} />
+      <IB p={[0, -0.42, 0.05]} s={[0.75, 0.1, 0.12]} c="#c8b088" ink={0.02} /></group>)}
+    {stair && Array.from({length: 9}).map((_, i) => <IB key={'s' + i} p={[w / 2 + 0.45, 0.28 + i * 0.56, d / 2 - 0.4 - i * 0.48]} s={[0.9, 0.56 + i * 0.0, 0.48]} c="#ffffff" map={T.ashlar(shade(tone, 0.95))} ink={0.025} />)}
+    {seed % 3 === 0 && <IB p={[w * 0.32, 2.5, d / 2 + 0.45]} s={[1.4, 0.06, 0.9]} c="#8a3a2a" ink={0.02} />}
+    {seed % 2 === 0 && <group position={[w * 0.3, h + 0.65, d * 0.2]}>{[0, 1, 2].map((j) => <mesh key={j} position={[j * 0.35 - 0.35, 0, 0]} castShadow><cylinderGeometry args={[0.13, 0.16, 0.4, 10]} /><meshStandardMaterial color="#a8683a" roughness={0.8} /></mesh>)}</group>}
+  </group>;
+};
+// ---------- Herod's Temple far away on its platform, gleaming white and gold (only for wide shots) ----------
+export const Temple: React.FC<{p: V3; f: number; s?: number}> = ({p, f, s = 1}) => <group position={p} scale={s}>
+  <IB p={[0, 9, 0]} s={[80, 18, 60]} c="#ffffff" map={T.bigAshlar('#d8c49a', [14, 3])} ink={0.25} e="#6a5030" ei={0.5} />
+  {Array.from({length: 22}).map((_, i) => <ICyl key={'c' + i} p={[-36 + i * 3.4, 21, 28]} r0={0.5} h={6} c="#f0e8d6" ink={0.15} />)}
+  <IB p={[0, 24.4, 28]} s={[78, 1.0, 4]} c="#e8dcc4" ink={0.15} />
+  <IB p={[0, 31, -4]} s={[18, 26, 16]} c="#f6f2e8" ink={0.2} e="#8a7a60" ei={0.7} />
+  <IB p={[0, 37, -4]} s={[34, 14, 16]} c="#f6f2e8" ink={0.2} e="#8a7a60" ei={0.7} />
+  <IB p={[0, 33, 4.1]} s={[7, 16, 0.4]} c="#d8a830" e="#c88a20" ei={0.35} ink={0.12} />
+  <IB p={[0, 44.4, -4]} s={[34.6, 0.8, 16.6]} c="#e8c050" e="#a87a20" ei={0.3} ink={0.12} />
+  {Array.from({length: 16}).map((_, i) => <mesh key={'sp' + i} position={[-16 + i * 2.13, 45.3, 3.8]}><coneGeometry args={[0.15, 1.2, 6]} /><meshStandardMaterial color="#f0c850" metalness={0.8} roughness={0.3} emissive="#7a5a10" /></mesh>)}
+  <pointLight position={[0, 30, 30]} color="#ffb860" intensity={600} distance={120} decay={1.4} />
+</group>;
+export const Moon: React.FC<{p: V3}> = ({p}) => <group position={p}>
+  <mesh><sphereGeometry args={[6, 24, 16]} /><meshBasicMaterial color="#fff8e6" toneMapped={false} /></mesh>
+  {[10, 18, 30].map((r, i) => <mesh key={i}><sphereGeometry args={[r, 20, 14]} /><meshBasicMaterial color="#c8d4ff" transparent opacity={[0.18, 0.08, 0.035][i]} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh>)}
+</group>;
+
+// ---------- the sets ----------
+// jstreet: a narrow stepped street of the Upper City at night (street runs along z, from z = +20 to z = -30; width 4.4 m)
+export const JStreet: React.FC<{f: number}> = ({f}) => {
+  const houses = useMemo(() => Array.from({length: 7}).map((_, i) => ({z: 14 - i * 6.2, hl: 4.6 + rnd(i) * 1.8, hr: 4.6 + rnd(i + 9) * 1.8})), []);
+  return <>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow position={[0, 0, -8]}><planeGeometry args={[4.6, 60]} /><meshStandardMaterial map={T.cobble('#cdb894', [3, 36])} roughness={0.95} /></mesh>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, -8]}><planeGeometry args={[200, 200]} /><meshStandardMaterial color="#5a4a38" /></mesh>
+    {houses.map((q, i) => <React.Fragment key={i}>
+      <House p={[-4.8, 0, q.z]} w={5.2} d={5.6} h={q.hl} r={Math.PI / 2} seed={i} f={f} lit={i % 2 === 0} stair={i === 2} />
+      <House p={[4.8, 0, q.z - 2.5]} w={5.2} d={5.6} h={q.hr} r={-Math.PI / 2} seed={i + 3} f={f} lit={i % 3 === 1} />
+    </React.Fragment>)}
+    {[[ -2.05, 2.6, 9], [2.05, 2.4, 0], [-2.05, 2.5, -9], [2.05, 2.6, -18]].map(([x, y, z], i) => <group key={'lt' + i}>
+      <IB p={[x, y, z]} s={[0.08, 0.08, 0.5]} c="#3a2a1e" ink={0.015} />
+      <Lamp p={[x * 0.93, y - 0.08, z + 0.25]} f={f} light={2.2} seed={i * 3} /></group>)}
+    {[[-1.6, 0, 5], [1.5, 0, -6], [-1.5, 0, -14]].map(([x, y, z], i) => <group key={'jar' + i} position={[x, y, z]}>
+      <mesh castShadow position={[0, 0.35, 0]} scale={[1, 1.3, 1]}><sphereGeometry args={[0.26, 14, 10]} /><meshStandardMaterial color="#b0703e" roughness={0.85} /></mesh>
+      <mesh castShadow position={[0.5, 0.2, 0.2]}><boxGeometry args={[0.5, 0.4, 0.5]} /><meshStandardMaterial map={T.wood('#7a5232')} /></mesh></group>)}
+    <IB p={[0, 6.3, -27]} s={[4.6, 0.6, 0.8]} c="#ffffff" map={T.ashlar('#e2cfa4')} />
+    <IB p={[-2.6, 3.2, -27]} s={[0.8, 6.4, 0.9]} c="#ffffff" map={T.ashlar('#e2cfa4')} /><IB p={[2.6, 3.2, -27]} s={[0.8, 6.4, 0.9]} c="#ffffff" map={T.ashlar('#e2cfa4')} />
+    <Temple p={[10, -2, -78]} f={f} s={0.75} />
+    <Moon p={[-30, 60, -150]} />
+  </>;
+};
+// court: the courtyard of the high priest's mansion: columns, mosaic floor, frescoed walls, braziers, a table for the silver
+export const Court: React.FC<{f: number}> = ({f}) => <>
+  <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[16, 16]} /><meshStandardMaterial map={T.mosaic([4, 4])} roughness={0.7} /></mesh>
+  <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}><planeGeometry args={[80, 80]} /><meshStandardMaterial color="#4a3a2a" /></mesh>
+  {[[-8, 0], [8, 0]].map(([x], i) => <IB key={'w' + i} p={[x, 3, 0]} s={[0.4, 6, 16]} c="#ffffff" map={T.fresco([4, 1])} />)}
+  <IB p={[0, 3, -8]} s={[16, 6, 0.4]} c="#ffffff" map={T.fresco([4, 1])} />
+  {Array.from({length: 10}).map((_, i) => { const side = i < 5 ? -1 : 1, k = i % 5; return <group key={'col' + i}>
+    <ICyl p={[side * 5.2, 2.2, -6 + k * 3]} r0={0.28} r1={0.24} h={4.4} c="#f2eadc" map={T.plaster('#efe6d4')} seg={18} />
+    <IB p={[side * 5.2, 4.55, -6 + k * 3]} s={[0.8, 0.3, 0.8]} c="#e8dcc4" /><IB p={[side * 5.2, 0.1, -6 + k * 3]} s={[0.7, 0.2, 0.7]} c="#e8dcc4" /></group>; })}
+  <IB p={[-5.2, 4.9, -0]} s={[0.9, 0.4, 13]} c="#e8dcc4" map={T.plaster('#e8dcc4')} /><IB p={[5.2, 4.9, 0]} s={[0.9, 0.4, 13]} c="#e8dcc4" map={T.plaster('#e8dcc4')} />
+  <Brazier p={[-3.2, 0, -2.5]} f={f} seed={1} /><Brazier p={[3.4, 0, -3.2]} f={f} seed={4} /><Brazier p={[0.2, 0, 3.6]} f={f} seed={7} />
+  <IB p={[0, 0.48, -1.2]} s={[2.2, 0.08, 1.1]} c="#ffffff" map={T.wood('#6a4428')} />
+  {[[-0.95, -0.4], [0.95, -0.4], [-0.95, 0.4], [0.95, 0.4]].map(([x, z], i) => <IB key={'tl' + i} p={[x, 0.22, -1.2 + z]} s={[0.1, 0.44, 0.1]} c="#5a3a22" ink={0.02} />)}
+  <group position={[0.75, 0.6, -1.25]}><mesh castShadow scale={[1, 0.8, 1]}><sphereGeometry args={[0.12, 12, 10]} /><meshStandardMaterial color="#6a4a2a" /></mesh></group>
+  <Lamp p={[-0.8, 0.56, -1.0]} f={f} light={1.5} seed={2} />
+  {/* doorway to the street on the open side */}
+  <IB p={[0, 6.6, 8]} s={[16, 1.2, 0.5]} c="#ffffff" map={T.ashlar('#dcc69a')} />
+</>;
+// upper: the large furnished upper room for the Passover (Mark 14:15): low table, cushions, flat unleavened bread, cups, lamps
+export const Upper: React.FC<{f: number}> = ({f}) => <>
+  <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[14, 12]} /><meshStandardMaterial map={T.wood('#6a4830', [4, 3])} roughness={0.9} /></mesh>
+  {[[-7, 0, Math.PI / 2], [7, 0, -Math.PI / 2]].map(([x, z, r], i) => <IB key={'w' + i} p={[x, 2.6, 0]} s={[0.3, 5.2, 12]} c="#ffffff" map={T.plaster('#e8cc9a', [3, 1.5])} />)}
+  <IB p={[0, 2.6, -6]} s={[14, 5.2, 0.3]} c="#ffffff" map={T.fresco([3, 1])} />
+  {Array.from({length: 6}).map((_, i) => <IB key={'bm' + i} p={[-6 + i * 2.4, 5.1, 0]} s={[0.3, 0.3, 12]} c="#ffffff" map={T.wood('#5a3a22')} />)}
+  {[-3.5, 3.5].map((x, i) => <group key={'win' + i} position={[x, 3.2, -5.84]}><IB p={[0, 0, 0]} s={[1.0, 1.3, 0.05]} c="#8aa8e8" e="#4a68b8" ei={0.9} ink={0.03} /><IB p={[0, 0, 0.03]} s={[0.06, 1.3, 0.05]} c="#3a2a1e" ink={0} /></group>)}
+  <mesh position={[0, 5.3, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow receiveShadow><planeGeometry args={[14, 12]} /><meshStandardMaterial map={T.wood('#4a3020', [4, 3])} side={THREE.DoubleSide} /></mesh>
+  <pointLight position={[-3.5, 3.2, -4.8]} color="#7a94ff" intensity={5} distance={7} decay={1.6} />
+  <pointLight position={[0, 3.6, 1]} color="#ffb870" intensity={14} distance={14} decay={1.4} />
+  {[-4.6, 4.6].map((x, i) => <group key={'tx' + i} position={[x, 3.0, -5.8]}><IB p={[0, 0, 0]} s={[1.6, 2.4, 0.04]} c={i ? '#8a2a2a' : '#2a4a7a'} ink={0.03} /><IB p={[0, 0, 0.03]} s={[1.6, 0.18, 0.05]} c="#d8b060" ink={0} /><IB p={[0, -0.9, 0.03]} s={[1.6, 0.18, 0.05]} c="#d8b060" ink={0} /></group>)}
+  {[[-6.2, 3.4], [-6.2, 2.6], [6.2, -3.0]].map(([x, z], i) => <group key={'am' + i} position={[x, 0, z]}><mesh castShadow position={[0, 0.5, 0]} scale={[1, 1.6, 1]}><sphereGeometry args={[0.3, 14, 10]} /><meshStandardMaterial color="#b06a3a" roughness={0.85} /></mesh><mesh position={[0, 1.05, 0]}><cylinderGeometry args={[0.1, 0.14, 0.25, 10]} /><meshStandardMaterial color="#a0603a" /></mesh></group>)}
+  {/* low U-shaped table with cushions */}
+  <IB p={[0, 0.32, -1.2]} s={[4.6, 0.12, 1.2]} c="#ffffff" map={T.wood('#7a5232')} />
+  {[[-2.1, 0.32], [2.1, 0.32]].map(([x], i) => <IB key={'arm' + i} p={[x, 0.32, 0.6]} s={[1.1, 0.12, 2.6]} c="#ffffff" map={T.wood('#7a5232')} />)}
+  {Array.from({length: 10}).map((_, i) => { const a = i / 9; const x = -2.8 + a * 5.6; return <mesh key={'cu' + i} position={[x, 0.12, -2.25]} castShadow><boxGeometry args={[0.5, 0.24, 0.6]} /><meshStandardMaterial color={['#8a2a2a', '#2a4a7a', '#7a6a2a'][i % 3]} roughness={1} /></mesh>; })}
+  {[-1.5, -0.5, 0.5, 1.5].map((x, i) => <group key={'br' + i} position={[x, 0.4, -1.1]}>
+    <mesh castShadow scale={[1, 0.15, 1]}><cylinderGeometry args={[0.16, 0.16, 0.2, 18]} /><meshStandardMaterial color="#e6c890" roughness={1} /></mesh>
+    <mesh position={[0.35, 0.07, 0.15]} castShadow><cylinderGeometry args={[0.05, 0.035, 0.13, 10]} /><meshStandardMaterial color="#8a5a3a" /></mesh></group>)}
+  <mesh position={[0, 0.45, -1.15]}><cylinderGeometry args={[0.09, 0.07, 0.12, 14]} /><meshStandardMaterial color="#b0803e" metalness={0.4} /></mesh>
+  {[[-2.4, -1.5], [0, -1.6], [2.4, -1.5], [-2.1, 1.4], [2.1, 1.4]].map(([x, z], i) => <Lamp key={'lp' + i} p={[x, 0.4, z]} f={f} light={1.6} seed={i * 2} />)}
+  {[[-5.8, -4.8], [5.8, -4.8]].map(([x, z], i) => <group key={'st' + i} position={[x, 0, z]}><ICyl p={[0, 0.7, 0]} r0={0.06} h={1.4} c="#5a3a22" /><Lamp p={[0, 1.45, 0]} f={f} light={2.4} seed={i * 5 + 1} /></group>)}
+  <IB p={[5.2, 0.6, -5.4]} s={[1.0, 1.2, 0.8]} c="#ffffff" map={T.wood('#6a4428')} />
+</>;

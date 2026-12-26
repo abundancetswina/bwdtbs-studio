@@ -1,0 +1,82 @@
+[
+ {
+  "who": "narr",
+  "text": "Night in Jerusalem. One of Jesus' closest friends is about to sell Him.",
+  "gap": 0.3,
+  "start": 0.25,
+  "end": 5.785,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Matthew 26, verse 14: “Then one of the twelve, called Judas Iscariot, went to the chief priests…”",
+  "gap": 0.2,
+  "start": 6.085,
+  "end": 12.845,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Verse 15:",
+  "gap": 0.1,
+  "start": 13.045,
+  "end": 14.225,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "judas",
+  "text": "“What are you willing to give me if I deliver Him to you?”",
+  "gap": 0.35,
+  "start": 14.325,
+  "end": 17.43,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "“And they counted out to him thirty pieces of silver.”",
+  "gap": 0.6,
+  "start": 17.78,
+  "end": 20.65,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Days later, at the Passover meal, Jesus says, verse 21:",
+  "gap": 0.15,
+  "start": 21.25,
+  "end": 25.81,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "jesus",
+  "text": "“Assuredly, I say to you, one of you will betray Me.”",
+  "gap": 0.6,
+  "start": 25.96,
+  "end": 30.085,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "narr",
+  "text": "Verse 25:",
+  "gap": 0.1,
+  "start": 30.685,
+  "end": 31.92,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "judas",
+  "text": "“Rabbi, is it I?”",
+  "gap": 0.45,
+  "start": 32.02,
+  "end": 34.085,
+  "voice": "elevenlabs"
+ },
+ {
+  "who": "jesus",
+  "text": "“You have said it.”",
+  "gap": 1.4,
+  "start": 34.535,
+  "end": 35.54,
+  "voice": "elevenlabs"
+ }
+]
