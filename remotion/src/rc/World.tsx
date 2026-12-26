@@ -132,7 +132,7 @@ export const Coins: React.FC<{p: V3; n: number; f: number; t0?: number; dt?: num
   const {camera} = useThree();
   const L = lf ?? f, start = t0 ?? 0;
   const heap = useMemo(() => Array.from({length: 30}).map((_, i) => { const r = 0.02 + Math.sqrt(i / 30) * 0.13, a = i * 2.39996; return [Math.cos(a) * r, 0.004 + (i < 8 ? 0.008 : 0) + (i < 3 ? 0.008 : 0), Math.sin(a) * r * 0.85] as V3; }), []);
-  const mat = useMemo(() => new THREE.MeshStandardMaterial({color: '#e8ecf4', metalness: 1, roughness: 0.18, envMap: envTex(), envMapIntensity: 0.95}), []);
+  const mat = useMemo(() => new THREE.MeshStandardMaterial({color: '#e8ecf4', metalness: 1, roughness: 0.24, envMap: envTex(), envMapIntensity: 0.8}), []);
   const edge = useMemo(() => new THREE.MeshStandardMaterial({color: '#9aa0ac', metalness: 1, roughness: 0.3, envMap: envTex(), envMapIntensity: 1.2}), []);
   const yawS = Math.atan2(camera.position.x - p[0], camera.position.z - p[2]);
   const released = Math.max(0, Math.min(30, Math.floor((L - start) / dt) + 1));

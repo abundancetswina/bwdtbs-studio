@@ -53,7 +53,7 @@ export type Act = {who: string; p: KF<V3>; rot?: KF<number>; pose?: Pose3; pose2
   talk?: boolean; holds?: 'pouch' | 'bowl' | 'staff' | 'phone' | 'brick' | 'charger'; s?: number; fo?: number; id?: string; tears?: KF<number>; /** linear (constant-speed) path, for walks and runs */ lin?: boolean};
 // cine (rig v7 style test, 19 Dec 2026): rim = rim-light colour, rimK = strength, hand = handheld camera drift (m), fg = blurred foreground layer near the camera, flat = keep the old flat grade
 export type Cine = {rim?: string; rimK?: number; hand?: number; fg?: 'grass' | 'rocks' | 'wood' | 'none'; flat?: boolean};
-export type Shot = {rig?: 'v5'|'v6'|'v7'|'card'; coins?: {p: V3; n?: KF<number>; t0?: number; dt?: number}; tint?: string; eden?: 'plants' | 'sea'; cine?: Cine; id: string; frames: number; light: keyof typeof LIGHT; set?: 'village' | 'villa' | 'eden' | 'room' | 'wild' | 'mount' | 'jstreet' | 'court' | 'upper' | ModernSet; fx?: 'wind' | 'quake' | 'fire' | 'voice'; props?: Prop[]; lamp?: KF<number>; glow?: KF<number>; dusk?: boolean; life?: boolean;
+export type Shot = {rig?: 'v5'|'v6'|'v7'|'card'; cut?: boolean; xin?: number; arrive?: number | false; coins?: {p: V3; n?: KF<number>; t0?: number; dt?: number}; tint?: string; eden?: 'plants' | 'sea'; cine?: Cine; id: string; frames: number; light: keyof typeof LIGHT; set?: 'village' | 'villa' | 'eden' | 'room' | 'wild' | 'mount' | 'jstreet' | 'court' | 'upper' | ModernSet; fx?: 'wind' | 'quake' | 'fire' | 'voice'; props?: Prop[]; lamp?: KF<number>; glow?: KF<number>; dusk?: boolean; life?: boolean;
   cam: {pos: KF<V3>; look: KF<V3>; fov?: KF<number>; /** look at cast[i]'s chest, `lead` frames ahead (leaves space in front of a moving person) */ follow?: {i: number; lead?: number; h?: number; side?: number}}; cast: Act[]; focus?: KF<V3> | null; ap?: number; blur?: number; bloom?: number;
   dust?: {who: number; until: number}; burst?: {at: number; p: V3}; desc?: string};
 export type Mouth = Record<string, number[]>;
@@ -66,10 +66,14 @@ const Dust: React.FC<{f: number; pos: (t: number) => V3; until: number}> = ({f, 
     return <mesh key={i} position={[p[0] - 0.15 - age * 0.012, 0.05 + age * 0.009, p[2] + Math.sin(i) * 0.15]}><sphereGeometry args={[0.05 + k * 0.18, 8, 6]} /><meshBasicMaterial color="#ead8b4" transparent opacity={Math.max(0, 0.5 - k * 0.55)} depthWrite={false} /></mesh>; })}
 </>;
 
-export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mouth; shapes?: Shapes}> = ({s, f, start, mouth, shapes}) => {
+// past the last frame (the tail under the next shot's moving dissolve) the camera keeps its last velocity instead of stopping
+const kfX = (k: any, f: number, F: number): V3 | undefined => { if (f <= F) return kf(k, f) as V3 | undefined; const a = kf(k, F) as V3 | undefined, b = kf(k, F - 1) as V3 | undefined; if (!a || !b) return a; return [0, 1, 2].map((j) => a[j] + (a[j] - b[j]) * (f - F)) as V3; };
+export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mouth; shapes?: Shapes; idx?: number}> = ({s, f, start, mouth, shapes, idx = 0}) => {
   const v7 = s.rig === 'v7';
   const Performer: React.FC<any> = s.rig === 'card' ? Card : v7 ? Actor7 : s.rig==='v6'? Actor6 : Actor5;
   (globalThis as any).RC_TINT = s.tint;
+  (globalThis as any).RC_FIRES = s.set === 'court' ? [[-3.2, -2.5], [3.4, -3.2], [0.2, 3.6]] : s.set === 'upper' ? [[0, -1.6], [-2.4, -1.5], [2.4, -1.5]] : s.set === 'jstreet' ? [[-1.9, 9.25], [1.9, 0.25], [-1.9, -8.75], [1.9, -17.75]] : [];
+  (globalThis as any).RC_RIM = s.rig === 'card' ? (INDOOR.includes(s.set ?? '') ? 'rgba(255,186,110,0.62)' : 'rgba(176,196,255,0.58)') : undefined;
   const L0 = LIGHT[s.light], C = s.cine ?? {};
   // v7 cinematic light: less flat ambient, a stronger key, a coloured rim light from behind the subject, a contrast grade instead of the washed one
   const L = v7 && !C.flat ? {sky: {...L0.sky, amb: (L0.sky.amb ?? 1) * 0.8, sunI: (L0.sky.sunI ?? 2.4) * (s.light === 'SUNSET' || s.light === 'GOLD' ? 0.9 : 0.98), fog: [(L0.sky.fog?.[0] ?? 30) * 0.85, (L0.sky.fog?.[1] ?? 100) * 0.9] as [number, number]},
@@ -77,7 +81,14 @@ export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mout
   const hh = v7 ? C.hand ?? 0.012 : 0;
   const ap = (a: Act, t: number) => kf(a.p, t, !a.lin)!;
   const fl = s.cam.follow, fa = fl ? s.cam.follow && s.cast[fl.i] : undefined;
-  const p1 = kf(s.cam.pos, f)!, l1: V3 = fa ? (() => { const q = ap(fa, f + (fl!.lead ?? 0)); return [q[0], q[1] + (fl!.h ?? 1.1), q[2]] as V3; })() : kf(s.cam.look, f)!, fov = kf(s.cam.fov, f) ?? 40;
+  const FL = s.frames - 1, card = s.rig === 'card';
+  let p1 = kfX(s.cam.pos, f, FL)!; const l1: V3 = fa ? (() => { const q = ap(fa, f + (fl!.lead ?? 0)); return [q[0], q[1] + (fl!.h ?? 1.1), q[2]] as V3; })() : kfX(s.cam.look, f, FL)!, fov = kf(s.cam.fov, f) ?? 40;
+  // RC arrival: every card shot lands with a fast eased move (0.45 s) into its composition, then drifts (Ricks Clips: fast move in, never park)
+  const arrN = s.arrive === false ? 0 : (s.arrive ?? (card ? 14 : 0));
+  if (arrN && f < arrN) { const D = dist(p1, l1), bk = new THREE.Vector3(p1[0] - l1[0], p1[1] - l1[1], p1[2] - l1[2]).normalize(), sd0 = new THREE.Vector3(-bk.z, 0, bk.x).normalize(), sg = idx % 2 ? 1 : -1;
+    const e = Math.pow(1 - f / arrN, 3), k = Math.min(1.4, D * 0.22) * e, ks = Math.min(0.9, D * 0.14) * e * sg;
+    p1 = [p1[0] + bk.x * k + sd0.x * ks, p1[1] + bk.y * k * 0.5, p1[2] + bk.z * k + sd0.z * ks]; }
+  const roll = card ? Math.sin((start + f) * 0.031 + idx) * 1.1 + (arrN && f < arrN ? Math.pow(1 - f / arrN, 2) * 2.4 * (idx % 2 ? -1 : 1) : 0) : 0;
   const p0: V3 = [p1[0] + Math.sin(f * 0.071) * hh + Math.sin(f * 0.19) * hh * 0.25, p1[1] + Math.sin(f * 0.053 + 1) * hh * 0.7, p1[2] + Math.sin(f * 0.037 + 2) * hh * 0.5];
   const look: V3 = [l1[0] + Math.sin(f * 0.045 + 2) * hh * 1.6, l1[1] + Math.sin(f * 0.061) * hh * 1.1, l1[2]];
   const pos: V3 = s.fx === 'quake' ? [p0[0] + Math.sin(f * 1.7) * 0.07 + Math.sin(f * 4.1) * 0.03, p0[1] + Math.sin(f * 2.3) * 0.05, p0[2]] : p0;
@@ -92,7 +103,7 @@ export const ShotView: React.FC<{s: Shot; f: number; start: number; mouth?: Mout
   const fgAt = (k: number, sideK: number, down: number): V3 => [P0[0] + fw.x * k + rt.x * sideK, Math.max(0, P0[1] + fw.y * k - down), P0[2] + fw.z * k + rt.z * sideK];
   const shot = {from: pos, to: pos, look, fov, frames: 1};
   const focus = s.focus === null ? null : kf(s.focus ?? undefined, f);
-  return <AbsoluteFill style={{filter: L.grade}}><World f={f} shot={shot} sky={L.sky} clouds={!L.sky.night && !INDOOR.includes(s.set ?? '')} stars={!!L.sky.night} grade={VIG}>
+  return <AbsoluteFill style={{filter: L.grade, transform: roll ? `rotate(${roll.toFixed(3)}deg) scale(1.045)` : undefined}}><World f={f} shot={shot} sky={L.sky} clouds={!L.sky.night && !INDOOR.includes(s.set ?? '')} stars={!!L.sky.night} grade={VIG}>
     {MODERN.includes(s.set ?? '') ? <Modern set={s.set as ModernSet} f={f + start} night={!!L.sky.night} lamp={kf(s.lamp, f) ?? 1} /> : s.set === 'eden' ? <Eden f={f + start} glow={kf(s.glow, f) ?? 0} life={s.eden} /> : s.set === 'room' ? <Room f={f + start} night={!!L.sky.night} lamp={kf(s.lamp, f) ?? 1} />
       : s.set === 'wild' ? <Wild f={f + start} fx={s.fx} glow={kf(s.glow, f) ?? 0} /> : s.set === 'mount' ? <Mount f={f + start} glow={kf(s.glow, f) ?? 0} /> : s.set === 'jstreet' ? <JStreet f={f + start} /> : s.set === 'court' ? <Court f={f + start} /> : s.set === 'upper' ? <Upper f={f + start} /> : <Village5 f={f + start} dusk={s.dusk} life={s.life} />}
     {s.props && <Props items={s.props} f={f + start} lf={f} />}
@@ -128,8 +139,14 @@ export type Episode = {id: string; shots: Shot[]; mouth?: Mouth; shapes?: Shapes
 export const starts = (ep: Episode) => { let t = 0; return ep.shots.map((s) => { const a = t; t += s.frames; return a; }); };
 export const total = (ep: Episode) => ep.shots.reduce((a, s) => a + s.frames, 0);
 
-const Inner: React.FC<{s: Shot; start: number; mouth?: Mouth; shapes?: Shapes}> = ({s, start, mouth, shapes}) => { const f = useCurrentFrame(); return <ShotView s={s} f={f} start={start} mouth={mouth} shapes={shapes} />; };
+// moving dissolves (card rig): the incoming shot fades in over xin frames (default 8) on top of the outgoing shot, which keeps moving
+// for those frames past its end. Shot timing (and so the voice sync) does not change. cut: true keeps a hard cut on a word onset.
+const xinOf = (s?: Shot) => !s || s.cut || s.rig !== 'card' ? 0 : s.xin ?? 8;
+const Inner: React.FC<{s: Shot; start: number; mouth?: Mouth; shapes?: Shapes; idx: number; xin: number}> = ({s, start, mouth, shapes, idx, xin}) => { const f = useCurrentFrame();
+  const v = <ShotView s={s} f={f} start={start} mouth={mouth} shapes={shapes} idx={idx} />;
+  return xin && f < xin ? <AbsoluteFill style={{opacity: Easing.inOut(Easing.quad)((f + 1) / (xin + 1))}}>{v}</AbsoluteFill> : v; };
 export const EpisodeView: React.FC<{ep: Episode}> = ({ep}) => {
   const st = starts(ep);
-  return <AbsoluteFill style={{background: '#000'}}>{ep.shots.map((s, i) => <Sequence key={s.id} from={st[i]} durationInFrames={s.frames}><Inner s={s} start={st[i]} mouth={ep.mouth} shapes={ep.shapes} /></Sequence>)}</AbsoluteFill>;
+  return <AbsoluteFill style={{background: '#000'}}>{ep.shots.map((s, i) => { const xin = i ? xinOf(s) : 0, tail = xinOf(ep.shots[i + 1]);
+    return <Sequence key={s.id} from={st[i]} durationInFrames={s.frames + tail}><Inner s={s} start={st[i]} mouth={ep.mouth} shapes={ep.shapes} idx={i} xin={xin} /></Sequence>; })}</AbsoluteFill>;
 };

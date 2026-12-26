@@ -94,7 +94,9 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   const walk = o.pose === 'walk' || o.pose === 'run';
   // walk cycle from the distance walked (feet plant), 2 steps per cycle, about 0.62 m per step
   const ph = walk ? ((o.dist ?? f * 0.045) / 1.24) * Math.PI * 2 : 0;
-  const bob = walk ? -Math.abs(Math.sin(ph)) * 0.05 * 3.5 * HH * 0.3 + 0.05 * 3.5 * HH * 0.15 : 0;
+  // bob: lowest at contact (legs spread, |sin|=1), highest at passing (sin=0); ~4% of the figure height, a sharp rise like Ricks Clips
+  const bob = walk ? (Math.pow(Math.abs(Math.sin(ph)), 0.7) - 0.5) * 30 : 0;
+  const squash = walk ? 1 + 0.035 * (Math.abs(Math.sin(ph)) - 0.5) : 1; // a touch wider on contact, taller on the passing step
   const soleY = 975, total = (robeLen + legLen + 1) * HH;
   let crown = soleY - total + bob;
   if (sit) crown += 0.85 * HH; if (kneel) crown += 0.55 * HH;
@@ -106,7 +108,9 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   const hemY = Math.min(soleY - 6, chin + robeLen * HH * (sit ? 0.62 : kneel ? 0.8 : 1));
   const light: Pt = [-0.55, -0.75]; // key light from upper left (canvas), thick ink lands bottom right
   const w0 = 5 * u;
-  const lean = (walk ? 3 + 2 * Math.cos(2 * ph) : 0) * face * Math.PI / 180 + (o.lean ?? 0) * 0.08;
+  // side view: forward lean that dips on each contact; front view: weight shifts over the standing foot each step
+  const lean = (walk ? (side ? (4 + 1.5 * Math.abs(Math.sin(ph))) * face : 2.4 * Math.cos(ph) + 1.2 * face) : 0) * Math.PI / 180 + (o.lean ?? 0) * 0.08;
+  const hemK = walk ? (side ? -0.05 * face * (0.6 + 0.4 * Math.abs(Math.sin(ph))) : 0.03 * Math.sin(ph - 0.7)) : 0; // robe hem trails / sways behind the legs
   g.save(); g.translate(cx, soleY); g.rotate(lean); g.translate(-cx, -soleY);
   // ---------- legs + feet (short below the robe hem) ----------
   const legC = mix(L.robe2 ?? L.robe, INK, 0.6);
@@ -116,14 +120,19 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
     else if (side) { for (const k of [0, 1]) { const q = ph + k * Math.PI, sw = walk ? Math.sin(q) : 0, lift = walk ? Math.max(0, Math.cos(q)) : 0;
         const hip: Pt = [cx, hemY - 20], foot: Pt = [cx + face * sw * 26 * u, soleY - lift * 16 * u], knee: Pt = [(hip[0] + foot[0]) / 2 + face * lift * 9 * u, (hip[1] + foot[1]) / 2 - lift * 6 * u];
         stroke(g, [hip, knee, foot], 5.8 * u, k ? mix(legC, INK, 0.4) : legC); stroke(g, [foot, [foot[0] + face * 15 * u, foot[1]]], 7.5 * u); } }
-    else { for (const sx of [-1, 1]) { const q = ph + (sx > 0 ? Math.PI : 0), lift = walk ? Math.max(0, Math.sin(q)) * 14 * u : 0;
-        const hip: Pt = [cx + sx * 13 * u, hemY - 16], foot: Pt = [cx + sx * 21 * u, soleY - lift];
+    else { for (const sx of [-1, 1]) { const q = ph + (sx > 0 ? Math.PI : 0), lift = walk ? Math.max(0, Math.cos(q)) * 20 * u : 0, fwd = walk ? Math.sin(q) * 7 * u : 0;
+        const hip: Pt = [cx + sx * 13 * u, hemY - 16], foot: Pt = [cx + sx * (21 - (walk ? Math.max(0, Math.cos(q)) * 5 : 0)) * u, soleY - lift + fwd];
         stroke(g, [hip, [cx + sx * 18 * u, (hemY + soleY) / 2 - lift * 0.5], foot], 5.8 * u, legC); stroke(g, [foot, [foot[0] + sx * 13 * u + face * 5 * u, foot[1] + 1]], 7.5 * u); } }
   }
   // ---------- arms (thin strokes, ink-dot hands) ----------
   const Aa = ARMS[o.arms ?? 'down'] ?? ARMS.down, Ab = o.armBlend ? ARMS[o.armBlend[0]] ?? Aa : Aa;
   const A = lerpA(Aa, Ab, o.armBlend ? Math.min(1, Math.max(0, o.armBlend[1])) : 0);
   const swing = walk ? Math.sin(ph) * 28 : 0;
+  // talking hands: while the mouth is open the near hand beats with the words (lifts and settles), like Ricks Clips' gesture on every quoted line
+  const talking = !!o.shape && o.shape[1] !== 'X' && !walk && ['down', 'open', undefined].includes(o.arms as any);
+  const beat = talking ? Math.max(0, Math.sin(f / 7 + seed)) * 0.6 + 0.25 : 0;
+  if (beat && !sit) { const G = ARMS.gesture; for (let i = 0; i < 3; i++) A[i] = A[i] + (G[i] - A[i]) * beat * 0.7; }
+  else if (beat && sit) { A[0] += 22 * beat; A[1] += 20 * beat; }
   const shoulderY = chin + 0.16 * HH, armLen = 0.98 * HH;
   const armC = mix(L.mantle ?? L.robe, INK, 0.45);
   const arm = (sgn: number, ang: number, bend: number, reach: number, sw: number): Pt => {
@@ -138,6 +147,7 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   const handFar = side ? arm(-1, A[3], A[4], A[5], -swing) : arm(-face, A[3], A[4], A[5], -swing);
   // ---------- robe torso (bean) ----------
   const ta = tw / 2 / 1.06, tb = (hemY - (chin - 0.25 * HH)) / 2, tcy = (chin - 0.25 * HH + hemY) / 2;
+  g.save(); g.translate(cx, chin); g.transform(squash, 0, hemK, 1, 0, 0); g.translate(-cx, -chin);
   const T = blob(cx + (side ? face * 2 * u : 0), tcy, side ? ta * 0.72 : ta, tb, {nTop: 2.2, nBot: sit ? 3.2 : 3.8, egg: 0.16, asym: 0.04 * face, rot: 0, seed: seed + 4, noise: 0.004});
   inked(g, T, L.robe, SH_CLOTH, w0, ta, light, {spread: 0.55, clip: (gg) => {
     path(gg, T); gg.clip();
@@ -154,7 +164,8 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
     for (const k of [-0.18, 0.12]) { gg.beginPath(); gg.moveTo(cx + k * tw, chin + 0.9 * HH); gg.quadraticCurveTo(cx + k * tw * 1.3, (chin + hemY) / 2 + 0.6 * HH, cx + k * tw * 1.5, hemY); gg.stroke(); }
   }});
   // rim light on the shadow side of the robe
-  g.save(); path(g, T); g.clip(); g.translate(-light[0] * 7, -light[1] * 7); path(g, T); g.lineWidth = 3 * u; g.strokeStyle = 'rgba(255,236,214,0.0)'; g.stroke(); g.restore();
+  g.save(); path(g, T); g.clip(); g.translate(-light[0] * 7, -light[1] * 7); path(g, T); g.lineWidth = 4 * u; g.strokeStyle = (globalThis as any).RC_RIM ?? 'rgba(255,236,214,0.0)'; g.stroke(); g.restore();
+  g.restore(); // end robe sway
   // ---------- hood / veil / long hair behind the head ----------
   if (L.hood || L.veil) { const c = (L.hood ?? L.veil)!; const P = blob(hx, hy + 0.16 * HH, a * 1.16, b * 1.12, {nTop: 1.9, nBot: 2.0, egg: -0.05, asym: 0.04 * face, rot: tilt, seed: seed + 9});
     inked(g, P, c, SH_CLOTH, w0 * 0.9, a, light, {spread: 0.4}); g.beginPath(); g.moveTo(hx - a * 1.05, hy + 0.3 * HH); g.lineTo(hx - a * 0.85, chin + 0.3 * HH); g.lineTo(hx + a * 0.85, chin + 0.3 * HH); g.lineTo(hx + a * 1.05, hy + 0.3 * HH); g.closePath(); g.fillStyle = mul(c, SH_CLOTH); g.fill(); g.lineWidth = w0 * 0.55; g.strokeStyle = INK; g.stroke(); }
@@ -259,7 +270,12 @@ export const Card: React.FC<CardProps> = (o) => {
   const side = walk && Math.abs(sideness) > 0.72; // a side view only for walking across the screen
   drawCard(cv.getContext('2d')!, L, o, face, side); tex.needsUpdate = true;
   const yaw = Math.atan2(toCam.x, toCam.z), Ht = (o.s ?? 1) * 2.15; // 1000 design units = 2.15 m (adult about 1.65 m)
-  const tint = o.tint ?? (globalThis as any).RC_TINT ?? '#ffffff';
+  // Ricks Clips keeps faces clean: the scene tint reaches the cards at only 35%. Nearby fires add a warm flicker (no darkening)
+  const G = globalThis as any, tc = new THREE.Color('#ffffff').lerp(new THREE.Color(o.tint ?? G.RC_TINT ?? '#ffffff'), 0.35);
+  const fires: [number, number][] = G.RC_FIRES ?? []; let warm = 0;
+  for (const [x, z] of fires) { const d = Math.hypot(o.p[0] - x, o.p[2] - z); warm += Math.min(0.32, 1.1 / (d * d + 0.8)); }
+  if (warm > 0) { const fl = 0.82 + 0.1 * Math.sin(o.f * 0.9 + o.p[0] * 3) + 0.08 * Math.sin(o.f * 2.3 + o.p[2]); tc.lerp(new THREE.Color('#ffc890'), Math.min(0.4, warm * fl)); }
+  const tint = '#' + tc.getHexString();
   return <group position={o.p}>
     <mesh position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 0.55, 1]}><circleGeometry args={[0.36 * (o.s ?? 1), 28]} /><meshBasicMaterial color="#2a1a3a" transparent opacity={0.34} depthWrite={false} /></mesh>
     <mesh position={[0, Ht / 2 - 0.05, 0]} rotation={[0, yaw, 0]}><planeGeometry args={[Ht * 0.6, Ht]} /><meshBasicMaterial map={tex} transparent alphaTest={0.04} color={tint} toneMapped={false} side={THREE.DoubleSide} /></mesh>

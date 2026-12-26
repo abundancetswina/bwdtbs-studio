@@ -14,3 +14,18 @@ Status log (newest last):
   - New code (ours): remotion/src/rc/Card.tsx (2D card actors drawn per frame on canvas: bean head, ink outline, eyes with blinks and darts, brows per emotion, Rhubarb mouth shapes A-H/X for real lip sync, walk cycle, sit, arm poses, pouch; always faces the camera; `rig: 'card'` on a shot) and remotion/src/rc/World.tsx (inked boxes, Herodian ashlar / plaster / fresco / mosaic / wood / cobble textures, Fire, Brazier, Lamp, 30 silver Coins counted out, House, Herod's Temple, full moon; sets jstreet, court, upper) + LIGHT.NIGHTCITY.
   - Demo: episodes/judas.ts (Matthew 26:14-16, 21, 25; 37 s): Jerry narrator, Callum (N2lVS1w4EtoT3dr4eOWO) for Judas, Ted (HRZ6pqnQAMQQtVJ5Hm1E) for Jesus, each lip-synced. Output work/judas/out/judas_demo.mp4.
   - Known limits: cards always face the camera (no backs), no hand-object contact, coins are simple.
+
+## 26 Dec — round 3 (after "good base, patch it")
+- Walking: the bob was upside down (body dropped at the passing step). Fixed: lowest on contact, highest at passing, ~4% of height;
+  weight shift side to side, robe hem trails/sways, the lifted foot rises at passing, slight squash on contact.
+- No more walking through fire: `remotion/src/rc/obstacles.ts` + `node tools/check_paths.mjs <episode.ts>` (from remotion/) checks
+  every actor and camera against braziers, lamps, tables, columns and walls. Judas s04 path moved round the front brazier.
+- Lighting: faces keep only 35% of the scene tint (Ricks rule: clean faces); nearby fires add a warm flicker on the cards; a warm
+  (indoor) or moonlit (street) rim on the robe's shadow side.
+- Camera: every card shot lands with a fast eased 0.45 s move then drifts; slow ±1° roll; moving dissolves (8 frames) instead of
+  hard cuts (`cut: true` keeps one). Timing and voice sync unchanged.
+- Talking hands beat with the words. Coin shot reframed tighter (less table), coin glare reduced.
+- New roles: `ka_docs/rc/STORY_WRITER.md` (hook-first writer agent) and `ka_docs/rc/EXECUTIVE.md` (independent executive agent,
+  APPROVE/REWORK, max 3 rounds) + `ka_docs/rc/qa_motion.py` (motion gate + contact sheet).
+- v2 QA: moving 95.8%, local 88.9% (fail), moving area 15% (fail), hard cuts 10 (fail). Target for v3: pass.
+- Writer agent drafts: work/rc_scripts/judas_v3.md, prodigal.md (all NKJV quotes verified against Bible Gateway).

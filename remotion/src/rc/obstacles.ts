@@ -1,0 +1,18 @@
+// Floor footprints of the props in the RC sets (x, z in metres). Used by tools/check_paths.mjs so nobody walks
+// through a brazier, a lamp, a table or a wall. Keep in step with World.tsx when props move.
+export type Ob = {name: string; c?: [number, number]; r?: number; box?: [number, number, number, number]}; // box = [x0, x1, z0, z1]
+export const OBSTACLES: Record<string, {obs: Ob[]; walls?: {xMin?: number; xMax?: number; zMin?: number; zMax?: number}}> = {
+  court: {obs: [
+    {name: 'brazier W', c: [-3.2, -2.5], r: 0.55}, {name: 'brazier E', c: [3.4, -3.2], r: 0.55}, {name: 'brazier front', c: [0.2, 3.6], r: 0.55},
+    {name: 'silver table', box: [-1.15, 1.15, -1.8, -0.6]},
+    ...[-6, -3, 0, 3, 6].flatMap((z) => [{name: 'column W', c: [-5.2, z] as [number, number], r: 0.45}, {name: 'column E', c: [5.2, z] as [number, number], r: 0.45}]),
+  ], walls: {xMin: -7.6, xMax: 7.6, zMin: -7.6}},
+  upper: {obs: [
+    {name: 'low table', box: [-2.35, 2.35, -1.85, -0.55]}, {name: 'table arm W', box: [-2.7, -1.5, -0.7, 1.95]}, {name: 'table arm E', box: [1.5, 2.7, -0.7, 1.95]},
+    {name: 'lamp stand W', c: [-5.8, -4.8], r: 0.3}, {name: 'lamp stand E', c: [5.8, -4.8], r: 0.3},
+    {name: 'amphora', c: [-6.2, 3.4], r: 0.4}, {name: 'amphora', c: [-6.2, 2.6], r: 0.4}, {name: 'amphora', c: [6.2, -3.0], r: 0.4}, {name: 'chest', box: [4.7, 5.7, -5.8, -5.0]},
+  ], walls: {xMin: -6.7, xMax: 6.7, zMin: -5.7}},
+  jstreet: {obs: [
+    {name: 'jar+crate', c: [-1.45, 5.1], r: 0.55}, {name: 'jar+crate', c: [1.7, -5.9], r: 0.55}, {name: 'jar+crate', c: [-1.3, -13.9], r: 0.55},
+  ], walls: {xMin: -1.9, xMax: 1.9}},
+};
