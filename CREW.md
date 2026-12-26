@@ -220,3 +220,10 @@ Reuse the existing scenes in public/lib (library.json) to save usage; build a ne
   (no reference, no disclaimer, no AI wording), a comment question, search phrase, 3-5 hashtags, credits last; a YouTube title of 60
   characters or fewer; a reaction-face cover frame; a first comment. Log the hook formula used in pipeline/performance.csv.
 - Every Saturday run: the weekly read in MARKETER.md (14 days of Buffer metrics into pipeline/performance.csv, 3-line summary to Abundance).
+
+## THE WORKFLOW (Abundance, 26 Dec 2026: "one workflow ... one who does the thing and scripts it out, another one checking if it's biblically accurate")
+- Every Short follows ka_docs/rc/WORKFLOW.md: pick -> story writer -> Bible checker (script) -> voice -> director -> animate ->
+  sound -> executive (max 3 rounds) -> Bible checker (cut) -> marketer -> approve/post -> learn. The writer, both Bible checks
+  and the executive are separate fresh agents. Nothing is voiced before the script's Bible PASS; nothing is posted before the cut's.
+- Tone (Abundance, 26 Dec 2026: "Yes"): wry jokes about people's behaviour are welcome (e.g. "Worst negotiator in Jerusalem",
+  "Wait, he wants a refund?"), never about God, Jesus or Scripture.
