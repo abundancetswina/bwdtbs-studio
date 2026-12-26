@@ -214,3 +214,9 @@ Reuse the existing scenes in public/lib (library.json) to save usage; build a ne
   transition (a big swoosh on about 1 in 3). Foley locked to actions: steps, cloth on gestures, door, pouch, every coin. A real silence
   (beds ducked 10 dB) before the key line, then an impact after it. A short sting on the last line. Beds: night crickets outside,
   room tone inside, a low murmur at meals. Levels vs the voice: hits -9..-14 dB, foley -15..-22, beds -27..-36, music -21. Master -14 LUFS.
+
+## MARKETER STEP (Abundance, 26 Dec 2026: "be a specialist in marketing ... when we post and preparing the post")
+- After the executive approves a cut and before anything goes to Buffer, follow ka_docs/rc/MARKETER.md: hook-first caption line 1
+  (no reference, no disclaimer, no AI wording), a comment question, search phrase, 3-5 hashtags, credits last; a YouTube title of 60
+  characters or fewer; a reaction-face cover frame; a first comment. Log the hook formula used in pipeline/performance.csv.
+- Every Saturday run: the weekly read in MARKETER.md (14 days of Buffer metrics into pipeline/performance.csv, 3-line summary to Abundance).
