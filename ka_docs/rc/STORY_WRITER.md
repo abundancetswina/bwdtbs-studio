@@ -5,7 +5,7 @@ given only: the passage reference, the NKJV text of the passage, this file, and 
 Output: `work/<ep>/script.md` with 3 title options, the script, the quote list, and a self-score.
 
 ## BIBLE RULES (never broken, beat any style rule)
-- Scripture quotes are NKJV, exact, inside quotation marks, reference on screen and spoken.
+- Scripture quotes are NKJV, exact, inside quotation marks, reference on screen as the badge while it is spoken (Shorts: never spoken aloud; Abundance 26 Dec 2026).
 - Story narration may paraphrase events, but never puts invented words in quotation marks as if Scripture.
   Invented crowd/character banter is allowed ONLY if it is clearly not Scripture: it is never captioned
   with a reference, it never puts words in Jesus' mouth, and never contradicts the text.

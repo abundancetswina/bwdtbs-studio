@@ -32,7 +32,7 @@ Each role below is a step. The Fact-checker is a SEPARATE agent that has not see
   - Myth hook (Format B) stays. A skeptic question can open only when it is sharp and specific (a real doubt with a detail), never a familiar big question.
 - Holy storytelling: where it fits, tell the passage as a short, reverent story (who, where, what happened), not just a list of points. Keep the beats in the format order above.
 - Scripture references must be easy to read: the scroll shows the reference badge (book, chapter and verse) large, from the moment the scroll opens until it closes, and every caption lists the references. (Viewer feedback, 23 Nov 2026: the old badge was too small and flashed too quickly.)
-- Say the reference out loud too: the spoken line names the book, chapter and verse right before each quote, in natural words ("Isaiah 40, verse 8 says:" / "In John 20, verse 18…"). Short form is fine ("Romans 6:23:"). This is part of the word count, so keep the rest tight. (Abundance, 23 Nov 2026.)
+- Say the reference out loud too: the spoken line names the book, chapter and verse right before each quote, in natural words ("Isaiah 40, verse 8 says:" / "In John 20, verse 18…"). Short form is fine ("Romans 6:23:"). This is part of the word count, so keep the rest tight. (Abundance, 23 Nov 2026.) SHORTS: superseded 26 Dec 2026 (Abundance approved proposal 3): in Shorts the reference is NOT spoken; it stays on screen as the badge while the quote is spoken (every quote, no exceptions). Long videos keep the spoken reference.
 - Explain for newcomers: assume the viewer has never read the Bible. In a few words each, say who people are and where/when it happened ("Nineveh, the capital-to-be of Assyria, Israel's enemy"; "Paul, who wrote much of the New Testament"). Name the book in plain words before the reference. No church jargon without a 3–5 word explanation.
 - Voices, per video (KA v5 episodes since 11 Dec 2026: see "ELEVENLABS VOICES, STRETCHED OVER THE MONTH" below, which replaces this):
   - ElevenLabs when credits allow (cost + 300 spare): Skeptic = Chad (wiy1Gg8ir59Wz8fJAOFD), Friend/narrator = Jerry B. (zDBYcuJrpuZ6YQ7AgRUw), model eleven_v4, generations_count 1. A 50–60 s video costs about 900 credits.
@@ -235,3 +235,12 @@ Reuse the existing scenes in public/lib (library.json) to save usage; build a ne
 - RC Shorts use the free Kokoro voices for everyone (ka_docs/v5_voice.py: narr_rc = am_puck 1.06, jesus = am_michael 0.94,
   judas = bm_lewis, priest = bm_george, others from the same file). No ElevenLabs credits for Shorts unless Abundance asks;
   ElevenLabs stays for his own cloned voice on the testimony long videos once he sends the recording.
+
+## APPROVED 26 DEC 2026 (Abundance: "1 yes 2 yes 3 yeah", ka_docs/rc/PROPOSALS.md)
+1. Pinned comment: every Instagram post gets the comment question as its first comment (Buffer metadata.instagram.firstComment).
+   Buffer can't post first comments on TikTok or YouTube; there, put the question as the last caption line, and tell Abundance
+   once a week which posts to pin by hand if he wants. If Buffer refuses firstComment (plan limit), say so in the report.
+2. Posting-time test, 2 weeks from the day the RC Shorts restart: TikTok and Instagram alternate 07:00 and 19:00 SAST (day A
+   07:00, day B 19:00...). YouTube keeps its one-a-day slot (24h15m spacing rule). Log the slot in pipeline/performance.csv; after
+   2 weeks the marketer reports which slot won (median views and watch time) and that slot becomes the default.
+3. Shorts: references on screen only (badge while the quote is spoken), not spoken. Saves ~8 s per Short.

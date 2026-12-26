@@ -50,3 +50,7 @@ or a Scripture quote. Never says the video is made or voiced with AI (CREW.md, 2
   with no realistic people or real-person voice (YouTube does not require the label for animation). Remove the
   "Animated and voiced with AI tools" line from their descriptions.
 - On TikTok, if a post shows the "AI-generated" label added by TikTok, leave it (TikTok asks for it on realistic AI voices).
+
+## Approved 26 Dec 2026
+- Instagram: the comment question as the pinned first comment (metadata.instagram.firstComment). TikTok/YouTube: last caption line.
+- Slot test for 2 weeks: TikTok + Instagram alternate 07:00 / 19:00 SAST; record the slot in performance.csv; report the winner.
