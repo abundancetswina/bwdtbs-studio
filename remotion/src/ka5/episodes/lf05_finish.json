@@ -1,0 +1,271 @@
+{
+ "title": [
+  "GOD, ARE YOU",
+  "ANGRY WITH ME?"
+ ],
+ "title_until": 4.4,
+ "title_big2": true,
+ "chapters": [
+  [
+   51.25,
+   "CHAPTER 1",
+   "The list"
+  ],
+  [
+   105.1,
+   "CHAPTER 2",
+   "Three different things"
+  ],
+  [
+   264.1,
+   "CHAPTER 3",
+   "The cross is the evidence"
+  ],
+  [
+   366.3,
+   "FOR TODAY",
+   "Three things to try"
+  ],
+  [
+   405.7,
+   "A PRAYER",
+   "When it feels like He's against you"
+  ]
+ ],
+ "badges": [
+  [
+   129.2,
+   134.6,
+   "HEBREWS 12:6"
+  ],
+  [
+   150.0,
+   159.9,
+   "HEBREWS 12:11"
+  ],
+  [
+   182.5,
+   186.8,
+   "JOHN 9:2"
+  ],
+  [
+   190.9,
+   196.9,
+   "JOHN 9:3"
+  ],
+  [
+   233.2,
+   238.3,
+   "ROMANS 8:1"
+  ],
+  [
+   278.4,
+   283.5,
+   "ROMANS 8:31"
+  ],
+  [
+   286.9,
+   294.8,
+   "ROMANS 8:32"
+  ],
+  [
+   317.1,
+   335.0,
+   "ROMANS 8:38-39"
+  ]
+ ],
+ "cards": [
+  [
+   373.5,
+   381.8,
+   "1",
+   "NAME WHAT HAPPENED",
+   "Just the one thing"
+  ],
+  [
+   382.8,
+   394.4,
+   "2",
+   "ASK THE THREE QUESTIONS",
+   "Romans 8:1"
+  ],
+  [
+   395.4,
+   404.1,
+   "3",
+   "TELL ONE PERSON",
+   "Don't carry it alone"
+  ]
+ ],
+ "question": [
+  445.0,
+  451.4,
+  "WHAT CLOSED DOOR HAVE YOU|BEEN READING AS GOD’S ANGER?"
+ ],
+ "subscribe": 452.7,
+ "music": [
+  {
+   "file": "this_too_shall_pass_scott_buckley.mp3",
+   "offset": 40,
+   "from": 0,
+   "to": 218.9
+  },
+  {
+   "file": "resolutions_scott_buckley.mp3",
+   "offset": 20,
+   "from": 218.9,
+   "to": 458.6
+  }
+ ],
+ "music_level": 0.55,
+ "amb": [
+  [
+   0,
+   41.03,
+   "night"
+  ],
+  [
+   41.03,
+   46.1,
+   "day"
+  ],
+  [
+   46.1,
+   118.73,
+   "room"
+  ],
+  [
+   118.73,
+   161.1,
+   "day"
+  ],
+  [
+   161.1,
+   167.63,
+   "room"
+  ],
+  [
+   167.63,
+   206.63,
+   "day"
+  ],
+  [
+   206.63,
+   245.67,
+   "room"
+  ],
+  [
+   245.67,
+   251.9,
+   "wild"
+  ],
+  [
+   251.9,
+   264,
+   "room"
+  ],
+  [
+   264,
+   268.5,
+   "night"
+  ],
+  [
+   268.5,
+   273.4,
+   "room"
+  ],
+  [
+   273.4,
+   278.3,
+   "night"
+  ],
+  [
+   278.3,
+   284.33,
+   "room"
+  ],
+  [
+   284.33,
+   286.8,
+   "wild"
+  ],
+  [
+   286.8,
+   291.4,
+   "night"
+  ],
+  [
+   291.4,
+   301.33,
+   "wild"
+  ],
+  [
+   301.33,
+   306.63,
+   "night"
+  ],
+  [
+   306.63,
+   311.93,
+   "wild"
+  ],
+  [
+   311.93,
+   317.07,
+   "room"
+  ],
+  [
+   317.07,
+   330.23,
+   "wild"
+  ],
+  [
+   330.23,
+   366.17,
+   "room"
+  ],
+  [
+   366.17,
+   373.43,
+   "day"
+  ],
+  [
+   373.43,
+   425.47,
+   "room"
+  ],
+  [
+   425.47,
+   431.9,
+   "wild"
+  ],
+  [
+   431.9,
+   458.6,
+   "night"
+  ]
+ ],
+ "walk": [],
+ "gold": [
+  "ANGRY",
+  "UNFORTUNATELY",
+  "VERDICT",
+  "LOVES",
+  "DISCIPLINE",
+  "TRAINING",
+  "SUFFERING",
+  "CONDEMNATION",
+  "NO",
+  "NONE",
+  "JESUS",
+  "CROSS",
+  "FOR",
+  "LOVE",
+  "GOD",
+  "NAME",
+  "QUESTIONS",
+  "TELL"
+ ],
+ "question_y": 620,
+ "subscribe_y": 720
+}

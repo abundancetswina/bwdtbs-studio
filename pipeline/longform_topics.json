@@ -85,13 +85,15 @@
  {
   "id": "lf05",
   "title": "God, are You angry with me?",
-  "status": "in progress (frames 0-5499 of 13,758 rendered)",
-  "next_steps": "c01, c02 (3 parts), c03 rendered and on the lfwork branch (frames 0-7999). TODO: c04 = frames 8000-10499, c05 = 10500-13757 with bundle /tmp/claude-0/bundle_lf05 (rebuild it if missing: npx remotion bundle), EpisodeWide, crf 16; keep each file under 100 MB (split with ffmpeg -c copy -f segment if needed). Render inside a working turn only: background renders are stopped after the turn ends. Never run Chatterbox or another render at the same time. Then concat all parts, finish, QA, schedule Wed 30 Dec 15:00 (or Wed 6 Jan if late).",
+  "status": "finished 27 Dec 2026, NOT yet booked (Buffer had no free place); book Wed 30 Dec 15:00",
+  "next_steps": "27 Dec 2026: all 13,758 frames rendered (frames 8000-13757 as 500-frame pieces p_8000..p_13500 on lfwork). Joined with a re-encode (a plain -c copy join of the c02 parts froze the picture for 133 s: never join split parts with -c copy), finished with episodes/lf05_finish.json, healing shot s039 reframed and re-rendered, two-pass file lf05.mp4 on the videos branch. Independent QA 1: HOLD because of the frozen join (fixed). QA 2: 7.1/10 PUBLISH AFTER FIXES; both required fixes done (question card moved off the caption; the Subscribe card now sits over Ayesha walking down the street, not a close-up of Jesus: s083 was edited by hand in lf05.ts, so do NOT regenerate lf05.ts from lf05_shots.py). TODO 28 Dec: Buffer upload_asset (raw link videos/lf05.mp4) and book YouTube regularVideo Wed 30 Dec 15:00 (categoryId 27, public, not for kids, notifySubscribers true, isAiGenerated false) with scripts/longform/lf05_script.json post.yt_title / yt_desc (chapters are in it; no AI wording). After it posts, lfwork work/lf05 can be cleaned.",
   "planned_wednesday": "2026-12-30",
   "script": "scripts/longform/lf05_script.json",
   "episode": "remotion/src/ka5/episodes/lf05.ts",
   "generator": "ka_docs/longform/lf05_shots.py",
-  "setting": "modern (near Mitchells Plain): street at night, Ayesha's lounge; Bible-time Hebrews 12 illustration, John 9, Paul writing, the empty cross"
+  "setting": "modern (near Mitchells Plain): street at night, Ayesha's lounge; Bible-time Hebrews 12 illustration, John 9, Paul writing, the empty cross",
+  "finish": "remotion/src/ka5/episodes/lf05_finish.json",
+  "video": "videos branch lf05.mp4"
  },
  {
   "id": "lf10",
@@ -103,7 +105,7 @@
    "Genesis 2:4-25"
   ],
   "notes": "STORY_ROADMAP.md: humanity, vocation, marriage, the boundary and the trees. No God figure (light/voice only). Distinguish NKJV wording (rib) from alternative translations.",
-  "next_steps": "NOT STARTED. Mon 28 Dec: script + independent fact-check before voices + Chatterbox voices (resumable script) + shot list + stills; Tue 29-Wed 30: render chunks (after lf05 is finished); Thu 31 Dec: finish, QA, schedule Sun 3 Jan 15:00 (needs a Buffer place). If lf05 rendering runs late, lf10 moves to Sun 10 Jan."
+  "next_steps": "NOT STARTED. Mon 28 Dec: script + independent fact-check before voices + voices + shot list + stills; Tue 29-Wed 30: render in 500-frame pieces with --timeout=240000; Thu 31 Dec: join with a re-encode, finish, QA, schedule Sun 3 Jan 15:00 (needs a Buffer place). If late, move to Sun 10 Jan. Still a Bible-topic episode: no testimonies/ folder and no voice recording from Abundance yet (STORY_V6.md point 4)."
  },
  {
   "id": "lf06",
