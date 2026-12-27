@@ -1,0 +1,24 @@
+{
+ "frames": 1800,
+ "fps": 30.0,
+ "moving%": 97.5,
+ "local%": 96.0,
+ "dead%": 2.4,
+ "longest_dead_s": 0.23,
+ "moving_area%": 16.6,
+ "hard_cuts": 1,
+ "cut_frames": [
+  567
+ ],
+ "comp_change_s": 0.53,
+ "gate": {
+  "moving%": true,
+  "local%": true,
+  "dead%": true,
+  "longest_dead_s": true,
+  "moving_area%": false,
+  "comp_change_s": true,
+  "hard_cuts": true
+ },
+ "PASS": false
+}

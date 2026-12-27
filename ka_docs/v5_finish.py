@@ -14,7 +14,14 @@ from dsp import SR, lp
 RAW, VD, EPTS, CFG, OUT = sys.argv[1:6]
 C = json.load(open(CFG)); segs = json.load(open(f'{VD}/segs.json'))
 FPS, W, H = 30, 1080, 1920
-frames = [int(x) for x in re.findall(r"id: '\w+', frames: (\d+)", open(EPTS).read())]
+# 27 Dec 2026 (improver): refuse a raw file that is not 1080x1920. A half-size preview used to be read as garbage frames and gave a
+# silent 15 s file. Also: other keys may now sit between id and frames on a shot line ({id: 's09', cut: true, frames: 47, ...}).
+_p = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', RAW], capture_output=True, text=True).stdout
+_p = ','.join(re.findall(r'\d+', _p)[:2])  # ffprobe may add a trailing comma
+if _p != f'{W},{H}':
+    sys.exit(f"v5_finish: {RAW} is {_p.replace(',', 'x') or 'unreadable'}, but the finisher needs {W}x{H}. Render at full size, or for a preview only upscale first:\n"
+             f"  ffmpeg -i {RAW} -vf scale={W}:{H}:flags=lanczos -c:v libx264 -crf 16 -an up.mp4")
+frames = [int(x) for x in re.findall(r"id: '\w+',[^\n{}]*?\bframes: (\d+)", open(EPTS).read())]
 cuts = np.cumsum([0] + frames) / FPS; DUR = cuts[-1]
 FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'remotion', 'public', 'Poppins-Bold.ttf')
 LORA = os.path.join(os.path.dirname(FONT), 'Lora-Variable.ttf')
@@ -164,3 +171,4 @@ while True:
     if len(b) < W * H * 3: break
     enc.stdin.write(draw(Image.frombuffer('RGB', (W, H), b).convert('RGBA'), i / FPS).convert('RGB').tobytes()); i += 1
 enc.stdin.close(); enc.wait(); os.remove(tmp); os.remove(tmp + '.ln.wav'); print('frames', i, 'dur', round(DUR, 2))
+if abs(i - sum(frames)) > 2: print(f'WARNING: the raw file has {i} frames but {os.path.basename(EPTS)} adds up to {sum(frames)}: a shot line was not read (keep id and frames on one line) or the raw render is not this cut')

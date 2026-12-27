@@ -1,0 +1,102 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "HE COULDN'T",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "COUNT",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "THE STARS.",
+   "#ffcf4a",
+   0.0
+  ]
+ ],
+ "hook_until": 2.7,
+ "badges": [
+  [
+   12.3,
+   16.05,
+   "GENESIS 15:5"
+  ],
+  [
+   17.5,
+   18.95,
+   "GENESIS 15:5"
+  ],
+  [
+   20.5,
+   24.3,
+   "GENESIS 15:6"
+  ],
+  [
+   25.8,
+   28.8,
+   "GENESIS 15:8"
+  ],
+  [
+   36.5,
+   38.55,
+   "GENESIS 15:12"
+  ],
+  [
+   38.68,
+   43.2,
+   "GENESIS 15:17"
+  ],
+  [
+   47.6,
+   51.8,
+   "ROMANS 4:22-24"
+  ],
+  [
+   51.85,
+   55.35,
+   "ROMANS 4:24"
+  ]
+ ],
+ "gold": [
+  "STARS",
+  "COUNT",
+  "ABRAM",
+  "GENESIS",
+  "FAMILY",
+  "EMPTY",
+  "HEAVEN",
+  "DESCENDANTS",
+  "ZERO",
+  "BELIEVED",
+  "LORD",
+  "RIGHTEOUSNESS",
+  "LAND",
+  "KNOW",
+  "COVENANT",
+  "PATH",
+  "OATH",
+  "SLEEP",
+  "SMOKING",
+  "TORCH",
+  "FIRE",
+  "GOD'S",
+  "US",
+  "JESUS",
+  "STAR"
+ ],
+ "question": [
+  56.95,
+  58.45,
+  "WOULD YOU HAVE|BELIEVED THE PROMISE?"
+ ],
+ "question_y": 230,
+ "follow": 58.5,
+ "sfx": {},
+ "hook_y": 150,
+ "hook_scale": 0.72
+}

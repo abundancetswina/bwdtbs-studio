@@ -31,6 +31,13 @@ export const CARDS: Record<string, CardLook> = {
   priest2: {skin: '#e2b48a', robe: '#ece2ca', robe2: '#8a2e44', sash: '#d0a840', turban: '#f2e8d4', trim: '#d0a840', beard: '#2a1a10', beardStyle: 'long', seed: 21},
   priest3: {skin: '#d6a47a', robe: '#e2d8be', robe2: '#2e6a6a', sash: '#d0a840', turban: '#ece0c8', trim: '#d0a840', beard: '#6a6064', beardStyle: 'full', build: 'stout', seed: 23},
   guard: {skin: '#d6a074', robe: '#8a2e22', sash: '#3a2a1a', cloth: '#5a4a3a', band: '#8a2e22', beard: '#1e140e', beardStyle: 'short', seed: 25},
+  // Old Testament cast (q99 Genesis 15, 27 Dec 2026): Abram is old, white-bearded, in a striped head cloth; Sarai; Eliezer the steward; two plain men for asides
+  abram: {skin: '#e0b088', robe: '#b0462e', robe2: '#7a2e20', sash: '#e8d8a8', mantle: '#3a5a7a', cloth: '#efe6cc', band: '#b0462e', beard: '#f2efe8', beardStyle: 'long', brow: '#e6e2da', build: 'adult', seed: 41},
+  sarai: {skin: '#ecc09a', robe: '#2e7a78', sash: '#e8c860', veil: '#f0e4c8', seed: 43},
+  eliezer: {skin: '#c8946a', robe: '#8a8a5a', sash: '#5a3a22', cloth: '#d8c8a0', band: '#5a3a22', beard: '#2a1a10', beardStyle: 'short', build: 'stout', seed: 45},
+  man1: {skin: '#d8a476', robe: '#9a7a52', sash: '#4a3a2a', hair: '#2a1a10', hairStyle: 'short', beard: '#2a1a10', beardStyle: 'full', seed: 47},
+  man2: {skin: '#e6ba8e', robe: '#6a7a8a', sash: '#c8b080', hair: '#2a1a10', hairStyle: 'curly', beard: '#2a1a10', beardStyle: 'short', build: 'stout', seed: 49},
+  paul: {skin: '#e2b48a', robe: '#7a6a52', sash: '#3a2a1e', mantle: '#5a3a2e', hair: '#3a2a20', hairStyle: 'short', beard: '#3a2a20', beardStyle: 'full', brow: '#2a1a14', seed: 51}, // the apostle Paul (Romans), q99
   woman: {skin: '#ecbe94', robe: '#7a5a8a', sash: '#c8a050', veil: '#ece0c8', seed: 27},
 };
 CARDS.priest = CARDS.priest2; // the chief priest who speaks in Matthew 27:4 (same face as priest2, own mouth track "priest")

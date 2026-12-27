@@ -273,17 +273,17 @@ export const Upper: React.FC<{f: number}> = ({f}) => <>
 // Sign: a painted board / plaque / paper with bold text (Ricks Clips puts the joke or the fact into the world as a label).
 // kind: 'wood' plank, 'stone' plaque, 'paper' receipt. Billboards toward the camera unless r is given.
 const signTex = (text: string, kind: string, w: number, h: number) => canvasTex('sg' + kind + text, Math.round(256 * w / h), 256, (g, W, H) => {
-  const bg = kind === 'paper' ? '#f4ecd6' : kind === 'stone' ? '#e6dcc4' : '#9a6a3c';
+  const bg = kind === 'paper' ? '#f4ecd6' : kind === 'stone' ? '#e6dcc4' : kind === 'clay' ? '#c58a5c' : '#9a6a3c';
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
   if (kind === 'wood') { for (let y = 0; y < H; y += 9) { g.strokeStyle = 'rgba(60,34,16,0.25)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, y + rnd(y) * 4); g.bezierCurveTo(W / 3, y + 6, W * 0.6, y - 6, W, y + rnd(y + 1) * 4); g.stroke(); } }
   if (kind === 'paper') { g.strokeStyle = 'rgba(0,0,0,0.12)'; for (let y = 40; y < H; y += 34) { g.beginPath(); g.moveTo(14, y); g.lineTo(W - 14, y); g.stroke(); } }
   g.strokeStyle = '#241726'; g.lineWidth = 10; g.strokeRect(5, 5, W - 10, H - 10);
-  const lines = text.split('\n'); const fs = Math.min(H * 0.62 / lines.length, W * 1.5 / Math.max(...lines.map((l) => l.length)));
+  const lines = text.split('\n'); const fs = Math.min(H * 0.62 / lines.length, W * 1.32 / Math.max(1, ...lines.map((l) => l.length)));
   g.font = `900 ${fs}px Poppins, Arial Black, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
   lines.forEach((l, i) => { const y = H / 2 + (i - (lines.length - 1) / 2) * fs * 1.1;
-    g.fillStyle = kind === 'wood' ? '#fff3dc' : kind === 'paper' ? (l.includes('FINAL') ? '#c0282a' : '#241726') : '#5a3a18'; g.fillText(l, W / 2, y); });
+    g.fillStyle = kind === 'wood' ? '#fff3dc' : kind === 'paper' ? (l.includes('FINAL') ? '#c0282a' : '#241726') : kind === 'clay' ? (l.includes('SIGNED') ? '#fff0c0' : '#3a1e10') : '#5a3a18'; g.fillText(l, W / 2, y); });
 });
-export const Sign: React.FC<{p: V3; w?: number; h?: number; text: string; kind?: 'wood' | 'stone' | 'paper'; r?: number; tilt?: number; spin?: number}> = ({p, w = 1.2, h = 0.4, text, kind = 'wood', r, tilt = 0, spin = 0}) => {
+export const Sign: React.FC<{p: V3; w?: number; h?: number; text: string; kind?: 'wood' | 'stone' | 'paper' | 'clay'; r?: number; tilt?: number; spin?: number}> = ({p, w = 1.2, h = 0.4, text, kind = 'wood', r, tilt = 0, spin = 0}) => {
   const {camera} = useThree(); const yaw = r ?? Math.atan2(camera.position.x - p[0], camera.position.z - p[2]);
   const tex = signTex(text, kind, w, h);
   return <group position={p} rotation={[tilt, yaw + spin, 0]}>
@@ -355,5 +355,158 @@ export const Field: React.FC<{f: number}> = ({f}) => {
       <mesh position={[0, 2.3, 0]} scale={[1.5, 1, 1.4]} castShadow><sphereGeometry args={[1.1, 12, 9]} /><meshStandardMaterial color="#7a8a4a" roughness={1} /></mesh></group>)}
     <IB p={[0, 3, -48]} s={[90, 6, 2]} c="#ffffff" map={T.bigAshlar('#e0cc9e', [12, 1])} />
     <Temple p={[14, 0, -70]} f={f} s={0.7} />
+  </>;
+};
+
+// ---------- camp (q99 Genesis 15, 27 Dec 2026): Abram's tent camp under a real 3D star dome ----------
+// Layout (m): black goat-hair tent at (-3.4, -3.6) opening toward +x/+z, campfire at (1.9, -1.1), a terebinth and a small servants'
+// tent behind; the covenant ground is a flat hill top 24 m toward +z (two rows of covered bundles along z = 21..27 at x = -1.0 and
+// x = +1.0 with a clear path on x = 0, and a rock at (2.9, 24.4)). The tomb for Romans 4:24 stands off to the side at (30, 0, 46).
+// God the Father is never shown: starlight, a soft glow, and in Genesis 15:17 only the smoking firepot and the burning torch.
+export type CampO = {pieces?: boolean; pot?: [number, V3][]; birds?: boolean; starK?: number; glow?: number; sweep?: number; tomb?: boolean};
+const linK = (k: [number, V3][], f: number): V3 => { if (f <= k[0][0]) return k[0][1]; for (let i = 1; i < k.length; i++) if (f <= k[i][0]) { const [f0, a] = k[i - 1], [f1, b] = k[i], t = (f - f0) / (f1 - f0); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; } return k[k.length - 1][1]; };
+// inked slab with a free rotation (tent roofs, flaps)
+const Slab: React.FC<{p: V3; s: V3; rot: V3; c?: string; map?: THREE.Texture; ink?: number; e?: string; ei?: number}> = ({p, s, rot, c = '#fff', map, ink = 0.04, e, ei}) => <group position={p} rotation={rot}>
+  <mesh castShadow receiveShadow><boxGeometry args={s} /><meshStandardMaterial color={c} map={map} roughness={0.95} emissive={e ?? '#000'} emissiveIntensity={ei ?? 0} /></mesh>
+  <mesh material={INK}><boxGeometry args={[s[0] + ink, s[1] + ink, s[2] + ink]} /></mesh></group>;
+const goatDraw = (g: CanvasRenderingContext2D, w: number, h: number) => { g.fillStyle = '#3a2c26'; g.fillRect(0, 0, w, h);
+  for (let x = 0; x < w; x += 64) { g.fillStyle = (x / 64) % 3 === 0 ? '#6a5240' : (x / 64) % 3 === 1 ? '#2e221e' : '#4a3a30'; g.fillRect(x, 0, 60, h); }
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${rnd(i) > 0.5 ? '255,230,200' : '0,0,0'},${0.03 + rnd(i + 3) * 0.06})`; g.fillRect(rnd(i + 7) * w, rnd(i + 11) * h, 2 + rnd(i) * 26, 2); } };
+const sandDraw = (g: CanvasRenderingContext2D, w: number, h: number) => { g.fillStyle = '#c9a56c'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 1400; i++) { const d = rnd(i) > 0.5; g.fillStyle = `rgba(${d ? '90,64,40' : '240,216,170'},${0.05 + rnd(i + 5) * 0.12})`; g.beginPath(); g.ellipse(rnd(i + 1) * w, rnd(i + 2) * h, 2 + rnd(i + 3) * 14, 1 + rnd(i + 4) * 4, rnd(i) * 3, 0, 7); g.fill(); }
+  for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(70,50,34,${0.25 + rnd(i) * 0.3})`; g.beginPath(); g.arc(rnd(i + 21) * w, rnd(i + 22) * h, 2 + rnd(i + 23) * 4, 0, 7); g.fill(); } };
+// the star dome follows the camera (stars are infinitely far): ~2600 points in 4 twinkle groups, a Milky Way band, 46 large cross stars
+const glowTex = () => { const k = 'softglow'; if (TC[k]) return TC[k]; const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d')!;
+  const q = g.createRadialGradient(128, 128, 0, 128, 128, 128); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(0.25, 'rgba(255,255,255,0.55)'); q.addColorStop(0.6, 'rgba(255,255,255,0.14)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c); TC[k] = t; return t; };
+const StarDome: React.FC<{f: number; k: number}> = ({f, k}) => {
+  const {camera, size} = useThree();
+  const G = useMemo(() => { const groups = [0, 1, 2, 3].map(() => [] as number[]); const big: V3[] = [];
+    const put = (i: number, th: number, y: number) => { const r = Math.sqrt(1 - y * y), R = 300; groups[i % 4].push(Math.cos(th) * r * R, y * R, Math.sin(th) * r * R); };
+    for (let i = 0; i < 2300; i++) put(i, rnd(i) * Math.PI * 2, 0.03 + rnd(i + 5000) * 0.97);
+    // Milky Way: a tilted great-circle band crossing the sky over the camp
+    const ax = new THREE.Vector3(0.75, 0.42, 0.5).normalize(), u = new THREE.Vector3(0, 1, 0).cross(ax).normalize(), v = ax.clone().cross(u);
+    for (let i = 0; i < 3200; i++) { const a = rnd(i + 90) * Math.PI * 2, w = (rnd(i + 190) + rnd(i + 290) + rnd(i + 390) - 1.5) * 0.2; const d = u.clone().multiplyScalar(Math.cos(a)).add(v.clone().multiplyScalar(Math.sin(a))).add(ax.clone().multiplyScalar(w)).normalize();
+      if (d.y > 0.03) groups[i % 4].push(d.x * 300, d.y * 300, d.z * 300); }
+    for (let i = 0; i < 46; i++) { const th = rnd(i + 700) * Math.PI * 2, y = 0.1 + rnd(i + 800) * 0.85, r = Math.sqrt(1 - y * y); big.push([Math.cos(th) * r * 290, y * 290, Math.sin(th) * r * 290]); }
+    return {geos: groups.map((a) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); return g; }), big}; }, []);
+  if (k <= 0.01) return null;
+  const px = size.height / 1920; const tex = starTex();
+  return <group position={[camera.position.x, 0, camera.position.z]} rotation={[0, f * 0.0007, 0]}>
+    {G.geos.map((g, i) => <points key={i} geometry={g} frustumCulled={false}><pointsMaterial map={tex} color={['#ffffff', '#dfe8ff', '#fff0d0', '#ffffff'][i]} size={(5.2 + i * 1.5) * px} sizeAttenuation={false} transparent depthWrite={false} fog={false} toneMapped={false}
+      opacity={Math.min(1, k * (0.62 + 0.3 * Math.sin(f * (0.07 + i * 0.021) + i * 1.7)))} blending={THREE.AdditiveBlending} /></points>)}
+    {G.big.map((p, i) => { const tw = 0.75 + 0.25 * Math.sin(f * (0.09 + (i % 5) * 0.02) + i * 2.1), s = (5 + (i % 4) * 2.6) * tw * (0.6 + 0.4 * Math.min(1.6, k));
+      return <sprite key={'b' + i} position={p} scale={[s, s, 1]}><spriteMaterial map={tex} color={i % 3 ? '#ffffff' : '#ffe8b8'} transparent opacity={Math.min(1, k)} depthWrite={false} fog={false} toneMapped={false} blending={THREE.AdditiveBlending} /></sprite>; })}
+  </group>;
+};
+// covered bundle (the covenant pieces stay under cloth: nothing graphic is ever shown)
+const Bundle: React.FC<{p: V3; s?: number; c?: string; r?: number}> = ({p, s = 1, c = '#d9c7a0', r = 0}) => <group position={p} rotation={[0, r, 0]} scale={s}>
+  <mesh castShadow scale={[0.52, 0.3, 0.36]} position={[0, 0.2, 0]}><sphereGeometry args={[1, 14, 10]} /><meshStandardMaterial color={c} roughness={1} /></mesh>
+  <mesh material={INK} scale={[0.55, 0.325, 0.385]} position={[0, 0.2, 0]}><sphereGeometry args={[1, 14, 10]} /></mesh>
+  <mesh position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.66, 18]} /><meshStandardMaterial color={shade(c, 0.62)} roughness={1} /></mesh>
+  {[-0.2, 0.2].map((x) => <mesh key={x} position={[x, 0.2, 0]} rotation={[0, Math.PI / 2, 0]} scale={[1, 0.82, 1]}><torusGeometry args={[0.345, 0.022, 6, 20]} /><meshStandardMaterial color="#5a3a22" roughness={1} /></mesh>)}
+  <mesh position={[-0.2, 0.47, 0.03]}><sphereGeometry args={[0.045, 8, 6]} /><meshStandardMaterial color="#5a3a22" /></mesh></group>;
+const Rock: React.FC<{p: V3; s: V3; c?: string; r?: number}> = ({p, s, c = '#8a7a66', r = 0}) => <group position={p} rotation={[0, r, 0]} scale={s}>
+  <mesh castShadow receiveShadow><dodecahedronGeometry args={[1, 1]} /><meshStandardMaterial color={c} roughness={1} flatShading /></mesh>
+  <mesh material={INK} scale={1.035}><dodecahedronGeometry args={[1, 1]} /></mesh></group>;
+const TentB: React.FC<{p: V3; r?: number; s?: number; f: number; lit?: boolean}> = ({p, r = 0, s = 1, f, lit = true}) => { const goat = canvasTex('goat', 512, 256, goatDraw, [3, 1]);
+  return <group position={p} rotation={[0, r, 0]} scale={s}>
+    {/* low, wide goat-hair roof: two long slopes and a front awning held by poles */}
+    <Slab p={[0, 1.95, -0.95]} s={[5.6, 0.07, 2.4]} rot={[0.42, 0, 0]} c="#ffffff" map={goat} />
+    <Slab p={[0, 1.95, 0.95]} s={[5.6, 0.07, 2.4]} rot={[-0.42, 0, 0]} c="#ffffff" map={goat} />
+    <Slab p={[0, 1.2, -2.05]} s={[5.6, 1.7, 0.06]} rot={[0.12, 0, 0]} c="#ffffff" map={goat} />
+    <Slab p={[-2.78, 1.05, 0]} s={[0.06, 2.0, 4.0]} rot={[0, 0, 0]} c="#ffffff" map={goat} /><Slab p={[2.78, 1.05, 0]} s={[0.06, 2.0, 4.0]} rot={[0, 0, 0]} c="#ffffff" map={goat} />
+    <Slab p={[-1.9, 1.0, 2.02]} s={[1.8, 1.9, 0.05]} rot={[-0.1, 0, 0]} c="#ffffff" map={goat} /><Slab p={[2.2, 1.0, 2.02]} s={[1.2, 1.9, 0.05]} rot={[-0.1, 0, 0]} c="#ffffff" map={goat} />
+    <Slab p={[0.3, 2.1, 2.9]} s={[3.4, 0.05, 1.9]} rot={[0.16, 0, 0]} c="#ffffff" map={goat} />
+    {[[-1.3, 3.75], [1.9, 3.75], [-2.7, 0], [2.7, 0], [0, 0]].map(([x, z], i) => <ICyl key={i} p={[x, i === 4 ? 1.25 : 0.98, z]} r0={0.05} h={i === 4 ? 2.5 : 1.96} c="#6a4a2e" seg={8} ink={0.02} />)}
+    {[[-3.6, 3.2], [3.6, 3.2], [-3.6, -3.0], [3.6, -3.0]].map(([x, z], i) => <mesh key={'rp' + i} position={[x * 0.88, 0.95, z * 0.82]} rotation={[z > 0 ? 0.9 : -0.9, 0, x > 0 ? -0.5 : 0.5]}><cylinderGeometry args={[0.012, 0.012, 2.6, 4]} /><meshBasicMaterial color="#2a1e16" /></mesh>)}
+    {/* inside: a rug, cushions, a lamp glow */}
+    <mesh position={[0.2, 0.02, 0.4]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[4.6, 3.2]} /><meshStandardMaterial map={T.fresco([2, 1])} roughness={1} /></mesh>
+    <IB p={[-1.9, 0.18, -1.2]} s={[1.2, 0.3, 0.7]} c="#a8483a" ink={0.03} /><IB p={[1.7, 0.16, -1.3]} s={[0.9, 0.28, 0.6]} c="#7a5a3a" ink={0.03} />
+    {lit && <><Lamp p={[-0.6, 0.55, -1.1]} f={f} light={2.6} seed={4} /><IB p={[-0.6, 0.26, -1.1]} s={[0.4, 0.5, 0.4]} c="#7a5232" map={T.wood('#7a5232')} ink={0.02} />
+      <mesh position={[0.2, 1.0, 0.6]}><sphereGeometry args={[1.7, 12, 8]} /><meshBasicMaterial color="#ffb060" transparent opacity={0.05} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh></>}
+    {/* the empty cradle, just inside the opening */}
+    <group position={[0.55, 0, 1.15]} rotation={[0, 0.35, Math.sin(f * 0.06) * 0.07]}>
+      {[-0.3, 0.3].map((x) => <mesh key={x} position={[x, 0.3, 0]} rotation={[0, Math.PI / 2, Math.PI]}><torusGeometry args={[0.3, 0.04, 6, 16, Math.PI]} /><meshStandardMaterial color="#5a3a20" /></mesh>)}
+      <IB p={[0, 0.3, 0]} s={[0.8, 0.06, 0.42]} c="#ffffff" map={T.wood('#b88a56')} ink={0.03} />
+      <IB p={[0, 0.44, 0.2]} s={[0.8, 0.26, 0.04]} c="#ffffff" map={T.wood('#b88a56')} ink={0.03} /><IB p={[0, 0.44, -0.2]} s={[0.8, 0.26, 0.04]} c="#ffffff" map={T.wood('#b88a56')} ink={0.03} />
+      <IB p={[-0.4, 0.56, 0]} s={[0.04, 0.5, 0.44]} c="#ffffff" map={T.wood('#a87a48')} ink={0.03} /><IB p={[0.4, 0.46, 0]} s={[0.04, 0.3, 0.44]} c="#ffffff" map={T.wood('#a87a48')} ink={0.03} />
+      <IB p={[0.05, 0.36, 0]} s={[0.62, 0.05, 0.32]} c="#f4ecd8" ink={0} /><IB p={[-0.26, 0.41, 0]} s={[0.16, 0.06, 0.24]} c="#ffffff" ink={0.015} />
+    </group>
+  </group>; };
+export const Camp: React.FC<{f: number; lf: number; night: boolean; o?: CampO}> = ({f, lf, night, o = {}}) => {
+  const sand = canvasTex('sand', 512, 512, sandDraw, [40, 40]);
+  const hills = useMemo(() => Array.from({length: 22}).map((_, i) => { const a = i / 22 * Math.PI * 2 + rnd(i) * 0.2, d = 70 + rnd(i + 30) * 46; return {x: Math.cos(a) * d, z: Math.sin(a) * d + 10, w: 22 + rnd(i + 60) * 26, h: 5 + rnd(i + 90) * 11}; }), []);
+  const tufts = useMemo(() => Array.from({length: 70}).map((_, i) => ({x: (rnd(i + 400) - 0.5) * 44, z: (rnd(i + 500) - 0.5) * 60 + 10, s: 0.5 + rnd(i + 600)})).filter((q) => !(Math.abs(q.x) < 2.2 && q.z > 19 && q.z < 29) && Math.hypot(q.x + 3.4, q.z + 3.6) > 5 && Math.hypot(q.x - 1.9, q.z + 1.1) > 1.2), []);
+  const k = o.starK ?? (night ? 1 : 0), pot = o.pot ? linK(o.pot, lf) : null;
+  const dark = night ? 0.62 : 1;
+  return <>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow position={[0, 0, 10]}><planeGeometry args={[420, 420]} /><meshStandardMaterial map={sand} roughness={1} color={night ? '#b8b0d0' : '#ffe6bc'} /></mesh>
+    {hills.map((q, i) => <mesh key={'h' + i} position={[q.x, -q.h * 0.25, q.z]} scale={[q.w, q.h, q.w * 0.8]}><sphereGeometry args={[1, 14, 8]} /><meshStandardMaterial color={night ? ['#2e3466', '#3a3a72', '#343c6c'][i % 3] : ['#b09468', '#a48a62', '#bca074'][i % 3]} roughness={1} /></mesh>)}
+    {tufts.map((q, i) => <group key={'t' + i} position={[q.x, 0, q.z]} scale={q.s}>{i % 4 === 0 ? <Rock p={[0, 0.1, 0]} s={[0.32, 0.2, 0.26]} c={shade('#8a7a66', dark)} r={i} />
+      : [0, 1, 2, 3].map((j) => <mesh key={j} position={[(j - 1.5) * 0.06, 0.16, 0]} rotation={[0, 0, (j - 1.5) * 0.3 + Math.sin(f * 0.04 + i + j) * 0.05]}><coneGeometry args={[0.025, 0.36, 4]} /><meshStandardMaterial color={shade(j % 2 ? '#8a8a4a' : '#a89a58', dark)} /></mesh>)}</group>)}
+    <StarDome f={f} k={k} />
+    {/* God's presence is only ever light: a soft glow in the sky over the camp, and starlight sweeping the land */}
+    {(o.glow ?? 0) > 0 && <><sprite position={[0, 70, -110]} scale={[150, 150, 1]}><spriteMaterial map={glowTex()} color="#dfe4ff" transparent opacity={Math.min(1, 0.36 * o.glow!)} depthWrite={false} fog={false} toneMapped={false} blending={THREE.AdditiveBlending} /></sprite>
+      <sprite position={[0, 70, -110]} scale={[60, 60, 1]}><spriteMaterial map={glowTex()} color="#fff4d8" transparent opacity={Math.min(1, 0.4 * o.glow!)} depthWrite={false} fog={false} toneMapped={false} blending={THREE.AdditiveBlending} /></sprite>
+      <pointLight position={[0, 9, -2]} color="#dfe6ff" intensity={60 * o.glow!} distance={40} decay={1.4} /></>}
+    {(o.sweep ?? 0) > 0 && <mesh position={[-60 + o.sweep! * 120, 0.2, -60]} rotation={[-Math.PI / 2, 0, 0.4]}><planeGeometry args={[46, 220]} /><meshBasicMaterial color="#dfe8ff" transparent opacity={0.13} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh>}
+    {/* the camp */}
+    <TentB p={[-3.4, 0, -3.6]} r={0.5} f={f} lit={night} />
+    <TentB p={[9.5, 0, -11]} r={-0.5} s={0.72} f={f + 40} lit={false} />
+    <group position={[1.9, 0, -1.1]}>{[0, 1, 2, 3, 4, 5, 6].map((i) => <Rock key={i} p={[Math.cos(i * 0.9) * 0.42, 0.07, Math.sin(i * 0.9) * 0.42]} s={[0.13, 0.1, 0.12]} c="#6a5a4c" r={i} />)}
+      {[0.3, 1.4, 2.6].map((r, i) => <mesh key={'lg' + i} position={[0, 0.09, 0]} rotation={[0, r, Math.PI / 2 - 0.12]} castShadow><cylinderGeometry args={[0.05, 0.06, 0.7, 7]} /><meshStandardMaterial color="#3a2a1e" /></mesh>)}
+      {night ? <Fire p={[0, 0.02, 0]} f={f} s={1.15} seed={2} /> : <mesh position={[0, 0.06, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.3, 12]} /><meshStandardMaterial color="#4a4038" /></mesh>}
+    </group>
+    {[[2.7, 0.9, 0.4], [-1.4, 2.6, 0.2]].map(([x, z, r], i) => <group key={'jar' + i} position={[x, 0, z]}><mesh castShadow position={[0, 0.3, 0]} scale={[1, 1.3, 1]}><sphereGeometry args={[0.22, 14, 10]} /><meshStandardMaterial color={shade('#b0703e', dark)} roughness={0.85} /></mesh>
+      <mesh material={INK} position={[0, 0.3, 0]} scale={[1.06, 1.36, 1.06]}><sphereGeometry args={[0.22, 14, 10]} /></mesh><ICyl p={[0, 0.62, 0]} r0={0.09} r1={0.12} h={0.12} c={shade('#a0643a', dark)} ink={0.02} /></group>)}
+    {/* the terebinth (oak of Mamre country) */}
+    {[[5.6, -6.4, 1], [-9.5, -9, 0.8], [-7, 15, 0.9]].map(([x, z, s], i) => <group key={'tr' + i} position={[x, 0, z]} scale={s}>
+      <ICyl p={[0, 1.3, 0]} r0={0.32} r1={0.2} h={2.6} c={shade('#5a4636', dark)} seg={8} />
+      {[[0, 3.5, 0, 2.0], [-1.3, 3.0, 0.4, 1.3], [1.4, 3.1, -0.3, 1.4], [0.3, 4.3, 0.2, 1.3]].map(([a, b, c, r], j) => <group key={j} position={[a + Math.sin(f * 0.02 + j) * 0.03, b, c]}><mesh castShadow scale={[1, 0.72, 1]}><sphereGeometry args={[r, 10, 8]} /><meshStandardMaterial color={night ? '#27405a' : '#5f7a3a'} roughness={1} flatShading /></mesh>
+        <mesh material={INK} scale={[1.03, 0.75, 1.03]}><sphereGeometry args={[r, 10, 8]} /></mesh></group>)}</group>)}
+    {/* the covenant ground: a rock to rest against; the covered pieces in two rows with one clear path */}
+    <Rock p={[2.9, 0.42, 24.4]} s={[0.85, 0.7, 0.7]} c={shade('#9a8a74', dark)} r={0.6} /><Rock p={[-3.4, 0.25, 26.8]} s={[0.6, 0.4, 0.5]} c={shade('#8a7a66', dark)} r={2} /><Rock p={[3.6, 0.2, 20.3]} s={[0.4, 0.3, 0.4]} c={shade('#8a7a66', dark)} r={4} />
+    {o.pieces && <>{[0, 1, 2].map((i) => [-1, 1].map((sd) => <Bundle key={i + '_' + sd} p={[sd * 1.25, 0, 21.6 + i * 1.9]} s={[1.15, 0.9, 1.0][i]} c={shade(['#d9c7a0', '#cdb98e', '#d4c096'][i], night ? 0.7 : 1)} r={sd * 0.1 + i * 0.2} />))}
+      {[-1, 1].map((sd) => <Bundle key={'bd' + sd} p={[sd * 1.25, 0, 27.2]} s={0.5} c={shade('#d6c49c', night ? 0.7 : 1)} r={sd} />)}
+      <mesh position={[0, 0.012, 24.3]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[1.3, 8.6]} /><meshStandardMaterial color={night ? '#8a82a8' : '#d4bc8e'} roughness={1} transparent opacity={0.55} /></mesh></>}
+    {/* Genesis 15:11: birds of prey circling */}
+    {o.birds && [0, 1, 2, 3].map((i) => { const a = f * 0.035 + i * 1.6, R = 1.6 + i * 0.7, y = 2.5 + i * 0.45 + Math.sin(f * 0.05 + i) * 0.3, fl = Math.sin(f * 0.8 + i * 2) * 0.55;
+      return <group key={'vb' + i} position={[Math.cos(a) * R - 1.6, y, 24.2 + Math.sin(a) * R]} rotation={[0, -a, 0]} scale={0.9}>
+        {[-1, 1].map((sd) => <group key={sd} rotation={[sd * fl, 0, 0]}><mesh position={[0.02, 0, sd * 0.5]} rotation={[sd * Math.PI / 2, 0, 0]} scale={[1, 1, 0.12]}><coneGeometry args={[0.2, 1.0, 3]} /><meshBasicMaterial color="#2a1e24" /></mesh>
+          <mesh position={[-0.12, 0, sd * 0.3]} rotation={[sd * Math.PI / 2, 0, 0]} scale={[1, 1, 0.12]}><coneGeometry args={[0.16, 0.6, 3]} /><meshBasicMaterial color="#3a2a2e" /></mesh></group>)}
+        <mesh scale={[0.34, 0.09, 0.1]}><sphereGeometry args={[1, 8, 6]} /><meshBasicMaterial color="#2a1e24" /></mesh>
+        <mesh position={[0.34, 0.02, 0]} scale={[0.09, 0.07, 0.07]}><sphereGeometry args={[1, 8, 6]} /><meshBasicMaterial color="#e8dcc8" /></mesh>
+        <mesh position={[-0.42, 0, 0]} rotation={[0, 0, Math.PI / 2]} scale={[0.1, 1, 1]}><coneGeometry args={[0.16, 0.3, 3]} /><meshBasicMaterial color="#2a1e24" /></mesh></group>; })}
+    {/* Genesis 15:17: "a smoking oven and a burning torch that passed between those pieces": a clay firepot trailing smoke and a torch flame, no figure */}
+    {pot && <>
+      <group position={pot}>
+        <mesh castShadow position={[0, 0.3, 0]} scale={[1, 1.15, 1]}><sphereGeometry args={[0.26, 16, 12]} /><meshStandardMaterial color="#9a5a36" roughness={0.85} emissive="#ff4a10" emissiveIntensity={0.07 + 0.03 * Math.sin(f * 0.4)} /></mesh>
+        <mesh material={INK} position={[0, 0.3, 0]} scale={[1.07, 1.22, 1.07]}><sphereGeometry args={[0.26, 16, 12]} /></mesh>
+        <ICyl p={[0, 0.6, 0]} r0={0.15} r1={0.19} h={0.1} c="#8a4e2e" ink={0.03} /><mesh position={[0, 0.655, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.17, 14]} /><meshBasicMaterial color="#ffb040" toneMapped={false} /></mesh>
+        {[0.18, -0.2].map((y, i) => <mesh key={'bd' + i} position={[0, 0.3 + y, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.26 * (i ? 0.78 : 0.9), 0.012, 5, 20]} /><meshBasicMaterial color="#3a2018" /></mesh>)}
+        {[0.5, 0.9].map((r, i) => <mesh key={i} position={[0, 0.45, 0]}><sphereGeometry args={[r, 12, 8]} /><meshBasicMaterial color="#ff8a30" transparent opacity={[0.07, 0.03][i]} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh>)}
+        <pointLight position={[0, 0.8, 0]} color="#ff9a48" intensity={11} distance={8} decay={1.6} />
+      </group>
+      {/* the torch floats beside it, a little ahead */}
+      <group position={[pot[0] + 0.5, pot[1] + 0.75 + Math.sin(f * 0.11) * 0.05, pot[2] - 0.45]}>
+        <mesh rotation={[0.15, 0, -0.1]} position={[0, -0.28, 0]}><cylinderGeometry args={[0.035, 0.028, 0.6, 7]} /><meshStandardMaterial color="#5a3a22" /></mesh>
+        <Fire p={[0, -0.05, 0]} f={f} s={0.75} seed={5} light={0.9} /></group>
+      {Array.from({length: 26}).map((_, i) => { const born = Math.floor(lf / 3) * 3 - i * 3; if (born < o.pot![0][0]) return null; const age = lf - born, kk = age / 78, q = linK(o.pot!, born);
+        return <mesh key={'sm' + i} position={[q[0] + Math.sin(born * 0.7) * 0.12 * kk * 3, q[1] + 0.7 + age * 0.032, q[2] + Math.cos(born) * 0.1 * kk * 3]}><sprite scale={[0.3 + kk * 1.3, 0.3 + kk * 1.3, 1]}><spriteMaterial map={glowTex()} color="#cfc6dc" transparent opacity={Math.max(0, 0.5 - kk * 0.5)} depthWrite={false} /></sprite></mesh>; })}
+    </>}
+    {/* Romans 4:24: an empty rock tomb at dawn, light pouring from the open doorway, the stone rolled aside; no figure */}
+    {o.tomb && <group position={[30, 0, 46]}>
+      <Rock p={[0, 1.6, -2.2]} s={[5.2, 2.6, 2.4]} c="#c8b494" r={0.2} /><Rock p={[-4.2, 0.9, -1.6]} s={[2.4, 1.5, 1.8]} c="#bca888" r={1.3} /><Rock p={[4.4, 1.0, -1.8]} s={[2.6, 1.7, 1.8]} c="#c2ae8e" r={2.4} />
+      <IB p={[0, 0.8, 0.42]} s={[1.6, 1.6, 0.3]} c="#3a2a24" ink={0.05} /><mesh position={[0, 1.6, 0.42]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.8, 0.8, 0.3, 24, 1, false, -Math.PI / 2, Math.PI]} /><meshStandardMaterial color="#3a2a24" /></mesh>
+      <mesh position={[0, 0.78, 0.58]}><planeGeometry args={[1.2, 1.56]} /><meshBasicMaterial color="#ffe9b0" /></mesh><mesh position={[0, 1.56, 0.58]}><circleGeometry args={[0.6, 24, 0, Math.PI]} /><meshBasicMaterial color="#ffe9b0" /></mesh>
+      <mesh position={[0, 0.3, 0.6]}><planeGeometry args={[1.2, 0.6]} /><meshBasicMaterial color="#f0c078" transparent opacity={0.55} /></mesh>
+      {[1.0, 1.7, 2.8].map((r, i) => <mesh key={i} position={[0, 0.9, 0.8]}><sphereGeometry args={[r * (1 + 0.04 * Math.sin(f * 0.08 + i)), 14, 10]} /><meshBasicMaterial color="#fff0c0" transparent opacity={[0.1, 0.05, 0.025][i]} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>)}
+      {[-0.5, 0, 0.5].map((x, i) => <mesh key={'sh' + i} position={[x * 1.6, 0.5, 2.6]} rotation={[-1.25, 0, x * 0.5]}><planeGeometry args={[0.7, 5.6]} /><meshBasicMaterial color="#fff2c8" transparent opacity={0.05} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} /></mesh>)}
+      <sprite position={[0, 0.95, 0.95]} scale={[4.6, 4.6, 1]}><spriteMaterial map={glowTex()} color="#fff0c0" transparent opacity={0.75} depthWrite={false} blending={THREE.AdditiveBlending} /></sprite>
+      <pointLight position={[0, 1.0, 1.9]} color="#ffe6b0" intensity={7} distance={14} decay={1.5} />
+      <group position={[1.8, 0.88, 0.75]} rotation={[Math.PI / 2, 0, 0.12]}><mesh castShadow><cylinderGeometry args={[0.92, 0.92, 0.28, 24]} /><meshStandardMaterial color="#84705c" roughness={1} /></mesh><mesh material={INK}><cylinderGeometry args={[0.95, 0.95, 0.31, 24]} /></mesh></group>
+      {[[-2.6, 2.2], [2.9, 2.8], [-1.2, 4.0]].map(([x, z], i) => <group key={'ol' + i} position={[x * 1.6, 0, z + 2]}>{[0, 1, 2, 3, 4].map((j) => <mesh key={j} position={[(j - 2) * 0.09, 0.2, 0]} rotation={[0, 0, (j - 2) * 0.25]}><coneGeometry args={[0.03, 0.42, 4]} /><meshStandardMaterial color="#7a9a4a" /></mesh>)}</group>)}
+    </group>}
   </>;
 };

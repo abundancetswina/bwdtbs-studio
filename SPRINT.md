@@ -58,3 +58,26 @@ rounds) -> Bible check of the cut -> marketer -> post). Post only after both Bib
 round 3, post only if every hard gate passes and the average is at least 6.5, and list the open fixes in the report; otherwise keep
 it as a Buffer draft. Render inside the working turn (background renders are stopped when a turn ends); one heavy job at a time.
 Reuse sets, cast and props; add a new set only when the story needs one. Ask Abundance before going back to two a day.
+
+## 27 Dec 2026 — q99 Genesis 15 "He Couldn't Count the Stars": the first daily Short in the RC look
+- NEXT SHORTS (correction of the line above): the Old Testament lane continues in order from Genesis 16 (q101), not Genesis 20; the life of Jesus
+  continues from Matthew 5:1-12 (q100). `python3 pipeline/plan_v6.py` is the source. One a day, alternating: 28 Dec = q100 (gospel), 29 Dec = q101.
+- Workflow: writer agent (188 words) -> Bible check FIX, 8 fixes applied -> Kokoro voices (narr_rc + new abram = bm_daniel 0.92), 58.5 s ->
+  director (35 shots, paths OK) -> half-size preview -> executive round 1 REWORK 7.2 (8 fixes applied) -> full render -> round 2 REWORK 7.35
+  (8 fixes; 7 shots re-rendered and spliced, the one allowed re-render) -> Bible check of the cut FIX, 1 fix (badge ROMANS 4:22-24) applied
+  -> round 3 REWORK 7.3, every hard gate PASS -> posted under the 6.5 rule. Motion: moving 97.3, local 95.7, dead 2.6, 1 hard cut;
+  qa_motion's extra moving_area measure reads 16.6 against 30 (dark sky; PROPOSALS #8).
+- Open fixes from round 3 (for the next Shorts): Paul's face under the badge in s19a; Abram drifts to the frame edge at the end of s17; tally
+  marks too small at frame 0; the z card clips the top edge late in s15; tomb doorway a flat white block; caption chunks of 3-4 words;
+  ghost heads in Abram-to-Abram dissolves.
+- New in the engine (reuse these): set `camp` (rc/World.tsx Camp: goat-hair tent with a cradle, campfire, terebinths, a real 3D star dome that
+  follows the camera, a sky glow and starlight sweep for God's presence, the covenant ground with covered tied bundles, circling birds, the
+  smoking firepot + torch with smoke, an empty rock tomb at dawn; options on `shot.camp`), lights RCSTAR / RCDUSK / RCSEPIA (a labelled aside
+  in old-picture brown), sign kind `clay`, signs with empty text are not drawn, cards abram, sarai, eliezer, paul, man1, man2, camp obstacles.
+- Posting: TikTok + Instagram Sun 27 Dec 19:00 (slot test: 07:00 had passed, so day 1 = 19:00; 28 Dec = 07:00 is impossible for a run that
+  starts 05:40, see the report); YouTube Mon 11 Jan 15:15. Buffer refused the Instagram first comment ("requires a paid plan"): the question
+  is caption line 2 instead.
+
+## Improver
+- 27 Dec 2026 (after q99, not committed yet): (1) remotion/stills.mjs and ka_docs/v5_finish.py now read a shot line with other keys between id and frames ({id: 's09', cut: true, frames: 47}); checked on all 47 episodes, same 1,223 shots as before. (2) v5_finish.py refuses a raw file that is not 1080x1920 with a clear message, and warns when the raw frame count and the episode disagree. (3) New ka_docs/rc/splice.py: splice re-rendered shots into a raw render in one trim+concat pass, checks the frame count. Proposals 4-9 added to ka_docs/rc/PROPOSALS.md.
+- Next run, lane A: v5_capsegs.py, v5_mouth.py and v6_shapes.mjs only know 'narr', not 'narr_rc'; quiet the [DEBUG] lines of v6_shapes.mjs; write the long-video chunk rule (small chunks with --timeout) into WORKFLOW.md.
