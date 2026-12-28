@@ -101,13 +101,17 @@
   "id": "lf10",
   "series": "The Bible Explained (Sunday)",
   "title": "The Garden of Eden Explained (Genesis 2)",
-  "status": "queued",
+  "status": "in progress: script PASS, voices done, shot list + stills done (28 Dec 2026); render Tue 29-Wed 30 Dec",
   "planned_sunday": "2027-01-03",
   "references": [
    "Genesis 2:4-25"
   ],
   "notes": "STORY_ROADMAP.md: humanity, vocation, marriage, the boundary and the trees. No God figure (light/voice only). Distinguish NKJV wording (rib) from alternative translations.",
-  "next_steps": "NOT STARTED. Mon 28 Dec: script + independent fact-check before voices + voices + shot list + stills; Tue 29-Wed 30: render in 500-frame pieces with --timeout=240000; Thu 31 Dec: join with a re-encode, finish, QA, schedule Sun 3 Jan 15:00 (needs a Buffer place). If late, move to Sun 10 Jan. Still a Bible-topic episode: no testimonies/ folder and no voice recording from Abundance yet (STORY_V6.md point 4)."
+  "next_steps": "28 Dec 2026 DONE: script (57 lines, 1,299 words; writer verified all 10 NKJV quotes on bible.com) -> independent fact-check FIX: 1 required (Genesis 2:1-3 is not chapter 1: 'we saw the whole of creation in six days, and God's rest on the seventh') + 3 optional applied (gentler line for single / divorced / widowed viewers; Jesus quotes Genesis 1 then 2:24; 'A language note' instead of 'A note from translators') -> free Chatterbox narrator (470.6 s; resumable script; voice.wav + segs.json + lines.json on lfwork work/lf10) -> ka_docs/longform/lf10_shots.py -> remotion/src/ka5/episodes/lf10.ts (93 shots, 14,132 frames, 471.1 s; registered in Root.tsx as lf10, EpisodeWide) -> stills QA of all 93 shots: no camera or framing errors (the Adam close-up and the Jesus sunset close-up crop the top of the head as in lf09; the 'dust' shots show the broom bush in the light beam). TODO Tue 29 Dec: fetch work/lf10 from lfwork; write episodes/lf10_finish.json modelled on lf09_finish.json (title card, chapter cards from segs.json, river name cards PISHON / GIHON / HIDDEKEL (TIGRIS) / EUPHRATES on line 10, quiz card, Subscribe card over the last line, scripture badges for lines 6, 13, 16, 20, 26, 28, 31, 36, 39, 42, mood hopeful); render frames 0-6999 in 500-frame pieces with --timeout=240000 (render one piece, push it to lfwork, next). Wed 30 Dec: frames 7000-14131. Thu 31 Dec: join with a re-encode (never -c copy on split parts), v5_finish_wide.py, encode_under.sh, contact sheet + independent QA agent, videos branch, replace 'Chapters (approximate, updated after the final edit)' in post.yt_desc with real timestamps, book YouTube regularVideo Sun 3 Jan 15:00 (needs a Buffer place). If late, move to Sun 10 Jan. Still a Bible-topic episode: no testimonies/ folder and no voice recording from Abundance yet (STORY_V6.md point 4).",
+  "script": "scripts/lf10/script.json",
+  "episode": "remotion/src/ka5/episodes/lf10.ts",
+  "generator": "ka_docs/longform/lf10_shots.py",
+  "setting": "Eden (garden, river, trees, ox and donkey, lamb, doves), wild (dust and a beam of light for Genesis 2:7), village (Jesus, people); God the Father only as light and wind; Adam and Eve always robed"
  },
  {
   "id": "lf06",
