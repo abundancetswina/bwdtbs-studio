@@ -81,3 +81,5 @@ Reuse sets, cast and props; add a new set only when the story needs one. Ask Abu
 ## Improver
 - 27 Dec 2026 (after q99, not committed yet): (1) remotion/stills.mjs and ka_docs/v5_finish.py now read a shot line with other keys between id and frames ({id: 's09', cut: true, frames: 47}); checked on all 47 episodes, same 1,223 shots as before. (2) v5_finish.py refuses a raw file that is not 1080x1920 with a clear message, and warns when the raw frame count and the episode disagree. (3) New ka_docs/rc/splice.py: splice re-rendered shots into a raw render in one trim+concat pass, checks the frame count. Proposals 4-9 added to ka_docs/rc/PROPOSALS.md.
 - Next run, lane A: v5_capsegs.py, v5_mouth.py and v6_shapes.mjs only know 'narr', not 'narr_rc'; quiet the [DEBUG] lines of v6_shapes.mjs; write the long-video chunk rule (small chunks with --timeout) into WORKFLOW.md.
+
+## 28 Dec 2026 — q100 Matthew 5:1-12 (gospel lane) picked for today (one RC Short); lf05 booked YouTube Wed 30 Dec 15:00 (Buffer 6b31db71463a1e3678b22791)
