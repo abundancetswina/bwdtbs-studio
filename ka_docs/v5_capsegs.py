@@ -7,7 +7,7 @@ d = sys.argv[1]; a, sr = sf.read(d + '/voice.wav'); S = json.load(open(d + '/seg
 rms = np.array([np.sqrt(np.mean(a[i:i + h] ** 2)) for i in range(0, len(a) - h, h)]); out = []
 syl = lambda w: max(1, len(re.findall(r'[aeiouy]+', w.lower())))
 for s in S:
-    if s['who'] != 'narr': out.append(s); continue
+    if s['who'] not in ('narr', 'narr_rc'): out.append(s); continue
     w = s['text'].split(); cut = [i + 1 for i, x in enumerate(w[:-1]) if re.search(r'[.,:;?!”]$', x)]
     i0, i1 = int(s['start'] * 100), int(s['end'] * 100); q = rms[i0:i1] < 0.006; sil = []; k = 0
     while k < len(q):

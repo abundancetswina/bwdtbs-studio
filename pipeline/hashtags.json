@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-21",
- "note": "Refreshed every Monday by the Trends agent. Always include #ButWhatDoesTheBibleSay. TikTok <=5 tags, Instagram <=5, YouTube 3 in the description plus #shorts. Mix 1-2 broad + 1-2 topic tags. | 2026-12-21: broad tags unchanged (still the most-used Christian tags on TikTok/Instagram per current hashtag trackers); added topic tags for Noah, the wise men (Christmas week) and creation.",
+ "updated": "2026-12-28",
+ "note": "Refreshed every Monday by the Trends agent. Always include #ButWhatDoesTheBibleSay. TikTok <=5 tags, Instagram <=5, YouTube 3 in the description plus #shorts. Mix 1-2 broad + 1-2 topic tags. | 2026-12-21: broad tags unchanged (still the most-used Christian tags on TikTok/Instagram per current hashtag trackers); added topic tags for Noah, the wise men (Christmas week) and creation. | 2026-12-28: checked virlo.ai faith hashtags (7 days to 26 Dec, TikTok + Instagram): #jesus 882 videos, #christiantiktok 477, #christian 394, #faith 326, #bible 262, #god 244, #jesuschrist 221, #bibleverse 164, #biblestudy 93. Broad lists reordered by that use; #Christian added. No tracker lists a Bible-story or animation tag; topic tags (#Beatitudes, #SermonOnTheMount) are for search, not reach. New topic keys: sermon, abraham.",
  "always": "#ButWhatDoesTheBibleSay",
  "tiktok": {
   "broad": [
-   "#Bible",
    "#Jesus",
    "#ChristianTikTok",
+   "#Christian",
    "#Faith",
-   "#BibleStudy"
+   "#Bible"
   ]
  },
  "instagram": {
   "broad": [
-   "#Bible",
    "#Jesus",
-   "#ChristianReels",
-   "#BibleVerse",
-   "#Faith"
+   "#Christian",
+   "#Faith",
+   "#Bible",
+   "#ChristianReels"
   ]
  },
  "youtube": {
@@ -96,6 +96,14 @@
   ],
   "creation": [
    "#Creation",
+   "#Genesis"
+  ],
+  "sermon": [
+   "#Beatitudes",
+   "#SermonOnTheMount"
+  ],
+  "abraham": [
+   "#Abraham",
    "#Genesis"
   ]
  },

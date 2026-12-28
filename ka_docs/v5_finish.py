@@ -145,10 +145,10 @@ def draw(im, t):
         f = font(104); w = od.textlength('FOLLOW', font=f); od.text(((W - w) / 2, 268), 'FOLLOW', font=f, fill=(30, 18, 12, int(255 * a)))
         f = font(40); s2 = C.get('follow_sub', 'for the next Bible story'); w = od.textlength(s2, font=f); od.text(((W - w) / 2, 400), s2, font=f, fill=(30, 18, 12, int(255 * a)))
         im.alpha_composite(ov); d = ImageDraw.Draw(im)
-    for a0, b0, ref in C.get('badges', []):
+    for a0, b0, ref, *by in C.get('badges', []):  # 28 Dec 2026: an optional 4th value moves this badge (y in px; default 1250)
         if a0 <= t < b0:
             al = min(1, (t - a0) / 0.2, (b0 - t) / 0.2); ov = Image.new('RGBA', im.size); od = ImageDraw.Draw(ov); f = font(46)
-            tw = od.textlength(ref, font=f); x0 = (W - tw) / 2 - 34; y0 = 1250
+            tw = od.textlength(ref, font=f); x0 = (W - tw) / 2 - 34; y0 = by[0] if by else 1250
             od.rounded_rectangle([x0, y0, x0 + tw + 68, y0 + 84], 42, fill=(250, 238, 210, int(235 * al)), outline=(120, 80, 30, int(255 * al)), width=5)
             od.text((x0 + 34, y0 + 12), ref, font=f, fill=(90, 50, 20, int(255 * al))); im.alpha_composite(ov); d = ImageDraw.Draw(im)
     for a0, b0, ws, who in cues:
@@ -157,9 +157,9 @@ def draw(im, t):
             sp = d.textlength(' ', font=f); wl = [d.textlength(w, font=f) for w in ws]
             if sum(wl) + sp * (len(ws) - 1) > W - 90:  # shrink a caption chunk that would run off the sides (14 Dec 2026)
                 f = font(int(f.size * (W - 90) / (sum(wl) + sp * (len(ws) - 1)))); sp = d.textlength(' ', font=f); wl = [d.textlength(w, font=f) for w in ws]
-            x = (W - sum(wl) - sp * (len(ws) - 1)) / 2
+            x = (W - sum(wl) - sp * (len(ws) - 1)) / 2  # 28 Dec 2026: "cap_y": [[t0, t1, y]] moves the caption for a while (on-screen text under it)
             for w, l in zip(ws, wl):
-                d.text((x, 1360), w, font=f, fill='#ffcf4a' if w.strip('“”.,?!:;') in GOLD else SPK[who], stroke_width=9, stroke_fill='#120c10'); x += l + sp
+                d.text((x, next((y for c0, c1, y in C.get('cap_y', []) if c0 <= t < c1), 1360)), w, font=f, fill='#ffcf4a' if w.strip('“”.,?!:;') in GOLD else SPK[who], stroke_width=9, stroke_fill='#120c10'); x += l + sp
     return im
 
 dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', RAW, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)

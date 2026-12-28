@@ -38,6 +38,24 @@ export const CARDS: Record<string, CardLook> = {
   man1: {skin: '#d8a476', robe: '#9a7a52', sash: '#4a3a2a', hair: '#2a1a10', hairStyle: 'short', beard: '#2a1a10', beardStyle: 'full', seed: 47},
   man2: {skin: '#e6ba8e', robe: '#6a7a8a', sash: '#c8b080', hair: '#2a1a10', hairStyle: 'curly', beard: '#2a1a10', beardStyle: 'short', build: 'stout', seed: 49},
   paul: {skin: '#e2b48a', robe: '#7a6a52', sash: '#3a2a1e', mantle: '#5a3a2e', hair: '#3a2a20', hairStyle: 'short', beard: '#3a2a20', beardStyle: 'full', brow: '#2a1a14', seed: 51}, // the apostle Paul (Romans), q99
+  // q100 (28 Dec 2026): the crowd on the Galilee hillside (Matthew 4:25-5:1): ordinary people, never named; plus three figures for a labelled aside
+  crowd1: {skin: '#d8a476', robe: '#b8a070', sash: '#6a4a2a', cloth: '#e8dcc0', band: '#6a4a2a', beard: '#2a1a10', beardStyle: 'short', seed: 61},
+  crowd2: {skin: '#ecc09a', robe: '#a8584a', sash: '#e8d8a8', veil: '#e6d6b4', seed: 63},
+  crowd3: {skin: '#c8946a', robe: '#5a7a5a', sash: '#d8c070', hair: '#1a120c', hairStyle: 'short', beard: '#1a120c', beardStyle: 'full', build: 'stout', seed: 65},
+  crowd4: {skin: '#e6ba8e', robe: '#d0b890', sash: '#8a3a2a', veil: '#5a6a8a', seed: 67},
+  crowd5: {skin: '#dcaa7c', robe: '#8a5a3a', sash: '#d8c8a0', cloth: '#c8b48c', band: '#3a2a1a', beard: '#8a8078', beardStyle: 'long', brow: '#6a6058', seed: 69},
+  crowd6: {skin: '#f0caa4', robe: '#6a8aa8', sash: '#e8dcc0', hair: '#4a2a18', hairStyle: 'curly', build: 'kid', seed: 71},
+  crowd7: {skin: '#d4a070', robe: '#c88a4a', sash: '#5a3a22', hair: '#2a1a10', hairStyle: 'curly', beard: '#2a1a10', beardStyle: 'short', build: 'tall', seed: 73},
+  crowd8: {skin: '#e8b890', robe: '#3a3a44', sash: '#2a2a30', veil: '#2e2e3a', seed: 75}, // a woman in dark mourning clothes
+  crowd9: {skin: '#c8946a', robe: '#9a9a7a', sash: '#4a5a3a', cloth: '#e0d4b4', band: '#4a5a3a', beard: '#3a2a20', beardStyle: 'full', seed: 77},
+  crowd10: {skin: '#ecc096', robe: '#b87a8a', sash: '#e8d8b0', veil: '#f0e4c8', build: 'stout', seed: 79},
+  crowd11: {skin: '#e2b088', robe: '#7a6a9a', sash: '#d0b060', hair: '#3a2414', hairStyle: 'short', beard: '#3a2414', beardStyle: 'short', seed: 81},
+  crowd12: {skin: '#d8a476', robe: '#d8c8a0', sash: '#a85a2a', hair: '#1e140e', hairStyle: 'curly', build: 'kid', seed: 83},
+  crowd13: {skin: '#dcaa80', robe: '#4a7a8a', sash: '#e0d0a0', cloth: '#efe3c8', band: '#4a7a8a', beard: '#5a4a40', beardStyle: 'short', build: 'stout', seed: 85},
+  crowd14: {skin: '#f0c8a0', robe: '#c8a85a', sash: '#6a3a2a', veil: '#a85a4a', seed: 87},
+  richman: {skin: '#f0c8a0', robe: '#6a2a7a', robe2: '#d8b040', sash: '#e0b030', turban: '#f4ecd8', trim: '#e0b030', beard: '#3a2a20', beardStyle: 'full', build: 'stout', seed: 89},
+  strongman: {skin: '#d6a074', robe: '#8a2e22', sash: '#3a2a1a', hair: '#1e140e', hairStyle: 'short', beard: '#1e140e', beardStyle: 'short', build: 'tall', seed: 91},
+  winner: {skin: '#e6ba8e', robe: '#f0e8d8', sash: '#3a8a4a', hair: '#5a3420', hairStyle: 'curly', band: '#3a8a4a', build: 'adult', seed: 93},
   woman: {skin: '#ecbe94', robe: '#7a5a8a', sash: '#c8a050', veil: '#ece0c8', seed: 27},
 };
 CARDS.priest = CARDS.priest2; // the chief priest who speaks in Matthew 27:4 (same face as priest2, own mouth track "priest")

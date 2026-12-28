@@ -1,0 +1,302 @@
+{
+ "format": "longform",
+ "look": "KA v7",
+ "episode": "remotion/src/ka5/episodes/lf10.ts",
+ "id": "lf10",
+ "slug": "The_Garden_of_Eden_Explained",
+ "name": "The Garden of Eden Explained (The Bible Explained: Genesis 2)",
+ "mood": "hopeful",
+ "lines": [
+  {
+   "who": "narr",
+   "text": "A garden at first light, with rivers running and fruit on every branch. And one man, opening his eyes for the very first time.",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "Welcome to The Bible Explained. Today: the Garden of Eden.",
+   "gap": 0.8
+  },
+  {
+   "who": "narr",
+   "text": "We're in Genesis chapter 2, verses 4 to 25. Last Sunday, we saw the whole of creation in six days, and God's rest on the seventh.",
+   "gap": 0.4
+  },
+  {
+   "who": "narr",
+   "text": "Now the camera moves in close. Many readers understand chapter 2 as zooming in on day six, the day God made people.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "It begins with bare ground: no rain yet, no one to work the soil, only a mist rising from the earth.",
+   "gap": 0.4
+  },
+  {
+   "who": "narr",
+   "text": "Then this. Genesis 2, verse 7:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“And the LORD God formed man of the dust of the ground, and breathed into his nostrils the breath of life; and man became a living being.”",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "Dust and breath. In Hebrew, man is adam and ground is adamah. We are made from the earth, yet our life is a gift breathed into us by God.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "Then the LORD God plants a garden eastward in Eden and puts the man there, among trees pleasant to look at and good for food.",
+   "gap": 0.4
+  },
+  {
+   "who": "narr",
+   "text": "Two trees are named: the tree of life, and the tree of the knowledge of good and evil. Remember them both.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "A river flows out of Eden to water the garden, and then it divides into four: Pishon, Gihon, Hiddekel and Euphrates.",
+   "gap": 0.4
+  },
+  {
+   "who": "narr",
+   "text": "Hiddekel is the Hebrew name for the Tigris, and the Euphrates still carries its name today. The other two are uncertain, and nobody knows exactly where the garden was.",
+   "gap": 0.7
+  },
+  {
+   "who": "narr",
+   "text": "So what is the man doing in this garden? Genesis 2, verse 15:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“Then the LORD God took the man and put him in the garden of Eden to tend and keep it.”",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "To work it and to watch over it. And notice when this happens: before anything has gone wrong. Work is not a punishment; it is part of the good world God made.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "Then God gives the man a command. Verses 16 and 17:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“And the LORD God commanded the man, saying, ‘Of every tree of the garden you may freely eat; but of the tree of the knowledge of good and evil you shall not eat, for in the day that you eat of it you shall surely die.’”",
+   "gap": 0.7
+  },
+  {
+   "who": "narr",
+   "text": "Look at how it starts. Every tree, freely: a generous yes. Then one boundary, and an honest warning.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "Why one tree? Genesis doesn't spell out the reason. Many Christians understand it like this: trust is only real where there is a real choice.",
+   "gap": 0.7
+  },
+  {
+   "who": "narr",
+   "text": "In chapter 1, God called His creation good again and again. Now, for the first time, something is not good. Verse 18:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“And the LORD God said, ‘It is not good that man should be alone; I will make him a helper comparable to him.’”",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "Helper is easy to misread. The Hebrew word, ezer, does not mean a lesser person; the Old Testament uses it of God Himself when He helps Israel, as in Psalm 33, verse 20. And comparable to him means a true match.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "First, God brings the animals and birds to the man, and whatever he calls each one, that is its name. Here the NKJV begins to call him Adam. But among them all, no helper comparable to him is found.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "So the LORD God causes a deep sleep to fall on Adam, takes one of his ribs, and closes up the flesh in its place. From the rib He makes a woman, and He brings her to the man.",
+   "gap": 0.4
+  },
+  {
+   "who": "narr",
+   "text": "A language note: the NKJV says rib, and the Hebrew word can also mean side. Either way, she is made of the very same stuff as he is.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "And Adam speaks the first human words quoted in the Bible. Verse 23:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“And Adam said: ‘This is now bone of my bones And flesh of my flesh; She shall be called Woman, Because she was taken out of Man.’”",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "It is a cry of joy and recognition. Here, at last, is someone like me. Then Genesis steps back and speaks to every generation. Verse 24:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“Therefore a man shall leave his father and mother and be joined to his wife, and they shall become one flesh.”",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "Leave, be joined, become one. Marriage, in God's design, is a new family, a faithful bond, and a shared life between a husband and his wife.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "And the chapter closes with verse 25:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“And they were both naked, the man and his wife, and were not ashamed.”",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "That simply means there was nothing to hide. No shame, no fear and no blame, between the two of them or between them and God.",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "If you are single, divorced or widowed, this chapter is not here to shame you. God Himself saw the man's aloneness and cared about it, so He understands loneliness. And Jesus never married, yet no life was ever more complete.",
+   "gap": 0.7
+  },
+  {
+   "who": "narr",
+   "text": "So where is Jesus in the Garden of Eden? Look in three places.",
+   "gap": 0.4
+  },
+  {
+   "who": "narr",
+   "text": "First, marriage. In Matthew 19, some Pharisees test Jesus with a question about divorce. He takes them straight back to the beginning, to Genesis 1 and then Genesis 2, verse 24. Then He adds, in Matthew 19, verse 6:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“So then, they are no longer two but one flesh. Therefore what God has joined together, let not man separate.”",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "Jesus, God the Son, treats Genesis 2 as God's own word about marriage.",
+   "gap": 0.4
+  },
+  {
+   "who": "narr",
+   "text": "Second, Adam. Paul, an apostle, looks back to Genesis 2, verse 7, and writes in 1 Corinthians 15, verse 45:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“And so it is written, ‘The first man Adam became a living being.’ The last Adam became a life-giving spirit.”",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "The last Adam is Jesus Christ. The first Adam received life as a gift. Jesus, risen from the dead, gives life to all who belong to Him.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "Third, the tree of life. In Revelation 22, the last chapter of the Bible, John sees a river of water of life flowing from the throne of God and of the Lamb, and beside it, the tree of life. Verse 2 says:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“The leaves of the tree were for the healing of the nations.”",
+   "gap": 0.7
+  },
+  {
+   "who": "narr",
+   "text": "The Bible opens with a river and the tree of life, and it closes with them too. Through Jesus, the way to life is open again.",
+   "gap": 0.7
+  },
+  {
+   "who": "narr",
+   "text": "Let's recap. One: God formed the man from dust, breathed life into him, and placed him in a garden. Two: God gave him good work, a generous yes, and one boundary. Three: it was not good to be alone, so God made the woman, and marriage began.",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "Now a quick quiz, three questions. Pause after each one and say your answer out loud.",
+   "gap": 0.4
+  },
+  {
+   "who": "narr",
+   "text": "Question one: what did the LORD God form the man from?",
+   "gap": 1.2
+  },
+  {
+   "who": "narr",
+   "text": "The dust of the ground.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "Question two: what two things was the man put in the garden to do?",
+   "gap": 1.2
+  },
+  {
+   "who": "narr",
+   "text": "To tend it and to keep it.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "Question three: which verse of Genesis 2 does Jesus quote when He is asked about marriage and divorce?",
+   "gap": 1.2
+  },
+  {
+   "who": "narr",
+   "text": "Genesis 2, verse 24. A man shall leave his father and mother and be joined to his wife.",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "This week, do one ordinary task as someone tending God's garden, or reach out to one person who may feel alone.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "And if you'd like to pray, you could pray something like this.",
+   "gap": 0.3
+  },
+  {
+   "who": "narr",
+   "text": "Lord, You gave me breath, and You gave me work to do. Thank You for Your generous yes, and for Your good boundaries. Be near to everyone who feels alone today, and teach me to trust You. In Jesus' name, amen.",
+   "gap": 0.8
+  },
+  {
+   "who": "narr",
+   "text": "Next Sunday, we go into Genesis chapter 3, the fall: how sin entered the world.",
+   "gap": 0.4
+  },
+  {
+   "who": "narr",
+   "text": "What stands out to you most in the Garden of Eden? Tell us in the comments. And subscribe so you don't miss the next lesson.",
+   "gap": 1.5
+  }
+ ],
+ "post": {
+  "yt_title": "The Garden of Eden Explained: Genesis 2 Verse by Verse",
+  "yt_desc": "A garden at first light, rivers running, and one man opening his eyes for the very first time. In this lesson of The Bible Explained we walk through Genesis 2:4-25: how the LORD God formed the man from dust and planted a garden, the two special trees and the four rivers, why work was good from the start, the one command, why it was not good for the man to be alone, and how marriage began. Then we see how Jesus quotes this chapter, why Paul calls Him the last Adam, and where the tree of life returns.\n\nChapters (approximate, updated after the final edit)\n0:00 A garden at first light\n0:15 Where we are in Genesis\n0:40 Dust and breath: God forms the man\n1:05 The garden, two trees and four rivers\n1:45 Work, a boundary and a warning\n2:50 Not good to be alone\n4:10 The woman and the first marriage\n5:30 Jesus, the last Adam and the tree of life\n7:00 Recap, quiz and prayer\n\n📖 Genesis 2:4-25 · Psalm 33:20 · Matthew 19:3-6 · 1 Corinthians 15:45 · Revelation 22:1-2 (NKJV)\n🎵 Music: \"Resolutions\" by Scott Buckley (scottbuckley.com.au), CC BY 4.0\nEvery Scripture quote checked word for word against the NKJV.\n\n#ButWhatDoesTheBibleSay #GardenOfEden #BibleStudy",
+  "pinned": "What stands out to you most in the Garden of Eden: the breath of life, the work, the one boundary, or the first marriage? Next Sunday: how sin entered the world (Genesis 3).",
+  "notes": "Sunday 'The Bible Explained' lesson 2 (STORY_ROADMAP.md: humanity, vocation, marriage, the boundary and the trees). Narrator only. QUOTED (NKJV, each checked on bible.com version 114, phrase by phrase with deliberately wrong control phrases, neighbouring verses read): Gen 2:7 VERIFIED; Gen 2:15 VERIFIED; Gen 2:16-17 VERIFIED; Gen 2:18 VERIFIED; Gen 2:23 VERIFIED; Gen 2:24 VERIFIED; Gen 2:25 VERIFIED; Matt 19:6 VERIFIED; 1 Cor 15:45 VERIFIED; Rev 22:2 (last sentence only) VERIFIED. UNVERIFIED: none. LORD in capitals confirmed on bible.com for Gen 2:7, 2:15, 2:16 and 2:18. Nested speech inside a quote uses single curly marks, as in lesson 1. Gen 2:23 is printed as poetry in the NKJV; the capitals at the start of each poetic line (And, She, Because) are kept, so the wording is exact. SUMMARISED outside quotes: Gen 2:4-6, 2:8-9, 2:10-14, 2:19-22; Matt 19:3-5 (Pharisees test Jesus about divorce; He quotes Gen 2:24); Rev 22:1-2a (river of water of life from the throne of God and of the Lamb, the tree of life); Ps 33:20 is cited only as an example of the Hebrew word ezer used of God, not quoted. The quiz answer for question three repeats words of Gen 2:24 outside quotation marks without the opening 'Therefore'. LABELLED INTERPRETATION / LANGUAGE NOTES: (1) 'Many readers understand chapter 2 as zooming in on day six': no further position on how Gen 1 and 2 relate, none on the age of the earth. (2) adam / adamah (man / ground) is a Hebrew word note. (3) 'Work is not a punishment' is drawn from the order of the text (2:15 comes before chapter 3). (4) Why one tree: 'Genesis doesn't spell out the reason. Many Christians understand...' (trust needs a real choice). (5) ezer (helper) is not a lesser role: fact about the word, also used of God helping Israel (e.g. Ps 33:20); 'comparable to him' explained as a true match, one who corresponds to him. (6) Rib: 'A note from translators': NKJV says rib; the Hebrew word can also mean side; not presented as Scripture. (7) Hiddekel = the Hebrew name for the Tigris; Tigris and Euphrates are known rivers; Pishon and Gihon are uncertain; the garden's exact place is not known. (8) Gen 2:25 explained in one family-safe line (nothing to hide, no shame). (9) 'The last Adam is Jesus Christ' follows Paul's own argument in 1 Cor 15:20-23, 45-49. STAGING RULES FOR THE ANIMATORS: God the Father is NEVER shown as a figure: no hands, no face, no silhouette. Forming of the man: warm light and swirling dust settling into the shape of a sleeping man, then a soft wind (the breath of life) and he opens his eyes. Planting of the garden: light moving over bare ground and green rising. The command (2:16-17): a voice only, light through the leaves, the man listening. Deep sleep and the making of the woman: Adam asleep in soft light, a glow at his side, no surgery, no wound, no blood; the woman is first seen already standing in light among leaves. 2:25: the man and the woman are shown only from the shoulders up among leaves, or at a distance behind foliage or in silhouette, never unclothed. The two trees: distinct and beautiful, no serpent in this lesson. Rivers: a simple map card with Tigris (Hiddekel) and Euphrates drawn solid and labelled, Pishon and Gihon dotted with a question mark, and the caption 'exact place of the garden: not known'. Matthew 19: Jesus (God the Son, the series design) teaching a small group of Pharisees. 1 Cor 15:45: Paul writing; then the empty tomb and light. Rev 22: river and tree of life with light from the throne; no figure on the throne. Marriage section: warm and gentle; the line for single, divorced and widowed viewers plays over kind, ordinary faces, no sad stereotypes."
+ }
+}

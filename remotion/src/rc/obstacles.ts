@@ -19,6 +19,7 @@ export const OBSTACLES: Record<string, {obs: Ob[]; walls?: {xMin?: number; xMax?
   field: {obs: [{name: "potter's wheel", c: [1.6, 0.6], r: 0.5}, {name: 'broken jar', c: [-2.4, -1.5], r: 0.3}, {name: 'broken jar', c: [2.8, -2.6], r: 0.3}, {name: 'broken jar', c: [-1.2, 2.2], r: 0.3}]},
   camp: {obs: [{name: 'campfire', c: [1.9, -1.1], r: 0.6}, {name: 'tent', c: [-3.4, -3.6], r: 2.6}, {name: 'rock', c: [2.9, 24.4], r: 0.8}, {name: 'water jar', c: [2.7, 0.9], r: 0.3}, {name: 'water jar', c: [-1.4, 2.6], r: 0.3},
     ...[21.6, 23.5, 25.4, 27.2].flatMap((z) => [{name: 'covered bundle W', c: [-1.25, z] as [number, number], r: 0.5}, {name: 'covered bundle E', c: [1.25, z] as [number, number], r: 0.5}])]},
+  hill: {obs: [{name: 'rock where He sits', c: [0, -14], r: 0.8}, {name: 'rock', c: [-4.6, -17], r: 0.8}, {name: 'rock', c: [5.2, -10], r: 0.6}, {name: 'rock', c: [-6.4, -3], r: 0.6}, {name: 'rock', c: [6.6, 1], r: 0.5}, {name: 'rock', c: [-3.2, 8.4], r: 0.45}]},
   jstreet: {obs: [
     {name: 'jar+crate', c: [-1.45, 5.1], r: 0.55}, {name: 'jar+crate', c: [1.7, -5.9], r: 0.55}, {name: 'jar+crate', c: [-1.3, -13.9], r: 0.55},
   ], walls: {xMin: -1.9, xMax: 1.9}},

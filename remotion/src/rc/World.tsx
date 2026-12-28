@@ -7,6 +7,7 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {useThree} from '@react-three/fiber';
+import {hillY} from './hill';
 
 type V3 = [number, number, number];
 const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -273,7 +274,7 @@ export const Upper: React.FC<{f: number}> = ({f}) => <>
 // Sign: a painted board / plaque / paper with bold text (Ricks Clips puts the joke or the fact into the world as a label).
 // kind: 'wood' plank, 'stone' plaque, 'paper' receipt. Billboards toward the camera unless r is given.
 const signTex = (text: string, kind: string, w: number, h: number) => canvasTex('sg' + kind + text, Math.round(256 * w / h), 256, (g, W, H) => {
-  const bg = kind === 'paper' ? '#f4ecd6' : kind === 'stone' ? '#e6dcc4' : kind === 'clay' ? '#c58a5c' : '#9a6a3c';
+  const bg = kind === 'paper' ? '#f4ecd6' : kind === 'stone' ? '#e6dcc4' : kind === 'clay' ? '#c58a5c' : kind === 'gold' ? '#ffd24a' : '#9a6a3c';
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
   if (kind === 'wood') { for (let y = 0; y < H; y += 9) { g.strokeStyle = 'rgba(60,34,16,0.25)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, y + rnd(y) * 4); g.bezierCurveTo(W / 3, y + 6, W * 0.6, y - 6, W, y + rnd(y + 1) * 4); g.stroke(); } }
   if (kind === 'paper') { g.strokeStyle = 'rgba(0,0,0,0.12)'; for (let y = 40; y < H; y += 34) { g.beginPath(); g.moveTo(14, y); g.lineTo(W - 14, y); g.stroke(); } }
@@ -283,7 +284,7 @@ const signTex = (text: string, kind: string, w: number, h: number) => canvasTex(
   lines.forEach((l, i) => { const y = H / 2 + (i - (lines.length - 1) / 2) * fs * 1.1;
     g.fillStyle = kind === 'wood' ? '#fff3dc' : kind === 'paper' ? (l.includes('FINAL') ? '#c0282a' : '#241726') : kind === 'clay' ? (l.includes('SIGNED') ? '#fff0c0' : '#3a1e10') : '#5a3a18'; g.fillText(l, W / 2, y); });
 });
-export const Sign: React.FC<{p: V3; w?: number; h?: number; text: string; kind?: 'wood' | 'stone' | 'paper' | 'clay'; r?: number; tilt?: number; spin?: number}> = ({p, w = 1.2, h = 0.4, text, kind = 'wood', r, tilt = 0, spin = 0}) => {
+export const Sign: React.FC<{p: V3; w?: number; h?: number; text: string; kind?: 'wood' | 'stone' | 'paper' | 'clay' | 'gold'; r?: number; tilt?: number; spin?: number}> = ({p, w = 1.2, h = 0.4, text, kind = 'wood', r, tilt = 0, spin = 0}) => {
   const {camera} = useThree(); const yaw = r ?? Math.atan2(camera.position.x - p[0], camera.position.z - p[2]);
   const tex = signTex(text, kind, w, h);
   return <group position={p} rotation={[tilt, yaw + spin, 0]}>
@@ -508,5 +509,82 @@ export const Camp: React.FC<{f: number; lf: number; night: boolean; o?: CampO}> 
       <group position={[1.8, 0.88, 0.75]} rotation={[Math.PI / 2, 0, 0.12]}><mesh castShadow><cylinderGeometry args={[0.92, 0.92, 0.28, 24]} /><meshStandardMaterial color="#84705c" roughness={1} /></mesh><mesh material={INK}><cylinderGeometry args={[0.95, 0.95, 0.31, 24]} /></mesh></group>
       {[[-2.6, 2.2], [2.9, 2.8], [-1.2, 4.0]].map(([x, z], i) => <group key={'ol' + i} position={[x * 1.6, 0, z + 2]}>{[0, 1, 2, 3, 4].map((j) => <mesh key={j} position={[(j - 2) * 0.09, 0.2, 0]} rotation={[0, 0, (j - 2) * 0.25]}><coneGeometry args={[0.03, 0.42, 4]} /><meshStandardMaterial color="#7a9a4a" /></mesh>)}</group>)}
     </group>}
+  </>;
+};
+
+// ---------- hill (q100 Matthew 5:1-12, 28 Dec 2026): a green Galilee hillside above the lake ----------
+// Layout (m): the lake lies toward +z (shore at z = 30, boats beyond), a fishing village on the shore to the west, a dirt road
+// along x at z = 13, then the slope rises toward -z (see hill.ts hillY). The rock where Jesus sits is at (0, -14). Spring flowers
+// (red anemones, yellow mustard), olive trees, limestone rocks. Options: stretcher = a carried stretcher with a covered sick person
+// (Matthew 4:24), crutch = a walking stick left lying on the ground, key = a key drawn in light (a labelled picture, not Scripture).
+export type HillO = {stretcher?: [number, V3][]; crutch?: V3; key?: V3; keyS?: number; gold?: boolean};
+const grassDraw = (g: CanvasRenderingContext2D, w: number, h: number) => { g.fillStyle = '#7fb24a'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 260; i++) { const x = rnd(i) * w, y = rnd(i + 3) * h, r = 20 + rnd(i + 5) * 60, q = g.createRadialGradient(x, y, 0, x, y, r); const c = ['110,170,60', '150,196,84', '92,150,58', '176,206,96'][i % 4];
+    for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) { const q2 = g.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r); q2.addColorStop(0, `rgba(${c},0.5)`); q2.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q2; g.fillRect(x + ox - r, y + oy - r, 2 * r, 2 * r); } void q; }
+  for (let i = 0; i < 1500; i++) { g.strokeStyle = `rgba(${rnd(i) > 0.5 ? '52,104,40' : '200,226,120'},${0.18 + rnd(i + 9) * 0.25})`; g.lineWidth = 1.6; const x = rnd(i + 1) * w, y = rnd(i + 2) * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rnd(i + 4) - 0.5) * 6, y - 5 - rnd(i + 6) * 9); g.stroke(); } };
+const Olive: React.FC<{p: V3; s?: number; f: number; i: number}> = ({p, s = 1, f, i}) => <group position={p} scale={s}>
+  <ICyl p={[0, 0.9, 0]} r0={0.26} r1={0.15} h={1.8} c="#6a5440" seg={7} />
+  {[[0, 2.5, 0, 1.25], [-0.95, 2.15, 0.3, 0.85], [1.0, 2.2, -0.2, 0.9], [0.2, 3.1, 0.1, 0.8]].map(([a, b, c, r], j) => <group key={j} position={[a + Math.sin(f * 0.03 + j + i) * 0.035, b, c]}>
+    <mesh castShadow scale={[1, 0.74, 1]}><sphereGeometry args={[r, 10, 8]} /><meshStandardMaterial color={j % 2 ? '#7d9a58' : '#6c8a4c'} roughness={1} flatShading /></mesh>
+    <mesh material={INK} scale={[1.03, 0.77, 1.03]}><sphereGeometry args={[r, 10, 8]} /></mesh></group>)}</group>;
+const Boat: React.FC<{p: V3; f: number; i: number; s?: number}> = ({p, f, i, s = 1}) => <group position={[p[0] + Math.sin(f * 0.011 + i * 2) * 1.2, p[1] + Math.sin(f * 0.06 + i) * 0.06, p[2]]} rotation={[0, 0.3 * i, Math.sin(f * 0.05 + i) * 0.03]} scale={s}>
+  <IB p={[0, 0.3, 0]} s={[4.2, 0.6, 1.3]} c="#ffffff" map={T.wood('#7a5232')} ink={0.08} /><IB p={[2.3, 0.45, 0]} s={[0.6, 0.6, 0.8]} c="#6a4628" ink={0.08} /><IB p={[-2.3, 0.45, 0]} s={[0.6, 0.6, 0.8]} c="#6a4628" ink={0.08} />
+  <ICyl p={[0, 2.4, 0]} r0={0.07} h={4.0} c="#5a3c22" seg={6} ink={0.05} />
+  <mesh position={[0.05, 2.7, 0]} rotation={[0, 0.15 + Math.sin(f * 0.04 + i) * 0.08, 0]}><planeGeometry args={[2.6, 2.9]} /><meshBasicMaterial color="#f4ead0" side={THREE.DoubleSide} toneMapped={false} /></mesh>
+  <mesh position={[0.05, 2.7, 0.04]} rotation={[0, 0.15, 0]} scale={[1.05, 1.04, 1]}><planeGeometry args={[2.6, 2.9]} /><meshBasicMaterial color="#160e08" side={THREE.DoubleSide} /></mesh></group>;
+export const Hill: React.FC<{f: number; lf: number; o?: HillO}> = ({f, lf, o = {}}) => {
+  const grass = canvasTex('grass', 512, 512, grassDraw, [36, 8]), grassF = canvasTex('grass', 512, 512, grassDraw, [36, 8]), grassP = canvasTex('grass', 512, 512, grassDraw, [36, 14]);
+  const a = Math.atan(0.17), SL = 23 / Math.cos(a), TOP = 23 * 0.17;
+  const fl = useMemo(() => Array.from({length: 420}).map((_, i) => { const x = (rnd(i + 900) - 0.5) * 46, z = 9 - rnd(i + 1000) * 44; return {x, z, c: ['#e23a2a', '#f4cf3a', '#e23a2a', '#fbf6ee', '#e86a9a', '#f4cf3a'][i % 6], h: 0.14 + rnd(i + 1100) * 0.16, r: 0.045 + rnd(i + 1200) * 0.03}; })
+    .filter((q) => !(Math.abs(q.z - 13) < 1.6) && Math.hypot(q.x, q.z + 14) > 1.3), []);
+  const tufts = useMemo(() => Array.from({length: 150}).map((_, i) => ({x: (rnd(i + 2000) - 0.5) * 50, z: 10 - rnd(i + 2100) * 46, s: 0.6 + rnd(i + 2200) * 0.9})).filter((q) => Math.abs(q.z - 13) > 1.6), []);
+  const st = o.stretcher ? linK(o.stretcher, lf) : null;
+  const warm = o.gold ? 1 : 0;
+  return <>
+    {/* the slope, the flat shore, the road, the beach and the lake */}
+    <mesh rotation={[-Math.PI / 2 + a, 0, 0]} position={[0, TOP / 2, -5.5]} receiveShadow><planeGeometry args={[220, SL]} /><meshStandardMaterial map={grass} roughness={1} /></mesh>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, TOP, -38]} receiveShadow><planeGeometry args={[220, 42]} /><meshStandardMaterial map={grassP} roughness={1} /></mesh>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 18]} receiveShadow><planeGeometry args={[220, 24]} /><meshStandardMaterial map={grassF} roughness={1} /></mesh>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 13]} receiveShadow><planeGeometry args={[220, 2.6]} /><meshStandardMaterial map={T.plaster('#cdaa78', [40, 1])} roughness={1} /></mesh>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.014, 28.6]} receiveShadow><planeGeometry args={[220, 4.4]} /><meshStandardMaterial map={T.plaster('#e2cf9e', [40, 1])} roughness={1} /></mesh>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.04, 131]}><planeGeometry args={[520, 202]} /><meshStandardMaterial color={warm ? '#4f9ed0' : '#3f95c8'} roughness={0.18} metalness={0.2} emissive={warm ? '#2a6a94' : '#1e5a84'} emissiveIntensity={0.42} /></mesh>
+    {Array.from({length: 90}).map((_, i) => <mesh key={'w' + i} rotation={[-Math.PI / 2, 0, 0]} position={[-110 + ((rnd(i + 40) * 220 + f * (0.02 + rnd(i) * 0.03)) % 220), 0.0, 32 + rnd(i + 80) * 120]}><planeGeometry args={[1.4 + rnd(i + 5) * 4, 0.09 + rnd(i) * 0.08]} /><meshBasicMaterial color={warm ? '#ffe8b8' : '#eaf6ff'} transparent opacity={0.55} toneMapped={false} /></mesh>)}
+    {/* the far shore: hazy blue hills across the lake, and green shoulders left and right of the slope */}
+    {[[-150, 190, 90, 24], [-40, 210, 110, 30], [70, 200, 100, 26], [170, 190, 90, 22], [0, 230, 160, 20]].map(([x, z, w, h], i) => <mesh key={'fh' + i} position={[x, -h * 0.3, z]} scale={[w, h, w * 0.5]}><sphereGeometry args={[1, 18, 10]} /><meshBasicMaterial color={warm ? ['#b89ab0', '#c4a4b0', '#b494ac'][i % 3] : ['#8fb0d8', '#9cbce0', '#86a8d0'][i % 3]} fog={false} /></mesh>)}
+    {[[-62, -6, 40, 15], [58, -10, 44, 17], [-34, -66, 60, 16], [38, -70, 64, 18], [0, -78, 50, 13]].map(([x, z, w, h], i) => <mesh key={'sh' + i} position={[x, -h * 0.35 + (i > 1 ? 4 : 0), z]} scale={[w, h, w * 0.8]}><sphereGeometry args={[1, 18, 10]} /><meshStandardMaterial color={['#86b254', '#7aa64c', '#8fba5c', '#7eac50', '#88b456'][i]} roughness={1} /></mesh>)}
+    {/* flowers and grass tufts */}
+    {fl.map((q, i) => <group key={'f' + i} position={[q.x, hillY(q.x, q.z), q.z]} rotation={[0, 0, Math.sin(f * 0.05 + i) * 0.1]}>
+      <mesh position={[0, q.h / 2, 0]}><cylinderGeometry args={[0.008, 0.008, q.h, 4]} /><meshBasicMaterial color="#3f7a2c" /></mesh>
+      <mesh position={[0, q.h, 0]}><sphereGeometry args={[q.r, 7, 5]} /><meshBasicMaterial color={q.c} toneMapped={false} /></mesh></group>)}
+    {tufts.map((q, i) => <group key={'t' + i} position={[q.x, hillY(q.x, q.z), q.z]} scale={q.s}>{[0, 1, 2, 3].map((j) => <mesh key={j} position={[(j - 1.5) * 0.06, 0.15, 0]} rotation={[0, 0, (j - 1.5) * 0.3 + Math.sin(f * 0.05 + i + j) * 0.07]}><coneGeometry args={[0.026, 0.34, 4]} /><meshStandardMaterial color={j % 2 ? '#4f8a34' : '#6aa040'} /></mesh>)}</group>)}
+    {/* the rock where He sits, other limestone rocks, olive trees */}
+    <Rock p={[0, hillY(0, -14) + 0.16, -14]} s={[0.95, 0.42, 0.7]} c="#cdbb9c" r={0.4} /><Rock p={[0.05, hillY(0, -12.95) + 0.1, -12.95]} s={[0.5, 0.2, 0.3]} c="#c4b292" r={1.1} />
+    {[[-4.6, -17, 0.9], [5.2, -10, 0.6], [-6.4, -3, 0.7], [6.6, 1, 0.5], [-3.2, 8.4, 0.45], [9, -20, 1.1], [-10, -12, 0.8]].map(([x, z, k], i) => <Rock key={'rk' + i} p={[x, hillY(x, z) + 0.2 * k, z]} s={[0.9 * k, 0.5 * k, 0.7 * k]} c={['#c8b696', '#bcaa8a', '#d2c0a0'][i % 3]} r={i * 1.3} />)}
+    {[[-8.5, -8, 1.1], [8.8, -15, 1.2], [-12, -24, 1.3], [12.5, -4, 1.0], [-14, 3, 1.1], [15, 9, 1.2], [5, -27, 1.2], [-5.5, -28, 1.1], [-20, -16, 1.3], [21, -22, 1.3]].map(([x, z, k], i) => <Olive key={'ol' + i} p={[x, hillY(x, z) - 0.05, z]} s={k} f={f} i={i} />)}
+    {/* a fishing village on the shore, boats on the lake */}
+    {[[-24, 22, 5, 0.2], [-31, 24, 4.4, -0.1], [-27, 17, 4, 0.5], [-37, 19, 5, 0.1], [26, 23, 4.6, -0.3], [33, 20, 4.2, 0.2]].map(([x, z, w, r], i) => <House key={'hs' + i} p={[x, 0, z]} w={w} h={3.4 + (i % 2) * 0.8} d={w} r={r} seed={i} f={f} />)}
+    {[[-9, 0, 44, 1], [7, 0, 58, 1.1], [22, 0, 40, 0.9], [-26, 0, 66, 1.2], [38, 0, 78, 1.2], [-3, 0, 92, 1.3]].map(([x, y, z, s], i) => <Boat key={'bt' + i} p={[x, y, z]} f={f} i={i} s={s} />)}
+    {/* birds over the water */}
+    {[0, 1, 2, 3, 4].map((i) => { const x = -30 + ((f * 0.06 + i * 17) % 60), y = 9 + i * 1.1 + Math.sin(f * 0.05 + i) * 0.4, fl2 = Math.sin(f * 0.5 + i * 2) * 0.5;
+      return <group key={'bd' + i} position={[x, y, 46 + i * 7]}>{[-1, 1].map((sd) => <mesh key={sd} position={[0, 0, sd * 0.32]} rotation={[sd * (Math.PI / 2 + fl2), 0, 0]} scale={[1, 1, 0.12]}><coneGeometry args={[0.12, 0.7, 3]} /><meshBasicMaterial color="#3a3040" /></mesh>)}</group>; })}
+    {o.gold && <sprite position={[-40, 26, 150]} scale={[150, 150, 1]}><spriteMaterial map={glowTex()} color="#ffd9a0" transparent opacity={0.55} depthWrite={false} fog={false} toneMapped={false} blending={THREE.AdditiveBlending} /></sprite>}
+    {/* Matthew 4:24: the sick are carried to Him; the person stays covered by a blanket */}
+    {st && <group position={st}>
+      <IB p={[0, 0.9, 0]} s={[0.62, 0.05, 1.9]} c="#e8dcc0" ink={0.04} />
+      {[-0.36, 0.36].map((x) => <mesh key={x} position={[x, 0.9, 0]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.03, 0.03, 2.6, 6]} /><meshStandardMaterial color="#5a3a22" /></mesh>)}
+      <mesh position={[0, 1.02, 0.1]} scale={[0.27, 0.13, 0.74]} castShadow><sphereGeometry args={[1, 14, 10]} /><meshStandardMaterial color="#b86a52" roughness={1} /></mesh>
+      <mesh material={INK} position={[0, 1.02, 0.1]} scale={[0.29, 0.15, 0.77]}><sphereGeometry args={[1, 14, 10]} /></mesh>
+      <mesh position={[0, 1.06, -0.72]} castShadow><sphereGeometry args={[0.13, 12, 10]} /><meshStandardMaterial color="#e2b088" roughness={1} /></mesh>
+      <mesh material={INK} position={[0, 1.06, -0.72]} scale={1.1}><sphereGeometry args={[0.13, 12, 10]} /></mesh></group>}
+    {o.crutch && <group position={o.crutch} rotation={[0, 0.5, 0]}><mesh position={[0, 0.05, 0]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.028, 0.034, 1.5, 7]} /><meshStandardMaterial color="#7a4b2a" /></mesh>
+      <mesh position={[0, 0.05, 0]} rotation={[0, 0, Math.PI / 2]} material={INK}><cylinderGeometry args={[0.045, 0.05, 1.53, 7]} /></mesh>
+      <mesh position={[0.75, 0.05, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[0.03, 0.03, 0.36, 7]} /><meshStandardMaterial color="#6a3f22" /></mesh></group>}
+    {/* a key drawn in light: a labelled picture of "theirs is", never an object in the story */}
+    {o.key && <group position={[o.key[0], o.key[1] + Math.sin(lf * 0.12) * 0.015, o.key[2]]} rotation={[0, Math.sin(lf * 0.05) * 0.35, 0.5]} scale={(o.keyS ?? 1) * Math.min(1, 0.2 + lf / 10)}>
+      <mesh><torusGeometry args={[0.07, 0.022, 8, 22]} /><meshBasicMaterial color="#fff2b0" toneMapped={false} /></mesh>
+      <mesh position={[0.2, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.018, 0.018, 0.28, 8]} /><meshBasicMaterial color="#fff2b0" toneMapped={false} /></mesh>
+      {[0.26, 0.32].map((x) => <mesh key={x} position={[x, -0.04, 0]}><boxGeometry args={[0.03, 0.07, 0.03]} /><meshBasicMaterial color="#fff2b0" toneMapped={false} /></mesh>)}
+      <sprite position={[0.12, 0, 0]} scale={[0.9, 0.9, 1]}><spriteMaterial map={glowTex()} color="#ffd870" transparent opacity={0.6 + 0.15 * Math.sin(lf * 0.2)} depthWrite={false} toneMapped={false} blending={THREE.AdditiveBlending} /></sprite>
+      <pointLight color="#ffe090" intensity={1.6} distance={3} decay={1.6} /></group>}
   </>;
 };

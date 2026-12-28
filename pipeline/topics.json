@@ -812,12 +812,14 @@
   },
   {
    "n": 100,
-   "title": "The kingdom belongs to people the world overlooks",
+   "title": "The Hill With No Winners (the kingdom belongs to people the world overlooks)",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "lane": "gospel",
    "passage": "Matthew 5:1–12",
-   "notes": "Jesus sees the crowds, goes up on a mountain and teaches His disciples (5:1-2). Focus on 2-3 Beatitudes (e.g. 5:3, 5:4, 5:9), Jesus' words exact. No prosperity promise. Modern scene: a learner who is always last to be picked; ask who we would notice today. [27 Dec 2026: Shorts are biblical only now (STORY_V6.md); drop the modern scene and tell the passage inside the biblical world; a closing question may be spoken over the biblical scene.]"
+   "notes": "Jesus sees the crowds, goes up on a mountain and teaches His disciples (5:1-2). Focus on 2-3 Beatitudes (e.g. 5:3, 5:4, 5:9), Jesus' words exact. No prosperity promise. Modern scene: a learner who is always last to be picked; ask who we would notice today. [27 Dec 2026: Shorts are biblical only now (STORY_V6.md); drop the modern scene and tell the passage inside the biblical world; a closing question may be spoken over the biblical scene.] [28 Dec 2026: made as RC Short q100 'The Hill With No Winners': Matthew 4:23-25 + 5:1-5 (5:3, 5:4, 5:5 quoted). Matthew 5:6-12 was not voiced.]",
+   "assigned": "2026-12-28",
+   "made": "2026-12-28"
   },
   {
    "n": 101,
@@ -942,6 +944,16 @@
    "passage": "Genesis 21:1–7",
    "notes": "The LORD visits Sarah as He had said (21:1); Isaac is born to Abraham at a hundred years old (21:5); Sarah: 'God has made me laugh, and all who hear will laugh with me' (21:6). Call back to Sarah's laugh in Genesis 18 and the stars of Genesis 15. Connection: the long-promised son points ahead to the promised Son (Galatians 4:4) - keep interpretive. Hagar and Ishmael (21:8-21) is the next story, not part of this one. Verify every quote on bible.com before scripting.",
    "story": "A ninety-year-old woman is laughing so hard she has to sit down."
+  },
+  {
+   "n": 114,
+   "title": "Love your enemies",
+   "format": "A",
+   "status": "queued",
+   "lane": "gospel",
+   "passage": "Matthew 5:43–48",
+   "notes": "Jesus: 'love your enemies, bless those who curse you, do good to those who hate you, and pray for those who spitefully use you and persecute you' (5:44), the Father's sun and rain on the evil and the good (5:45), 'be perfect, just as your Father in heaven is perfect' (5:48: explain as whole, complete love, labelled as interpretation). Jesus' words exact NKJV, verified on bible.com before use. Biblical world only (STORY_V6.md): tell it on the same hillside (set 'hill'), e.g. a Roman soldier and a villager on the road below; no modern scene. God the Father never shown (sun and rain only). Not a call to stay in harm's way.",
+   "story": "The sun comes up over a village and over the soldiers' camp beside it. Same sun."
   }
  ]
 }

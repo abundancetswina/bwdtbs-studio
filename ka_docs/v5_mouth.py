@@ -7,7 +7,7 @@ a, sr = sf.read(d + '/voice.wav'); segs = json.load(open(d + '/segs.json'))
 hop = sr / 30; rms = np.array([np.sqrt(np.mean(a[int(i * hop):int((i + 1) * hop)] ** 2) + 1e-12) for i in range(N)])
 tracks = {}
 for s in segs:
-    if s['who'] == 'narr': continue
+    if s['who'] in ('narr', 'narr_rc'): continue
     t = tracks.setdefault(s['who'], np.zeros(N)); i0, i1 = int(s['start'] * 30), min(N, int(s['end'] * 30) + 1)
     seg = rms[i0:i1]; v = np.clip((seg / (np.percentile(seg, 90) + 1e-9)) ** 0.8, 0, 1); v[v < 0.12] = 0
     t[i0:i1] = np.maximum(t[i0:i1], v)

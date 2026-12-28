@@ -1,0 +1,121 @@
+[
+ {
+  "who": "narr_rc",
+  "text": "A crowd climbs a hill in Galilee, and nobody looks like a winner.",
+  "gap": 0.28,
+  "start": 0.25,
+  "end": 3.432
+ },
+ {
+  "who": "narr_rc",
+  "text": "You see, this is Jesus, who's been teaching and healing across Galilee.",
+  "gap": 0.28,
+  "start": 3.712,
+  "end": 7.375
+ },
+ {
+  "who": "narr_rc",
+  "text": "So they come from everywhere, carrying their sick.",
+  "gap": 0.28,
+  "start": 7.655,
+  "end": 9.663
+ },
+ {
+  "who": "narr_rc",
+  "text": "The sick, the suffering, the paralysed.",
+  "gap": 0.28,
+  "start": 9.943,
+  "end": 11.551
+ },
+ {
+  "who": "narr_rc",
+  "text": "Everybody knows who gets called blessed: the rich, the strong, the winners.",
+  "gap": 0.42,
+  "start": 11.831,
+  "end": 15.363
+ },
+ {
+  "who": "narr_rc",
+  "text": "Then He goes up the mountain and sits down.",
+  "gap": 0.28,
+  "start": 15.783,
+  "end": 17.664
+ },
+ {
+  "who": "narr_rc",
+  "text": "His disciples come close.",
+  "gap": 0.28,
+  "start": 17.944,
+  "end": 19.236
+ },
+ {
+  "who": "narr_rc",
+  "text": "He opens His mouth.",
+  "gap": 0.6,
+  "start": 19.516,
+  "end": 20.502
+ },
+ {
+  "who": "jesus",
+  "text": "\u201cBlessed are the poor in spirit, For theirs is the kingdom of heaven.\u201d",
+  "gap": 0.5,
+  "start": 21.102,
+  "end": 25.11
+ },
+ {
+  "who": "narr_rc",
+  "text": "Wait, the poor in spirit get the kingdom?",
+  "gap": 0.4,
+  "start": 25.61,
+  "end": 27.251
+ },
+ {
+  "who": "jesus",
+  "text": "\u201cBlessed are those who mourn, For they shall be comforted.\u201d",
+  "gap": 0.5,
+  "start": 27.651,
+  "end": 30.843
+ },
+ {
+  "who": "jesus",
+  "text": "\u201cBlessed are the meek, For they shall inherit the earth.\u201d",
+  "gap": 0.6,
+  "start": 31.343,
+  "end": 34.509
+ },
+ {
+  "who": "narr_rc",
+  "text": "Mourners. The meek. Not the list anybody was expecting.",
+  "gap": 0.28,
+  "start": 35.109,
+  "end": 37.748
+ },
+ {
+  "who": "narr_rc",
+  "text": "You see, the first promise is present tense: theirs is.",
+  "gap": 0.28,
+  "start": 38.028,
+  "end": 40.744
+ },
+ {
+  "who": "narr_rc",
+  "text": "Like a key already in their hand.",
+  "gap": 0.28,
+  "start": 41.024,
+  "end": 42.332
+ },
+ {
+  "who": "narr_rc",
+  "text": "Many read it this way: the King of that kingdom is sitting right there.",
+  "gap": 0.4,
+  "start": 42.612,
+  "end": 45.758
+ },
+ {
+  "who": "narr_rc",
+  "text": "And the hill with no winners has a King seated on it.",
+  "gap": 0.28,
+  "start": 46.158,
+  "end": 48.374
+ }
+]
