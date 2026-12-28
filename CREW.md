@@ -237,6 +237,7 @@ Reuse the existing scenes in public/lib (library.json) to save usage; build a ne
   ElevenLabs stays for his own cloned voice on the testimony long videos once he sends the recording.
 
 ## RC SHORTS IN PRACTICE (27 Dec 2026, first daily run)
+- 28 Dec 2026 (Abundance, in chat: "Yes 2 one old testi and new one"): TWO RC Shorts a day from 29 Dec, one Old Testament (series lane) and one life of Jesus (gospel lane). The "one RC Short a day" wording below and in SPRINT.md's approval section no longer applies; free Kokoro voices, references on screen only and no AI wording still do. Render one video at a time; each Short gets its own Bible checks and executive review.
 - The scheduled task's stored prompt is older than Abundance's approval of 26 Dec (it still says two Shorts a day, Jerry on ElevenLabs, spoken references, the AI caption line). Until he updates it, the daily run follows SPRINT.md 'APPROVED by Abundance' and the 26 Dec sections of this file (one RC Short a day, free Kokoro voices, references on screen only, no AI wording) and says so in its report.
 - Preview at half size must be scaled to 1080x1920 before v5_finish.py. Re-rendered shots are spliced with ka_docs/rc/splice.py. Long-video chunks: 500 frames each with --timeout=240000 (a 2,500-frame chunk died at frame 1,908 on 27 Dec).
 - The 07:00 slot of the posting-time test cannot be met by a run that starts at 05:40 and takes about 2.5 hours; a 07:00 post has to be made the day before. Ask Abundance (report of 27 Dec).
