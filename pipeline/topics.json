@@ -823,22 +823,24 @@
   },
   {
    "n": 101,
-   "title": "Genesis: The God Who Sees",
+   "title": "Genesis: Nobody Said Her Name (The God Who Sees)",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "lane": "series",
    "passage": "Genesis 16:1–16",
    "notes": "Sarai gives Hagar to Abram; Hagar flees into the wilderness; the Angel of the LORD finds her by a spring (16:7) and she calls Him 'You-Are-the-God-Who-Sees' (16:13). Keep Sarai, Abram and Hagar's choices factual, no invented argument. Angel of the LORD as light/figure without depicting God the Father. Connection: Jesus sees the overlooked (e.g. John 4) - keep interpretive.",
-   "story": "A woman alone at a spring in the desert, running from the only home she has. Someone finds her there."
+   "story": "A woman alone at a spring in the desert, running from the only home she has. Someone finds her there.",
+   "done": "2026-12-29"
   },
   {
    "n": 102,
-   "title": "Salt that stays salty",
+   "title": "He Called Fishermen the Light of the World (salt and light)",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "lane": "gospel",
    "passage": "Matthew 5:13–16",
-   "notes": "Right after the Beatitudes, Jesus says 'You are the salt of the earth' and 'You are the light of the world' (5:13-14), lamp on a lampstand (5:15), good works that glorify the Father (5:16). Jesus' words exact. Modern scene: a learner who could quietly hide that she prays before lunch; what does letting light shine look like without showing off (cf. 6:1)? [27 Dec 2026: Shorts are biblical only now (STORY_V6.md); drop the modern scene and tell the passage inside the biblical world; a closing question may be spoken over the biblical scene.]"
+   "notes": "Right after the Beatitudes, Jesus says 'You are the salt of the earth' and 'You are the light of the world' (5:13-14), lamp on a lampstand (5:15), good works that glorify the Father (5:16). Jesus' words exact. Modern scene: a learner who could quietly hide that she prays before lunch; what does letting light shine look like without showing off (cf. 6:1)? [27 Dec 2026: Shorts are biblical only now (STORY_V6.md); drop the modern scene and tell the passage inside the biblical world; a closing question may be spoken over the biblical scene.]",
+   "done": "2026-12-29"
   },
   {
    "n": 103,
@@ -954,6 +956,26 @@
    "passage": "Matthew 5:43–48",
    "notes": "Jesus: 'love your enemies, bless those who curse you, do good to those who hate you, and pray for those who spitefully use you and persecute you' (5:44), the Father's sun and rain on the evil and the good (5:45), 'be perfect, just as your Father in heaven is perfect' (5:48: explain as whole, complete love, labelled as interpretation). Jesus' words exact NKJV, verified on bible.com before use. Biblical world only (STORY_V6.md): tell it on the same hillside (set 'hill'), e.g. a Roman soldier and a villager on the road below; no modern scene. God the Father never shown (sun and rain only). Not a call to stay in harm's way.",
    "story": "The sun comes up over a village and over the soldiers' camp beside it. Same sun."
+  },
+  {
+   "n": 115,
+   "title": "Genesis: God Heard the Boy",
+   "format": "A",
+   "status": "queued",
+   "lane": "series",
+   "passage": "Genesis 21:8–21",
+   "notes": "At Isaac's weaning feast Sarah sees Ishmael scoffing and asks Abraham to send Hagar and her son away (21:9-10); it displeases Abraham, and God tells him to listen and promises to make a nation of the son of the bondwoman too (21:11-13); bread and a skin of water, the wilderness of Beersheba, the water runs out (21:14-16); 'God heard the voice of the lad' and the Angel of God calls to Hagar from heaven (21:17); God opens her eyes and she sees a well (21:19). Call back to q101 (Genesis 16: Ishmael = God hears; the God who sees). Angel as voice and light only; no one made a villain; respectful to Jewish and Muslim viewers. Connection to Jesus kept interpretive (e.g. living water, John 4 or 7:37). Verify every quote on bible.com before scripting. New set needed: Beersheba wilderness with a shrub and a hidden well (the `spring` set of q101 may be reused only with a different look, and not within 3 days).",
+   "story": "A mother sets her son down under a shrub and walks a bowshot away so she will not have to watch."
+  },
+  {
+   "n": 116,
+   "title": "Don't blow the trumpet",
+   "format": "A",
+   "status": "queued",
+   "lane": "gospel",
+   "passage": "Matthew 6:1–4",
+   "notes": "Jesus on giving in secret: 'Take heed that you do not do your charitable deeds before men, to be seen by them' (6:1); do not sound a trumpet as the hypocrites do (6:2); 'do not let your left hand know what your right hand is doing' (6:3); 'your Father who sees in secret will Himself reward you openly' (6:4). Jesus' words exact NKJV, verified on bible.com before use. Holds together with 5:16 (q102: let your light shine so the Father is glorified): the difference is who gets the glory; say so in one labelled line. Biblical world only: a street or synagogue court in a Galilean town (a new or re-dressed set; not the hill three days running), a trumpet-blower and a quiet giver as Jesus' own picture; no modern scene. God the Father never shown.",
+   "story": "A man lifts a trumpet in the street before he drops one coin in a beggar's bowl."
   }
  ]
 }

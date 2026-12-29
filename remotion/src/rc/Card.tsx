@@ -11,7 +11,7 @@ import {useThree} from '@react-three/fiber';
 
 export type CardLook = {skin: string; robe: string; robe2?: string; sash?: string; mantle?: string; hood?: string; cloth?: string; band?: string;
   hair?: string; hairStyle?: 'none' | 'short' | 'long' | 'curly'; beard?: string; beardStyle?: 'none' | 'short' | 'full' | 'long'; brow?: string;
-  build?: 'adult' | 'stout' | 'kid' | 'tall'; turban?: string; trim?: string; veil?: string; seed?: number; quirk?: boolean};
+  build?: 'adult' | 'stout' | 'kid' | 'tall'; turban?: string; trim?: string; veil?: string; seed?: number; quirk?: boolean; /** q101: a gently rounded front (Hagar, Genesis 16:4) */ belly?: boolean};
 export const CARDS: Record<string, CardLook> = {
   jesus: {skin: '#f1c9a0', robe: '#f7f1e4', sash: '#c49a3c', mantle: '#2f63b0', hair: '#6a4226', hairStyle: 'long', beard: '#6a4226', beardStyle: 'short', build: 'tall', seed: 3},
   judas: {skin: '#e2b088', robe: '#6e5a44', robe2: '#4a3c2e', sash: '#9a2c22', hood: '#54443a', hair: '#1e140e', hairStyle: 'curly', beard: '#1e140e', beardStyle: 'short', seed: 11, quirk: true},
@@ -57,6 +57,8 @@ export const CARDS: Record<string, CardLook> = {
   strongman: {skin: '#d6a074', robe: '#8a2e22', sash: '#3a2a1a', hair: '#1e140e', hairStyle: 'short', beard: '#1e140e', beardStyle: 'short', build: 'tall', seed: 91},
   winner: {skin: '#e6ba8e', robe: '#f0e8d8', sash: '#3a8a4a', hair: '#5a3420', hairStyle: 'curly', band: '#3a8a4a', build: 'adult', seed: 93},
   woman: {skin: '#ecbe94', robe: '#7a5a8a', sash: '#c8a050', veil: '#ece0c8', seed: 27},
+  // q101 (29 Dec 2026, Genesis 16): Hagar, Sarai's Egyptian maid: warm brown skin, a plain undyed linen dress with a cord belt, a flax headscarf; with child (verse 4)
+  hagar: {skin: '#c08c60', robe: '#ece2c8', sash: '#8a5e3a', veil: '#cdb688', brow: '#2a1a12', build: 'adult', belly: true, seed: 97},
 };
 CARDS.priest = CARDS.priest2; // the chief priest who speaks in Matthew 27:4 (same face as priest2, own mouth track "priest")
 const INK = '#241726';
@@ -67,7 +69,7 @@ const SH_SKIN: [number, number, number] = [0.96, 0.84, 0.82], SH_CLOTH: [number,
 const hh = (i: number) => { const x = Math.sin(i * 91.7 + 13.3) * 43758.5453; return x - Math.floor(x); };
 
 export type CardProps = {who: string; p: [number, number, number]; rot?: number; f: number; pose?: string; arms?: string; armBlend?: [string, number];
-  emo?: string; emo2?: string; mixT?: number; talkO?: number; shape?: string; headPitch?: number; headYaw?: number; holds?: string; s?: number; id?: string; tint?: string; lean?: number; gaze?: [number, number]; dist?: number};
+  emo?: string; emo2?: string; mixT?: number; talkO?: number; shape?: string; headPitch?: number; headYaw?: number; holds?: string; s?: number; id?: string; tint?: string; lean?: number; gaze?: [number, number]; dist?: number; tears?: number; /** q102: brightness 0..1 (a dark room) */ dim?: number};
 
 type Pt = [number, number];
 // superellipse blob with crown/jaw exponents, egg taper, asymmetry, rotation and a little hand-drawn wobble
@@ -109,10 +111,13 @@ const ARMS: Record<string, [number, number, number, number, number, number]> = {
   down: [10, 24, 0.96, 10, 24, 0.96], open: [58, -30, 0.95, 58, -30, 0.95], pray: [-22, 70, 0.6, -22, 70, 0.6], reach: [80, -10, 1, 12, 6, 1], bless: [150, -40, 0.85, 12, 6, 1],
   heart: [-35, 80, 0.62, 12, 6, 1], gesture: [48, 40, 0.8, 10, 6, 1], swing: [10, 6, 1, 10, 6, 1], offer: [40, 30, 0.82, 40, 30, 0.82], point: [95, 0, 1, 12, 6, 1],
   clutch: [-24, 80, 0.55, -24, 80, 0.55], gather: [32, 12, 0.95, 26, 14, 0.95], hold: [26, 40, 0.75, 10, 6, 1], fist: [70, 40, 0.8, 10, 6, 1],
+  taste: [-150, -60, 0.5, 10, 24, 0.96], // q102: the near hand lifted to the mouth
+  toward: [40, -10, 1, 30, -8, 0.95], // q102: both hands held out and down, toward people sitting below
+  extend: [66, -8, 1, 14, 10, 0.98], // q102: the near hand held out and a little down, toward people sitting lower
 };
 const lerpA = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t);
 // facial expression set (our names -> drawing recipe)
-const EXPR: Record<string, string> = {neutral: 'neutral', stern: 'stern', joy: 'grin', sad: 'sad', anxious: 'nervous', surprised: 'shock', compassion: 'smile', love: 'smile_closed', confident: 'smile', reverent: 'closed'};
+const EXPR: Record<string, string> = {neutral: 'neutral', stern: 'stern', joy: 'grin', sad: 'sad', anxious: 'nervous', surprised: 'shock', compassion: 'smile', love: 'smile_closed', confident: 'smile', reverent: 'closed', attentive: 'open' /* q102: open-eyed listening, plain mouth */, wide: 'wide' /* q102: wide eyes, mouth closed */, awe: 'awe' /* q101: wide eyes, a small round mouth */};
 
 function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: number, side: boolean) {
   const W0 = 600, H0 = 1000; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W0, H0);
@@ -122,7 +127,7 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   const robeLen = build === 'kid' ? 0.85 : build === 'stout' ? 1.95 : build === 'tall' ? 2.12 : 2.0; // chin -> hem (robes are long)
   const legLen = build === 'kid' ? 0.6 : 0.5;
   const tw = (build === 'stout' ? 0.98 : 0.86) * W; // robe torso width
-  const sit = o.pose === 'sit', kneel = o.pose === 'kneel';
+  const sitg = o.pose === 'sitg', sit = o.pose === 'sit' || sitg, kneel = o.pose === 'kneel'; // 'sit' = on a seat (legs forward); q102 'sitg' = on the ground, cross-legged
   const walk = o.pose === 'walk' || o.pose === 'run';
   // walk cycle from the distance walked (feet plant), 2 steps per cycle, about 0.62 m per step
   const ph = walk ? ((o.dist ?? f * 0.045) / 1.24) * Math.PI * 2 : 0;
@@ -131,13 +136,13 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   const squash = walk ? 1 + 0.035 * (Math.abs(Math.sin(ph)) - 0.5) : 1; // a touch wider on contact, taller on the passing step
   const soleY = 975, total = (robeLen + legLen + 1) * HH;
   let crown = soleY - total + bob;
-  if (sit) crown += 0.85 * HH; if (kneel) crown += 0.55 * HH;
+  if (sit) crown += sitg ? (robeLen + legLen - 1.28) * HH : 0.85 * HH; if (kneel) crown += 0.55 * HH;
   const breathe = walk ? 0 : Math.sin(f / 26 + seed) * 1.6;
   const cx = W0 / 2 + face * 0, tilt = ((hh(seed) - 0.5) * 8 + (o.headYaw ?? 0) * 6 * face + (L.quirk ? 2 : 0)) * Math.PI / 180;
   const sh0 = o.shape ? o.shape[1] : 'X', talkBob = sh0 === 'D' ? 3 : sh0 === 'C' ? 2 : 0;
   const hx = cx + (side ? face * 6 * u : 0), hy = crown + b + breathe * 0.5 + talkBob + (o.headPitch ?? 0) * 30;
   const chin = crown + HH + breathe * 0.3;
-  const hemY = Math.min(soleY - 6, chin + robeLen * HH * (sit ? 0.62 : kneel ? 0.8 : 1));
+  const hemY = Math.min(soleY - 6, chin + robeLen * HH * (sitg ? 1.06 / robeLen : sit ? 0.62 : kneel ? 0.8 : 1));
   const light: Pt = [-0.55, -0.75]; // key light from upper left (canvas), thick ink lands bottom right
   const w0 = 5 * u;
   // side view: forward lean that dips on each contact; front view: weight shifts over the standing foot each step
@@ -147,7 +152,7 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   // ---------- legs + feet (short below the robe hem) ----------
   const legC = mix(L.robe2 ?? L.robe, INK, 0.6);
   if (!kneel) {
-    if (sit) { for (const sx of [-1, 1]) { stroke(g, [[cx + sx * 15 * u, hemY - 10], [cx + sx * 20 * u + face * 18 * u, hemY + 30], [cx + sx * 22 * u + face * 22 * u, soleY - 30]], 5.8 * u, legC);
+    if (sitg) { /* legs are folded under the lap, drawn after the robe */ } else if (sit) { for (const sx of [-1, 1]) { stroke(g, [[cx + sx * 15 * u, hemY - 10], [cx + sx * 20 * u + face * 18 * u, hemY + 30], [cx + sx * 22 * u + face * 22 * u, soleY - 30]], 5.8 * u, legC);
         stroke(g, [[cx + sx * 22 * u + face * 22 * u, soleY - 28], [cx + sx * 22 * u + face * 34 * u, soleY - 28]], 7.5 * u); } }
     else if (side) { for (const k of [0, 1]) { const q = ph + k * Math.PI, sw = walk ? Math.sin(q) : 0, lift = walk ? Math.max(0, Math.cos(q)) : 0;
         const hip: Pt = [cx, hemY - 20], foot: Pt = [cx + face * sw * 26 * u, soleY - lift * 16 * u], knee: Pt = [(hip[0] + foot[0]) / 2 + face * lift * 9 * u, (hip[1] + foot[1]) / 2 - lift * 6 * u];
@@ -176,11 +181,13 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
     g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(mid[0], mid[1], hand[0], hand[1]); g.lineWidth = 5.2 * u + 6; g.strokeStyle = INK; g.stroke(); g.lineWidth = 5.2 * u; g.strokeStyle = armC; g.stroke(); g.restore();
     dot(g, hand[0], hand[1], 5.5 * u); return hand;
   };
+  if (o.holds === 'bundle' || o.holds === 'bundleB') { const B = blob(cx - face * 0.46 * tw, chin + 0.34 * HH, 0.3 * tw, 0.26 * HH, {nTop: 2.2, nBot: 2.6, egg: 0.1, asym: 0, rot: -face * 0.3, seed: seed + 12, noise: 0.02}); inked(g, B, '#b4905e', SH_CLOTH, w0 * 0.8, 0.3 * tw, light, {spread: 0.4}); stroke(g, [[cx - face * 0.5 * tw, chin + 0.12 * HH], [cx - face * 0.42 * tw, chin + 0.2 * HH]], 3 * u, '#6a4a2e'); } // q101: a cloth bundle carried on the back
   // far arm behind the body
   const handFar = side ? arm(-1, A[3], A[4], A[5], -swing) : arm(-face, A[3], A[4], A[5], -swing);
   // ---------- robe torso (bean) ----------
   const ta = tw / 2 / 1.06, tb = (hemY - (chin - 0.25 * HH)) / 2, tcy = (chin - 0.25 * HH + hemY) / 2;
   g.save(); g.translate(cx, chin); g.transform(squash, 0, hemK, 1, 0, 0); g.translate(-cx, -chin);
+  if (L.belly && o.holds === 'bundleB') { const BB = blob(cx + face * (side ? 0.32 : 0.4) * tw, chin + 1.12 * HH, 0.25 * tw, 0.3 * HH, {nTop: 2.1, nBot: 2.3, egg: 0, asym: 0, rot: 0, seed: seed + 14, noise: 0.004}); inked(g, BB, L.robe, SH_CLOTH, w0, 0.2 * tw, light, {spread: 0.5}); } // q101 rework: holds 'bundleB' = the bundle plus a rounded front that shows in the silhouette (hook shots only)
   const T = blob(cx + (side ? face * 2 * u : 0), tcy, side ? ta * 0.72 : ta, tb, {nTop: 2.2, nBot: sit ? 3.2 : 3.8, egg: 0.16, asym: 0.04 * face, rot: 0, seed: seed + 4, noise: 0.004});
   inked(g, T, L.robe, SH_CLOTH, w0, ta, light, {spread: 0.55, clip: (gg) => {
     path(gg, T); gg.clip();
@@ -192,6 +199,7 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
       gg.fillStyle = 'rgba(0,0,0,0.12)'; gg.fill(); }
     if (L.sash) { const sy = chin + 0.62 * HH; gg.fillStyle = L.sash; gg.fillRect(cx - tw, sy, 2 * tw, 0.12 * HH); gg.strokeStyle = INK; gg.lineWidth = 1.6 * u; gg.strokeRect(cx - tw - 4, sy, 2 * tw + 8, 0.12 * HH);
       gg.fillStyle = mix(L.sash, INK, 0.2); gg.beginPath(); gg.moveTo(cx + face * 0.18 * tw, sy + 0.12 * HH); gg.lineTo(cx + face * 0.24 * tw, sy + 0.42 * HH); gg.lineTo(cx + face * 0.12 * tw, sy + 0.4 * HH); gg.closePath(); gg.fill(); }
+    if (L.belly) { const by = chin + 1.1 * HH, bx = cx + face * 0.14 * tw; gg.fillStyle = 'rgba(255,255,255,0.16)'; gg.beginPath(); gg.ellipse(bx, by, 0.36 * tw, 0.3 * HH, 0, 0, Math.PI * 2); gg.fill(); gg.strokeStyle = 'rgba(36,23,38,0.45)'; gg.lineWidth = 1.8 * u; gg.beginPath(); gg.ellipse(bx, by, 0.36 * tw, 0.3 * HH, 0, face > 0 ? -0.5 : Math.PI * 0.45, face > 0 ? Math.PI * 0.55 : Math.PI + 0.5); gg.stroke(); }
     // two soft fold strokes
     gg.strokeStyle = 'rgba(36,23,38,0.35)'; gg.lineWidth = 1.5 * u;
     for (const k of [-0.18, 0.12]) { gg.beginPath(); gg.moveTo(cx + k * tw, chin + 0.9 * HH); gg.quadraticCurveTo(cx + k * tw * 1.3, (chin + hemY) / 2 + 0.6 * HH, cx + k * tw * 1.5, hemY); gg.stroke(); }
@@ -199,6 +207,15 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   // rim light on the shadow side of the robe
   g.save(); path(g, T); g.clip(); g.translate(-light[0] * 7, -light[1] * 7); path(g, T); g.lineWidth = 4 * u; g.strokeStyle = (globalThis as any).RC_RIM ?? 'rgba(255,236,214,0.0)'; g.stroke(); g.restore();
   g.restore(); // end robe sway
+  if (sitg) { // q102 (29 Dec 2026): sitting on the ground, legs crossed under the robe: a wide lap with the knees out and one foot showing
+    const ly = soleY - 0.16 * HH, la = tw * 0.84, lb = 0.2 * HH;
+    const Lp = blob(cx, ly, la, lb, {nTop: 2.6, nBot: 3.4, egg: 0.1, asym: 0.03 * face, rot: 0, seed: seed + 14, noise: 0.006});
+    inked(g, Lp, mul(L.robe, [0.93, 0.93, 0.95]), SH_CLOTH, w0 * 0.9, la, light, {spread: 0.5});
+    g.save(); path(g, Lp); g.clip(); g.strokeStyle = 'rgba(36,23,38,0.4)'; g.lineWidth = 1.8 * u;
+    g.beginPath(); g.moveTo(cx - la * 0.75, ly - lb * 0.2); g.quadraticCurveTo(cx, ly + lb * 0.55, cx + la * 0.5, ly - lb * 0.5); g.stroke();
+    g.beginPath(); g.moveTo(cx + la * 0.75, ly - lb * 0.1); g.quadraticCurveTo(cx + la * 0.2, ly + lb * 0.3, cx - la * 0.2, ly - lb * 0.4); g.stroke(); g.restore();
+    stroke(g, [[cx - face * la * 0.42, soleY - 0.035 * HH], [cx - face * la * 0.2, soleY - 0.03 * HH]], 7.5 * u);
+  }
   // ---------- hood / veil / long hair behind the head ----------
   if (L.hood || L.veil) { const c = (L.hood ?? L.veil)!; const P = blob(hx, hy + 0.16 * HH, a * 1.16, b * 1.12, {nTop: 1.9, nBot: 2.0, egg: -0.05, asym: 0.04 * face, rot: tilt, seed: seed + 9});
     inked(g, P, c, SH_CLOTH, w0 * 0.9, a, light, {spread: 0.4}); g.beginPath(); g.moveTo(hx - a * 1.05, hy + 0.3 * HH); g.lineTo(hx - a * 0.85, chin + 0.3 * HH); g.lineTo(hx + a * 0.85, chin + 0.3 * HH); g.lineTo(hx + a * 1.05, hy + 0.3 * HH); g.closePath(); g.fillStyle = mul(c, SH_CLOTH); g.fill(); g.lineWidth = w0 * 0.55; g.strokeStyle = INK; g.stroke(); }
@@ -247,18 +264,19 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   for (const k of ks) {
     const [x, y] = fx(eyeX(k) + look * 4 * u, eyeY + lookY * 3 * u);
     if (lid >= 1 || ex === 'closed') stroke(g, [[x - 8 * u, y + 1 * u], [x, y + 3 * u], [x + 8 * u, y + 1 * u]], 3.8 * u);
-    else if (ex === 'shock') { ell(g, x, y, 11 * u, 11 * u * (1 - lid * 0.6), '#ffffff'); g.lineWidth = 3 * u; g.strokeStyle = INK; g.stroke(); dot(g, x + look * 3 * u, y + lookY * 2 * u, 3 * u); }
+    else if (ex === 'shock' || ex === 'awe' || ex === 'wide') { ell(g, x, y, 11 * u, 11 * u * (1 - lid * 0.6), '#ffffff'); g.lineWidth = 3 * u; g.strokeStyle = INK; g.stroke(); dot(g, x + look * 3 * u, y + lookY * 2 * u, 3 * u); }
     else if (ex === 'grin' || ex === 'smile_closed') stroke(g, [[x - 8 * u, y + 2 * u], [x, y - 4 * u], [x + 8 * u, y + 2 * u]], 3.8 * u);
-    else if (ex === 'smile' || ex === 'sad') { ell(g, x, y, 3.8 * u, 5.5 * u * (1 - lid * 0.85), INK); }
+    else if (ex === 'smile' || ex === 'sad' || ex === 'open') { ell(g, x, y, 3.8 * u, 5.5 * u * (1 - lid * 0.85), INK); }
     else if (ex === 'nervous') { ell(g, x, y, 3 * u, 4.5 * u * (1 - lid * 0.85), INK); }
     else { // lidded deadpan: lid line plus a dark half-disc under it
       const ly = y - 1 * u; g.save(); g.beginPath(); g.rect(x - 10 * u, ly, 20 * u, 10 * u); g.clip(); ell(g, x, ly, 7 * u, 6 * u * (1 - lid * 0.85), INK); g.restore();
       stroke(g, [[x - 9 * u, ly], [x + 9 * u, ly]], 3.8 * u); }
   }
   // brows per expression ([inner, outer] offsets in u, + = down)
-  const BR: Record<string, [number, number]> = {neutral: [0, -1], stern: [3, -2], grin: [-3, -3], nervous: [-3, 2], shock: [-7, -7], smile: [-1, 0], smile_closed: [0, -1], sad: [-4, 3], closed: [-1, 0]};
+  const BR: Record<string, [number, number]> = {neutral: [0, -1], stern: [3, -2], grin: [-3, -3], nervous: [-3, 2], shock: [-7, -7], wide: [-7, -7], awe: [-6, -5], smile: [-1, 0], smile_closed: [0, -1], sad: [-4, 3], closed: [-1, 0], open: [-3, -3]};
   const br = BR[ex] ?? BR.neutral; for (const k of ks) brow(k, br[0], br[1]);
   if (ex === 'nervous' && (f % 90) < 70) { const [x, y] = fx(hx - face * 30 * u, hy - 26 * u); g.beginPath(); g.moveTo(x, y - 6 * u); g.quadraticCurveTo(x + 4 * u, y + 2 * u, x, y + 4 * u); g.quadraticCurveTo(x - 4 * u, y + 2 * u, x, y - 6 * u); g.fillStyle = '#9fd4ff'; g.fill(); g.lineWidth = 1.2 * u; g.strokeStyle = INK; g.stroke(); }
+  if ((o.tears ?? 0) > 0) for (const k of ks) { const sl = ((f * 0.3 + (k > 0 ? 5 : 0)) % 14) * u, [x, y] = fx(eyeX(k) + (side ? 0 : k * 2 * u), eyeY + 10 * u + sl); g.save(); g.globalAlpha = Math.min(1, o.tears!) * (1 - sl / (15 * u)); g.beginPath(); g.moveTo(x, y - 6 * u); g.quadraticCurveTo(x + 4 * u, y + 2 * u, x, y + 4 * u); g.quadraticCurveTo(x - 4 * u, y + 2 * u, x, y - 6 * u); g.fillStyle = '#9fd4ff'; g.fill(); g.lineWidth = 1.2 * u; g.strokeStyle = INK; g.stroke(); g.restore(); } // q101: tears (Act.tears)
   if (side) { const [nx, ny] = fx(hx + face * 44 * u, hy + 4 * u); stroke(g, [[nx, ny], [nx + face * 3 * u, ny + 5 * u], [nx - face * 1 * u, ny + 6 * u]], 3 * u); }
   // mouth: lip sync shape when speaking, else the expression mouth
   const [mx, my] = fx(side ? hx + face * 30 * u : hx + face * 8 * u, hy + 20 * u);
@@ -276,6 +294,7 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   } else {
     if (ex === 'grin') openM(24, 8, true, false);
     else if (ex === 'shock') openM(18, 22, false, true);
+    else if (ex === 'awe') openM(10, 9, false);
     else if (ex === 'stern') { g.beginPath(); g.moveTo(mx - 7 * u, my + 2 * u); g.quadraticCurveTo(mx, my - 2.5 * u, mx + 7 * u, my + 2 * u); g.lineWidth = 4 * u; g.strokeStyle = INK; g.stroke(); }
     else if (ex === 'nervous') stroke(g, [[mx - 9 * u, my], [mx - 4.5 * u, my - 1.5 * u], [mx, my], [mx + 4.5 * u, my + 1.5 * u], [mx + 9 * u, my]], 3.6 * u);
     else if (ex === 'sad') { g.beginPath(); g.moveTo(mx - 7 * u, my + 3 * u); g.quadraticCurveTo(mx, my - 3 * u, mx + 7 * u, my + 3 * u); g.lineWidth = 4 * u; g.strokeStyle = INK; g.stroke(); }
@@ -286,6 +305,7 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   const handNear = side ? arm(1, A[0], A[1], A[2], swing) : arm(face, A[0], A[1], A[2], swing);
   if (o.holds === 'pouch') { const h = handNear; g.beginPath(); g.ellipse(h[0], h[1] + 9 * u, 9 * u, 11 * u, 0, 0, Math.PI * 2); g.fillStyle = '#7a5230'; g.fill(); g.lineWidth = 2.6 * u; g.strokeStyle = INK; g.stroke();
     stroke(g, [[h[0] - 5 * u, h[1] + 1 * u], [h[0] + 5 * u, h[1] + 1 * u]], 2 * u, '#d8b060'); dot(g, h[0], h[1], 5.5 * u); }
+  if (o.holds === 'bundle' || o.holds === 'bundleB') { const h = handNear; g.beginPath(); g.ellipse(h[0] + face * 2 * u, h[1] + 12 * u, 8 * u, 14 * u, face * 0.25, 0, Math.PI * 2); g.fillStyle = '#8a5e3a'; g.fill(); g.lineWidth = 2.6 * u; g.strokeStyle = INK; g.stroke(); stroke(g, [[h[0] - 3 * u, h[1] - 1 * u], [h[0] + 3 * u, h[1] - 1 * u]], 4 * u, '#5a3a22'); dot(g, h[0], h[1], 5.5 * u); } // q101: a water skin in the near hand
   if (o.holds === 'staff') stroke(g, [[handNear[0], handNear[1] - 1.1 * HH], [handNear[0], soleY]], 4 * u, '#7a4b2a');
   void handFar; g.restore();
 }
@@ -308,6 +328,7 @@ export const Card: React.FC<CardProps> = (o) => {
   const fires: [number, number][] = G.RC_FIRES ?? []; let warm = 0;
   for (const [x, z] of fires) { const d = Math.hypot(o.p[0] - x, o.p[2] - z); warm += Math.min(0.32, 1.1 / (d * d + 0.8)); }
   if (warm > 0) { const fl = 0.82 + 0.1 * Math.sin(o.f * 0.9 + o.p[0] * 3) + 0.08 * Math.sin(o.f * 2.3 + o.p[2]); tc.lerp(new THREE.Color('#ffc890'), Math.min(0.4, warm * fl)); }
+  if (o.dim != null) tc.multiplyScalar(Math.max(0, Math.min(1, o.dim))); // q102: a card in a dark room
   const tint = '#' + tc.getHexString();
   return <group position={o.p}>
     <mesh position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 0.55, 1]}><circleGeometry args={[0.36 * (o.s ?? 1), 28]} /><meshBasicMaterial color="#2a1a3a" transparent opacity={0.34} depthWrite={false} /></mesh>

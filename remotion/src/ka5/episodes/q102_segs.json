@@ -1,0 +1,107 @@
+[
+ {
+  "who": "narr_rc",
+  "text": "On a Galilee hillside, Jesus looks at fishermen and calls them salt.",
+  "gap": 0.3,
+  "start": 0.25,
+  "end": 3.796
+ },
+ {
+  "who": "narr_rc",
+  "text": "You see, in Matthew's Gospel, He's just called the meek and the persecuted blessed.",
+  "gap": 0.45,
+  "start": 4.096,
+  "end": 8.218
+ },
+ {
+  "who": "jesus",
+  "text": "\u201cYou are the salt of the earth; but if the salt loses its flavor, how shall it be seasoned?\u201d",
+  "gap": 0.45,
+  "start": 8.668,
+  "end": 14.559
+ },
+ {
+  "who": "narr_rc",
+  "text": "Back then, salt kept food from rotting.",
+  "gap": 0.28,
+  "start": 15.009,
+  "end": 16.719
+ },
+ {
+  "who": "narr_rc",
+  "text": "Salt with no taste, He says, gets thrown out and trampled.",
+  "gap": 0.5,
+  "start": 16.999,
+  "end": 19.961
+ },
+ {
+  "who": "jesus",
+  "text": "\u201cYou are the light of the world.\u201d",
+  "gap": 0.4,
+  "start": 20.461,
+  "end": 22.055
+ },
+ {
+  "who": "narr_rc",
+  "text": "Wait, them?",
+  "gap": 0.4,
+  "start": 22.455,
+  "end": 23.064
+ },
+ {
+  "who": "jesus",
+  "text": "\u201cA city that is set on a hill cannot be hidden.\u201d",
+  "gap": 0.4,
+  "start": 23.464,
+  "end": 26.15
+ },
+ {
+  "who": "jesus",
+  "text": "\u201cNor do they light a lamp and put it under a basket, but on a lampstand, and it gives light to all who are in the house.\u201d",
+  "gap": 0.45,
+  "start": 26.55,
+  "end": 33.898
+ },
+ {
+  "who": "narr_rc",
+  "text": "Nobody lights a lamp to brighten a basket.",
+  "gap": 0.3,
+  "start": 34.348,
+  "end": 36.204
+ },
+ {
+  "who": "narr_rc",
+  "text": "Later, in John's Gospel, He says He is the light of the world.",
+  "gap": 0.5,
+  "start": 36.504,
+  "end": 39.747
+ },
+ {
+  "who": "jesus",
+  "text": "\u201cLet your light so shine before men, that they may see your good works and glorify your Father in heaven.\u201d",
+  "gap": 0.5,
+  "start": 40.247,
+  "end": 46.62
+ },
+ {
+  "who": "narr_rc",
+  "text": "The works get seen, but the Father gets the glory.",
+  "gap": 0.28,
+  "start": 47.12,
+  "end": 49.403
+ },
+ {
+  "who": "narr_rc",
+  "text": "You see, a good lamp shows the room, not itself.",
+  "gap": 0.35,
+  "start": 49.683,
+  "end": 51.94
+ },
+ {
+  "who": "narr_rc",
+  "text": "And the fishermen on that hill? A city nobody can hide.",
+  "gap": 0.3,
+  "start": 52.29,
+  "end": 54.959
+ }
+]

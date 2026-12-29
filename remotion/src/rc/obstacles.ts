@@ -19,7 +19,17 @@ export const OBSTACLES: Record<string, {obs: Ob[]; walls?: {xMin?: number; xMax?
   field: {obs: [{name: "potter's wheel", c: [1.6, 0.6], r: 0.5}, {name: 'broken jar', c: [-2.4, -1.5], r: 0.3}, {name: 'broken jar', c: [2.8, -2.6], r: 0.3}, {name: 'broken jar', c: [-1.2, 2.2], r: 0.3}]},
   camp: {obs: [{name: 'campfire', c: [1.9, -1.1], r: 0.6}, {name: 'tent', c: [-3.4, -3.6], r: 2.6}, {name: 'rock', c: [2.9, 24.4], r: 0.8}, {name: 'water jar', c: [2.7, 0.9], r: 0.3}, {name: 'water jar', c: [-1.4, 2.6], r: 0.3},
     ...[21.6, 23.5, 25.4, 27.2].flatMap((z) => [{name: 'covered bundle W', c: [-1.25, z] as [number, number], r: 0.5}, {name: 'covered bundle E', c: [1.25, z] as [number, number], r: 0.5}])]},
+  spring: {obs: [{name: 'spring pool', c: [-4, 14], r: 1.4}, {name: 'acacia', c: [-9.8, 15.5], r: 0.4}, {name: 'road marker', c: [1.75, 4], r: 0.6}, {name: 'well marker', c: [-1.9, 11.9], r: 0.6},
+    {name: 'crag', c: [-12.6, 21.5], r: 3.8}, {name: 'crag', c: [-9, 25.5], r: 3.0}, {name: 'crag', c: [-15.5, 16.5], r: 2.5}, {name: 'crag', c: [3.2, 27], r: 3.2}, {name: 'rock', c: [-8.4, 12], r: 0.5},
+    {name: 'crag', c: [6.8, -5.5], r: 2.9}, {name: 'rock', c: [9.6, -2.8], r: 1.0}, {name: 'crag', c: [-7.5, -9], r: 2.4}, {name: 'crag', c: [7.4, 17], r: 2.5}, {name: 'rock', c: [5.2, 9.5], r: 0.7}, {name: 'rock', c: [-6.2, 2.2], r: 0.8},
+    {name: 'second well (aside)', c: [60, 30], r: 1.0}, {name: 'awning (aside)', box: [37.2, 42.8, -31.9, -31.1]}]},
   hill: {obs: [{name: 'rock where He sits', c: [0, -14], r: 0.8}, {name: 'rock', c: [-4.6, -17], r: 0.8}, {name: 'rock', c: [5.2, -10], r: 0.6}, {name: 'rock', c: [-6.4, -3], r: 0.6}, {name: 'rock', c: [6.6, 1], r: 0.5}, {name: 'rock', c: [-3.2, 8.4], r: 0.45}]},
+  // q102 (rc/Galilee.tsx). house: the back wall is listed as boxes round the door (x -1.75..-0.85) so people can use the doorway and the camera can stand outside
+  shore: {obs: [{name: 'salt mound', c: [-1.5, -1.9], r: 0.6}, {name: 'SALT jar', c: [-0.35, -1.5], r: 0.3}, {name: 'tasteless jar', c: [2.1, 0.45], r: 0.42}, {name: 'boat on the sand', c: [3.9, -6.6], r: 1.9}, {name: 'fish table', box: [1.45, 2.35, -2.6, -2.0]},
+    ...[[-2.5, -3.9], [-1.55, -4.0], [-0.6, -3.85], [0.5, -3.4], [1.4, -3.9], [-3.3, -3.1]].map((c) => ({name: 'basket', c: c as [number, number], r: 0.32})), {name: 'drying rack', box: [-4.6, -1.2, -6.45, -6.15]}, {name: 'board SALTED FISH', box: [-1.8, 0.0, -5.1, -4.9]}], walls: {zMin: -9}},
+  house: {obs: [{name: 'low table', box: [-0.78, 0.08, -0.85, -0.35]}, {name: 'lampstand', c: [0.85, -0.9], r: 0.2}, {name: 'water jar', c: [2.05, -1.6], r: 0.4}, {name: 'bed mat', box: [-2.3, -1.2, -0.1, 1.9]}, {name: 'grinding stone', c: [1.95, 0.5], r: 0.3},
+    {name: 'back wall', box: [-2.75, -1.75, -2.35, -2.05]}, {name: 'back wall', box: [-0.85, 2.75, -2.35, -2.05]}, {name: 'side wall W', box: [-2.75, -2.45, -2.35, 2.55]}, {name: 'side wall E', box: [2.45, 2.75, -2.35, 2.55]}]},
+  hilltown: {obs: [{name: 'boat', c: [-0.9, -3.2], r: 0.2}, {name: 'near house', box: [0.7, 3.9, 4.85, 5.15]}], walls: {zMin: -17}},
   jstreet: {obs: [
     {name: 'jar+crate', c: [-1.45, 5.1], r: 0.55}, {name: 'jar+crate', c: [1.7, -5.9], r: 0.55}, {name: 'jar+crate', c: [-1.3, -13.9], r: 0.55},
   ], walls: {xMin: -1.9, xMax: 1.9}},

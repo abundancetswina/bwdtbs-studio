@@ -1,0 +1,191 @@
+{
+ "mood": "bittersweet",
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "NOBODY SAID",
+   "#ffffff",
+   -1.0
+  ],
+  [
+   "HER NAME.",
+   "#ffcf4a",
+   -1.0
+  ]
+ ],
+ "hook_until": 2.9,
+ "hook_y": 200,
+ "hook_scale": 0.92,
+ "badges": [
+  [
+   7.2,
+   11.45,
+   "GENESIS 16:3"
+  ],
+  [
+   11.6,
+   13.6,
+   "GENESIS 16:4"
+  ],
+  [
+   13.75,
+   16.85,
+   "GENESIS 16:5-6"
+  ],
+  [
+   17.0,
+   20.0,
+   "GENESIS 16:6"
+  ],
+  [
+   20.25,
+   22.95,
+   "GENESIS 16:7"
+  ],
+  [
+   23.3,
+   26.85,
+   "GENESIS 16:8"
+  ],
+  [
+   27.1,
+   30.0,
+   "GENESIS 16:2, 5-6",
+   1345
+  ],
+  [
+   30.3,
+   33.05,
+   "GENESIS 16:8"
+  ],
+  [
+   33.3,
+   36.0,
+   "GENESIS 16:9"
+  ],
+  [
+   36.0,
+   36.9,
+   "GENESIS 16:9",
+   250
+  ],
+  [
+   37.15,
+   39.98,
+   "GENESIS 16:10"
+  ],
+  [
+   40.1,
+   42.2,
+   "GENESIS 16:11",
+   1345
+  ],
+  [
+   42.2,
+   43.4,
+   "GENESIS 16:11"
+  ],
+  [
+   43.4,
+   44.5,
+   "GENESIS 16:11",
+   250
+  ],
+  [
+   44.8,
+   47.47,
+   "GENESIS 16:13"
+  ],
+  [
+   47.47,
+   49.8,
+   "GENESIS 16:13",
+   250
+  ],
+  [
+   50.1,
+   52.83,
+   "MANY CHRISTIANS SEE"
+  ],
+  [
+   52.83,
+   54.25,
+   "MANY CHRISTIANS SEE",
+   1345
+  ],
+  [
+   54.45,
+   56.95,
+   "GENESIS 16:14"
+  ]
+ ],
+ "gold": [
+  "ABRAM",
+  "ANGEL",
+  "COUNT",
+  "DESCENDANTS",
+  "GENESIS",
+  "GOD",
+  "HAGAR",
+  "HEARD",
+  "HEARS",
+  "HIM",
+  "ISHMAEL",
+  "JESUS",
+  "LORD",
+  "MAID",
+  "NAME",
+  "PROMISE",
+  "RETURN",
+  "SARAI",
+  "SEEN",
+  "SEES",
+  "SON",
+  "SPRING",
+  "WAIT",
+  "WELL",
+  "WILDERNESS",
+  "YOU-ARE-THE-GOD-WHO-SEES"
+ ],
+ "question": [
+  57.2,
+  60.5,
+  "WHEN DID YOU MOST NEED|TO KNOW THAT GOD SEES YOU?"
+ ],
+ "question_y": 230,
+ "follow": 99,
+ "sfx": {},
+ "cap_y": [
+  [
+   27.0,
+   30.2,
+   1430
+  ],
+  [
+   36.0,
+   36.95,
+   1445
+  ],
+  [
+   40.0,
+   42.2,
+   1430
+  ],
+  [
+   43.4,
+   44.6,
+   1430
+  ],
+  [
+   47.47,
+   48.67,
+   1430
+  ],
+  [
+   52.83,
+   54.3,
+   1430
+  ]
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "format": "RC",
+ "look": "rc-card",
+ "episode": "remotion/src/ka5/episodes/q102.ts",
+ "id": "q102",
+ "slug": "matthew-5-salt-and-light",
+ "name": "He Called Fishermen the Light of the World",
+ "mood": "hopeful",
+ "lines": [
+  {
+   "who": "narr_rc",
+   "text": "On a Galilee hillside, Jesus looks at fishermen and calls them salt.",
+   "gap": 0.3
+  },
+  {
+   "who": "narr_rc",
+   "text": "You see, in Matthew's Gospel, He's just called the meek and the persecuted blessed.",
+   "gap": 0.45
+  },
+  {
+   "who": "jesus",
+   "text": "“You are the salt of the earth; but if the salt loses its flavor, how shall it be seasoned?”",
+   "gap": 0.45
+  },
+  {
+   "who": "narr_rc",
+   "text": "Back then, salt kept food from rotting.",
+   "gap": 0.28
+  },
+  {
+   "who": "narr_rc",
+   "text": "Salt with no taste, He says, gets thrown out and trampled.",
+   "gap": 0.5
+  },
+  {
+   "who": "jesus",
+   "text": "“You are the light of the world.”",
+   "gap": 0.4
+  },
+  {
+   "who": "narr_rc",
+   "text": "Wait, them?",
+   "gap": 0.4
+  },
+  {
+   "who": "jesus",
+   "text": "“A city that is set on a hill cannot be hidden.”",
+   "gap": 0.4
+  },
+  {
+   "who": "jesus",
+   "text": "“Nor do they light a lamp and put it under a basket, but on a lampstand, and it gives light to all who are in the house.”",
+   "gap": 0.45
+  },
+  {
+   "who": "narr_rc",
+   "text": "Nobody lights a lamp to brighten a basket.",
+   "gap": 0.3
+  },
+  {
+   "who": "narr_rc",
+   "text": "Later, in John's Gospel, He says He is the light of the world.",
+   "gap": 0.5
+  },
+  {
+   "who": "jesus",
+   "text": "“Let your light so shine before men, that they may see your good works and glorify your Father in heaven.”",
+   "gap": 0.5
+  },
+  {
+   "who": "narr_rc",
+   "text": "The works get seen, but the Father gets the glory.",
+   "gap": 0.28
+  },
+  {
+   "who": "narr_rc",
+   "text": "You see, a good lamp shows the room, not itself.",
+   "gap": 0.35
+  },
+  {
+   "who": "narr_rc",
+   "text": "And the fishermen on that hill? A city nobody can hide.",
+   "gap": 0.3
+  }
+ ],
+ "post": {
+  "yt_title": "Jesus Called Fishermen the Light of the World #shorts",
+  "yt_desc": "He looked at fishermen and called them salt, then the light of the world.\n\nSalt and light: Jesus' Sermon on the Mount continues in Matthew's Gospel, right after the Beatitudes.\n\n“You are the salt of the earth; but if the salt loses its flavor, how shall it be seasoned?” (Matthew 5:13 NKJV)\n“You are the light of the world. A city that is set on a hill cannot be hidden.” (Matthew 5:14 NKJV)\n“Nor do they light a lamp and put it under a basket, but on a lampstand, and it gives light to all who are in the house.” (Matthew 5:15 NKJV)\n“Let your light so shine before men, that they may see your good works and glorify your Father in heaven.” (Matthew 5:16 NKJV)\n\nBack then, salt kept food from rotting. And the light is meant to be seen, but the glory goes to the Father, not to the lamp. Later, in John's Gospel, Jesus, God the Son, says He Himself is the light of the world (John 8:12).\n\nThe salting place, the woman with the lamp, the bread at the door and the town at night are our pictures of His words, not events in the passage.\n\nLampstand or basket: where is your lamp today? 👇\n\nThe life of Jesus, in order. Next: not to destroy, but to fulfill.\n\n📖 Matthew 5:13-16 · John 8:12 (NKJV)\n🎵 Music: \"Resolutions\" by Scott Buckley (scottbuckley.com.au), CC BY 4.0\nSound effects: Oculus Audio Pack (Meta), CC BY 4.0.\nEvery Scripture quote checked word for word against the NKJV.\n\n#ButWhatDoesTheBibleSay #Jesus #Bible #shorts",
+  "tiktok": "He looked at fishermen and called them the light of the world 💡\nLampstand or basket: where is your lamp today? 👇\n\nSalt and light, from Jesus' Sermon on the Mount in Matthew 5: you are the salt of the earth, you are the light of the world. Nobody lights a lamp to hide it under a basket.\n\n📖 Matthew 5:13-16 · John 8:12 (NKJV)\n#ButWhatDoesTheBibleSay #Jesus #Bible #SermonOnTheMount #ChristianTikTok\n\n🎵 Music: \"Resolutions\" by Scott Buckley (scottbuckley.com.au), CC BY 4.0\nSound effects: Oculus Audio Pack (Meta), CC BY 4.0.\nEvery Scripture quote checked word for word against the NKJV.",
+  "instagram": "He looked at fishermen and called them the light of the world 💡\nLampstand or basket: where is your lamp today? 👇\n\nSalt and light, from Jesus' Sermon on the Mount in Matthew 5. He says it to ordinary people on a hillside: you are the salt of the earth, you are the light of the world. The works get seen, and the Father gets the glory. The life of Jesus in order, one story at a time.\n\n📖 Matthew 5:13-16 · John 8:12 (NKJV)\n#ButWhatDoesTheBibleSay #Jesus #Bible #SermonOnTheMount #ChristianReels\n\n🎵 Music: \"Resolutions\" by Scott Buckley (scottbuckley.com.au), CC BY 4.0\nSound effects: Oculus Audio Pack (Meta), CC BY 4.0.\nEvery Scripture quote checked word for word against the NKJV.",
+  "pinned": "Lampstand or basket: where is your lamp today? 👇",
+  "hook_formula": "3 paradox / irony (fishermen called the light of the world)",
+  "notes": "RC card look. Free Kokoro voices: narr_rc (am_puck 1.06), jesus (am_michael 0.94; Matthew 5:13a, 5:14a, 5:14b, 5:15, 5:16 only, exact). Music Resolutions (offset 150). References on screen only. Bible check of the script: FIX, 4 required fixes applied (line 1 'fishermen' only, no farmers; no nets (Matthew 4:20); the John 8:12 line is a plain portrait, not the Galilee rock; 'A PICTURE' label on the application) + 1 optional (last line as a question). Quotes verified on bible.com NKJV (version 114)."
+ }
+}

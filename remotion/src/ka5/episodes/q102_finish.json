@@ -1,0 +1,121 @@
+{
+ "mood": "hopeful",
+ "music_offset": 150,
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "HE CALLED FISHERMEN",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "SALT.",
+   "#ffcf4a",
+   0.0
+  ]
+ ],
+ "hook_until": 2.6,
+ "hook_y": 60,
+ "hook_scale": 0.6,
+ "badges": [
+  [
+   4.1,
+   5.53,
+   "MATTHEW 5:5, 10",
+   230
+  ],
+  [
+   5.53,
+   8.2,
+   "MATTHEW 5:5, 10"
+  ],
+  [
+   8.67,
+   14.56,
+   "MATTHEW 5:13"
+  ],
+  [
+   17.0,
+   19.96,
+   "MATTHEW 5:13"
+  ],
+  [
+   20.46,
+   21.67,
+   "MATTHEW 5:14"
+  ],
+  [
+   21.67,
+   22.06,
+   "MATTHEW 5:14",
+   1470
+  ],
+  [
+   23.46,
+   25.6,
+   "MATTHEW 5:14",
+   460
+  ],
+  [
+   25.6,
+   26.15,
+   "MATTHEW 5:14"
+  ],
+  [
+   26.55,
+   33.9,
+   "MATTHEW 5:15"
+  ],
+  [
+   36.5,
+   39.75,
+   "JOHN 8:12"
+  ],
+  [
+   40.25,
+   46.62,
+   "MATTHEW 5:16"
+  ]
+ ],
+ "gold": [
+  "SALT",
+  "LIGHT",
+  "WORLD",
+  "EARTH",
+  "CITY",
+  "HILL",
+  "LAMP",
+  "LAMPSTAND",
+  "BASKET",
+  "FATHER",
+  "HEAVEN",
+  "GLORY",
+  "FISHERMEN",
+  "JESUS",
+  "HOUSE",
+  "WORKS",
+  "FLAVOR",
+  "THEM"
+ ],
+ "question": [
+  55.3,
+  60.5,
+  "LAMPSTAND OR BASKET:|WHERE IS YOUR LAMP TODAY?"
+ ],
+ "question_y": 230,
+ "follow": 99,
+ "sfx": {},
+ "cap_y": [
+  [
+   3.97,
+   5.53,
+   330
+  ],
+  [
+   23.46,
+   25.6,
+   560
+  ]
+ ]
+}
