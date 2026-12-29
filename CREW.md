@@ -254,6 +254,8 @@ Reuse the existing scenes in public/lib (library.json) to save usage; build a ne
 
 - ABUNDANCE'S ANSWERS, 29 Dec 2026 (in chat, proposals 10-12): (10) YES to adding real recordings to the sound library, "as many as you need": free CC0 or CC BY recordings only, each listed in remotion/public/sfx/CREDITS.md; water was added the same day (WATRFlow_River for a spring or stream, WATRLap_WaterLapping for the lake shore, water_splash_*, water_flowing); a grain / salt pour is still missing. (11) KEEP BOOKING YouTube Shorts on Buffer as before (TikTok and Instagram first, long videos before Shorts, list any Short without a place). (12) NO to posting Short 2 at 07:00 the next morning: both Shorts post on the day they are made (Short 1 at the first slot at least 20 minutes away, Short 2 at 19:00).
 
+- BUFFER PLACE FOR THE LONG VIDEO (Abundance, 29 Dec 2026, "yep"): while a long video is finished or nearly finished and not yet booked, keep ONE Buffer place free for it; do not fill that place with a waiting YouTube Short. Once the long video is booked, a free place may go to the next waiting Short (q100 first, Thu 14 Jan 15:15).
+
 ## APPROVED 26 DEC 2026 (Abundance: "1 yes 2 yes 3 yeah", ka_docs/rc/PROPOSALS.md)
 1. Pinned comment: every Instagram post gets the comment question as its first comment (Buffer metadata.instagram.firstComment).
    Buffer can't post first comments on TikTok or YouTube; there, put the question as the last caption line, and tell Abundance
