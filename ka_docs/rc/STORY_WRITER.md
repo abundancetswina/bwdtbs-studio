@@ -12,6 +12,15 @@ Output: `work/<ep>/script.md` with 3 title options, the script, the quote list, 
 - Never depict God the Father (light or voice only). Satan is never in human form. No graphic violence.
 - Interpretation is labelled as such ("Many scholars think…"), never stated as Scripture.
 - Old Testament in order; the life of Jesus in order, parables told as stories.
+- Say no more than the text says (29 Dec 2026, from Bible-check fixes that came back on q100, q101 and q102):
+  - A crowd is only who the passage names. Never add trades or groups the text does not give ("fishermen and farmers",
+    a beggar with a bowl). If the passage names nobody, say "the crowd" or "the people on the hill".
+  - Never turn silence into a statement. "Nobody said her name" must be scoped to the speakers and the chapter the text
+    shows: "in this chapter Sarai and Abram never say her name".
+  - A sentence about a named place, well or object claims only what the verse says of it (who named it, what the name
+    means, where it lies). No "still there today", no builder, no owner, unless that verse says so.
+  - Do not give a person an object or an action the text has just taken away or never gave (no nets in their hands
+    after Matthew 4:20).
 
 ## WHAT DECIDES VIEWS (from the Ricks Clips study, 19 videos, S1)
 The idea and the first line decide it, not the craft. Every Short is **a person, a choice, and a twist**.

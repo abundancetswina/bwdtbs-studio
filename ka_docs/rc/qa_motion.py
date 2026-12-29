@@ -40,9 +40,21 @@ R = {'frames': int(n), 'fps': round(fps, 3), 'moving%': round(float(100 * moving
 gate = {k: bool(v) for k, v in {'moving%': R['moving%'] >= 95, 'local%': R['local%'] >= 91, 'dead%': R['dead%'] <= 4.5, 'longest_dead_s': R['longest_dead_s'] <= 0.7,
         'moving_area%': R['moving_area%'] >= 30, 'comp_change_s': R['comp_change_s'] <= 2.2, 'hard_cuts': R['hard_cuts'] <= 2}.items()}
 R['gate'] = gate; R['PASS'] = bool(all(gate.values()))
+# 29 Dec 2026 (improver): PASS above is unchanged (it still counts moving_area and comp_change; whether moving_area is a real gate is
+# PROPOSALS #8, Abundance's call). Added beside it, so nobody has to work it out by hand each day:
+#   PASS_rubric = only the five measures written in EXECUTIVE.md (moving, local, dead, longest dead, hard cuts)
+#   failed      = the names of the measures that are under their bar
+#   advisory    = moving_area with its bar, marked as the measure the series log treats as advisory
+RUBRIC = ['moving%', 'local%', 'dead%', 'longest_dead_s', 'hard_cuts']
+R['PASS_rubric'] = bool(all(gate[k] for k in RUBRIC)); R['failed'] = [k for k, v in gate.items() if not v]
+R['advisory'] = {'moving_area%': {'value': R['moving_area%'], 'bar': 30, 'ok': gate['moving_area%'], 'note': 'not in the EXECUTIVE.md rubric; PROPOSALS #8 open'}}
 R = json.loads(json.dumps(R, default=lambda o: o.item() if hasattr(o, 'item') else str(o)))
-print(json.dumps(R, indent=1))
+# The JSON file and the sheet are written BEFORE anything is printed, and a closed pipe (`| head`) is not an error.
 if A.json: json.dump(R, open(A.json, 'w'), indent=1)
 if A.sheet:
     step = A.every
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', A.video, '-vf', f"fps=1/{step},scale=270:480,drawtext=text='%{{pts\\:hms}}':x=6:y=6:fontcolor=white:fontsize=18:box=1:boxcolor=black@0.6,tile=8x{int(np.ceil(n / fps / step / 8))}:padding=4", '-frames:v', '1', '-q:v', '3', A.sheet], check=True)
+try:
+    print(json.dumps(R, indent=1)); sys.stdout.flush()
+except BrokenPipeError:
+    import os; os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())

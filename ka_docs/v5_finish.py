@@ -14,6 +14,13 @@ from dsp import SR, lp
 RAW, VD, EPTS, CFG, OUT = sys.argv[1:6]
 C = json.load(open(CFG)); segs = json.load(open(f'{VD}/segs.json'))
 FPS, W, H = 30, 1080, 1920
+# 29 Dec 2026 (improver): two executive fixes that came back on three RC Shorts are now the default FOR THE RC LOOK ONLY (an episode is
+# RC when its narrator voice is 'narr_rc'); every other episode renders exactly as before unless its finish.json sets the key.
+#   "hook_pop": false  = hook lines that start at 0 s (or before) are full size from frame 0, no 0.15 s scale-in (RC default; old look: true)
+#   "question_hold": true = a question card whose end is within 0.35 s of the video's end (or after it) stays at full opacity to the
+#                          last frame instead of fading out (RC default; old look: false)
+RC = any(s.get('who') == 'narr_rc' for s in segs)
+HOOK_POP = C.get('hook_pop', not RC); Q_HOLD = C.get('question_hold', RC)
 # 27 Dec 2026 (improver): refuse a raw file that is not 1080x1920. A half-size preview used to be read as garbage frames and gave a
 # silent 15 s file. Also: other keys may now sit between id and frames on a shot line ({id: 's09', cut: true, frames: 47, ...}).
 _p = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', RAW], capture_output=True, text=True).stdout
@@ -126,8 +133,9 @@ def draw(im, t):
     d = ImageDraw.Draw(im)
     if t < C.get('hook_until', 0):  # hook title from frame 0
         for i, (line, col, at) in enumerate(C['hook']):
-            if t >= at: k = min(1, (t - at) / 0.15); text_c(d, C.get('hook_y', 300) + i * int(130 * C.get('hook_scale', 1)), line, int(112 * C.get('hook_scale', 1) * (0.85 + 0.15 * k)), col, 11)
+            if t >= at: k = 1 if (at <= 0 and not HOOK_POP) else min(1, (t - at) / 0.15); text_c(d, C.get('hook_y', 300) + i * int(130 * C.get('hook_scale', 1)), line, int(112 * C.get('hook_scale', 1) * (0.85 + 0.15 * k)), col, 11)
     qs, qe, qt = C.get('question', [0, 0, ''])
+    if Q_HOLD and qe >= DUR - 0.35: qe = DUR + 9
     if qs <= t < qe:
         a = min(1, (t - qs) / 0.3, (qe - t) / 0.3); ov = Image.new('RGBA', im.size); od = ImageDraw.Draw(ov)
         lines = qt.split('|'); hh = 120 * len(lines) + 60
