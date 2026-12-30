@@ -11,7 +11,9 @@ VOICE = {'narr': ('am_fenrir', 1.0), 'ruler': ('am_puck', 1.0), 'jesus': ('am_mi
          # q99 (27 Dec 2026): Abram, an old man (Old Testament Shorts)
          'abram': ('bm_daniel', 0.92),
          # q101 (29 Dec 2026): Hagar (Genesis 16); the Angel of the LORD uses 'angel' (voice only, never a figure)
-         'hagar': ('af_heart', 0.98)}
+         'hagar': ('af_heart', 0.98),
+         # q103 (30 Dec 2026): God's voice in Genesis 17 (voice and light only, never a figure): same voice as the Angel of the LORD
+         'god': ('am_onyx', 0.88)}
 D = os.path.expanduser('~/.cache/kokoro'); k = Kokoro(D + '/kokoro-v1.0.onnx', D + '/voices-v1.0.bin')
 L = json.load(open(sys.argv[1])); out = sys.argv[2]; sr = 24000; t = 0.25; parts = [np.zeros(int(sr * 0.25))]; segs = []
 for ln in L:

@@ -844,22 +844,24 @@
   },
   {
    "n": 103,
-   "title": "Genesis: A New Name, Abraham",
+   "title": "Genesis: He Fell on His Face Laughing (a new name, Abraham)",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "lane": "series",
    "passage": "Genesis 17:1–27",
    "notes": "Abram is 99; God says 'I am Almighty God; walk before Me and be blameless' (17:1), renames him Abraham, 'father of many nations' (17:5), Sarai becomes Sarah, covenant sign of circumcision (keep it off screen and described plainly), Isaac promised (17:19-21). Connection: Galatians 3:16/29 the promise to Abraham's Seed fulfilled in Christ - keep interpretive.",
-   "story": "An old man face down in the dust hears a new name spoken over him."
+   "story": "An old man face down in the dust hears a new name spoken over him.",
+   "done": "2026-12-30"
   },
   {
    "n": 104,
-   "title": "Not to destroy, but to fulfill",
+   "title": "Not One Pen-Stroke (not to destroy, but to fulfill)",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "lane": "gospel",
    "passage": "Matthew 5:17–20",
-   "notes": "Jesus: 'Do not think that I came to destroy the Law or the Prophets. I did not come to destroy but to fulfill' (5:17); righteousness exceeding the scribes and Pharisees (5:20). Jesus' words exact. Modern scene: a learner who thinks keeping school rules perfectly is the whole point, until he sees the heart behind them. Avoid any slur on Jewish people; scribes and Pharisees described fairly. [27 Dec 2026: Shorts are biblical only now (STORY_V6.md); drop the modern scene and tell the passage inside the biblical world; a closing question may be spoken over the biblical scene.]"
+   "notes": "Jesus: 'Do not think that I came to destroy the Law or the Prophets. I did not come to destroy but to fulfill' (5:17); righteousness exceeding the scribes and Pharisees (5:20). Jesus' words exact. Modern scene: a learner who thinks keeping school rules perfectly is the whole point, until he sees the heart behind them. Avoid any slur on Jewish people; scribes and Pharisees described fairly. [27 Dec 2026: Shorts are biblical only now (STORY_V6.md); drop the modern scene and tell the passage inside the biblical world; a closing question may be spoken over the biblical scene.]",
+   "done": "2026-12-30"
   },
   {
    "n": 105,
@@ -976,6 +978,25 @@
    "passage": "Matthew 6:1–4",
    "notes": "Jesus on giving in secret: 'Take heed that you do not do your charitable deeds before men, to be seen by them' (6:1); do not sound a trumpet as the hypocrites do (6:2); 'do not let your left hand know what your right hand is doing' (6:3); 'your Father who sees in secret will Himself reward you openly' (6:4). Jesus' words exact NKJV, verified on bible.com before use. Holds together with 5:16 (q102: let your light shine so the Father is glorified): the difference is who gets the glory; say so in one labelled line. Biblical world only: a street or synagogue court in a Galilean town (a new or re-dressed set; not the hill three days running), a trumpet-blower and a quiet giver as Jesus' own picture; no modern scene. God the Father never shown.",
    "story": "A man lifts a trumpet in the street before he drops one coin in a beggar's bowl."
+  },
+  {
+   "n": 117,
+   "title": "Genesis: The LORD Will Provide",
+   "format": "A",
+   "status": "queued",
+   "lane": "series",
+   "passage": "Genesis 22:1–19",
+   "notes": "Added 30 Dec 2026 (Genesis 21:22-34, the treaty at Beersheba, is passed over as a minor scene). God tests Abraham (22:1); Isaac asks 'where is the lamb for a burnt offering?' (22:7); 'God will provide for Himself the lamb' (22:8); the Angel of the LORD stops him (22:11-12); the ram in the thicket (22:13); 'The-LORD-Will-Provide' (22:14). No graphic violence: the knife is never shown raised over the boy in close-up; God and the Angel as voice and light only. The text says God tested Abraham; do not explain God's motives beyond it. Connection: John 1:29 'Behold! The Lamb of God' / Romans 8:32 - keep interpretive and labelled.",
+   "story": "A father and a son climb a mountain with wood and fire, and the boy asks where the lamb is."
+  },
+  {
+   "n": 118,
+   "title": "When you pray: the Lord's Prayer",
+   "format": "A",
+   "status": "queued",
+   "lane": "gospel",
+   "passage": "Matthew 6:5–15",
+   "notes": "Added 30 Dec 2026. After giving in secret (6:1-4): do not pray to be seen (6:5), go into your room and shut the door (6:6), no vain repetitions (6:7-8), then 'Our Father in heaven, Hallowed be Your name...' (6:9-13) and forgiving others (6:14-15). Jesus' words exact NKJV (the NKJV includes the doxology in 6:13). Biblical setting only: street corner, synagogue, a shut inner room, the hill. Describe the people praying on corners as Jesus does ('the hypocrites'), no slur on Jewish people. God the Father never depicted."
   }
  ]
 }

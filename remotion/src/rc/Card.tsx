@@ -8,6 +8,7 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {useThree} from '@react-three/fiber';
+import {drawProne} from './CardProne'; // q103: pose 'prone' (a man fallen on his face), drawn in its own file
 
 export type CardLook = {skin: string; robe: string; robe2?: string; sash?: string; mantle?: string; hood?: string; cloth?: string; band?: string;
   hair?: string; hairStyle?: 'none' | 'short' | 'long' | 'curly'; beard?: string; beardStyle?: 'none' | 'short' | 'full' | 'long'; brow?: string;
@@ -58,6 +59,11 @@ export const CARDS: Record<string, CardLook> = {
   winner: {skin: '#e6ba8e', robe: '#f0e8d8', sash: '#3a8a4a', hair: '#5a3420', hairStyle: 'curly', band: '#3a8a4a', build: 'adult', seed: 93},
   woman: {skin: '#ecbe94', robe: '#7a5a8a', sash: '#c8a050', veil: '#ece0c8', seed: 27},
   // q101 (29 Dec 2026, Genesis 16): Hagar, Sarai's Egyptian maid: warm brown skin, a plain undyed linen dress with a cord belt, a flax headscarf; with child (verse 4)
+  // q103 (30 Dec 2026, Genesis 17): Ishmael at thirteen (verse 25), Hagar's and Abram's son: a herd boy in a short undyed tunic
+  ishmael: {skin: '#cc9a6c', robe: '#dcc9a0', sash: '#8a5e3a', hair: '#1e140e', hairStyle: 'curly', brow: '#1e140e', build: 'kid', seed: 103},
+  // q104 (30 Dec 2026, Matthew 5:20): a scribe and a Pharisee, respected and careful men (no villain look): plain dignified robes, covered heads
+  scribe: {skin: '#e2b48a', robe: '#3f5a7a', robe2: '#e8dcc0', sash: '#b8904a', cloth: '#efe6d0', band: '#3f5a7a', beard: '#b8b0a8', beardStyle: 'long', brow: '#8a8078', build: 'adult', seed: 101},
+  pharisee: {skin: '#dcaa80', robe: '#2f5f52', robe2: '#efe6d0', sash: '#c8a050', cloth: '#f4ecd8', band: '#2f5f52', beard: '#3a2a20', beardStyle: 'full', brow: '#2a1a14', build: 'tall', seed: 103},
   hagar: {skin: '#c08c60', robe: '#ece2c8', sash: '#8a5e3a', veil: '#cdb688', brow: '#2a1a12', build: 'adult', belly: true, seed: 97},
 };
 CARDS.priest = CARDS.priest2; // the chief priest who speaks in Matthew 27:4 (same face as priest2, own mouth track "priest")
@@ -69,7 +75,8 @@ const SH_SKIN: [number, number, number] = [0.96, 0.84, 0.82], SH_CLOTH: [number,
 const hh = (i: number) => { const x = Math.sin(i * 91.7 + 13.3) * 43758.5453; return x - Math.floor(x); };
 
 export type CardProps = {who: string; p: [number, number, number]; rot?: number; f: number; pose?: string; arms?: string; armBlend?: [string, number];
-  emo?: string; emo2?: string; mixT?: number; talkO?: number; shape?: string; headPitch?: number; headYaw?: number; holds?: string; s?: number; id?: string; tint?: string; lean?: number; gaze?: [number, number]; dist?: number; tears?: number; /** q102: brightness 0..1 (a dark room) */ dim?: number};
+  emo?: string; emo2?: string; mixT?: number; talkO?: number; shape?: string; headPitch?: number; headYaw?: number; holds?: string; s?: number; id?: string; tint?: string; lean?: number; gaze?: [number, number]; dist?: number; tears?: number; /** q102: brightness 0..1 (a dark room) */ dim?: number;
+  /** q103: up / shake = pose 'prone' (head lift 0..1, laughing shoulders); tip = the card falls over about its feet (radians, toward the way it faces); down 0..1 = sinks from standing to its knees (a rise or a kneel inside one shot); pose2 + poseT >= 0.5 = change pose inside a shot; dusty 0..1 = dust on beard and robe */ up?: number; shake?: number; tip?: number; down?: number; pose2?: string; poseT?: number; dusty?: number};
 
 type Pt = [number, number];
 // superellipse blob with crown/jaw exponents, egg taper, asymmetry, rotation and a little hand-drawn wobble
@@ -113,7 +120,12 @@ const ARMS: Record<string, [number, number, number, number, number, number]> = {
   clutch: [-24, 80, 0.55, -24, 80, 0.55], gather: [32, 12, 0.95, 26, 14, 0.95], hold: [26, 40, 0.75, 10, 6, 1], fist: [70, 40, 0.8, 10, 6, 1],
   taste: [-150, -60, 0.5, 10, 24, 0.96], // q102: the near hand lifted to the mouth
   toward: [40, -10, 1, 30, -8, 0.95], // q102: both hands held out and down, toward people sitting below
+  write: [-4, 46, 0.7, 30, 30, 0.72], count: [112, 64, 0.62, 10, 24, 0.96], carry: [18, 44, 0.74, 18, 44, 0.74], // q104: writing at a table; the near hand up to count on its fingers; both hands in front, carrying a scroll
   extend: [66, -8, 1, 14, 10, 0.98], // q102: the near hand held out and a little down, toward people sitting lower
+  rest: [100, 14, 0.9, 10, 24, 0.96], // q103: the near hand out at chest height, resting on something (a board, a wall); hand about 0.59 m to the side, 1.19 m up
+  brush: [-158, -70, 0.42, 10, 24, 0.96], // q103: the near hand at the beard (brushing dust off)
+  flail: [128, -50, 0.95, 112, 40, 0.9], // q103: both arms thrown up and out (falling)
+  shade: [169, -40, 0.78, 10, 24, 0.96], // q103: the near hand held flat over the eyes (looking into the distance)
 };
 const lerpA = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t);
 // facial expression set (our names -> drawing recipe)
@@ -121,6 +133,7 @@ const EXPR: Record<string, string> = {neutral: 'neutral', stern: 'stern', joy: '
 
 function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: number, side: boolean) {
   const W0 = 600, H0 = 1000; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W0, H0);
+  if (o.pose === 'prone') { drawProne(g, L, o, face, {redraw: (g2, o2) => drawCard(g2, L, o2, face, false), blob, inked, stroke, dot, mix}); return; } // q103
   const f = o.f, seed = L.seed ?? 1;
   const build = L.build ?? 'adult';
   const a = build === 'kid' ? 112 : 118, b = build === 'kid' ? 108 : 111, HH = 2 * b, W = 2 * a, u = W / 100;
@@ -136,13 +149,13 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   const squash = walk ? 1 + 0.035 * (Math.abs(Math.sin(ph)) - 0.5) : 1; // a touch wider on contact, taller on the passing step
   const soleY = 975, total = (robeLen + legLen + 1) * HH;
   let crown = soleY - total + bob;
-  if (sit) crown += sitg ? (robeLen + legLen - 1.28) * HH : 0.85 * HH; if (kneel) crown += 0.55 * HH;
+  if (sit) crown += sitg ? (robeLen + legLen - 1.28) * HH : 0.85 * HH; if (kneel) crown += 0.55 * HH; if (o.down) crown += o.down * 0.55 * HH; // q103: down
   const breathe = walk ? 0 : Math.sin(f / 26 + seed) * 1.6;
   const cx = W0 / 2 + face * 0, tilt = ((hh(seed) - 0.5) * 8 + (o.headYaw ?? 0) * 6 * face + (L.quirk ? 2 : 0)) * Math.PI / 180;
   const sh0 = o.shape ? o.shape[1] : 'X', talkBob = sh0 === 'D' ? 3 : sh0 === 'C' ? 2 : 0;
   const hx = cx + (side ? face * 6 * u : 0), hy = crown + b + breathe * 0.5 + talkBob + (o.headPitch ?? 0) * 30;
   const chin = crown + HH + breathe * 0.3;
-  const hemY = Math.min(soleY - 6, chin + robeLen * HH * (sitg ? 1.06 / robeLen : sit ? 0.62 : kneel ? 0.8 : 1));
+  const hemY = Math.min(soleY - 6, chin + robeLen * HH * (sitg ? 1.06 / robeLen : sit ? 0.62 : kneel ? 0.8 : 1 - 0.2 * (o.down ?? 0)) + (o.down ?? 0) * 0.37 * HH);
   const light: Pt = [-0.55, -0.75]; // key light from upper left (canvas), thick ink lands bottom right
   const w0 = 5 * u;
   // side view: forward lean that dips on each contact; front view: weight shifts over the standing foot each step
@@ -151,7 +164,7 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   g.save(); g.translate(cx, soleY); g.rotate(lean); g.translate(-cx, -soleY);
   // ---------- legs + feet (short below the robe hem) ----------
   const legC = mix(L.robe2 ?? L.robe, INK, 0.6);
-  if (!kneel) {
+  if (!kneel && !((o.down ?? 0) > 0.6)) { // q103: no legs under a figure that has sunk to its knees (down)
     if (sitg) { /* legs are folded under the lap, drawn after the robe */ } else if (sit) { for (const sx of [-1, 1]) { stroke(g, [[cx + sx * 15 * u, hemY - 10], [cx + sx * 20 * u + face * 18 * u, hemY + 30], [cx + sx * 22 * u + face * 22 * u, soleY - 30]], 5.8 * u, legC);
         stroke(g, [[cx + sx * 22 * u + face * 22 * u, soleY - 28], [cx + sx * 22 * u + face * 34 * u, soleY - 28]], 7.5 * u); } }
     else if (side) { for (const k of [0, 1]) { const q = ph + k * Math.PI, sw = walk ? Math.sin(q) : 0, lift = walk ? Math.max(0, Math.cos(q)) : 0;
@@ -306,7 +319,12 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   if (o.holds === 'pouch') { const h = handNear; g.beginPath(); g.ellipse(h[0], h[1] + 9 * u, 9 * u, 11 * u, 0, 0, Math.PI * 2); g.fillStyle = '#7a5230'; g.fill(); g.lineWidth = 2.6 * u; g.strokeStyle = INK; g.stroke();
     stroke(g, [[h[0] - 5 * u, h[1] + 1 * u], [h[0] + 5 * u, h[1] + 1 * u]], 2 * u, '#d8b060'); dot(g, h[0], h[1], 5.5 * u); }
   if (o.holds === 'bundle' || o.holds === 'bundleB') { const h = handNear; g.beginPath(); g.ellipse(h[0] + face * 2 * u, h[1] + 12 * u, 8 * u, 14 * u, face * 0.25, 0, Math.PI * 2); g.fillStyle = '#8a5e3a'; g.fill(); g.lineWidth = 2.6 * u; g.strokeStyle = INK; g.stroke(); stroke(g, [[h[0] - 3 * u, h[1] - 1 * u], [h[0] + 3 * u, h[1] - 1 * u]], 4 * u, '#5a3a22'); dot(g, h[0], h[1], 5.5 * u); } // q101: a water skin in the near hand
+  if (o.holds === 'pen') { const h = handNear; stroke(g, [[h[0] - face * 9 * u, h[1] + 20 * u], [h[0] + face * 15 * u, h[1] - 34 * u]], 3.4 * u + 5); stroke(g, [[h[0] - face * 9 * u, h[1] + 20 * u], [h[0] + face * 15 * u, h[1] - 34 * u]], 3.4 * u, '#cfa95e'); stroke(g, [[h[0] - face * 9 * u, h[1] + 20 * u], [h[0] - face * 6 * u, h[1] + 14 * u]], 3 * u, '#1a1016'); dot(g, h[0], h[1], 5.5 * u); } // q104: a reed pen in the writing hand
+  if (o.holds === 'scroll') { const a0: Pt = [(handNear[0] + handFar[0]) / 2, (handNear[1] + handFar[1]) / 2 - 3 * u], hw = Math.max(34 * u, Math.abs(handNear[0] - handFar[0]) / 2 + 12 * u); stroke(g, [[a0[0] - hw - 9 * u, a0[1]], [a0[0] + hw + 9 * u, a0[1]]], 4 * u, '#6a4428'); stroke(g, [[a0[0] - hw, a0[1]], [a0[0] + hw, a0[1]]], 17 * u + 6); stroke(g, [[a0[0] - hw, a0[1]], [a0[0] + hw, a0[1]]], 17 * u, '#ead8ac'); stroke(g, [[a0[0] - hw * 0.2, a0[1] - 7.5 * u], [a0[0] - hw * 0.2, a0[1] + 7.5 * u]], 2.2 * u, '#9a3a2e'); dot(g, handNear[0], handNear[1] + 2 * u, 5.5 * u); dot(g, handFar[0], handFar[1] + 2 * u, 5.5 * u); } // q104: a rolled scroll carried in both hands
+  if (o.arms === 'count' && (!o.armBlend || o.armBlend[1] < 0.3)) { const n = 1 + Math.floor(f / 7) % 4; for (let i = 0; i < n; i++) stroke(g, [[handNear[0] + (i - 1.5) * 4.2 * u * face, handNear[1] - 3 * u], [handNear[0] + (i - 1.5) * 6.4 * u * face, handNear[1] - 15 * u]], 2.6 * u); } // q104: counting on the fingers, one more finger every 7 frames
   if (o.holds === 'staff') stroke(g, [[handNear[0], handNear[1] - 1.1 * HH], [handNear[0], soleY]], 4 * u, '#7a4b2a');
+  if (o.holds === 'rest') { const h = handNear; for (const k of [-1, 0, 1]) stroke(g, [[h[0] + k * 4.2 * u, h[1] - 1 * u], [h[0] + k * 4.6 * u, h[1] + 8 * u]], 3.6 * u); } // q103: the near hand rests on an edge (fingers curl over it)
+  if (o.dusty) { g.save(); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = Math.min(1, o.dusty) * 0.5; for (let i = 0; i < 26; i++) { const x = cx + (hh(i * 7 + 1) - 0.5) * 1.5 * tw, y = chin - 0.2 * HH + hh(i * 13 + 2) * 1.9 * HH; ell(g, x, y, (6 + hh(i) * 16) * u * 0.5, (3 + hh(i + 3) * 6) * u * 0.5, '#e6d2a4', hh(i + 5) * 3); } g.restore(); } // q103: dust from the ground on beard and robe
   void handFar; g.restore();
 }
 
@@ -321,7 +339,7 @@ export const Card: React.FC<CardProps> = (o) => {
   const sideness = fwd.dot(right), face = sideness >= 0 ? 1 : -1;
   const walk = o.pose === 'walk' || o.pose === 'run';
   const side = walk && Math.abs(sideness) > 0.72; // a side view only for walking across the screen
-  drawCard(cv.getContext('2d')!, L, o, face, side); tex.needsUpdate = true;
+  drawCard(cv.getContext('2d')!, L, o.pose2 && (o.poseT ?? 0) >= 0.5 ? {...o, pose: o.pose2} : o, face, side); tex.needsUpdate = true; // q103: pose2 / poseT
   const yaw = Math.atan2(toCam.x, toCam.z), Ht = (o.s ?? 1) * 2.15; // 1000 design units = 2.15 m (adult about 1.65 m)
   // Ricks Clips keeps faces clean: the scene tint reaches the cards at only 35%. Nearby fires add a warm flicker (no darkening)
   const G = globalThis as any, tc = new THREE.Color('#ffffff').lerp(new THREE.Color(o.tint ?? G.RC_TINT ?? '#ffffff'), 0.0); // faces never take the scene tint (Ricks rule)
@@ -332,6 +350,7 @@ export const Card: React.FC<CardProps> = (o) => {
   const tint = '#' + tc.getHexString();
   return <group position={o.p}>
     <mesh position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 0.55, 1]}><circleGeometry args={[0.36 * (o.s ?? 1), 28]} /><meshBasicMaterial color="#2a1a3a" transparent opacity={0.34} depthWrite={false} /></mesh>
-    <mesh position={[0, Ht / 2 - 0.05, 0]} rotation={[0, yaw, 0]}><planeGeometry args={[Ht * 0.6, Ht]} /><meshBasicMaterial map={tex} transparent alphaTest={0.04} color={tint} toneMapped={false} side={THREE.DoubleSide} /></mesh>
+    {o.tip ? <group rotation={[0, yaw, 0]}><group rotation={[0, 0, -face * o.tip]}><mesh position={[0, Ht / 2 - 0.05, 0]}><planeGeometry args={[Ht * 0.6, Ht]} /><meshBasicMaterial map={tex} transparent alphaTest={0.04} color={tint} toneMapped={false} side={THREE.DoubleSide} /></mesh></group></group> /* q103: tip */ :
+    <mesh position={[0, Ht / 2 - 0.05, 0]} rotation={[0, yaw, 0]}><planeGeometry args={[Ht * 0.6, Ht]} /><meshBasicMaterial map={tex} transparent alphaTest={0.04} color={tint} toneMapped={false} side={THREE.DoubleSide} /></mesh>}
   </group>;
 };

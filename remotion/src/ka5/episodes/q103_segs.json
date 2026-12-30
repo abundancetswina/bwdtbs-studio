@@ -1,0 +1,128 @@
+[
+ {
+  "who": "narr_rc",
+  "text": "A ninety-nine-year-old man drops face-first into the dust.",
+  "gap": 0.3,
+  "start": 0.25,
+  "end": 3.238
+ },
+ {
+  "who": "narr_rc",
+  "text": "You see, this is Genesis, the Bible's first book.",
+  "gap": 0.25,
+  "start": 3.538,
+  "end": 5.974
+ },
+ {
+  "who": "narr_rc",
+  "text": "He's Abram, in Canaan, and the LORD has appeared.",
+  "gap": 0.45,
+  "start": 6.224,
+  "end": 8.445
+ },
+ {
+  "who": "god",
+  "text": "\u201cNo longer shall your name be called Abram, but your name shall be Abraham; for I have made you a father of many nations.\u201d",
+  "gap": 0.5,
+  "start": 8.895,
+  "end": 15.663
+ },
+ {
+  "who": "narr_rc",
+  "text": "Many nations. His son Ishmael is thirteen. His wife, ninety.",
+  "gap": 0.35,
+  "start": 16.163,
+  "end": 19.388
+ },
+ {
+  "who": "narr_rc",
+  "text": "She's renamed Sarah; he's promised a son by her.",
+  "gap": 0.35,
+  "start": 19.738,
+  "end": 22.164
+ },
+ {
+  "who": "narr_rc",
+  "text": "Abraham falls on his face again, laughing, and says in his heart:",
+  "gap": 0.3,
+  "start": 22.514,
+  "end": 25.994
+ },
+ {
+  "who": "abram",
+  "text": "\u201cShall a child be born to a man who is one hundred years old?\u201d",
+  "gap": 0.4,
+  "start": 26.294,
+  "end": 29.47
+ },
+ {
+  "who": "narr_rc",
+  "text": "Wait, laughing? Before God?",
+  "gap": 0.4,
+  "start": 29.87,
+  "end": 31.124
+ },
+ {
+  "who": "narr_rc",
+  "text": "Then, aloud:",
+  "gap": 0.25,
+  "start": 31.524,
+  "end": 32.213
+ },
+ {
+  "who": "abram",
+  "text": "\u201cOh, that Ishmael might live before You!\u201d",
+  "gap": 0.45,
+  "start": 32.463,
+  "end": 34.845
+ },
+ {
+  "who": "narr_rc",
+  "text": "God says no: Sarah will bear a son, Isaac.",
+  "gap": 0.35,
+  "start": 35.295,
+  "end": 37.508
+ },
+ {
+  "who": "god",
+  "text": "\u201cAnd as for Ishmael, I have heard you.\u201d",
+  "gap": 0.5,
+  "start": 37.858,
+  "end": 40.029
+ },
+ {
+  "who": "narr_rc",
+  "text": "The covenant sign, circumcision, marks every male in his house.",
+  "gap": 0.3,
+  "start": 40.529,
+  "end": 43.903
+ },
+ {
+  "who": "narr_rc",
+  "text": "The man who laughed obeys that same day.",
+  "gap": 0.45,
+  "start": 44.203,
+  "end": 46.02
+ },
+ {
+  "who": "narr_rc",
+  "text": "Later, Paul writes the promises were to Abraham and one Seed: Christ.",
+  "gap": 0.45,
+  "start": 46.47,
+  "end": 50.256
+ },
+ {
+  "who": "narr_rc",
+  "text": "The man who hit the dust as Abram gets up Abraham.",
+  "gap": 0.4,
+  "start": 50.706,
+  "end": 53.409
+ },
+ {
+  "who": "narr_rc",
+  "text": "Would you have laughed?",
+  "gap": 0.3,
+  "start": 53.809,
+  "end": 54.634
+ }
+]

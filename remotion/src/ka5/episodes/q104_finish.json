@@ -1,0 +1,95 @@
+{
+ "mood": "hopeful",
+ "music_offset": 110,
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "NOT ONE",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "PEN-STROKE.",
+   "#ffcf4a",
+   0.0
+  ]
+ ],
+ "hook_until": 2.6,
+ "hook_y": 16,
+ "hook_scale": 0.5,
+ "badges": [
+  [
+   11.34,
+   18.15,
+   "MATTHEW 5:17"
+  ],
+  [
+   23.03,
+   32.7,
+   "MATTHEW 5:18"
+  ],
+  [
+   37.06,
+   43.5,
+   "MATTHEW 5:20"
+  ],
+  [
+   43.5,
+   44.67,
+   "MATTHEW 5:20",
+   240
+  ],
+  [
+   44.67,
+   46.87,
+   "MATTHEW 5:20"
+  ]
+ ],
+ "gold": [
+  "PEN-STROKE",
+  "STROKE",
+  "STAYS",
+  "HEAVEN",
+  "EARTH",
+  "LAW",
+  "PROPHETS",
+  "FULFILL",
+  "FULFILLS",
+  "JOT",
+  "TITTLE",
+  "RIGHTEOUSNESS",
+  "SCRIBES",
+  "PHARISEES",
+  "KINGDOM",
+  "NOTHING",
+  "FAITH",
+  "HIM",
+  "JESUS",
+  "SCRIPTURES",
+  "MORE",
+  "STANDS"
+ ],
+ "question": [
+  56.6,
+  60.5,
+  "WHOSE RIGHTEOUSNESS|ARE YOU COUNTING ON?"
+ ],
+ "question_y": 230,
+ "follow": 99,
+ "sfx": {},
+ "cap_y": [
+  [
+   20.35,
+   21.47,
+   1265
+  ]
+ ],
+ "cap_long": 9,
+ "cap_hide": [
+  [
+   56.6,
+   61
+  ]
+ ]
+}

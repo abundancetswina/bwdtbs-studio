@@ -113,7 +113,7 @@ for s in segs:
     ch, cur = [], []
     for w in words:
         cur.append(w)
-        if len(cur) == 3 or w[-1] in ',.?!:;': ch.append(cur); cur = []
+        if len(cur) == 3 or w[-1] in ',.?!:;' or (C.get('cap_long') and len(cur) == 2 and max(len(x) for x in cur) >= C['cap_long']): ch.append(cur); cur = []  # 30 Dec 2026 (q104): "cap_long": N = a chunk closes at 2 words when one of them has N letters or more (long words stay full size); default off
     if cur: ch.append(cur)
     for k, c in enumerate(ch):
         d = span * sum(syl(w) for w in c) / tot; ws = [w.upper() for w in c]
@@ -160,6 +160,7 @@ def draw(im, t):
             od.rounded_rectangle([x0, y0, x0 + tw + 68, y0 + 84], 42, fill=(250, 238, 210, int(235 * al)), outline=(120, 80, 30, int(255 * al)), width=5)
             od.text((x0 + 34, y0 + 12), ref, font=f, fill=(90, 50, 20, int(255 * al))); im.alpha_composite(ov); d = ImageDraw.Draw(im)
     for a0, b0, ws, who in cues:
+        if any(h0 <= t < h1 for h0, h1 in C.get('cap_hide', [])): continue  # 30 Dec 2026 (q104): "cap_hide": [[t0, t1]] = no caption in these spans (the question card carries the words); default none
         if a0 <= t < b0:
             k = min(1, (t - a0) / 0.12); f = font(int(86 * (0.84 + 0.16 * k)))
             sp = d.textlength(' ', font=f); wl = [d.textlength(w, font=f) for w in ws]

@@ -30,6 +30,15 @@ export const OBSTACLES: Record<string, {obs: Ob[]; walls?: {xMin?: number; xMax?
   house: {obs: [{name: 'low table', box: [-0.78, 0.08, -0.85, -0.35]}, {name: 'lampstand', c: [0.85, -0.9], r: 0.2}, {name: 'water jar', c: [2.05, -1.6], r: 0.4}, {name: 'bed mat', box: [-2.3, -1.2, -0.1, 1.9]}, {name: 'grinding stone', c: [1.95, 0.5], r: 0.3},
     {name: 'back wall', box: [-2.75, -1.75, -2.35, -2.05]}, {name: 'back wall', box: [-0.85, 2.75, -2.35, -2.05]}, {name: 'side wall W', box: [-2.75, -2.45, -2.35, 2.55]}, {name: 'side wall E', box: [2.45, 2.75, -2.35, 2.55]}]},
   hilltown: {obs: [{name: 'boat', c: [-0.9, -3.2], r: 0.2}, {name: 'near house', box: [0.7, 3.9, 4.85, 5.15]}], walls: {zMin: -17}},
+  // q104 (rc/Scribe.tsx): synagogue hall (the platform and its step are walkable: only the cabinet itself is solid), the real-size scribe's desk, the gate of light
+  synagogue: {obs: [{name: 'scroll cabinet', box: [-1.0, 1.0, -6.9, -6.1]}, {name: 'reading table', box: [-0.78, 0.78, -3.05, -2.15]}, {name: 'lampstand W', c: [-1.7, -5.3], r: 0.26}, {name: 'lampstand E', c: [1.7, -5.3], r: 0.26},
+    {name: 'bench W', box: [-3.75, -2.85, -6.3, 9.3]}, {name: 'bench E', box: [2.85, 3.75, -6.3, 9.3]}, ...[-4.4, -1.5, 1.4, 4.3, 7.2].flatMap((z) => [{name: 'column W', c: [-2.35, z] as [number, number], r: 0.36}, {name: 'column E', c: [2.35, z] as [number, number], r: 0.36}])], walls: {xMin: -3.75, xMax: 3.75, zMin: -7.1}},
+  desk: {obs: [{name: 'writing table', box: [-0.5, 0.5, -0.27, 0.23]}]},
+  gate: {obs: [{name: 'gate tower W', box: [-8.0, -4.4, -11.8, -8.6]}, {name: 'gate tower E', box: [4.4, 8.0, -11.8, -8.6]}, {name: 'wall W', box: [-44, -1.45, -11.3, -9.7]}, {name: 'wall E', box: [1.45, 44, -11.3, -9.7]}]},
+  // q103 (rc/Pasture.tsx): the knoll and the camp; the big tent is listed as its body only, so people can walk up to and into its door
+  pasture: {obs: [{name: 'terebinth', c: [-3.4, -4.6], r: 0.9}, {name: 'name board', box: [-1.1, 0.7, -2.05, -1.8]}, {name: 'staff', c: [0.95, -1.85], r: 0.12}, {name: 'CANAAN stone', c: [-1.9, 3.4], r: 0.7},
+    {name: 'big tent', c: [24.23, -22.33], r: 1.7}, {name: 'tent', c: [32.5, -27], r: 2.4}, {name: 'tent', c: [18.5, -30.5], r: 2.2}, {name: 'cradle basket', c: [21.63, -20.31], r: 0.5}, {name: 'water jars', c: [24.3, -18.1], r: 0.6}, {name: 'water jar', c: [19.7, -21.9], r: 0.3}, {name: 'sheep fold', c: [15.4, -22], r: 2.4},
+    ...[[-6.2, 0.4, 0.8], [5.4, -4.6, 0.6], [-4.6, -1.2, 0.35], [3.9, 2.9, 0.3], [-2.6, 5.4, 0.5], [7.5, 3.5, 0.7], [-8.5, -6.5, 0.9], [9.5, -9.5, 0.8], [2.6, -6.2, 0.45]].map(([x, z, k]) => ({name: 'rock', c: [x, z] as [number, number], r: 0.9 * k}))]},
   jstreet: {obs: [
     {name: 'jar+crate', c: [-1.45, 5.1], r: 0.55}, {name: 'jar+crate', c: [1.7, -5.9], r: 0.55}, {name: 'jar+crate', c: [-1.3, -13.9], r: 0.55},
   ], walls: {xMin: -1.9, xMax: 1.9}},

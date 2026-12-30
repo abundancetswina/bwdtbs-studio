@@ -1,0 +1,129 @@
+{
+ "mood": "hopeful",
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "HE FELL ON HIS FACE",
+   "#ffffff",
+   -1.0
+  ],
+  [
+   "LAUGHING.",
+   "#ffcf4a",
+   -1.0
+  ]
+ ],
+ "hook_until": 2.9,
+ "hook_y": 200,
+ "hook_scale": 0.92,
+ "badges": [
+  [
+   8.9,
+   10.6,
+   "GENESIS 17:5",
+   250
+  ],
+  [
+   10.6,
+   14.3,
+   "GENESIS 17:5"
+  ],
+  [
+   14.3,
+   15.66,
+   "GENESIS 17:5",
+   1180
+  ],
+  [
+   26.3,
+   29.47,
+   "GENESIS 17:17"
+  ],
+  [
+   32.47,
+   33.5,
+   "GENESIS 17:18"
+  ],
+  [
+   33.5,
+   34.85,
+   "GENESIS 17:18",
+   250
+  ],
+  [
+   37.86,
+   39.0,
+   "GENESIS 17:20",
+   250
+  ],
+  [
+   39.0,
+   40.03,
+   "GENESIS 17:20"
+  ]
+ ],
+ "gold": [
+  "ABRAHAM",
+  "ABRAM",
+  "ALOUD",
+  "CANAAN",
+  "CHRIST",
+  "COVENANT",
+  "DUST",
+  "FACE-FIRST",
+  "FATHER",
+  "GENESIS",
+  "GOD",
+  "HEARD",
+  "HEART",
+  "HUNDRED",
+  "ISAAC",
+  "ISHMAEL",
+  "LAUGHED",
+  "LAUGHING",
+  "LORD",
+  "NATIONS",
+  "NINETY",
+  "NINETY-NINE-YEAR-OLD",
+  "NO",
+  "OBEYS",
+  "PAUL",
+  "SARAH",
+  "SEED",
+  "SON",
+  "THIRTEEN",
+  "WAIT"
+ ],
+ "question": [
+  53.75,
+  60.5,
+  "WOULD YOU|HAVE LAUGHED?"
+ ],
+ "question_y": 230,
+ "follow": 99,
+ "sfx": {},
+ "cap_y": [
+  [
+   14.3,
+   15.7,
+   1250
+  ],
+  [
+   33.5,
+   35.05,
+   1430
+  ],
+  [
+   37.67,
+   39.0,
+   1430
+  ]
+ ],
+ "cap_hide": [
+  [
+   53.7,
+   61
+  ]
+ ]
+}
