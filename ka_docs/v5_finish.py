@@ -21,6 +21,14 @@ FPS, W, H = 30, 1080, 1920
 #                          last frame instead of fading out (RC default; old look: false)
 RC = any(s.get('who') == 'narr_rc' for s in segs)
 HOOK_POP = C.get('hook_pop', not RC); Q_HOLD = C.get('question_hold', RC)
+# 30 Dec 2026 (improver): the executives of q103 and q104 both asked for the burned caption to go while the question card carries the
+# same words, so that is now the default FOR THE RC LOOK ONLY:
+#   "question_cap": false = while the question card is up, a caption chunk whose words are ALL on the card is not drawn (RC default;
+#                           old look: true). Words that are not on the card keep their caption, so no spoken word ever leaves the
+#                           screen; "cap_hide" (q104) still hides everything in its spans whatever the words are.
+Q_CAP = C.get('question_cap', not RC)
+_nw = lambda w: re.sub(r'[^A-Z0-9’\']', '', w.upper().replace("'", '’'))
+QWORDS = set(filter(None, (_nw(w) for w in re.split(r'[\s|]+', C.get('question', [0, 0, ''])[2]))))
 # 27 Dec 2026 (improver): refuse a raw file that is not 1080x1920. A half-size preview used to be read as garbage frames and gave a
 # silent 15 s file. Also: other keys may now sit between id and frames on a shot line ({id: 's09', cut: true, frames: 47, ...}).
 _p = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', RAW], capture_output=True, text=True).stdout
@@ -161,6 +169,7 @@ def draw(im, t):
             od.text((x0 + 34, y0 + 12), ref, font=f, fill=(90, 50, 20, int(255 * al))); im.alpha_composite(ov); d = ImageDraw.Draw(im)
     for a0, b0, ws, who in cues:
         if any(h0 <= t < h1 for h0, h1 in C.get('cap_hide', [])): continue  # 30 Dec 2026 (q104): "cap_hide": [[t0, t1]] = no caption in these spans (the question card carries the words); default none
+        if not Q_CAP and qs <= t < qe and all(_nw(w) in QWORDS for w in ws): continue  # RC default: the card already shows these words
         if a0 <= t < b0:
             k = min(1, (t - a0) / 0.12); f = font(int(86 * (0.84 + 0.16 * k)))
             sp = d.textlength(' ', font=f); wl = [d.textlength(w, font=f) for w in ws]
