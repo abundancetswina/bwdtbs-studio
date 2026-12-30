@@ -8,6 +8,8 @@ Why: views fell (TikTok ~350-470 a video on 14-22 Dec, ~100-130 on 23-25 Dec; av
 4. LONG VIDEOS. lf05 (Ayesha, Wed 30 Dec) is finished as planned. From the next unstarted long video, the Wednesday and Sunday episodes become IMBeggar-style first-person videos built on Abundance's OWN testimonies (he will type them in chat), each around a question people search ("Why do I feel distant from God?"), with rich visuals, Scripture NKJV exact, pointing to Jesus. Narration in Abundance's own voice through an ElevenLabs clone (Abundance gave permission, 26 Dec; he still has to send a clean 1-2 minute recording). Until the testimonies and recording arrive, long videos stay Bible topics (The Bible Explained). Never invent a testimony or a detail of his life.
 5. MODEL: the daily run uses Fable 5.2 from 27 Dec (Abundance's choice). Spend effort and ElevenLabs credits on quality ("burn through the credit"), but never buy credits or upgrade a plan.
 
+6. LONG VIDEOS USE THE RC CARD LOOK TOO (Abundance, 30 Dec 2026, in chat: "the long stories ... make them like in this format and no longer in the old 3-D way"). Every long video started from now on is built in the approved RC card look of the Shorts (rig 'card', remotion/src/rc sets, RC lights, real SFX), landscape, IMBeggar-style as in point 4. No new long video in the old KA 3D (v6/v7) look. What happens to lf10 (already fully rendered in the old 3D look before this was said) is Abundance's call: see pipeline/longform_topics.json.
+
 # But What Does the Bible Say?
 
 ## Editorial direction — 19 December 2026
