@@ -1,0 +1,74 @@
+{
+ "mood": "bittersweet",
+ "music_offset": 40,
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "LEAVE YOUR GIFT",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "AND GO.",
+   "#ffcf4a",
+   0.0
+  ]
+ ],
+ "hook_until": 1.87,
+ "hook_y": 250,
+ "hook_scale": 0.8,
+ "badges": [
+  [
+   9.75,
+   10.95,
+   "MATTHEW 5:21"
+  ],
+  [
+   11.2,
+   16.55,
+   "MATTHEW 5:22"
+  ],
+  [
+   25.04,
+   40.0,
+   "MATTHEW 5:23-24"
+  ],
+  [
+   42.29,
+   44.45,
+   "MATTHEW 5:25-26"
+  ]
+ ],
+ "gold": [
+  "GIFT",
+  "ALTAR",
+  "JESUS",
+  "BROTHER",
+  "ANGRY",
+  "JUDGMENT",
+  "RECONCILED",
+  "FIRST",
+  "GO",
+  "WAITS",
+  "ROAD",
+  "QUICKLY",
+  "JUDGE",
+  "CHRIST",
+  "MURDER",
+  "DAYS",
+  "PICTURE",
+  "SERMON",
+  "MOUNT",
+  "GALILEE"
+ ],
+ "question": [
+  51.1,
+  54.5,
+  "WHO DO YOU NEED|TO SEE FIRST?"
+ ],
+ "question_y": 300,
+ "follow": 99,
+ "sfx": {},
+ "cap_long": 9
+}

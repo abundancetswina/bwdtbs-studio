@@ -1,0 +1,149 @@
+[
+ {
+  "who": "narr_rc",
+  "text": "In a tent doorway, an old woman laughs to herself. Outside, a voice answers.",
+  "gap": 0.35,
+  "start": 0.25,
+  "end": 4.501
+ },
+ {
+  "who": "narr_rc",
+  "text": "This is Genesis, the Bible's first book.",
+  "gap": 0.25,
+  "start": 4.851,
+  "end": 6.933
+ },
+ {
+  "who": "narr_rc",
+  "text": "She's Sarah, Abraham's wife, camped at Mamre in Canaan.",
+  "gap": 0.3,
+  "start": 7.183,
+  "end": 9.919
+ },
+ {
+  "who": "narr_rc",
+  "text": "Heat of the day. Three men stand there. Abraham runs and bows.",
+  "gap": 0.3,
+  "start": 10.219,
+  "end": 13.397
+ },
+ {
+  "who": "narr_rc",
+  "text": "He hurries for bread and runs for a calf. Not bad at ninety-nine.",
+  "gap": 0.35,
+  "start": 13.697,
+  "end": 16.934
+ },
+ {
+  "who": "narr_rc",
+  "text": "They eat. Then they ask:",
+  "gap": 0.2,
+  "start": 17.284,
+  "end": 18.291
+ },
+ {
+  "who": "narr_rc",
+  "text": "\u201cWhere is Sarah your wife?\u201d",
+  "gap": 0.3,
+  "start": 18.491,
+  "end": 19.618
+ },
+ {
+  "who": "abram",
+  "text": "\u201cHere, in the tent.\u201d",
+  "gap": 0.4,
+  "start": 19.918,
+  "end": 21.341
+ },
+ {
+  "who": "narr_rc",
+  "text": "Then the LORD says He'll return, and Sarah will have a son.",
+  "gap": 0.3,
+  "start": 21.741,
+  "end": 24.333
+ },
+ {
+  "who": "narr_rc",
+  "text": "Sarah listens at the tent door, long past childbearing.",
+  "gap": 0.3,
+  "start": 24.633,
+  "end": 27.37
+ },
+ {
+  "who": "narr_rc",
+  "text": "So she laughs within herself.",
+  "gap": 0.5,
+  "start": 27.67,
+  "end": 28.932
+ },
+ {
+  "who": "god",
+  "text": "\u201cWhy did Sarah laugh, saying, \u2018Shall I surely bear a child, since I am old?\u2019\u201d",
+  "gap": 0.35,
+  "start": 29.432,
+  "end": 33.729
+ },
+ {
+  "who": "god",
+  "text": "\u201cIs anything too hard for the LORD? \u2026\u201d",
+  "gap": 0.55,
+  "start": 34.079,
+  "end": 36.161
+ },
+ {
+  "who": "narr_rc",
+  "text": "Afraid, Sarah denies it.",
+  "gap": 0.25,
+  "start": 36.711,
+  "end": 37.802
+ },
+ {
+  "who": "sarah",
+  "text": "\u201cI did not laugh,\u201d",
+  "gap": 0.35,
+  "start": 38.052,
+  "end": 39.326
+ },
+ {
+  "who": "god",
+  "text": "\u201cNo, but you did laugh!\u201d",
+  "gap": 0.5,
+  "start": 39.676,
+  "end": 41.215
+ },
+ {
+  "who": "narr_rc",
+  "text": "Wait. Who hears a laugh like that?",
+  "gap": 0.4,
+  "start": 41.715,
+  "end": 43.143
+ },
+ {
+  "who": "narr_rc",
+  "text": "Later, announcing Jesus' birth, the angel Gabriel tells Mary:",
+  "gap": 0.25,
+  "start": 43.543,
+  "end": 46.933
+ },
+ {
+  "who": "narr_rc",
+  "text": "\u201cFor with God nothing will be impossible.\u201d",
+  "gap": 0.5,
+  "start": 47.183,
+  "end": 49.077
+ },
+ {
+  "who": "narr_rc",
+  "text": "That laugh in the tent door? Heard.",
+  "gap": 0.35,
+  "start": 49.577,
+  "end": 51.053
+ },
+ {
+  "who": "narr_rc",
+  "text": "Would you have denied it?",
+  "gap": 0.3,
+  "start": 51.403,
+  "end": 52.29
+ }
+]

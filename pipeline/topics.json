@@ -867,20 +867,22 @@
    "n": 105,
    "title": "Genesis: Is Anything Too Hard for the LORD?",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "lane": "series",
    "passage": "Genesis 18:1–15",
    "notes": "Three visitors at Mamre; Abraham hurries to serve them; the promise of a son within a year; Sarah laughs inside the tent; 'Is anything too hard for the LORD?' (18:14). God the Father never shown as a figure: the visitors appear as men (the text calls them men; one is 'the LORD' speaking) - stage them reverently, do not present a theory of who they are as fact. Connection: Luke 1:37 to Mary, 'with God nothing will be impossible' - keep interpretive.",
-   "story": "An old man runs in the noon heat toward three strangers."
+   "story": "An old man runs in the noon heat toward three strangers.",
+   "done": "2026-12-31"
   },
   {
    "n": 106,
    "title": "Before you bring your gift",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "lane": "gospel",
    "passage": "Matthew 5:21–26",
-   "notes": "Jesus on anger and contempt (5:22) and 'first be reconciled to your brother, and then come and offer your gift' (5:24). Jesus' words exact NKJV. Modern scene: a learner about to sing in the school assembly remembers the friend he mocked; the narrator introduces it. No invented lines from Jesus. [27 Dec 2026: Shorts are biblical only now (STORY_V6.md); drop the modern scene and tell the passage inside the biblical world; a closing question may be spoken over the biblical scene.]"
+   "notes": "Jesus on anger and contempt (5:22) and 'first be reconciled to your brother, and then come and offer your gift' (5:24). Jesus' words exact NKJV. Modern scene: a learner about to sing in the school assembly remembers the friend he mocked; the narrator introduces it. No invented lines from Jesus. [27 Dec 2026: Shorts are biblical only now (STORY_V6.md); drop the modern scene and tell the passage inside the biblical world; a closing question may be spoken over the biblical scene.]",
+   "done": "2026-12-31"
   },
   {
    "n": 107,
@@ -997,6 +999,26 @@
    "lane": "gospel",
    "passage": "Matthew 6:5–15",
    "notes": "Added 30 Dec 2026. After giving in secret (6:1-4): do not pray to be seen (6:5), go into your room and shut the door (6:6), no vain repetitions (6:7-8), then 'Our Father in heaven, Hallowed be Your name...' (6:9-13) and forgiving others (6:14-15). Jesus' words exact NKJV (the NKJV includes the doxology in 6:13). Biblical setting only: street corner, synagogue, a shut inner room, the hill. Describe the people praying on corners as Jesus does ('the hypocrites'), no slur on Jewish people. God the Father never depicted."
+  },
+  {
+   "n": 119,
+   "title": "Genesis: A Grave in the Promised Land",
+   "format": "A",
+   "status": "queued",
+   "lane": "series",
+   "passage": "Genesis 23:1–20",
+   "notes": "Sarah dies at 127 in Hebron; Abraham, 'a foreigner and a visitor', refuses the cave as a gift and weighs out 400 shekels of silver to Ephron the Hittite before witnesses at the city gate: the only land he ever owns in Canaan is a grave (cave of Machpelah). Connection: Hebrews 11:13 ('died in faith, not having received the promises') - keep interpretive; the hope of resurrection in Jesus. No graphic death; ancient setting only. (Genesis 22:20-24, Nahor's family list, is passed over.)",
+   "story": "The man promised a whole land has to buy a hole in it."
+  },
+  {
+   "n": 120,
+   "title": "When you fast, wash your face",
+   "format": "A",
+   "status": "queued",
+   "lane": "gospel",
+   "passage": "Matthew 6:16–18",
+   "notes": "Jesus on fasting in secret: not with a sad countenance like the hypocrites who disfigure their faces; anoint your head and wash your face; your Father who sees in secret will reward you openly. Jesus' words exact NKJV; told inside the biblical world (a man smearing ash on his face for the street versus one washing at a basin); no modern scene. No invented lines from Jesus.",
+   "story": "One man makes himself look hungrier before he steps outside."
   }
  ]
 }

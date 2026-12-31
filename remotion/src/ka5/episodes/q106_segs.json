@@ -1,0 +1,86 @@
+[
+ {
+  "who": "narr_rc",
+  "text": "Jesus pictures a worshipper leaving his gift at the altar and walking out.",
+  "gap": 0.35,
+  "start": 0.25,
+  "end": 3.932
+ },
+ {
+  "who": "narr_rc",
+  "text": "This is Matthew's Gospel, the Sermon on the Mount: Jesus on a Galilee hillside.",
+  "gap": 0.3,
+  "start": 4.282,
+  "end": 8.607
+ },
+ {
+  "who": "narr_rc",
+  "text": "The crowd's heard the command: do not murder.",
+  "gap": 0.4,
+  "start": 8.907,
+  "end": 10.797
+ },
+ {
+  "who": "jesus",
+  "text": "\u201cBut I say to you that whoever is angry with his brother without a cause shall be in danger of the judgment. \u2026\u201d",
+  "gap": 0.5,
+  "start": 11.197,
+  "end": 17.685
+ },
+ {
+  "who": "narr_rc",
+  "text": "Wait, anger? He paints a picture.",
+  "gap": 0.35,
+  "start": 18.185,
+  "end": 19.734
+ },
+ {
+  "who": "narr_rc",
+  "text": "For a Galilean, that altar is days away.",
+  "gap": 0.3,
+  "start": 20.084,
+  "end": 22.065
+ },
+ {
+  "who": "narr_rc",
+  "text": "Surely the gift comes first? The brother can wait?",
+  "gap": 0.45,
+  "start": 22.365,
+  "end": 24.586
+ },
+ {
+  "who": "jesus",
+  "text": "\u201cTherefore if you bring your gift to the altar, and there remember that your brother has something against you, leave your gift there before the altar, and go your way. First be reconciled to your brother, and then come and offer your gift.\u201d",
+  "gap": 0.55,
+  "start": 25.036,
+  "end": 39.753
+ },
+ {
+  "who": "narr_rc",
+  "text": "The gift waits. He takes the road.",
+  "gap": 0.35,
+  "start": 40.303,
+  "end": 41.937
+ },
+ {
+  "who": "narr_rc",
+  "text": "Jesus says to settle quickly, before it reaches the judge.",
+  "gap": 0.4,
+  "start": 42.287,
+  "end": 45.221
+ },
+ {
+  "who": "narr_rc",
+  "text": "Paul later writes: God reconciled us to Himself through Jesus Christ.",
+  "gap": 0.45,
+  "start": 45.621,
+  "end": 49.283
+ },
+ {
+  "who": "narr_rc",
+  "text": "His gift's still at the altar. Who do you need to see first?",
+  "gap": 0.3,
+  "start": 49.733,
+  "end": 52.463
+ }
+]

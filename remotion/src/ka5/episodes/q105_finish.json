@@ -1,0 +1,98 @@
+{
+ "mood": "hopeful",
+ "music_offset": 172,
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "SHE LAUGHED INSIDE.",
+   "#ffffff",
+   -1.0
+  ],
+  [
+   "SOMEONE HEARD.",
+   "#ffcf4a",
+   -1.0
+  ]
+ ],
+ "hook_until": 2.5,
+ "hook_y": 190,
+ "hook_scale": 0.86,
+ "badges": [
+  [
+   18.49,
+   21.34,
+   "GENESIS 18:9"
+  ],
+  [
+   29.43,
+   30.93,
+   "GENESIS 18:13"
+  ],
+  [
+   30.93,
+   32.5,
+   "GENESIS 18:13",
+   250
+  ],
+  [
+   32.5,
+   33.73,
+   "GENESIS 18:13"
+  ],
+  [
+   34.08,
+   36.16,
+   "GENESIS 18:14"
+  ],
+  [
+   38.05,
+   41.22,
+   "GENESIS 18:15"
+  ],
+  [
+   47.18,
+   49.08,
+   "LUKE 1:37"
+  ]
+ ],
+ "gold": [
+  "SARAH",
+  "ABRAHAM",
+  "GENESIS",
+  "MAMRE",
+  "CANAAN",
+  "LAUGHS",
+  "LAUGH",
+  "LAUGHED",
+  "VOICE",
+  "THREE",
+  "NINETY-NINE",
+  "LORD",
+  "SON",
+  "OLD",
+  "HARD",
+  "AFRAID",
+  "DENIES",
+  "NOT",
+  "DID",
+  "WAIT",
+  "HEARS",
+  "HEARD",
+  "LATER",
+  "GOD",
+  "NOTHING",
+  "IMPOSSIBLE",
+  "DENIED",
+  "TENT",
+  "OUTSIDE"
+ ],
+ "question": [
+  51.4,
+  60.0,
+  "WOULD YOU|HAVE DENIED IT?"
+ ],
+ "question_y": 230,
+ "follow": 99,
+ "sfx": {}
+}

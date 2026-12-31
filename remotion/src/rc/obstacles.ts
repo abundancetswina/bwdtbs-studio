@@ -39,6 +39,16 @@ export const OBSTACLES: Record<string, {obs: Ob[]; walls?: {xMin?: number; xMax?
   pasture: {obs: [{name: 'terebinth', c: [-3.4, -4.6], r: 0.9}, {name: 'name board', box: [-1.1, 0.7, -2.05, -1.8]}, {name: 'staff', c: [0.95, -1.85], r: 0.12}, {name: 'CANAAN stone', c: [-1.9, 3.4], r: 0.7},
     {name: 'big tent', c: [24.23, -22.33], r: 1.7}, {name: 'tent', c: [32.5, -27], r: 2.4}, {name: 'tent', c: [18.5, -30.5], r: 2.2}, {name: 'cradle basket', c: [21.63, -20.31], r: 0.5}, {name: 'water jars', c: [24.3, -18.1], r: 0.6}, {name: 'water jar', c: [19.7, -21.9], r: 0.3}, {name: 'sheep fold', c: [15.4, -22], r: 2.4},
     ...[[-6.2, 0.4, 0.8], [5.4, -4.6, 0.6], [-4.6, -1.2, 0.35], [3.9, 2.9, 0.3], [-2.6, 5.4, 0.5], [7.5, 3.5, 0.7], [-8.5, -6.5, 0.9], [9.5, -9.5, 0.8], [2.6, -6.2, 0.45]].map(([x, z, k]) => ({name: 'rock', c: [x, z] as [number, number], r: 0.9 * k}))]},
+  // q105 (rc/Mamre.tsx): the big tent is listed as its walls only (the door, x -0.85..0.85 at z = 0, is open and people stand inside)
+  mamre: {obs: [{name: 'tent front wall W', box: [-3.3, -0.85, -0.1, 0.1]}, {name: 'tent front wall E', box: [0.85, 3.3, -0.1, 0.1]}, {name: 'tent side W', box: [-3.4, -3.2, -5, 0]}, {name: 'tent side E', box: [3.2, 3.4, -5, 0]}, {name: 'tent back', box: [-3.3, 3.3, -5.1, -4.9]},
+    {name: 'great terebinth', c: [0.9, 9.6], r: 0.85}, {name: 'meal mat', box: [-0.95, 1.35, 6.0, 7.2]}, {name: 'water jar', c: [-1.7, 5.6], r: 0.35}, {name: 'basin', c: [-2.32, 5.9], r: 0.3}, {name: 'empty basket', c: [0.7, -0.85], r: 0.42}, {name: 'kneading trough', c: [-1.75, -1.7], r: 0.6},
+    {name: 'tent pole', c: [-1.3, -2.5], r: 0.1}, {name: 'tent pole', c: [1.5, -2.5], r: 0.1}, {name: 'awning pole', c: [-2.15, 2.45], r: 0.1}, {name: 'awning pole', c: [2.15, 2.45], r: 0.1}, {name: 'MAMRE stone', c: [-2.7, 10.2], r: 1.0}, {name: 'jars', c: [-2.75, 0.85], r: 0.5}]},
+  // q106 (rc/Temple.tsx): the altar court (altar, its ramp, the tie-rail, colonnade, gate wall), the brother's house (wall left and right of the doorway), the judge's dais and prison wall, Paul's table
+  altar: {obs: [{name: 'great altar', box: [-15.75, -8.25, -3.75, 3.75]}, {name: 'altar ramp', box: [-13.6, -10.4, 3.75, 11.5]}, {name: 'tie-rail', box: [-7.98, -7.82, -2.7, 2.7]}, {name: 'sanctuary', box: [-43, -29.5, -15, 15]}, {name: 'gate wall N', box: [26.2, 27.8, -18.6, -3.2]}, {name: 'gate wall S', box: [26.2, 27.8, 3.2, 18.6]}, {name: 'balustrade', box: [-32, 28, 13.2, 13.6]},
+    ...Array.from({length: 16}).map((_, i) => ({name: 'column', c: [-32 + i * 4, -14] as [number, number], r: 0.6}))], walls: {zMin: -17.8}},
+  door: {obs: [{name: 'house wall W', box: [-5.55, -0.55, -2.6, -2.0]}, {name: 'house wall E', box: [0.55, 5.55, -2.6, -2.0]}, {name: 'bench', box: [1.75, 3.25, -1.87, -1.37]}, {name: 'water jar', c: [-1.9, -1.55], r: 0.32}, {name: 'low wall', box: [5.1, 7.7, 2.67, 3.13]}]},
+  judge: {obs: [{name: 'dais', box: [-1.8, 1.8, -3.7, -1.3]}, {name: 'prison wall', box: [1.5, 7.1, -3.97, -3.35]}], walls: {zMin: -3.7}},
+  study: {obs: [{name: 'table', box: [-0.85, 0.85, -0.4, 0.4]}], walls: {xMin: -3.75, xMax: 3.75, zMin: -2.15}},
   jstreet: {obs: [
     {name: 'jar+crate', c: [-1.45, 5.1], r: 0.55}, {name: 'jar+crate', c: [1.7, -5.9], r: 0.55}, {name: 'jar+crate', c: [-1.3, -13.9], r: 0.55},
   ], walls: {xMin: -1.9, xMax: 1.9}},

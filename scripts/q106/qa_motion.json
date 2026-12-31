@@ -1,0 +1,34 @@
+{
+ "frames": 1616,
+ "fps": 30.0,
+ "moving%": 98.0,
+ "local%": 97.0,
+ "dead%": 2.0,
+ "longest_dead_s": 0.23,
+ "moving_area%": 18.9,
+ "hard_cuts": 0,
+ "cut_frames": [],
+ "comp_change_s": 0.51,
+ "gate": {
+  "moving%": true,
+  "local%": true,
+  "dead%": true,
+  "longest_dead_s": true,
+  "moving_area%": false,
+  "comp_change_s": true,
+  "hard_cuts": true
+ },
+ "PASS": false,
+ "PASS_rubric": true,
+ "failed": [
+  "moving_area%"
+ ],
+ "advisory": {
+  "moving_area%": {
+   "value": 18.9,
+   "bar": 30,
+   "ok": false,
+   "note": "not in the EXECUTIVE.md rubric; PROPOSALS #8 open"
+  }
+ }
+}

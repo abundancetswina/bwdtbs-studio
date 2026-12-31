@@ -1,0 +1,80 @@
+{
+ "format": "RC",
+ "look": "rc-card",
+ "episode": "remotion/src/ka5/episodes/q106.ts",
+ "id": "q106",
+ "slug": "matthew-5-leave-your-gift",
+ "name": "Leave Your Gift and Go",
+ "mood": "bittersweet",
+ "lines": [
+  {
+   "who": "narr_rc",
+   "text": "Jesus pictures a worshipper leaving his gift at the altar and walking out.",
+   "gap": 0.35
+  },
+  {
+   "who": "narr_rc",
+   "text": "This is Matthew's Gospel, the Sermon on the Mount: Jesus on a Galilee hillside.",
+   "gap": 0.3
+  },
+  {
+   "who": "narr_rc",
+   "text": "The crowd's heard the command: do not murder.",
+   "gap": 0.4
+  },
+  {
+   "who": "jesus",
+   "text": "“But I say to you that whoever is angry with his brother without a cause shall be in danger of the judgment. …”",
+   "gap": 0.5
+  },
+  {
+   "who": "narr_rc",
+   "text": "Wait, anger? He paints a picture.",
+   "gap": 0.35
+  },
+  {
+   "who": "narr_rc",
+   "text": "For a Galilean, that altar is days away.",
+   "gap": 0.3
+  },
+  {
+   "who": "narr_rc",
+   "text": "Surely the gift comes first? The brother can wait?",
+   "gap": 0.45
+  },
+  {
+   "who": "jesus",
+   "text": "“Therefore if you bring your gift to the altar, and there remember that your brother has something against you, leave your gift there before the altar, and go your way. First be reconciled to your brother, and then come and offer your gift.”",
+   "gap": 0.55
+  },
+  {
+   "who": "narr_rc",
+   "text": "The gift waits. He takes the road.",
+   "gap": 0.35
+  },
+  {
+   "who": "narr_rc",
+   "text": "Jesus says to settle quickly, before it reaches the judge.",
+   "gap": 0.4
+  },
+  {
+   "who": "narr_rc",
+   "text": "Paul later writes: God reconciled us to Himself through Jesus Christ.",
+   "gap": 0.45
+  },
+  {
+   "who": "narr_rc",
+   "text": "His gift's still at the altar. Who do you need to see first?",
+   "gap": 0.3
+  }
+ ],
+ "post": {
+  "yt_title": "Jesus Says to Leave Your Gift at the Altar (Matthew 5) #shorts",
+  "yt_desc": "A worshipper reaches the altar, sets his gift down, and walks out. That is the picture Jesus paints.\n\nAnger and reconciliation, from Jesus' Sermon on the Mount in Matthew's Gospel. The crowd knows the command not to murder. Jesus goes to the heart:\n\n“But I say to you that whoever is angry with his brother without a cause shall be in danger of the judgment. …” (Matthew 5:22 NKJV)\n“Therefore if you bring your gift to the altar, and there remember that your brother has something against you, leave your gift there before the altar, and go your way. First be reconciled to your brother, and then come and offer your gift.” (Matthew 5:23-24 NKJV)\n\nThe altar stood in the temple in Jerusalem, days on foot from Galilee. Jesus then says to settle quickly, before it reaches the judge (Matthew 5:25-26). Paul later writes that God reconciled us to Himself through Jesus Christ (2 Corinthians 5:18). Jesus, God the Son, puts a restored brother before the gift.\n\nThe worshipper, the lamb, the road and the brother's door are our pictures of His words, not events in the passage.\n\nWho do you need to see first? 👇\n\nThe life of Jesus, in order. Next: deal with it before it grows.\n\n📖 Matthew 5:21-26 (NKJV)\n🎵 Music: \"This Too Shall Pass\" by Scott Buckley (scottbuckley.com.au), CC BY 4.0\nSound effects: Oculus Audio Pack (Meta), CC BY 4.0.\nEvery Scripture quote checked word for word against the NKJV.\n\n#ButWhatDoesTheBibleSay #Jesus #Bible #shorts",
+  "tiktok": "In the picture Jesus paints, a worshipper reaches the altar, puts his gift down, and walks out 🚶\nWho do you need to see first? 👇\n\nJesus on anger and making peace, from the Sermon on the Mount in Matthew 5: leave your gift at the altar and first be reconciled to your brother.\n\n📖 Matthew 5:21-26 (NKJV)\n#ButWhatDoesTheBibleSay #Jesus #Bible #SermonOnTheMount #ChristianTikTok\n\n🎵 Music: \"This Too Shall Pass\" by Scott Buckley (scottbuckley.com.au), CC BY 4.0\nSound effects: Oculus Audio Pack (Meta), CC BY 4.0.\nEvery Scripture quote checked word for word against the NKJV.",
+  "instagram": "In the picture Jesus paints, a worshipper reaches the altar, puts his gift down, and walks out 🚶\nWho do you need to see first? 👇\n\nJesus on anger and making peace, from the Sermon on the Mount in Matthew 5. You are at the altar, you remember your brother has something against you, and the gift waits while you go. The life of Jesus in order, one story at a time.\n\n📖 Matthew 5:21-26 (NKJV)\n#ButWhatDoesTheBibleSay #Jesus #Bible #SermonOnTheMount #ChristianReels\n\n🎵 Music: \"This Too Shall Pass\" by Scott Buckley (scottbuckley.com.au), CC BY 4.0\nSound effects: Oculus Audio Pack (Meta), CC BY 4.0.\nEvery Scripture quote checked word for word against the NKJV.",
+  "pinned": "Who do you need to see first? 👇",
+  "hook_formula": "3 paradox / irony (the worshipper walks out before he worships)",
+  "notes": "RC card look. Free Kokoro voices: narr_rc (am_puck 1.06), jesus (am_michael 0.94; Matthew 5:22a and 5:23-24 only, exact). Music This Too Shall Pass (offset 40). References on screen only. Bible check of the script: FIX, 9 required fixes applied (line 10 as indirect speech so no words are invented for Jesus; title; A PICTURE JESUS PAINTS label on every picture shot; exact tablet wording; no invented hearer reaction; Jesus front view and mouth only on His quotes; Paul label; bronze coin; altar with a ramp) + optional (verses 23-24 as one unbroken quote; 'through Jesus Christ'). Quotes confirmed phrase by phrase on bible.com NKJV (version 114), control wording rejected."
+ }
+}
