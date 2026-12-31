@@ -34,6 +34,16 @@ posted until it says PASS. It is not a style editor: it does not judge whether t
   = silver coins, most likely Tyrian shekels; not gold), wrong place (the coins are thrown down in the temple, Matthew 27:5).
 - Signs and labels in the world must be either neutral ("TREASURY", "FIELD OF BLOOD") or obvious cartoon jokes, never fake Scripture.
 
+## 5. On the finished cut: what the picture does to the text (added by the improver, 31 Dec 2026, from the cut checks of q103-q106)
+- Badges: follow every reference badge from its first frame to its last, across cuts. For its whole time on screen it may sit
+  only over its own verse, spoken or written. A badge that stays up over a cut to on-screen words of ANOTHER verse is a FIX
+  (q106: MATTHEW 5:22 over a tablet carved with the wording of 5:21): the badge must end before that cut.
+- On-screen Scripture words: whole, readable, matching the quote, only words already spoken; letters never eroded, faded or
+  broken by an effect (q104), and no other picture ghosting through them in a dissolve.
+- A `god` line: no figure stands in for the speaker, the light is in frame from the first word (q103), and no human face is
+  front-on and centre as if it were speaking (q105).
+- Ask production for one frame per badge second and per cut inside a badge (`ka_docs/rc/frames_sheet.py <video> <sheet.jpg> t0:t1:0.5`).
+
 ## Answer format
 ```
 VERDICT: PASS | FIX

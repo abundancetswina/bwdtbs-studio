@@ -85,8 +85,8 @@
  {
   "id": "lf05",
   "title": "God, are You angry with me?",
-  "status": "scheduled 2026-12-30 15:00 (YouTube regularVideo, Buffer 6b31db71463a1e3678b22791)",
-  "next_steps": "Done 28 Dec 2026: Buffer asset 6b31db640fc1afce06699628 (lf05.mp4 from the videos branch), booked YouTube regularVideo Wed 30 Dec 15:00 (categoryId 27, public, not for kids, notifySubscribers true, isAiGenerated false). After it posts, lfwork work/lf05 can be cleaned.",
+  "status": "NOT POSTED: Buffer marked the Wed 30 Dec 15:00 post as failed ('daily posting limit') and now refuses YouTube scheduling on the free plan; waiting for a manual upload or Abundance's decision",
+  "next_steps": "31 Dec 2026: the Buffer post 6b31db71463a1e3678b22791 is in error. Rescheduling (tried twice, to Sun 3 Jan 15:00) is refused: 'Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.' Nothing was upgraded or deleted. lf05.mp4 was put back on the videos branch (https://raw.githubusercontent.com/abundancetswina/bwdtbs-studio/videos/lf05.mp4) and sent to Abundance so he can upload it in YouTube Studio; title and description are in the Buffer post and in scripts/longform/lf05_script.json. EVERY RUN: check whether Buffer accepts YouTube again (one edit_post try on this post); if it does, give lf05 the next free long-video slot (Sunday or Wednesday 15:00) unless Abundance has uploaded it himself (ask him / check his answer in chat).",
   "planned_wednesday": "2026-12-30",
   "script": "scripts/longform/lf05_script.json",
   "episode": "remotion/src/ka5/episodes/lf05.ts",
@@ -101,17 +101,20 @@
   "id": "lf10",
   "series": "The Bible Explained (Sunday)",
   "title": "The Garden of Eden Explained (Genesis 2)",
-  "status": "in progress: render complete (30 Dec 2026); finish + QA + booking Thu 31 Dec",
+  "status": "finished 31 Dec 2026; NOT booked (Buffer refuses YouTube scheduling on the free plan); Buffer draft 6b35fe531ce30ac4b75517fb; planned Sun 3 Jan 15:00",
   "planned_sunday": "2027-01-03",
   "references": [
    "Genesis 2:4-25"
   ],
   "notes": "STORY_ROADMAP.md: humanity, vocation, marriage, the boundary and the trees. No God figure (light/voice only). Distinguish NKJV wording (rib) from alternative translations.",
-  "next_steps": "ANSWERED (Abundance, 30 Dec 2026): post lf05 and lf10 as they are in the old 3D look; the RC card look starts with the long video AFTER lf10 (STORY_V6.md point 6). 30 Dec 2026 DONE: all 29 chunks rendered (frames 0-14131, 14132 frames checked, 500 frames each, EpisodeWide) and pushed to lfwork work/lf10/chunks/ (c_<first frame>.mp4) with voice.wav, segs.json, lines.json. TODO Thu 31 Dec: fetch work/lf10 from lfwork; join the chunks in order with a re-encode (never -c copy on split parts) and check 14132 frames; ka_docs/v5_finish_wide.py with remotion/src/ka5/episodes/lf10_finish.json (river card times and the Subscribe switch are estimates: check them on the contact sheet); ka_docs/longform/encode_under.sh (under 95 MB); contact sheet + independent QA agent (at most one targeted re-render of flagged shots); videos branch as lf10.mp4; replace 'Chapters (approximate, updated after the final edit)' in post.yt_desc with real timestamps; book YouTube regularVideo Sun 3 Jan 15:00 (one Buffer place is kept free for it; long videos come before Shorts on YouTube). If late, move to Sun 10 Jan. Then start the next long video (Wed 6 Jan) IN THE RC CARD LOOK: still Bible-topic episodes, because there is no testimonies/ folder and no voice recording from Abundance yet (STORY_V6.md point 4).",
+  "next_steps": "DONE 31 Dec 2026: 29 chunks joined with a re-encode (14132 frames), v5_finish_wide, independent QA 7.5 PUBLISH AFTER FIXES (QUESTION 3 card over Jesus' face removed; river cards retimed + two longer ones; recap cards retimed; real chapters in post.yt_desc; joins clean; no frozen picture; -14.6 LUFS), re-finished, two-pass 91.6 MB, videos branch lf10.mp4, Buffer asset 6b35f7c12a84d7a27120e289. BOOKING REFUSED: 'Automatic publishing to YouTube is not available on the Free plan right now'; kept as Buffer draft 6b35fe531ce30ac4b75517fb (title, description, categoryId 27, public, not for kids, notifySubscribers true, isAiGenerated false) and the mp4 was sent to Abundance for a manual upload on Sun 3 Jan 15:00. EVERY RUN: try once to schedule the draft (edit_post mode customScheduled, next free Sunday or Wednesday 15:00); if Buffer accepts YouTube again, book it and say so. NEXT LONG VIDEO (first one in the RC card look, STORY_V6.md point 6): still a Bible-topic episode (The Bible Explained: Genesis 3) because there is no testimonies/ folder and no voice recording from Abundance yet; start its script + fact-check + voices on Fri 1 Jan for the next free long-video slot (Wed 6 Jan if YouTube publishing works again or Abundance uploads by hand; otherwise say so).",
   "script": "scripts/lf10/script.json",
   "episode": "remotion/src/ka5/episodes/lf10.ts",
   "generator": "ka_docs/longform/lf10_shots.py",
-  "setting": "Eden (garden, river, trees, ox and donkey, lamb, doves), wild (dust and a beam of light for Genesis 2:7), village (Jesus, people); God the Father only as light and wind; Adam and Eve always robed"
+  "setting": "Eden (garden, river, trees, ox and donkey, lamb, doves), wild (dust and a beam of light for Genesis 2:7), village (Jesus, people); God the Father only as light and wind; Adam and Eve always robed",
+  "video": "videos branch lf10.mp4",
+  "buffer_draft": "6b35fe531ce30ac4b75517fb",
+  "buffer_asset": "6b35f7c12a84d7a27120e289"
  },
  {
   "id": "lf06",

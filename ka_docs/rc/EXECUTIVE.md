@@ -21,6 +21,19 @@ fixes and re-submits. Max 3 rounds per cut; after round 3 the best cut goes to A
 | continuity | same character = same face, colours, beard, headwear in every shot |
 | framing | no character cut by the frame edge in a way that looks like an error; camera never inside a wall |
 
+### How to check the gates that keep failing (added by the improver, 31 Dec 2026; these sharpen the gates above, none is loosened)
+- **mouths** (failed on q105 AND q106, round 1): for every voiced line look at one frame from the middle of the line and ask
+  "whose face reads as the speaker?". It must be the speaker (or, for a `god` line, the light). FAIL if a non-speaker's mouth
+  reads open (bearded cards rest slightly open unless the shot sets `shut`), if a non-speaker is front-on and centre in
+  close-up under another voice, or if any human is front-on and centre during a `god` line. Production hands over the
+  director's mouth list (DIRECTOR.md section 2) and one frame per voiced line (`ka_docs/rc/frames_sheet.py`).
+- **text over what matters** (q105 s02a; q106 s08e, s09a, s12a): a caption, badge or hook title over a face, or over the thing
+  the spoken line is about (the lamb, the gift, the hand doing the action), is a numbered fix and counts in score 9.
+- **joins of a re-render** (q105 round 2: one-frame jumps at f519/520 and f831/832): for a spliced cut production hands over
+  the output of `python3 ka_docs/rc/splice.py ... --check`; every join it marks JUMP is looked at frame by frame (framing gate).
+- **dissolves** (q105, q106): a ghosted double face between two large faces, or any ghosting over Scripture text, is a fix
+  (3-4 frame transition face to face; 2 frames or a cut at Scripture text).
+
 ## Scored rubric (each 1–10; APPROVE needs every line ≥ 7 and the average ≥ 8)
 1. **Hook (0–3 s)**: frame 0 is the event happening, camera already moving fast, a second visual beat by 2.5 s.
 2. **Story pull**: would a scrolling 19-year-old stay past 5 s? Doubter line, "Wait…?", twist, physical last image.
