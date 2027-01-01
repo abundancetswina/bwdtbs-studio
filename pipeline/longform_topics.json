@@ -130,5 +130,12 @@
   "id": "lf08",
   "title": "Why does God let me wait?",
   "status": "queued"
+ },
+ {
+  "id": "lf11",
+  "title": "The Fall Explained: Genesis 3 Verse by Verse",
+  "status": "script PASS and voice test made 1 Jan 2027; not animated",
+  "script": "scripts/lf11/script.json",
+  "next_steps": "1 Jan 2027: script (1361 words) fact-checked and fixed; 14 quotes verified on bible.com; scripts/lf11/lines.json ready (free Kokoro narr_rc; 406.5 s of voice, so widen gaps to pass 7 min). Next: remake the voice; landscape RC shot list; render in chunks; QA agent; publish. Will not be ready for Wed 6 Jan; earliest Sun 10 Jan."
  }
 ]

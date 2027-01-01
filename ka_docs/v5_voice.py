@@ -20,7 +20,9 @@ VOICE = {'narr': ('am_fenrir', 1.0), 'ruler': ('am_puck', 1.0), 'jesus': ('am_mi
          # q103 (30 Dec 2026): God's voice in Genesis 17 (voice and light only, never a figure): same voice as the Angel of the LORD
          'god': ('am_onyx', 0.88),
          # q105 (31 Dec 2026): Sarah, an old woman (Genesis 18)
-         'sarah': ('bf_emma', 0.94)}
+         'sarah': ('bf_emma', 0.94),
+         # lf11 (1 Jan 2027, first long video in the RC card look): Adam, Eve and the serpent (voice only) in Genesis 3
+         'adam': ('am_adam', 0.96), 'eve': ('af_sarah', 0.96), 'serpent': ('bm_fable', 0.9)}
 PEAK = 0.97
 def vrms(x, h=480):
     """Loudness of the voiced part of a take: RMS over the 20 ms frames within 25 dB of its loud frames. The gate is relative, so the

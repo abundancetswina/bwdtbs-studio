@@ -73,6 +73,8 @@ export const CARDS: Record<string, CardLook> = {
   giver: {skin: '#e0b088', robe: '#c2382e', robe2: '#a02a24', sash: '#3a2a1e', cloth: '#f6eedb', band: '#c2382e', beard: '#2a1a10', beardStyle: 'short', brow: '#2a1a10', build: 'adult', seed: 111},
   brother: {skin: '#e0b088', robe: '#5b7fa6', sash: '#c89a4a', hair: '#2a1a10', hairStyle: 'curly', beard: '#2a1a10', beardStyle: 'full', brow: '#2a1a10', build: 'stout', seed: 113},
   judge: {skin: '#dcaa80', robe: '#3b3350', robe2: '#e6dcc4', sash: '#8a7a5a', turban: '#ece2cc', trim: '#8a7a5a', beard: '#a8a0a0', beardStyle: 'long', brow: '#6a6268', build: 'stout', seed: 115},
+  // q108 (1 Jan 2027, Matthew 5:27-30): the man with clean hands: OUR picture, never named, never badged; a sunflower robe no other card wears (rc/Heart.tsx draws his big hands)
+  cleanman: {skin: '#e6b68a', robe: '#f0c02c', sash: '#7a3a6a', hair: '#7a4a2a', hairStyle: 'curly', beard: '#7a4a2a', beardStyle: 'short', brow: '#4a2c18', build: 'adult', seed: 121},
   hagar: {skin: '#c08c60', robe: '#ece2c8', sash: '#8a5e3a', veil: '#cdb688', brow: '#2a1a12', build: 'adult', belly: true, seed: 97},
 };
 CARDS.priest = CARDS.priest2; // the chief priest who speaks in Matthew 27:4 (same face as priest2, own mouth track "priest")
@@ -85,7 +87,7 @@ const hh = (i: number) => { const x = Math.sin(i * 91.7 + 13.3) * 43758.5453; re
 
 export type CardProps = {who: string; p: [number, number, number]; rot?: number; f: number; pose?: string; arms?: string; armBlend?: [string, number];
   emo?: string; emo2?: string; mixT?: number; talkO?: number; shape?: string; headPitch?: number; headYaw?: number; holds?: string; s?: number; id?: string; tint?: string; lean?: number; gaze?: [number, number]; dist?: number; tears?: number; /** q102: brightness 0..1 (a dark room) */ dim?: number;
-  /** q103: up / shake = pose 'prone' (head lift 0..1, laughing shoulders); tip = the card falls over about its feet (radians, toward the way it faces); down 0..1 = sinks from standing to its knees (a rise or a kneel inside one shot); pose2 + poseT >= 0.5 = change pose inside a shot; dusty 0..1 = dust on beard and robe */ up?: number; shake?: number; tip?: number; down?: number; pose2?: string; poseT?: number; dusty?: number; /** q105: closed rest mouth (the beard's mouth opening is covered, one dark line) */ shut?: boolean};
+  /** q103: up / shake = pose 'prone' (head lift 0..1, laughing shoulders); tip = the card falls over about its feet (radians, toward the way it faces); down 0..1 = sinks from standing to its knees (a rise or a kneel inside one shot); pose2 + poseT >= 0.5 = change pose inside a shot; dusty 0..1 = dust on beard and robe */ up?: number; shake?: number; tip?: number; down?: number; pose2?: string; poseT?: number; dusty?: number; /** q105: closed rest mouth (the beard's mouth opening is covered, one dark line) */ shut?: boolean; /** q108: with shut, the closed mouth line curves: +1 smile .. -1 turned down */ smirk?: number; /** q108: eyes never blink */ noblink?: boolean};
 
 type Pt = [number, number];
 // superellipse blob with crown/jaw exponents, egg taper, asymmetry, rotation and a little hand-drawn wobble
@@ -135,7 +137,9 @@ const ARMS: Record<string, [number, number, number, number, number, number]> = {
   brush: [-158, -70, 0.42, 10, 24, 0.96], // q103: the near hand at the beard (brushing dust off)
   flail: [128, -50, 0.95, 112, 40, 0.9], // q103: both arms thrown up and out (falling)
   thumb: [124, -34, 0.78, 10, 24, 0.96], // q105: the near hand up by the shoulder, jerking a thumb at something behind
+  back: [-14, 30, 0.5, -14, 30, 0.5], // q108: both hands behind the back (both arms are drawn behind the robe)
   shade: [169, -40, 0.78, 10, 24, 0.96], // q103: the near hand held flat over the eyes (looking into the distance)
+  finger: [142, -44, 0.82, 10, 24, 0.96], five: [150, -30, 0.9, 10, 24, 0.96], ten: [146, -36, 0.84, 146, -36, 0.84], scaleA: [100, -30, 0.86, 54, -16, 0.9], scaleB: [54, -16, 0.9, 100, -30, 0.86], calm: [52, -26, 0.92, 52, -26, 0.92], host: [24, 40, 0.75, 72, -10, 0.95], price: [24, 40, 0.75, 138, -36, 0.86], // q107: (host = the near hand holds the staff, the far hand shows the way) one raised finger; a raised open hand (five); both hands up with all ten fingers; hands weighing like a pair of scales (blend scaleA <-> scaleB); both palms pressed down and out
 };
 const lerpA = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t);
 // facial expression set (our names -> drawing recipe)
@@ -208,6 +212,7 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   if (o.holds === 'bundle' || o.holds === 'bundleB') { const B = blob(cx - face * 0.46 * tw, chin + 0.34 * HH, 0.3 * tw, 0.26 * HH, {nTop: 2.2, nBot: 2.6, egg: 0.1, asym: 0, rot: -face * 0.3, seed: seed + 12, noise: 0.02}); inked(g, B, '#b4905e', SH_CLOTH, w0 * 0.8, 0.3 * tw, light, {spread: 0.4}); stroke(g, [[cx - face * 0.5 * tw, chin + 0.12 * HH], [cx - face * 0.42 * tw, chin + 0.2 * HH]], 3 * u, '#6a4a2e'); } // q101: a cloth bundle carried on the back
   // far arm behind the body
   const handFar = side ? arm(-1, A[3], A[4], A[5], -swing) : arm(-face, A[3], A[4], A[5], -swing);
+  const handNearB = !side && (o.armBlend ? (o.armBlend[0] === 'back' && o.armBlend[1] > 0.6) || (o.arms === 'back' && o.armBlend[1] < 0.4) : o.arms === 'back') ? arm(face, A[0], A[1], A[2], swing) : null; // q108: arms 'back' = the near arm goes behind the robe too
   // ---------- robe torso (bean) ----------
   const ta = tw / 2 / 1.06, tb = (hemY - (chin - 0.25 * HH)) / 2, tcy = (chin - 0.25 * HH + hemY) / 2;
   g.save(); g.translate(cx, chin); g.transform(squash, 0, hemK, 1, 0, 0); g.translate(-cx, -chin);
@@ -279,6 +284,7 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   const E0 = EXPR[o.emo ?? 'neutral'] ?? 'neutral', E1 = o.emo2 ? EXPR[o.emo2] ?? E0 : E0, ex = (o.mixT ?? 0) > 0.5 ? E1 : E0;
   // blinks: gaps 0.5-2.3 s, 4-frame half / shut / shut / half
   let lid = 0; { let s0 = -hh(seed * 9) * 60; for (let n = 0; s0 <= f && n < 600; n++) { const k = Math.floor(f - s0); if (k >= 0 && k < 4) { lid = [0.5, 1, 1, 0.5][k]; break; } s0 += 15 + 54 * hh(seed * 31 + n); } }
+  if (o.noblink) lid = 0; // q108: no blink (a listener or speaker whose eyes must stay open under a line)
   const dart = Math.floor((f + seed * 5) / 52) % 4, look = (o.gaze ? o.gaze[0] : face * 0.35) + (dart === 1 ? 0.3 : dart === 3 ? -0.2 : 0), lookY = o.gaze ? o.gaze[1] : 0;
   const eyeX = (k: number) => side ? hx + face * 27 * u : hx + face * 7 * u + k * 13 * u;
   const eyeY = hy;
@@ -315,6 +321,7 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
     else if (sh === 'B') openM(18, 6); else if (sh === 'C') openM(20, 10, true, true); else if (sh === 'D') openM(24, 15, true, true);
     else if (sh === 'E') openM(14, 12, false, true); else if (sh === 'F') openM(9, 9, false); else if (sh === 'G') { openM(18, 7); stroke(g, [[mx - 7 * u, my - 1 * u], [mx + 7 * u, my - 1 * u]], 2.2 * u, '#ffffff'); }
     else if (sh === 'H') openM(18, 10, true, true); else openM(16, 8);
+  } else if (o.shut && !side && o.smirk != null) { if (L.beard && L.beardStyle && L.beardStyle !== 'none') { ell(g, mx, my, 14.5 * u, 10.5 * u, L.beard, tilt); g.fillStyle = 'rgba(30,10,30,0.10)'; g.fill(); } g.beginPath(); g.moveTo(mx - 8.5 * u, my - 1.6 * u * o.smirk); g.quadraticCurveTo(mx, my + 5.2 * u * o.smirk, mx + 8.5 * u, my - 1.6 * u * o.smirk); g.lineWidth = 3.8 * u; g.lineCap = 'round'; g.strokeStyle = INK; g.stroke(); // q108: shut + smirk = a closed mouth line that curves (+1 a proud closed smile, 0 flat, -1 turned down), the beard's mouth opening covered as with shut
   } else if (o.shut && !side) { if (L.beard && L.beardStyle && L.beardStyle !== 'none') { ell(g, mx, my, 14.5 * u, 10.5 * u, L.beard, tilt); g.fillStyle = 'rgba(30,10,30,0.10)'; g.fill(); } stroke(g, [[mx - 6 * u, my + 0.5 * u], [mx + 6 * u, my + 0.5 * u]], 3.6 * u); // q105: shut
   } else if (ex === 'caught') { g.beginPath(); g.moveTo(mx - 5 * u, my + 2.5 * u); g.quadraticCurveTo(mx, my - 2.2 * u, mx + 5 * u, my + 2.5 * u); g.lineWidth = 3.8 * u; g.strokeStyle = INK; g.stroke(); // q105: caught
   } else {
@@ -328,7 +335,7 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
     else stroke(g, [[mx - 5.5 * u, my + 0.4 * u * face], [mx + 5.5 * u, my - 0.4 * u * face]], 4 * u);
   }
   // near arm in front (holding things in front of the body)
-  const handNear = side ? arm(1, A[0], A[1], A[2], swing) : arm(face, A[0], A[1], A[2], swing);
+  const handNear = handNearB ?? (side ? arm(1, A[0], A[1], A[2], swing) : arm(face, A[0], A[1], A[2], swing));
   if (o.holds === 'pouch') { const h = handNear; g.beginPath(); g.ellipse(h[0], h[1] + 9 * u, 9 * u, 11 * u, 0, 0, Math.PI * 2); g.fillStyle = '#7a5230'; g.fill(); g.lineWidth = 2.6 * u; g.strokeStyle = INK; g.stroke();
     stroke(g, [[h[0] - 5 * u, h[1] + 1 * u], [h[0] + 5 * u, h[1] + 1 * u]], 2 * u, '#d8b060'); dot(g, h[0], h[1], 5.5 * u); }
   if (o.holds === 'bundle' || o.holds === 'bundleB') { const h = handNear; g.beginPath(); g.ellipse(h[0] + face * 2 * u, h[1] + 12 * u, 8 * u, 14 * u, face * 0.25, 0, Math.PI * 2); g.fillStyle = '#8a5e3a'; g.fill(); g.lineWidth = 2.6 * u; g.strokeStyle = INK; g.stroke(); stroke(g, [[h[0] - 3 * u, h[1] - 1 * u], [h[0] + 3 * u, h[1] - 1 * u]], 4 * u, '#5a3a22'); dot(g, h[0], h[1], 5.5 * u); } // q101: a water skin in the near hand
@@ -339,6 +346,11 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   if (o.holds === 'staff') stroke(g, [[handNear[0], handNear[1] - 1.1 * HH], [handNear[0], soleY]], 4 * u, '#7a4b2a');
   if (o.holds === 'hush') { const h = handNear; g.save(); g.translate(h[0] - face * 3 * u, h[1] + 1 * u); g.rotate(-face * 0.35); g.beginPath(); g.ellipse(0, 0, 15 * u, 10.5 * u, 0, 0, Math.PI * 2); g.fillStyle = L.skin; g.fill(); g.lineWidth = 3 * u; g.strokeStyle = INK; g.stroke(); for (const k of [-1, 0, 1]) stroke(g, [[-9 * u, k * 4.6 * u], [5 * u, k * 4.8 * u]], 1.7 * u, 'rgba(36,23,38,0.55)'); g.restore(); } // q105: the near hand clapped flat over the mouth (a mitten hand with finger lines, drawn where the hand is)
   if (o.arms === 'thumb' && (!o.armBlend || o.armBlend[1] < 0.5)) { const h = handNear; stroke(g, [[h[0], h[1]], [h[0] + face * 10 * u, h[1] - 9 * u]], 4.2 * u); } // q105: the thumb, pointing back over the shoulder
+  { const aK = (n: string) => o.armBlend ? (o.arms === n ? 1 - o.armBlend[1] : 0) + (o.armBlend[0] === n ? o.armBlend[1] : 0) : o.arms === n ? 1 : 0; // q107: fingers and palms for the new arm poses (drawn only when the pose is mostly reached)
+    const fan = (h: Pt, n: number, dir: number, len: number) => { for (let i = 0; i < n; i++) { const t = (n === 1 ? 0 : (i / (n - 1) - 0.5) * 1.5) + dir * 0.12; stroke(g, [[h[0], h[1]], [h[0] + Math.sin(t) * len * u, h[1] - Math.cos(t) * len * u]], 3.1 * u); } dot(g, h[0], h[1], 6.2 * u); };
+    if (aK('price') > 0.6) fan(handFar, 5, -face, 14); if (aK('finger') > 0.6) fan(handNear, 1, face, 17); if (aK('five') > 0.6) fan(handNear, 5, face, 14); if (aK('ten') > 0.6) { fan(handNear, 5, face, 14); fan(handFar, 5, -face, 14); }
+    if (aK('scaleA') + aK('scaleB') > 0.6) for (const h of [handNear, handFar]) { g.beginPath(); g.moveTo(h[0] - 11 * u, h[1] - 4 * u); g.quadraticCurveTo(h[0], h[1] + 8 * u, h[0] + 11 * u, h[1] - 4 * u); g.lineWidth = 3.4 * u; g.strokeStyle = INK; g.lineCap = 'round'; g.stroke(); }
+    if (aK('calm') > 0.6) for (const h of [handNear, handFar]) stroke(g, [[h[0] - 9 * u, h[1] + 1 * u], [h[0] + 9 * u, h[1] + 1 * u]], 4.2 * u); }
   if (o.holds === 'rest') { const h = handNear; for (const k of [-1, 0, 1]) stroke(g, [[h[0] + k * 4.2 * u, h[1] - 1 * u], [h[0] + k * 4.6 * u, h[1] + 8 * u]], 3.6 * u); } // q103: the near hand rests on an edge (fingers curl over it)
   if (o.dusty) { g.save(); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = Math.min(1, o.dusty) * 0.5; for (let i = 0; i < 26; i++) { const x = cx + (hh(i * 7 + 1) - 0.5) * 1.5 * tw, y = chin - 0.2 * HH + hh(i * 13 + 2) * 1.9 * HH; ell(g, x, y, (6 + hh(i) * 16) * u * 0.5, (3 + hh(i + 3) * 6) * u * 0.5, '#e6d2a4', hh(i + 5) * 3); } g.restore(); } // q103: dust from the ground on beard and robe
   void handFar; g.restore();

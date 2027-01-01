@@ -49,6 +49,12 @@ export const OBSTACLES: Record<string, {obs: Ob[]; walls?: {xMin?: number; xMax?
   door: {obs: [{name: 'house wall W', box: [-5.55, -0.55, -2.6, -2.0]}, {name: 'house wall E', box: [0.55, 5.55, -2.6, -2.0]}, {name: 'bench', box: [1.75, 3.25, -1.87, -1.37]}, {name: 'water jar', c: [-1.9, -1.55], r: 0.32}, {name: 'low wall', box: [5.1, 7.7, 2.67, 3.13]}]},
   judge: {obs: [{name: 'dais', box: [-1.8, 1.8, -3.7, -1.3]}, {name: 'prison wall', box: [1.5, 7.1, -3.97, -3.35]}], walls: {zMin: -3.7}},
   study: {obs: [{name: 'table', box: [-0.85, 0.85, -0.4, 0.4]}], walls: {xMin: -3.75, xMax: 3.75, zMin: -2.15}},
+  // q107 (rc/Ridge.tsx): the crest of the ridge: the SODOM waymarker, the place of the planted staff, outcrops. The path and the fall of the ground are open
+  ridge: {obs: [{name: 'SODOM waymarker', c: [2.2, -0.5], r: 0.6}, {name: 'planted staff', c: [0.55, -1.75], r: 0.04}, {name: 'rock', c: [-4.4, -1.0], r: 0.55}, {name: 'rock', c: [4.6, -3.2], r: 0.4}, {name: 'rock', c: [-3.2, -6.5], r: 0.3}, {name: 'rock', c: [5.8, 1.5], r: 0.7}, {name: 'rock', c: [-6.5, 2.2], r: 0.8}, {name: 'rock', c: [2.6, -9], r: 0.35}, {name: 'rock', c: [-2.9, 3.6], r: 0.42}]},
+  // q108 (rc/Heart.tsx): the washing courtyard (basin, jars, line pole, bench, the back and side walls), the house wall with the weed (the wall itself), the lane at dusk (its walls, jars, a bench; the doorway is at z = -8)
+  wash: {obs: [{name: 'stone basin', c: [-1.5, -1.55], r: 0.6}, {name: 'water jar', c: [-2.55, -2.05], r: 0.4}, {name: 'water jar', c: [-3.1, -1.5], r: 0.3}, {name: 'line pole', c: [-3.3, -1.1], r: 0.1}, {name: 'bench', box: [4.8, 5.8, -2.33, -1.77]}], walls: {xMin: -4.9, xMax: 5.9, zMin: -2.6}},
+  weed: {obs: [{name: 'house wall', box: [-0.3, 0.3, -6, 0]}]},
+  lane: {obs: [{name: 'jar', c: [-1.0, 3.6], r: 0.3}, {name: 'bench', box: [0.8, 1.2, -2.25, -0.95]}], walls: {xMin: -1.3, xMax: 1.3, zMin: -8}},
   jstreet: {obs: [
     {name: 'jar+crate', c: [-1.45, 5.1], r: 0.55}, {name: 'jar+crate', c: [1.7, -5.9], r: 0.55}, {name: 'jar+crate', c: [-1.3, -13.9], r: 0.55},
   ], walls: {xMin: -1.9, xMax: 1.9}},

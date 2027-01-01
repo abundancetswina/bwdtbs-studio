@@ -1,0 +1,121 @@
+[
+ {
+  "who": "narr_rc",
+  "text": "An old man won't go home. He's about to haggle with God.",
+  "gap": 0.35,
+  "start": 0.25,
+  "end": 3.081
+ },
+ {
+  "who": "narr_rc",
+  "text": "You see, this is Genesis. He's Abraham, promised a great nation by God.",
+  "gap": 0.3,
+  "start": 3.431,
+  "end": 7.591
+ },
+ {
+  "who": "narr_rc",
+  "text": "He's walking his guests out. Far below on the plain lies Sodom.",
+  "gap": 0.35,
+  "start": 7.891,
+  "end": 11.123
+ },
+ {
+  "who": "god",
+  "text": "\u201c\u2026the outcry against Sodom and Gomorrah is great\u2026\u201d",
+  "gap": 0.4,
+  "start": 11.473,
+  "end": 14.287
+ },
+ {
+  "who": "narr_rc",
+  "text": "The men walk on. Abraham stays, and steps closer.",
+  "gap": 0.3,
+  "start": 14.687,
+  "end": 17.345
+ },
+ {
+  "who": "abram",
+  "text": "\u201cWould You also destroy the righteous with the wicked?\u201d",
+  "gap": 0.4,
+  "start": 17.645,
+  "end": 20.608
+ },
+ {
+  "who": "narr_rc",
+  "text": "His opening number: suppose fifty are righteous.",
+  "gap": 0.3,
+  "start": 21.008,
+  "end": 23.424
+ },
+ {
+  "who": "god",
+  "text": "\u201c\u2026I will spare all the place for their sakes.\u201d",
+  "gap": 0.4,
+  "start": 23.724,
+  "end": 26.113
+ },
+ {
+  "who": "narr_rc",
+  "text": "So: forty-five? Yes. Forty? Yes.",
+  "gap": 0.3,
+  "start": 26.513,
+  "end": 28.449
+ },
+ {
+  "who": "abram",
+  "text": "\u201cLet not the Lord be angry, and I will speak\u2026\u201d",
+  "gap": 0.35,
+  "start": 28.749,
+  "end": 31.281
+ },
+ {
+  "who": "narr_rc",
+  "text": "Thirty? Yes. Twenty? Yes. He bargains like it's market day.",
+  "gap": 0.35,
+  "start": 31.631,
+  "end": 34.484
+ },
+ {
+  "who": "abram",
+  "text": "\u201c\u2026I will speak but once more: Suppose ten should be found there?\u201d",
+  "gap": 0.45,
+  "start": 34.834,
+  "end": 38.313
+ },
+ {
+  "who": "god",
+  "text": "\u201cI will not destroy it for the sake of ten.\u201d",
+  "gap": 0.5,
+  "start": 38.763,
+  "end": 41.348
+ },
+ {
+  "who": "narr_rc",
+  "text": "Wait. Six asks. Six yeses. Not one no?",
+  "gap": 0.4,
+  "start": 41.848,
+  "end": 44.008
+ },
+ {
+  "who": "narr_rc",
+  "text": "Centuries later, the Bible says of Jesus, God the Son:",
+  "gap": 0.25,
+  "start": 44.408,
+  "end": 47.331
+ },
+ {
+  "who": "narr_rc",
+  "text": "\u201c\u2026He always lives to make intercession for them.\u201d",
+  "gap": 0.45,
+  "start": 47.581,
+  "end": 49.733
+ },
+ {
+  "who": "narr_rc",
+  "text": "And on the ridge, the old man finally turns for home.",
+  "gap": 0.3,
+  "start": 50.183,
+  "end": 52.682
+ }
+]

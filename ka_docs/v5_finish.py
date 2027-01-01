@@ -123,6 +123,11 @@ for s in segs:
         cur.append(w)
         if len(cur) == 3 or w[-1] in ',.?!:;' or (C.get('cap_long') and len(cur) == 2 and max(len(x) for x in cur) >= C['cap_long']): ch.append(cur); cur = []  # 30 Dec 2026 (q104): "cap_long": N = a chunk closes at 2 words when one of them has N letters or more (long words stay full size); default off
     if cur: ch.append(cur)
+    _m = []  # 1 Jan 2027 (q108): a chunk with no letter or digit in it (a lone …”) joins the chunk before it, so a quote's closing marks never stand alone
+    for c in ch:
+        if _m and not any(x.isalnum() for w in c for x in w): _m[-1] = _m[-1] + c
+        else: _m.append(c)
+    ch = _m
     for k, c in enumerate(ch):
         d = span * sum(syl(w) for w in c) / tot; ws = [w.upper() for w in c]
         if q and k == 0 and not ws[0].startswith('“'): ws[0] = '“' + ws[0]  # 24 Dec 2026: no double marks when lines.json already quotes Scripture

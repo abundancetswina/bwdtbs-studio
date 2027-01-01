@@ -888,20 +888,22 @@
    "n": 107,
    "title": "Genesis: Will You Destroy the Righteous with the Wicked?",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "lane": "series",
    "passage": "Genesis 18:16–33",
    "notes": "Abraham stands before the LORD and pleads for Sodom, asking 'Shall not the Judge of all the earth do right?' (18:25), down to ten righteous (18:32). God the Father never shown as a figure (light or voice only); the two men go on toward Sodom. No depiction of Sodom's sin. Connection: Jesus intercedes for us (Hebrews 7:25; Romans 8:34) - keep interpretive.",
-   "story": "An old man walks his guests to the edge of the hill and does not turn back home."
+   "story": "An old man walks his guests to the edge of the hill and does not turn back home.",
+   "done": "2027-01-01"
   },
   {
    "n": 108,
    "title": "Deal with it before it grows",
    "format": "A",
-   "status": "queued",
+   "status": "held",
    "lane": "gospel",
    "passage": "Matthew 5:27–30",
-   "notes": "Jesus says sin begins in the heart (5:28) and calls for radical seriousness (5:29-30: hyperbole, not literal self-harm - say so clearly and gently, never show it). Keep it family-friendly: speak of 'looking with desire', no sexual imagery. Jesus' words exact NKJV. Modern scene: a learner uninstalls an app he keeps going back to late at night; the narrator introduces it. No invented lines from Jesus. [27 Dec 2026: Shorts are biblical only now (STORY_V6.md); drop the modern scene and tell the passage inside the biblical world; a closing question may be spoken over the biblical scene.]"
+   "notes": "Jesus says sin begins in the heart (5:28) and calls for radical seriousness (5:29-30: hyperbole, not literal self-harm - say so clearly and gently, never show it). Keep it family-friendly: speak of 'looking with desire', no sexual imagery. Jesus' words exact NKJV. Modern scene: a learner uninstalls an app he keeps going back to late at night; the narrator introduces it. No invented lines from Jesus. [27 Dec 2026: Shorts are biblical only now (STORY_V6.md); drop the modern scene and tell the passage inside the biblical world; a closing question may be spoken over the biblical scene.]",
+   "held_note": "1 Jan 2027: video made, not posted. Shots s10a-s10c (frames 996-1127) make the arms look cut off; needs a second patch render, waiting for Abundance to say yes. Copy on videos branch q108_held.mp4."
   },
   {
    "n": 109,
@@ -1019,6 +1021,26 @@
    "passage": "Matthew 6:16–18",
    "notes": "Jesus on fasting in secret: not with a sad countenance like the hypocrites who disfigure their faces; anoint your head and wash your face; your Father who sees in secret will reward you openly. Jesus' words exact NKJV; told inside the biblical world (a man smearing ash on his face for the street versus one washing at a basin); no modern scene. No invented lines from Jesus.",
    "story": "One man makes himself look hungrier before he steps outside."
+  },
+  {
+   "n": 121,
+   "title": "Genesis: A Bride at the Well",
+   "format": "A",
+   "status": "queued",
+   "lane": "series",
+   "passage": "Genesis 24:1–28",
+   "notes": "Abraham's servant goes to find a wife for Isaac, prays at the well, Rebekah draws water for him and the camels. Quotes exact NKJV. Biblical world only. Point to Jesus truthfully (the God who leads; Christ seeking His bride, labelled as a picture).",
+   "story": "A servant asks God for a sign before he has finished unloading the camels."
+  },
+  {
+   "n": 122,
+   "title": "Treasure in heaven",
+   "format": "A",
+   "status": "queued",
+   "lane": "gospel",
+   "passage": "Matthew 6:19–24",
+   "notes": "Lay up treasure in heaven; where your treasure is, there your heart will be also; no one can serve two masters. Jesus' words exact NKJV, biblical world only, no invented lines.",
+   "story": "A man guards a chest while moth and rust work quietly inside it."
   }
  ]
 }

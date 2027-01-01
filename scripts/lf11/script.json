@@ -1,0 +1,379 @@
+{
+ "format": "longform",
+ "look": "RC card (landscape)",
+ "episode": "(to be built in the RC card look; not started)",
+ "id": "lf11",
+ "slug": "The_Fall_Explained",
+ "name": "The Fall Explained (The Bible Explained: Genesis 3)",
+ "mood": "bittersweet",
+ "lines": [
+  {
+   "who": "narr",
+   "text": "A man and a woman are hiding among the trees. And a voice they know is calling through the garden.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "It is the first question God asks in the Bible. Genesis 3, verse 9:",
+   "gap": 0.2
+  },
+  {
+   "who": "god",
+   "text": "“Where are you?”",
+   "gap": 0.8
+  },
+  {
+   "who": "narr",
+   "text": "Welcome to The Bible Explained. Today: the fall. What happened in the garden, what changed, and the first promise of a Rescuer.",
+   "gap": 0.7
+  },
+  {
+   "who": "narr",
+   "text": "We're in Genesis chapter 3. Chapter 2 ended with a man and his wife in a garden, with nothing to hide and no shame. Every tree was theirs to eat from freely, except one: the tree of the knowledge of good and evil.",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "Chapter 3 opens with a new voice. Genesis 3, verse 1 says:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“Now the serpent was more cunning than any beast of the field which the LORD God had made.”",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "Here it is a serpent, a creature God made, and Genesis gives it no other name. Later Scripture does. Revelation 12, verse 9 speaks of:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“…that serpent of old, called the Devil and Satan…”",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "The serpent begins with a question. Still in verse 1:",
+   "gap": 0.2
+  },
+  {
+   "who": "serpent",
+   "text": "“Has God indeed said, ‘You shall not eat of every tree of the garden’?”",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "Hear the twist. God had said every tree but one. The serpent makes God's generous yes sound like a stingy no.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "The woman corrects him: they may eat the fruit of the trees of the garden. But when she repeats the command about the one tree, verse 3 includes these words:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“…nor shall you touch it…”",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "That phrase is not in the command as Genesis 2 records it. The text doesn't say where it came from, so we won't guess. We simply notice it.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "Then the serpent flatly contradicts God. Verse 4:",
+   "gap": 0.2
+  },
+  {
+   "who": "serpent",
+   "text": "“You will not surely die.”",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "And he adds a promise: eat, and your eyes will be opened, and you will be like God, knowing good and evil.",
+   "gap": 0.4
+  },
+  {
+   "who": "narr",
+   "text": "So the temptation is not really about food. It is about whether God can be trusted, and who gets to decide what is good.",
+   "gap": 0.7
+  },
+  {
+   "who": "narr",
+   "text": "The woman looks at the tree. She sees that it is good for food, pleasant to the eyes, and desirable to make one wise. Then verse 6 says:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“…she took of its fruit and ate. She also gave to her husband with her, and he ate.”",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "Two details. First, the Bible says fruit. It never says apple. Second, her husband was with her. Genesis records no word from him here, and he ate too.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "Their eyes are opened, but not the way they hoped. They know they are naked, and they sew fig leaves together to cover themselves. Shame has arrived.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "Then they hear the sound of the LORD God walking in the garden in the cool of the day, and they hide among the trees. And God calls to Adam. Verse 9 again:",
+   "gap": 0.2
+  },
+  {
+   "who": "god",
+   "text": "“Where are you?”",
+   "gap": 0.7
+  },
+  {
+   "who": "narr",
+   "text": "God has not lost them. He comes looking, and He gives them room to answer.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "Adam admits that he was afraid, and hid. God asks whether he has eaten from the tree. Listen to the answer. Verse 12:",
+   "gap": 0.2
+  },
+  {
+   "who": "adam",
+   "text": "“The woman whom You gave to be with me, she gave me of the tree, and I ate.”",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "He blames the woman and, in the same breath, the God who gave her. Then God asks the woman what she has done. Verse 13:",
+   "gap": 0.2
+  },
+  {
+   "who": "eve",
+   "text": "“The serpent deceived me, and I ate.”",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "Trust is broken with God, and now with each other. Fear, shame and blame: all of it is new.",
+   "gap": 0.7
+  },
+  {
+   "who": "narr",
+   "text": "Now God speaks to each of them in turn, and it helps to read carefully. Two things are called cursed in this chapter: the serpent, and the ground. The man and the woman face real and painful consequences, but the text does not use that word of them.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "The serpent will go on its belly and eat dust. But right there, in the sentence on the serpent, comes a promise we will come back to. Genesis 3, verse 15:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“And I will put enmity Between you and the woman, And between your seed and her Seed; He shall bruise your head, And you shall bruise His heel.”",
+   "gap": 0.7
+  },
+  {
+   "who": "narr",
+   "text": "To the woman, God speaks of sorrow and pain in bearing children, and of her desire for her husband, and his rule over her. To Adam, He says the ground is cursed for his sake. Work was good in chapter 2. Now it comes with thorns, thistles and sweat. And then, the end of verse 19:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“…For dust you are, And to dust you shall return.”",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "Death has entered the human story, just as God warned. They do not fall down dead that day. Many Christians understand it this way: their open life with God was broken that day, and their bodies began the road back to dust.",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "Yet look at what comes next. Adam names his wife Eve, because she was the mother of all living. Life will go on. And then verse 21:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“Also for Adam and his wife the LORD God made tunics of skin, and clothed them.”",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "They had sewn fig leaves for themselves. Now God Himself clothes them. The text doesn't say which animal, and it doesn't call this a sacrifice. Many Christians see here a first hint that covering sin would cost a life. That is an interpretation. What the verse states plainly is that God Himself made clothing for two guilty people, and clothed them.",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "Finally, so that they will not also take from the tree of life, eat, and live forever, God sends them out of the garden to till the ground. At the east of the garden of Eden He places cherubim, and a flaming sword which turned every way, to guard the way to the tree of life.",
+   "gap": 0.8
+  },
+  {
+   "who": "narr",
+   "text": "So where is Jesus in Genesis 3? Go back to verse 15. Genesis doesn't name Him. But Christians have long read this as the first glimpse of the gospel, pointing to Jesus Christ: One born of the woman, who will be wounded, a bruised heel, and yet will bruise the serpent's head.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "Jesus is God the Son, who became truly human, born of a woman. On the cross He was wounded. And by His death and resurrection He broke the power of the serpent, of sin, and of death.",
+   "gap": 0.5
+  },
+  {
+   "who": "narr",
+   "text": "The New Testament itself reads Genesis 3 with Christ in view. Paul sets Adam and Christ side by side. Romans 5, verse 19 says:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“For as by one man’s disobedience many were made sinners, so also by one Man’s obedience many will be made righteous.”",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "And in 1 Corinthians 15, verse 22:",
+   "gap": 0.2
+  },
+  {
+   "who": "narr",
+   "text": "“For as in Adam all die, even so in Christ all shall be made alive.”",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "One man's disobedience at a tree brought death. One Man's obedience, all the way to a cross, brings life to all who are in Him. And the way to the tree of life, guarded in Genesis 3, is open again at the end of the Bible for all who belong to Him.",
+   "gap": 0.8
+  },
+  {
+   "who": "narr",
+   "text": "So, three things to remember. One: the temptation began by questioning God's word and God's goodness. Two: it broke our trust with God and with each other, and it brought death. Three: before the man and the woman ever left the garden, God had already promised a Rescuer.",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "Three steps for this week. First, when God asks, where are you, answer honestly. Stop hiding, and tell Him the truth. Second, drop the blame: own one thing you have been pinning on someone else. Third, trade your fig leaves for His covering. Bring your shame to Jesus instead of managing it on your own.",
+   "gap": 0.6
+  },
+  {
+   "who": "narr",
+   "text": "And if you'd like to pray, you could pray something like this.",
+   "gap": 0.3
+  },
+  {
+   "who": "narr",
+   "text": "Lord, I have hidden from You, and I have blamed others. Thank You for coming to look for me. Thank You for Jesus, who was wounded for me and bruised the serpent's head. Cover my shame, and teach me to trust Your word. In Jesus' name, amen.",
+   "gap": 0.8
+  },
+  {
+   "who": "narr",
+   "text": "Next time, we go into Genesis chapter 4: two brothers, Cain and Abel.",
+   "gap": 0.4
+  },
+  {
+   "who": "narr",
+   "text": "If God asked you today, where are you, what would you say? Tell us in the comments. And subscribe so you don't miss the next lesson.",
+   "gap": 1.5
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Cold open: a voice in the garden",
+   "first_line": 0,
+   "staging": "Dusk in the garden, landscape card look. Thick foliage in the foreground; two figures are only shapes behind leaves and trunks (shoulders up, fig-leaf coverings, never unclothed). A warm light moves slowly between the trees and the leaves stir as the voice speaks: God the Father is light and voice only, no figure, no hands, no silhouette. Scroll badge: Genesis 3:9. Title on screen from frame 0: The Fall Explained. Then a quick look back at the Genesis 2 garden in morning light, the two trees, the man and woman at a distance behind foliage."
+  },
+  {
+   "title": "The serpent's question",
+   "first_line": 5,
+   "staging": "The tree in the middle of the garden, heavy with fruit (a plain unnamed fruit, not an apple). A real serpent, an ordinary snake, winds along a branch: no human features, no horns, no red figure. Its lines are a voice only while the snake's head sways. The woman stands below, framed from the shoulders up behind leaves and tall grass; the man is out of frame until the fruit is taken (the text places him with her only at 3:6). Scroll badges: Genesis 3:1, Revelation 12:9 (text only, over the serpent in the branches; no dragon shown), Genesis 3:3, Genesis 3:4. A small card shows the two references side by side, Genesis 2:16-17 and Genesis 3:3 (references only; the only verse words on screen are the verified “…nor shall you touch it…”)."
+  },
+  {
+   "title": "The fruit and the hiding",
+   "first_line": 19,
+   "staging": "Close on a hand reaching up into the leaves and the fruit passing from one hand to another; the man is clearly beside the woman (Genesis 3:6). No nudity at any point: before verse 7 only hands, faces and shoulders among foliage; from verse 7 both wear coverings of sewn fig leaves. The light cools toward evening. A soft wind, then the warm light and the voice move through the garden in the cool of the day while the two crouch among the trunks. Adam and the woman answer with their faces half turned away, each pointing: he toward her and upward, she toward the serpent. Scroll badges: Genesis 3:6, 3:9, 3:12, 3:13."
+  },
+  {
+   "title": "What changed, and a promise",
+   "first_line": 31,
+   "staging": "The light grows stern but steady; the voice addresses the serpent (now low on the ground in the dust), then the woman, then Adam. No figure of God. A clear on-screen card: CURSED in this chapter: the serpent (3:14), the ground (3:17). A look ahead, labelled as such, outside the garden: dry soil, thorns and thistles pushing up, Adam working the ground in sweat, dust blowing from his open hand. Then tenderness: two tunics of skin laid in warm light and the pair now fully clothed in them (no animal, no killing, no blood shown). Last image: the two walking away eastward, small and far off (cards never show their backs), and at the garden's edge the cherubim as tall shapes of light and wings with a flaming sword turning every way, the tree of life glowing far behind. Scroll badges: Genesis 3:15, 3:19, 3:21; caption for 3:24."
+  },
+  {
+   "title": "Jesus in Genesis 3: the promised Seed",
+   "first_line": 41,
+   "staging": "A drawn emblem on parchment, clearly labelled on screen 'A picture of Genesis 3:15': a bare heel coming down on a serpent's head, simple line art, no blood. Then Bethlehem at night with a manger in warm light (born of a woman); a hill with three crosses at a distance in silhouette, no close-up of wounds; the empty tomb at dawn with the stone rolled away and light pouring out; Jesus risen (God the Son, the series design) in morning light. Paul writing by lamp for Romans 5:19 and 1 Corinthians 15:22, with a two-column card: Adam / Christ. Close on the tree of life with the way open and no sword; no figure on any throne. Scroll badges: Romans 5:19, 1 Corinthians 15:22."
+  },
+  {
+   "title": "Recap, this week, and a prayer",
+   "first_line": 48,
+   "staging": "Three recap cards over quiet garden-edge scenes (the tree; the hiding place; the heel-and-serpent emblem, again labelled as a picture). For the steps: still biblical-world images only, no modern people or rooms: leaves parting as a figure steps out of hiding into light; a pointing hand lowering; fig leaves set down beside a folded tunic. Prayer over the empty tomb at sunrise. Closing question on screen over the garden at dusk with the light between the trees, then the Subscribe card."
+  }
+ ],
+ "post": {
+  "yt_title": "The Fall Explained: Genesis 3 Verse by Verse",
+  "yt_desc": "A man and a woman are hiding among the trees, and a voice they know is calling through the garden: “Where are you?” (Genesis 3:9) In this lesson of The Bible Explained we walk through Genesis 3: the serpent's question, the fruit (the Bible never says apple), the hiding and the blame, what God says to the serpent, the woman and the man, the tunics of skin, and the cherubim guarding the way to the tree of life. Then we look at the first promise of a Rescuer in Genesis 3:15, and how Paul sets Adam and Christ side by side.\n\nChapters: (filled in after the cut)\n\n📖 Genesis 2:16-17, 25 · Genesis 3:1-24 · Revelation 12:9 · Romans 5:19 · 1 Corinthians 15:22 (NKJV)\n🎵 Music: \"<track>\" by Scott Buckley (scottbuckley.com.au), CC BY 4.0\nEvery Scripture quote checked word for word against the NKJV.\n\n#ButWhatDoesTheBibleSay #Genesis3 #BibleStudy",
+  "pinned": "If God asked you today, “Where are you?” (Genesis 3:9), what would you say? Next lesson: Cain and Abel (Genesis 4).",
+  "notes": "Sunday 'The Bible Explained' lesson 3 (STORY_ROADMAP.md: How Sin Entered the World: temptation, choice, consequences, hope; Gen 3; Rom 5). First long video in the RC card look, landscape (STORY_V6.md point 6). Follows lf10. QUOTES: all 14 strings in quotes_to_verify confirmed EXACT MATCH on bible.com (version 114) on 2027-01-01, a wrong control wording rejected. Independent fact-check 1 Jan 2027: FIX, 8 required + 7 optional fixes applied. SUMMARISED outside quotation marks (some wording stays close to the NKJV): Gen 2:16-17 and 2:25 (look back); 3:2-3 (the woman's reply); 3:5 (eyes opened, like God, knowing good and evil); 3:6a (good for food, pleasant to the eyes, desirable to make one wise); 3:7; 3:8 (the sound of the LORD God walking in the garden in the cool of the day); 3:10-11; 3:13a; 3:14; 3:16; 3:17-19a; 3:20; 3:22-24 (cherubim, a flaming sword which turned every way, to guard the way to the tree of life). The return of the tree of life at the end of the Bible is mentioned without a quote (Rev 22:2, 14; covered in lf10). STATED BY THE TEXT and said plainly: 'the fruit', no apple; the serpent is 'more cunning than any beast of the field', named as the Devil and Satan only by later Scripture (Rev 12:9; 20:2); the woman's report adds 'nor shall you touch it' (noted, no theory about where it came from); her husband was 'with her' (3:6) and no word from him is recorded; only the serpent (3:14) and the ground (3:17) are called cursed; the woman is named Eve only in 3:20, so the narrator says 'the woman' before that (the speaker key 'eve' is only a voice label). LABELLED INTERPRETATION: (1) 'The serpent makes God's generous yes sound like a stingy no' and 'the temptation is about whether God can be trusted' are the narrator's reading of 3:1-5. (2) 'He blames the woman and the God who gave her' is drawn from Adam's own words in 3:12. (3) 'God has not lost them. He comes looking' is a reading of 3:9. (4) Death 'that day': 'Many Christians understand it this way' (relationship with God broken, bodies on the road back to dust). (5) Tunics of skin: 'Many Christians see here a first hint that covering sin would cost a life. That is an interpretation.' No animal named, not called a sacrifice. (6) Gen 3:15: 'Genesis doesn't name Him. Christians have long read this as the first glimpse of the gospel'; the New Testament's own Adam-Christ reading is given from Rom 5:19 and 1 Cor 15:22. 'Broke the power of the serpent, of sin and of death' rests on Heb 2:14, 1 John 3:8, Rom 16:20 and Rev 12:9 (not quoted). (7) 3:16 'her desire for her husband, and his rule over her' summarises the last two lines of 3:16 (not quoted) without taking a side in how that line is read. No dating claims; no position on the kind of fruit or where Eden was. Jesus is presented as God the Son, truly human, born of a woman. VOICES: narr for everything except exact NKJV words voiced by god (Gen 3:9, voice + light only), serpent (3:1, 3:4, voice only over a real snake), adam (3:12), eve (3:13). LORD is spoken as Lord. STAGING RULES: see 'chapters[].staging'. God the Father is never a figure (light and voice only, no hands, no silhouette). The serpent is always an ordinary snake: no human form, no horns, no pitchfork, no dragon. Adam and the woman are always modestly covered: before 3:7 only faces, hands and shoulders among foliage or distant silhouettes behind leaves; from 3:7 fig-leaf coverings; from 3:21 full tunics. No killing of an animal and no blood shown. Cherubim are light and wings with a turning flaming sword, no baby-angel figures. The heel-and-serpent emblem is a drawn picture and is labelled as a picture on screen. Crosses only at a distance in silhouette. Biblical world only: no modern scenes and no modern people, including the practical steps. MUSIC: mood bittersweet (CREW.md: the fall, sin and its cost), with the hopeful track from the Genesis 3:15 / Jesus section if the finisher allows a crossfade; fill <track> in the credit line with the track(s) actually used."
+ },
+ "word_count": 1361,
+ "quotes_to_verify": [
+  {
+   "ref": "Genesis 3:9",
+   "text": "“Where are you?”"
+  },
+  {
+   "ref": "Genesis 3:1 (first sentence)",
+   "text": "“Now the serpent was more cunning than any beast of the field which the LORD God had made.”"
+  },
+  {
+   "ref": "Revelation 12:9 (phrase)",
+   "text": "“…that serpent of old, called the Devil and Satan…”"
+  },
+  {
+   "ref": "Genesis 3:1 (the serpent's words)",
+   "text": "“Has God indeed said, ‘You shall not eat of every tree of the garden’?”"
+  },
+  {
+   "ref": "Genesis 3:3 (phrase)",
+   "text": "“…nor shall you touch it…”"
+  },
+  {
+   "ref": "Genesis 3:4 (the serpent's words)",
+   "text": "“You will not surely die.”"
+  },
+  {
+   "ref": "Genesis 3:6 (second half)",
+   "text": "“…she took of its fruit and ate. She also gave to her husband with her, and he ate.”"
+  },
+  {
+   "ref": "Genesis 3:12 (Adam's words)",
+   "text": "“The woman whom You gave to be with me, she gave me of the tree, and I ate.”"
+  },
+  {
+   "ref": "Genesis 3:13 (the woman's words)",
+   "text": "“The serpent deceived me, and I ate.”"
+  },
+  {
+   "ref": "Genesis 3:15",
+   "text": "“And I will put enmity Between you and the woman, And between your seed and her Seed; He shall bruise your head, And you shall bruise His heel.”"
+  },
+  {
+   "ref": "Genesis 3:19 (last clause)",
+   "text": "“…For dust you are, And to dust you shall return.”"
+  },
+  {
+   "ref": "Genesis 3:21",
+   "text": "“Also for Adam and his wife the LORD God made tunics of skin, and clothed them.”"
+  },
+  {
+   "ref": "Romans 5:19",
+   "text": "“For as by one man’s disobedience many were made sinners, so also by one Man’s obedience many will be made righteous.”"
+  },
+  {
+   "ref": "1 Corinthians 15:22",
+   "text": "“For as in Adam all die, even so in Christ all shall be made alive.”"
+  }
+ ],
+ "factcheck": "1 Jan 2027: independent agent, FIX -> 8 required + 7 optional applied; quotes 14/14 exact on bible.com"
+}

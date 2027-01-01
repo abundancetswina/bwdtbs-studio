@@ -1,0 +1,115 @@
+{
+ "mood": "hopeful",
+ "music_offset": 30,
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "HE HAGGLED",
+   "#ffffff",
+   -1.0
+  ],
+  [
+   "WITH GOD.",
+   "#ffcf4a",
+   -1.0
+  ]
+ ],
+ "hook_until": 1.3,
+ "hook_y": 190,
+ "hook_scale": 0.86,
+ "badges": [
+  [
+   11.47,
+   14.29,
+   "GENESIS 18:20"
+  ],
+  [
+   17.65,
+   20.61,
+   "GENESIS 18:23",
+   200
+  ],
+  [
+   23.72,
+   26.11,
+   "GENESIS 18:26",
+   620
+  ],
+  [
+   28.75,
+   31.27,
+   "GENESIS 18:30",
+   200
+  ],
+  [
+   34.83,
+   40.0,
+   "GENESIS 18:32",
+   200
+  ],
+  [
+   40.0,
+   41.33,
+   "GENESIS 18:32"
+  ],
+  [
+   47.57,
+   49.73,
+   "HEBREWS 7:25",
+   880
+  ]
+ ],
+ "gold": [
+  "ABRAHAM",
+  "GENESIS",
+  "SODOM",
+  "HAGGLE",
+  "GOD",
+  "FIFTY",
+  "FORTY-FIVE",
+  "FORTY",
+  "THIRTY",
+  "TWENTY",
+  "TEN",
+  "YES",
+  "YES.",
+  "RIGHTEOUS",
+  "SPARE",
+  "STAYS",
+  "CLOSER",
+  "WAIT",
+  "SIX",
+  "NO",
+  "JESUS",
+  "SON",
+  "ALWAYS",
+  "INTERCESSION",
+  "HOME",
+  "NATION",
+  "OUTCRY",
+  "ONCE",
+  "MARKET"
+ ],
+ "question": [
+  51.5,
+  60.0,
+  "WHO WOULD YOU|STAND THERE AND|PLEAD FOR?"
+ ],
+ "question_y": 200,
+ "follow": 99,
+ "sfx": {},
+ "cap_long": 1,
+ "cap_y": [
+  [
+   24.7,
+   26.4,
+   940
+  ],
+  [
+   47.55,
+   51.33,
+   1480
+  ]
+ ]
+}

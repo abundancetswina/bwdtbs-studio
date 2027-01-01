@@ -177,3 +177,7 @@ Report (3 lines):
 
 ## 1 Jan 2027 — today's pair: q107 Genesis 18:16-33 (series lane) + q108 Matthew 5:27-30 (gospel lane), both RC Shorts
 - IDs noted before work started (a repeated run resumes these two).
+- q107 posted: TikTok + Instagram Fri 1 Jan 23:55 (late: the run was stopped for hours by a model usage limit). Executive 6.6, all hard gates PASS; Bible cut PASS. Cover scripts/q107/cover.jpg. No YouTube place.
+- q108 HELD (not scheduled): second Bible check FIX and executive REWORK: in s10a-s10c (frames 996-1127) the hands-behind-back pose shows only stumps, which looks like amputation. Fix: end s10a_hide keys with rollL/rollR PI and use the same in s10b_shut and s10c_still, patch 996-1127, finish, mix. This is a second re-render, so it waits for Abundance's yes. Copy: videos branch q108_held.mp4; TikTok draft 6b38198f85d68a419c6caca5.
+- Lesson for directors: never hide a card's arms completely behind the body.
+- lf11 (Genesis 3): script passed and voice tested; animation not started.

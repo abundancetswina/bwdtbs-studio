@@ -1,0 +1,77 @@
+{
+ "mood": "bittersweet",
+ "music_offset": 95,
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "CLEAN HANDS?",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "JESUS LOOKS AT THE HEART.",
+   "#ffcf4a",
+   0.0
+  ]
+ ],
+ "hook_until": 1.5,
+ "hook_y": 170,
+ "hook_scale": 0.6,
+ "badges": [
+  [
+   7.0,
+   9.45,
+   "MATTHEW 5:27"
+  ],
+  [
+   11.81,
+   15.4,
+   "MATTHEW 5:28"
+  ],
+  [
+   25.0,
+   29.17,
+   "MATTHEW 5:29"
+  ],
+  [
+   43.92,
+   47.0,
+   "MATTHEW 5:8"
+  ]
+ ],
+ "gold": [
+  "HANDS",
+  "HEART",
+  "JESUS",
+  "RULE",
+  "GALILEE",
+  "COMMANDMENTS",
+  "CLEAN",
+  "TICK",
+  "ALREADY",
+  "LOOK",
+  "WEED",
+  "ROOT",
+  "WALL",
+  "NOT",
+  "OVERSTATEMENT",
+  "POINT",
+  "COSTS",
+  "GIVE",
+  "BLESSED",
+  "PURE",
+  "GOD",
+  "EMPTY",
+  "SPOTLESS"
+ ],
+ "question": [
+  48.4,
+  60.0,
+  "WHICH IS HARDER TO KEEP CLEAN:|YOUR HANDS OR YOUR HEART?"
+ ],
+ "question_y": 190,
+ "follow": 99,
+ "sfx": {},
+ "cap_long": 9
+}
