@@ -174,3 +174,6 @@ Report (3 lines):
 - Improved: directors now have one tracked standing brief (ka_docs/rc/DIRECTOR.md) with today's mouth, text-band, badge, dissolve, hook and fix-round rules; splice.py measures every join and marks a one-frame jump before the finisher runs (`--check`), and the cause of today's pops is known (a shot was split in a fix round); the executive and Bible checker briefs name the checks that failed on both Shorts.
 - Asking: Proposal #14: a mouth and text-band list the director must empty before the first render. Yes or no? (Also still waiting: #4, #5, #6, #7, #8, #9, #13.)
 - Watching: the mouths gate (failed on both Shorts in round 1 today; tomorrow's round 1 should pass it with `shut` on every non-speaker) and walking & acting, the weakest score of the week at 6-7 (plan: the no-near-holds rule now, a staged kneel and readable animals as the next engine jobs). The hook is at 7-8: tomorrow's frame 0 follows the 35% rule.
+
+## 1 Jan 2027 — today's pair: q107 Genesis 18:16-33 (series lane) + q108 Matthew 5:27-30 (gospel lane), both RC Shorts
+- IDs noted before work started (a repeated run resumes these two).
