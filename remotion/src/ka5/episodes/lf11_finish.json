@@ -5,6 +5,12 @@
  ],
  "title_until": 4.6,
  "title_big2": true,
+ "title_dy": -50,
+ "title_fs": [
+  70,
+  50
+ ],
+ "title_y2": 100,
  "mood": "bittersweet",
  "chapters": [
   [

@@ -63,6 +63,9 @@ Round 1: every shot once (at 66% of the shot), fixes; round 2: every shot again 
 - s001: the light sweeps across behind them and they drop behind the bushes within the first second, edge light on both faces (`edn.faceRim`). s042-s045: same jointed arms on both sides, hand and fruit stay at one depth. s051: thorn needle, vine thread, stitches running down the seam (`edn.sew`). s077: head joined to the neck. s086: reframed on the hand scooping up earth; s087 cropped tighter. s108: the two about twice as large, no thistle in front.
 - s085 / s104: 5 stills through each swing: the hoe goes from raised to the ground without a jump, dust on the strike.
 
+## Fix round after QA (2 Jan): re-render these frames, first-last inclusive
+186-278 (s003), 4288-4386 (s051), 7879-8088 (s093-s094), 8962-9015 (s103), 9256-9308 (s108), 10414-10745 (s124-s126). Shot count, order and lengths unchanged. New options: `edn.deep`, `gateX`, `softPath`; `title_dy` in v5_finish_wide.py.
+
 ## Weak
 1. Three quarters of the video is in the garden; s062-s075 stay in one clearing.
 2. s045: the fruit is large and hides the hand. s087: he still kneels as a shortened card, cropped.

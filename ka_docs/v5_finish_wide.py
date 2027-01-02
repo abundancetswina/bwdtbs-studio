@@ -13,6 +13,8 @@ finish.json keys:
   music: [{"file": "x.mp3", "offset": s, "from": t0, "to": t1}, ...]   (3 s crossfades), music_level
   amb: [[t0, t1, "night"|"day"|"room"|"wind"|"market"], ...], walk: [[t0, t1, gain], ...]
   gold: [words]
+  title_fs: [size1, size2], title_y2: y of the second line
+  title_dy: px         moves the title (lf11: -50, clear of the heads)
   cap_off: [[t0, t1], ...]   no captions in these seconds (Scripture is written word by word inside the picture)"""
 import sys, os, re, json, subprocess, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
@@ -106,8 +108,8 @@ def draw(im, t):
     tu = C.get('title_until', 0)
     if t < tu:
         a = alpha(t, -1, tu, 0.6); l1, l2 = C['title']
-        ctext(d, 70, l1, font(78), (255, 255, 255, int(255 * a)), 7, (18, 12, 16, int(255 * a)))
-        if C.get('title_big2'): ctext(d, 162, l2, font(64), (255, 207, 74, int(255 * a)), 7, (18, 12, 16, int(255 * a)))  # 18 Dec 2026 (lf03 QA): a second title line that is part of the question, big and bright
+        ctext(d, 70 + C.get('title_dy', 0), l1, font(C.get('title_fs', [78, 64])[0]), (255, 255, 255, int(255 * a)), 7, (18, 12, 16, int(255 * a)))
+        if C.get('title_big2'): ctext(d, C.get('title_y2', 162 + C.get('title_dy', 0)), l2, font(C.get('title_fs', [78, 64])[1]), (255, 207, 74, int(255 * a)), 7, (18, 12, 16, int(255 * a)))  # 18 Dec 2026 (lf03 QA): a second title line that is part of the question, big and bright
         else: ctext(d, 160, l2, font(34, LORA), (255, 214, 120, int(255 * a)), 4, (18, 12, 16, int(220 * a)))
     for t0, k, name in C.get('chapters', []):
         if t0 <= t < t0 + 4.2:

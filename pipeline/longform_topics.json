@@ -134,12 +134,15 @@
  {
   "id": "lf11",
   "title": "The Fall Explained: Genesis 3 Verse by Verse",
-  "status": "rendering (started 2 Jan 2027); shot list, sets, voice and sound cues finished",
+  "status": "finished 2 Jan 2027 (QA 9/10 PUBLISH); planned Sun 10 Jan 15:00; NOT booked (Buffer refuses YouTube)",
   "script": "scripts/lf11/script.json",
-  "next_steps": "Render: ka_docs/longform/render_chunks_rc.sh lf11 13311 /home/claude/bundle_lf11 (27 chunks of 500; finished ones are on lfwork work/lf11/cNN.mp4: copy them to work/lf11/chunks/ first; if the bundle is gone rebuild it from remotion/). Then join with a re-encode, finish, sound mix and encode as in scripts/lf11/DIRECTOR_NOTES.md; separate QA agent + Bible check of the cut (badges and word-by-word verses across cuts); motion QA; thumbnail. Voice is rebuilt with v5_voice.py from remotion/src/ka5/episodes/lf11_lines.json. Target Sun 10 Jan 15:00 (Buffer refuses YouTube: send the file to Abundance for a manual upload unless it works again).",
+  "next_steps": "DONE: 13311 frames, 7:24, -14.4 LUFS, QA 8 -> one partial re-render (841 frames) -> 9 PUBLISH. Kept as a Buffer draft and on the videos branch for a manual upload on Sun 10 Jan 15:00; each run tries one YouTube booking. Cosmetic leftovers: caption over part of the stitching at 2:25, one blended frame at 5:55. NEXT LONG VIDEO: Genesis 4 (Cain and Abel) for Wed 13 Jan at the earliest, or a testimony episode if testimonies/ and the voice recording have arrived: script + separate fact-check first.",
   "episode": "remotion/src/ka5/episodes/lf11.ts",
   "generator": "ka_docs/longform/lf11_shots.py",
   "planned_sunday": "2027-01-10",
-  "setting": "Eden (rc/Eden.tsx), cursed ground, east gate with cherubim as light, Paul's room, empty cross, empty tomb, Revelation 22 garden; God only as light and wind"
+  "setting": "Eden (rc/Eden.tsx), cursed ground, east gate with cherubim as light, Paul's room, empty cross, empty tomb, Revelation 22 garden; God only as light and wind",
+  "video": "videos branch lf11.mp4",
+  "buffer_draft": "6b38fbcc6f411e80c7122ac2",
+  "buffer_asset": "6b38fbc05f09f26543ed4b90"
  }
 ]
