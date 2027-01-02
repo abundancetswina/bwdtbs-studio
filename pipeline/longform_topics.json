@@ -85,7 +85,7 @@
  {
   "id": "lf05",
   "title": "God, are You angry with me?",
-  "status": "NOT POSTED: Buffer marked the Wed 30 Dec 15:00 post as failed ('daily posting limit') and now refuses YouTube scheduling on the free plan; waiting for a manual upload or Abundance's decision",
+  "status": "NOT POSTED: Buffer marked the Wed 30 Dec 15:00 post as failed ('daily posting limit') and now refuses YouTube scheduling on the free plan; waiting for a manual upload or Abundance's decision | 2 Jan 2027: Buffer still refuses YouTube scheduling (one try on lf10); waiting for a manual upload",
   "next_steps": "31 Dec 2026: the Buffer post 6b31db71463a1e3678b22791 is in error. Rescheduling (tried twice, to Sun 3 Jan 15:00) is refused: 'Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.' Nothing was upgraded or deleted. lf05.mp4 was put back on the videos branch (https://raw.githubusercontent.com/abundancetswina/bwdtbs-studio/videos/lf05.mp4) and sent to Abundance so he can upload it in YouTube Studio; title and description are in the Buffer post and in scripts/longform/lf05_script.json. EVERY RUN: check whether Buffer accepts YouTube again (one edit_post try on this post); if it does, give lf05 the next free long-video slot (Sunday or Wednesday 15:00) unless Abundance has uploaded it himself (ask him / check his answer in chat).",
   "planned_wednesday": "2026-12-30",
   "script": "scripts/longform/lf05_script.json",
@@ -101,7 +101,7 @@
   "id": "lf10",
   "series": "The Bible Explained (Sunday)",
   "title": "The Garden of Eden Explained (Genesis 2)",
-  "status": "finished 31 Dec 2026; NOT booked (Buffer refuses YouTube scheduling on the free plan); Buffer draft 6b35fe531ce30ac4b75517fb; planned Sun 3 Jan 15:00",
+  "status": "finished 31 Dec 2026; NOT booked (Buffer refuses YouTube scheduling on the free plan); Buffer draft 6b35fe531ce30ac4b75517fb; planned Sun 3 Jan 15:00 | 2 Jan 2027: Buffer still refuses YouTube scheduling (one try on lf10); waiting for a manual upload",
   "planned_sunday": "2027-01-03",
   "references": [
    "Genesis 2:4-25"
@@ -134,8 +134,12 @@
  {
   "id": "lf11",
   "title": "The Fall Explained: Genesis 3 Verse by Verse",
-  "status": "script PASS and voice test made 1 Jan 2027; not animated",
+  "status": "rendering (started 2 Jan 2027); shot list, sets, voice and sound cues finished",
   "script": "scripts/lf11/script.json",
-  "next_steps": "1 Jan 2027: script (1361 words) fact-checked and fixed; 14 quotes verified on bible.com; scripts/lf11/lines.json ready (free Kokoro narr_rc; 406.5 s of voice, so widen gaps to pass 7 min). Next: remake the voice; landscape RC shot list; render in chunks; QA agent; publish. Will not be ready for Wed 6 Jan; earliest Sun 10 Jan."
+  "next_steps": "Render: ka_docs/longform/render_chunks_rc.sh lf11 13311 /home/claude/bundle_lf11 (27 chunks of 500; finished ones are on lfwork work/lf11/cNN.mp4: copy them to work/lf11/chunks/ first; if the bundle is gone rebuild it from remotion/). Then join with a re-encode, finish, sound mix and encode as in scripts/lf11/DIRECTOR_NOTES.md; separate QA agent + Bible check of the cut (badges and word-by-word verses across cuts); motion QA; thumbnail. Voice is rebuilt with v5_voice.py from remotion/src/ka5/episodes/lf11_lines.json. Target Sun 10 Jan 15:00 (Buffer refuses YouTube: send the file to Abundance for a manual upload unless it works again).",
+  "episode": "remotion/src/ka5/episodes/lf11.ts",
+  "generator": "ka_docs/longform/lf11_shots.py",
+  "planned_sunday": "2027-01-10",
+  "setting": "Eden (rc/Eden.tsx), cursed ground, east gate with cherubim as light, Paul's room, empty cross, empty tomb, Revelation 22 garden; God only as light and wind"
  }
 ]

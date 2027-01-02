@@ -1,0 +1,105 @@
+{
+ "format": "RC",
+ "look": "rc-card",
+ "episode": "remotion/src/ka5/episodes/q109.ts",
+ "id": "q109",
+ "slug": "genesis-19-still-stalling",
+ "name": "Angels Grabbed His Hand. He Was Still Stalling.",
+ "mood": "bittersweet",
+ "lines": [
+  {
+   "who": "narr_rc",
+   "text": "Two angels have to take this man by the hand. He's still stalling.",
+   "gap": 0.35
+  },
+  {
+   "who": "narr_rc",
+   "text": "You see, this is Genesis. He's Lot, Abraham's nephew. The city is Sodom.",
+   "gap": 0.3
+  },
+  {
+   "who": "narr_rc",
+   "text": "They've warned him: this place will be destroyed. Get your family out.",
+   "gap": 0.3
+  },
+  {
+   "who": "narr_rc",
+   "text": "He tells his sons-in-law. They think he's joking.",
+   "gap": 0.35
+  },
+  {
+   "who": "narr_rc",
+   "text": "Dawn comes. And Lot lingers.",
+   "gap": 0.4
+  },
+  {
+   "who": "narr_rc",
+   "text": "“…the men took hold of his hand, his wife’s hand, and the hands of his two daughters, the LORD being merciful to him…”",
+   "gap": 0.4
+  },
+  {
+   "who": "narr_rc",
+   "text": "Two angels. Four people. Not one left without a hand to hold.",
+   "gap": 0.35
+  },
+  {
+   "who": "angel",
+   "text": "“Escape for your life! Do not look behind you…”",
+   "gap": 0.4
+  },
+  {
+   "who": "narr_rc",
+   "text": "And Lot? He negotiates. Not the mountains. Could he have that little town instead?",
+   "gap": 0.3
+  },
+  {
+   "who": "narr_rc",
+   "text": "Even that, he's given.",
+   "gap": 0.4
+  },
+  {
+   "who": "narr_rc",
+   "text": "Sunrise. He's in. Behind them, fire falls from the sky.",
+   "gap": 0.4
+  },
+  {
+   "who": "narr_rc",
+   "text": "“But his wife looked back behind him, and she became a pillar of salt.”",
+   "gap": 0.5
+  },
+  {
+   "who": "narr_rc",
+   "text": "Wait. She was already out of the city.",
+   "gap": 0.4
+  },
+  {
+   "who": "narr_rc",
+   "text": "Centuries later, Jesus, God the Son, says three words about her:",
+   "gap": 0.3
+  },
+  {
+   "who": "jesus",
+   "text": "“Remember Lot’s wife.”",
+   "gap": 0.55
+  },
+  {
+   "who": "narr_rc",
+   "text": "Mercy had her by the hand. And Jesus came to save people like us.",
+   "gap": 0.35
+  },
+  {
+   "who": "narr_rc",
+   "text": "So what do you keep looking back at?",
+   "gap": 0.3
+  }
+ ],
+ "post": {
+  "yt_title": "Lot's Wife: Why Did She Look Back? (Genesis 19) #shorts",
+  "yt_desc": "Two angels have to take this man by the hand. He's still stalling.\n\nThe story of Lot's wife and the pillar of salt, in Genesis 19. Lot, Abraham's nephew, lives in Sodom. He is warned that the city will be destroyed, and his sons-in-law think he is joking. At dawn he lingers: “…the men took hold of his hand, his wife’s hand, and the hands of his two daughters, the LORD being merciful to him…” (Genesis 19:16 NKJV)\n\nOutside the city comes the command: “Escape for your life! Do not look behind you…” (Genesis 19:17 NKJV)\n\n“But his wife looked back behind him, and she became a pillar of salt.” (Genesis 19:26 NKJV)\n\nCenturies later Jesus, God the Son, says: “Remember Lot’s wife.” (Luke 17:32 NKJV)\n\nWhat do you keep looking back at? 👇\n\nThe Bible in order. Next in Genesis: chapter 20.\n\n📖 Genesis 19:1-29 · Luke 17:32 (NKJV)\n🎵 Music: \"This Too Shall Pass\" by Scott Buckley (scottbuckley.com.au), CC BY 4.0\nSound effects: Oculus Audio Pack (Meta), CC BY 4.0.\nEvery Scripture quote checked word for word against the NKJV.\n\n#ButWhatDoesTheBibleSay #Genesis #Bible #shorts",
+  "tiktok": "Angels grabbed his hand. He was still stalling 😳\nWhat do you keep looking back at? 👇\n\nThe story of Lot's wife and the pillar of salt, from Genesis 19. Four people, two angels, and not one left without a hand to hold.\n\n📖 Genesis 19:1-29 · Luke 17:32 (NKJV)\n#ButWhatDoesTheBibleSay #Jesus #ChristianTikTok #LotsWife #Genesis\n\n🎵 Music: \"This Too Shall Pass\" by Scott Buckley (scottbuckley.com.au), CC BY 4.0\nSound effects: Oculus Audio Pack (Meta), CC BY 4.0.\nEvery Scripture quote checked word for word against the NKJV.",
+  "instagram": "Angels grabbed his hand. He was still stalling 😳\nWhat do you keep looking back at? 👇\n\nThe story of Lot's wife and the pillar of salt, from Genesis 19. Four people, two angels, and not one left without a hand to hold. Centuries later Jesus needed only three words: “Remember Lot’s wife.” (Luke 17:32 NKJV) The Bible in order, one story at a time.\n\n📖 Genesis 19:1-29 · Luke 17:32 (NKJV)\n#ButWhatDoesTheBibleSay #Jesus #Christian #Genesis #ChristianReels\n\n🎵 Music: \"This Too Shall Pass\" by Scott Buckley (scottbuckley.com.au), CC BY 4.0\nSound effects: Oculus Audio Pack (Meta), CC BY 4.0.\nEvery Scripture quote checked word for word against the NKJV.",
+  "pinned": "What do you keep looking back at? 👇",
+  "hook_formula": "4 action + absurd detail (angels take him by the hand, he stalls)",
+  "notes": "RC card look. Free Kokoro voices: narr_rc, angel, jesus. Music This Too Shall Pass (offset 200). References on screen only. Script Bible check PASS, 0 required + 4 optional applied."
+ }
+}

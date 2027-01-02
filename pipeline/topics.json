@@ -909,20 +909,22 @@
    "n": 109,
    "title": "Genesis: Don't Look Back",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "lane": "series",
    "passage": "Genesis 19:1–29",
    "notes": "The angels lead Lot's family out by the hand, 'the LORD being merciful to him' (19:16); 'Escape for your life! Do not look behind you' (19:17); Lot's wife looks back (19:26); God remembered Abraham (19:29). No depiction of the men of Sodom's sin or of violence; fire from heaven shown far off, no bodies. Jesus himself says 'Remember Lot's wife' (Luke 17:32) - quote exact NKJV.",
-   "story": "A hand grips a wrist at dawn and pulls. Someone wants to stay."
+   "story": "A hand grips a wrist at dawn and pulls. Someone wants to stay.",
+   "done": "2027-01-02"
   },
   {
    "n": 110,
    "title": "Keep your promises",
    "format": "A",
-   "status": "queued",
+   "status": "done",
    "lane": "gospel",
    "passage": "Matthew 5:31–37",
-   "notes": "Two short teachings in order: marriage faithfulness (5:31-32, handle gently, never shame divorced viewers, no imagery) and oaths: 'let your Yes be Yes, and your No, No' (5:37). Centre the episode on 5:33-37 and mention 5:31-32 accurately in one line. Jesus' words exact NKJV. Modern scene: a learner promised to help a friend move on Saturday and a better invitation arrives; the narrator introduces it. No invented lines from Jesus. [27 Dec 2026: Shorts are biblical only now (STORY_V6.md); drop the modern scene and tell the passage inside the biblical world; a closing question may be spoken over the biblical scene.]"
+   "notes": "Two short teachings in order: marriage faithfulness (5:31-32, handle gently, never shame divorced viewers, no imagery) and oaths: 'let your Yes be Yes, and your No, No' (5:37). Centre the episode on 5:33-37 and mention 5:31-32 accurately in one line. Jesus' words exact NKJV. Modern scene: a learner promised to help a friend move on Saturday and a better invitation arrives; the narrator introduces it. No invented lines from Jesus. [27 Dec 2026: Shorts are biblical only now (STORY_V6.md); drop the modern scene and tell the passage inside the biblical world; a closing question may be spoken over the biblical scene.]",
+   "done": "2027-01-02"
   },
   {
    "n": 111,
@@ -1041,6 +1043,26 @@
    "passage": "Matthew 6:19–24",
    "notes": "Lay up treasure in heaven; where your treasure is, there your heart will be also; no one can serve two masters. Jesus' words exact NKJV, biblical world only, no invented lines.",
    "story": "A man guards a chest while moth and rust work quietly inside it."
+  },
+  {
+   "n": 123,
+   "title": "Genesis: She Said, “I Will Go”",
+   "format": "A",
+   "status": "queued",
+   "lane": "series",
+   "passage": "Genesis 24:29–67",
+   "notes": "Continues q121. Abraham's servant tells Rebekah's family how the LORD led him; they ask her 'Will you go with this man?' and she answers 'I will go.' (24:57-58); she meets Isaac in the field at evening and he is comforted after his mother's death (24:63-67). Quotes exact NKJV. Do not say Rebekah's age. The servant is not named in the chapter. Connection to Jesus kept as interpretation, or simply the next link in the family line (Matthew 1:2).",
+   "story": "A young woman is asked one question at breakfast. Her whole life hangs on the answer."
+  },
+  {
+   "n": 124,
+   "title": "Look at the birds",
+   "format": "A",
+   "status": "queued",
+   "lane": "gospel",
+   "passage": "Matthew 6:25–34",
+   "notes": "Do not worry: the birds (6:26), the lilies and Solomon (6:28-29), 'But seek first the kingdom of God and His righteousness' (6:33), tomorrow (6:34). Jesus' words exact NKJV, biblical world only, no invented lines. Do not present anxiety as a sin to be ashamed of, and never as a reason to refuse help.",
+   "story": "A sparrow lands on an empty barn and starts eating breakfast."
   }
  ]
 }

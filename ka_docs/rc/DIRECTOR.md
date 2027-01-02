@@ -97,6 +97,13 @@ Engine and shared files
   like a sheep, cattle as brown ovals), bring it closer, give it its real silhouette (horns, legs, tail), or leave it out [q105].
 - A crowd "seated" by sinking cards reads as heads on the grass: use the seated pose.
 
+- Big drawn hands: the arm runs unbroken from the shoulder to the wrist, in the card's own sleeve colour, its top hidden behind the
+  shoulder; never a loose tube or a hand with air round it [q109 s01a, s16d]. Look at the first, middle and last frame of every
+  shot that has one. Never hide a card's arms completely behind the body [q108].
+- A card given sleeves and big hands keeps them in the shots before and after, and the walk-in is checked against tables and
+  counters on every third frame (check_paths does not know sleeves) [q110 s14a].
+- A prop named in the line stays at least 5% inside the frame while it is named [q110 s04a].
+
 ## 4. Deliverables (all of them)
 1. remotion/src/ka5/episodes/<id>.ts (shot list) + the Root.tsx entry; episodes/<id>_segs.json (copy of work/<id>/segs.json);
    mouth + shapes files made with ka_docs/v5_mouth.py as the last run's notes show.

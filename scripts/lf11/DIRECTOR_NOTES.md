@@ -42,7 +42,7 @@ Shots hang on phrases of the voice, so a new voicing moves every cut by itself. 
 - The fruit is a plain violet drop, never named; the word apple is never on screen (it is only spoken). The serpent is an ordinary snake. One empty cross. The tomb is empty. Revelation 22: no throne, no figure.
 - On paper with its reference, each word from its onset: Gen 3:9 (twice), 3:1, 3:3, 3:4, 3:15, 3:19, 3:21, Rev 12:9, Rom 5:19 (two halves, marked with an ellipsis), 1 Cor 15:22. Gen 3:6 = caption plus label; 3:1 (the question), 3:12, 3:13 = caption plus badge.
 - INTERPRETATION stands on s090, s091 (death "that day") and s099 (tunics); s111 says HOW CHRISTIANS HAVE LONG READ IT; every emblem shot says A PICTURE OF GENESIS 3:15.
-- Our own words on papers (not Scripture, not seen by the fact-checker, please check them): A GENEROUS YES / A STINGY NO, WHAT HE PROMISES, WHAT SHE SEES, THE BIBLE SAYS "FRUIT" / It never says which one, ALL OF IT IS NEW, CALLED CURSED IN GENESIS 3, "CURSED" IS NOT SAID OF THEM, HOW MANY UNDERSTAND IT, THE TEXT DOES NOT SAY, PLAINLY STATED, POWER BROKEN, ADAM | CHRIST, the recap and step cards, CAN GOD BE TRUSTED? / WHO DECIDES WHAT IS GOOD?
+- Our own words on papers (not Scripture; passed the Bible check on 2 Jan): A GENEROUS YES / A STINGY NO, WHAT THE SERPENT PROMISES, WHAT SHE SEES, THE BIBLE SAYS "FRUIT" / It never says which one, ALL OF IT IS NEW, CALLED CURSED IN GENESIS 3, "CURSED" IS NOT SAID OF THEM, HOW MANY UNDERSTAND IT, THE TEXT DOES NOT SAY, PLAINLY STATED, POWER BROKEN, ADAM | CHRIST, the recap and step cards, CAN GOD BE TRUSTED? / WHO DECIDES WHAT IS GOOD?
 - "Revelation 22:2, 14" was added to the reference line of the description (label on screen in s132; named in the script's own notes).
 
 ## Mouth list (voiced lines)
@@ -58,15 +58,16 @@ Everyone in every narrator shot has `shut`.
 ## Stills looked at
 Round 1: every shot once (at 66% of the shot), fixes; round 2: every shot again at another moment (32-40%), fixes; round 3: the changed shots; finisher text on 9 frames (stills/final_text.jpg). Nothing was seen in motion.
 
+## Polish pass (2 Jan 2027, before the render; frame total and shot count unchanged, bundle rebuilt)
+- On-screen wording passed the Bible check; s037 title WHAT THE SERPENT PROMISES, s132 tag A PICTURE OF REVELATION 22; description and credit line changed as the checker asked.
+- s001: the light sweeps across behind them and they drop behind the bushes within the first second, edge light on both faces (`edn.faceRim`). s042-s045: same jointed arms on both sides, hand and fruit stay at one depth. s051: thorn needle, vine thread, stitches running down the seam (`edn.sew`). s077: head joined to the neck. s086: reframed on the hand scooping up earth; s087 cropped tighter. s108: the two about twice as large, no thistle in front.
+- s085 / s104: 5 stills through each swing: the hoe goes from raised to the ground without a jump, dust on the strike.
+
 ## Weak
-1. s001 (hook): dark, and both only look; the scare is in the light growing at the left. Try a faster duck if the hook scores low.
-2. s077: the snake's head, seen from the front, looks cut off from its neck. s085 / s104: the hoe swing was seen only in single positions. s086: the kneel reads as a shorter man.
-3. s042-s045: big bare arms next to thin card arms; while the fruit is picked the hand jumps in depth over 4 frames.
-4. s051 (sewing): reads as holding leaves; the needlework itself does not read.
-5. s108: the two are very small, thistles stand in front of Adam. s103: the gate is plain behind them.
-6. Three quarters of the video is in the garden; light, side and distance change, but s062-s075 stay in one clearing.
-7. s152 holds 5.7 s on the garden for the Subscribe card.
-8. Sound cues are placed by time, not heard; the music offsets were not listened to.
+1. Three quarters of the video is in the garden; s062-s075 stay in one clearing.
+2. s045: the fruit is large and hides the hand. s087: he still kneels as a shortened card, cropped.
+3. s152 holds 5.7 s on the garden for the Subscribe card.
+4. Sound cues are placed by time, not heard; the music offsets were not listened to. Nothing was seen in motion.
 
 ## Unfinished
 Full render, joining, finishing, sound mix, size-capped encode, thumbnail, QA in motion, booking. pipeline/longform_topics.json has no lf11 status yet.

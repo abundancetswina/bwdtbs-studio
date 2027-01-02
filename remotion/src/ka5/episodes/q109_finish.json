@@ -3,20 +3,98 @@
  "music_offset": 200,
  "babble": false,
  "crickets": false,
- "hook": [["HE WAS", "#ffffff", -1.0], ["STILL STALLING.", "#ffcf4a", -1.0]],
+ "hook": [
+  [
+   "HE WAS",
+   "#ffffff",
+   -1.0
+  ],
+  [
+   "STILL STALLING.",
+   "#ffcf4a",
+   -1.0
+  ]
+ ],
  "hook_until": 2.55,
  "hook_y": 150,
  "hook_scale": 0.85,
  "badges": [
-  [15.89, 19.77, "GENESIS 19:16"],
-  [19.77, 21.7, "GENESIS 19:16", 190],
-  [25.6, 28.4, "GENESIS 19:17"],
-  [37.51, 41.1, "GENESIS 19:26", 190],
-  [46.93, 48.6, "LUKE 17:32"]
+  [
+   15.89,
+   19.77,
+   "GENESIS 19:16"
+  ],
+  [
+   19.77,
+   21.7,
+   "GENESIS 19:16",
+   190
+  ],
+  [
+   25.6,
+   28.4,
+   "GENESIS 19:17"
+  ],
+  [
+   37.51,
+   41.1,
+   "GENESIS 19:26",
+   190
+  ],
+  [
+   46.93,
+   48.6,
+   "LUKE 17:32"
+  ]
  ],
- "gold": ["ANGELS", "HAND", "HANDS", "STALLING", "GENESIS", "LOT", "ABRAHAM’S", "SODOM", "DESTROYED", "OUT", "JOKING", "DAWN", "LINGERS", "MERCIFUL", "LORD", "FOUR", "HOLD", "ESCAPE", "NEGOTIATES", "TOWN", "GIVEN", "SUNRISE", "FIRE", "LOOKED", "BACK", "SALT", "WAIT", "ALREADY", "JESUS", "SON", "REMEMBER", "MERCY", "SAVE"],
- "question": [52.78, 60.0, "WHAT DO YOU KEEP|LOOKING BACK AT?"],
+ "gold": [
+  "ANGELS",
+  "HAND",
+  "HANDS",
+  "STALLING",
+  "GENESIS",
+  "LOT",
+  "ABRAHAM’S",
+  "SODOM",
+  "DESTROYED",
+  "OUT",
+  "JOKING",
+  "DAWN",
+  "LINGERS",
+  "MERCIFUL",
+  "LORD",
+  "FOUR",
+  "HOLD",
+  "ESCAPE",
+  "NEGOTIATES",
+  "TOWN",
+  "GIVEN",
+  "SUNRISE",
+  "FIRE",
+  "LOOKED",
+  "BACK",
+  "SALT",
+  "WAIT",
+  "ALREADY",
+  "JESUS",
+  "SON",
+  "REMEMBER",
+  "MERCY",
+  "SAVE"
+ ],
+ "question": [
+  52.78,
+  60.0,
+  "WHAT DO YOU KEEP|LOOKING BACK AT?"
+ ],
  "question_y": 190,
  "follow": 99,
- "sfx": {}
+ "sfx": {},
+ "cap_y": [
+  [
+   39.2,
+   41.0,
+   330
+  ]
+ ]
 }

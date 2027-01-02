@@ -168,7 +168,8 @@ def draw(im, t):
         im.alpha_composite(ov); d = ImageDraw.Draw(im)
     for a0, b0, ref, *by in C.get('badges', []):  # 28 Dec 2026: an optional 4th value moves this badge (y in px; default 1250)
         if a0 <= t < b0:
-            al = min(1, (t - a0) / 0.2, (b0 - t) / 0.2); ov = Image.new('RGBA', im.size); od = ImageDraw.Draw(ov); f = font(46)
+            nf = by[1] if len(by) > 1 else ''  # 2 Jan 2027 (q110): optional 5th value 'in' / 'out' / 'inout' = no fade there (a badge that continues across a cut)
+            al = min(1, 1 if 'in' in nf else (t - a0) / 0.2, 1 if 'out' in nf else (b0 - t) / 0.2); ov = Image.new('RGBA', im.size); od = ImageDraw.Draw(ov); f = font(46)
             tw = od.textlength(ref, font=f); x0 = (W - tw) / 2 - 34; y0 = by[0] if by else 1250
             od.rounded_rectangle([x0, y0, x0 + tw + 68, y0 + 84], 42, fill=(250, 238, 210, int(235 * al)), outline=(120, 80, 30, int(255 * al)), width=5)
             od.text((x0 + 34, y0 + 12), ref, font=f, fill=(90, 50, 20, int(255 * al))); im.alpha_composite(ov); d = ImageDraw.Draw(im)
