@@ -1,0 +1,86 @@
+{
+ "mood": "hopeful",
+ "music_offset": 215,
+ "babble": false,
+ "crickets": false,
+ "hook": [
+  [
+   "HE SWORE ON",
+   "#ffffff",
+   0.0
+  ],
+  [
+   "HIS OWN HEAD.",
+   "#ffcf4a",
+   0.0
+  ]
+ ],
+ "hook_until": 1.5,
+ "hook_y": 158,
+ "hook_scale": 0.68,
+ "badges": [
+  [
+   17.82,
+   26.0,
+   "MATTHEW 5:34-35"
+  ],
+  [
+   29.55,
+   32.1,
+   "MATTHEW 5:36"
+  ],
+  [
+   36.27,
+   39.0,
+   "MATTHEW 5:37"
+  ],
+  [
+   44.94,
+   48.0,
+   "2 CORINTHIANS 1:19",
+   110
+  ],
+  [
+   48.0,
+   49.3,
+   "2 CORINTHIANS 1:19"
+  ]
+ ],
+ "gold": [
+  "HEAVEN",
+  "EARTH",
+  "HEAD",
+  "JAR",
+  "CRACKED",
+  "GALILEE",
+  "JESUS",
+  "PROMISE",
+  "SWEAR",
+  "GOD’S",
+  "THRONE",
+  "FOOTSTOOL",
+  "HAIR",
+  "GREY",
+  "BELIEVE",
+  "YES",
+  "‘YES’",
+  "‘YES,’",
+  "NO",
+  "‘NO,’",
+  "‘NO.’",
+  "TRUE",
+  "PAUL",
+  "CHRIST",
+  "HIM",
+  "WAIT"
+ ],
+ "question": [
+  54.0,
+  60.0,
+  "WHICH “YES” DO YOU|STILL OWE SOMEONE?"
+ ],
+ "question_y": 190,
+ "follow": 99,
+ "sfx": {},
+ "cap_long": 9
+}

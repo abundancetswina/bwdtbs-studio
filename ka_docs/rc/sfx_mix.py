@@ -5,7 +5,7 @@ usage: python3 ka_docs/rc/sfx_mix.py <finished.mp4> <voice dir: voice.wav> <cues
 Library: remotion/public/sfx (see remotion/public/sfx/CREDITS.md). Levels are dB relative to the voice's speech RMS:
   hits / stings -8..-14, foley -14..-20, beds -24..-32. Music bed ~ -20 dB, ducked a further 5 dB under speech.
 cues.json:
-  {"music": ["file.mp3", offset_s, level_db], "dur": s,
+  {"music": ["file.mp3", offset_s, level_db]  (or several: [["file.mp3", offset_s, level_db, t0, t1], ...]), "dur": s,
    "beds":  [[file, t0, t1, db, fade_s], ...]                 # loops if the file is shorter than the span
    "steps": [[t0, t1, every_s, "glob", db, pan], ...]          # round-robin footsteps
    "hits":  [[t, "file or glob", db, pan, rate], ...]          # one-shots; rate < 1 lowers the pitch (slower)
@@ -60,7 +60,13 @@ for t0, t1, d in C.get('fire', []):
     y = roar / (np.abs(roar).max() + 1e-9) * 0.35 + cr / (np.abs(cr).max() + 1e-9) * 0.6; k = np.arange(n); y *= np.minimum(1, k / (0.6 * SR)) * np.minimum(1, (n - k) / (0.6 * SR))
     y = y / (np.sqrt(np.mean(y ** 2)) + 1e-9); put(beds, np.vstack([y, y]), t0, VR * db(d))
 mus = np.zeros((2, N))
-if C.get('music'):
+if C.get('music') and isinstance(C['music'][0], list):  # 2 Jan 2027 (lf11, long video): several pieces, [[file, offset_s, level_db, t0, t1], ...], 3 s crossfades
+    for mf, off, md, a0, a1 in C['music']:
+        a0 = max(0, a0 - 1.5) if a0 > 0 else 0; a1 = min(dur, a1 + 1.5); tw = OUT + '.m.wav'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(off), '-stream_loop', '-1', '-i', os.path.join(ROOT, 'music', mf), '-t', str(a1 - a0), '-ac', '2', '-ar', str(SR), tw], check=True)
+        m, _ = sf.read(tw); os.remove(tw); m = m.T; m = m / (np.sqrt(np.mean(m ** 2)) + 1e-9) * VR * db(md); tt = np.arange(m.shape[1]) / SR; L = m.shape[1] / SR
+        m *= np.clip(tt / (3.0 if a0 > 0 else 0.3), 0, 1) * np.clip((L - tt) / 3.0, 0, 1); put(mus, m, a0, 1.0)
+elif C.get('music'):
     mf, off, md = C['music']; tw = OUT + '.m.wav'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(off), '-i', os.path.join(ROOT, 'music', mf), '-t', str(dur + 1), '-ac', '2', '-ar', str(SR), tw], check=True)
     m, _ = sf.read(tw); os.remove(tw); m = m.T[:, :N]; m = m / (np.sqrt(np.mean(m ** 2)) + 1e-9) * VR * db(md)

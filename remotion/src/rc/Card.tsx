@@ -9,11 +9,13 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {useThree} from '@react-three/fiber';
 import {drawProne} from './CardProne'; // q103: pose 'prone' (a man fallen on his face), drawn in its own file
+import {drawSalt} from './Hands'; // q109: the pillar of salt
+import {drawOutfit, drawMane} from './EdenCard'; // lf11: leaves, fig-leaf garments and skin tunics for adam / eve
 import {drawLamb, drawBasket} from './Lamb'; // q106: holds 'lamb' / 'basket' (a gift carried to the altar)
 
 export type CardLook = {skin: string; robe: string; robe2?: string; sash?: string; mantle?: string; hood?: string; cloth?: string; band?: string;
   hair?: string; hairStyle?: 'none' | 'short' | 'long' | 'curly'; beard?: string; beardStyle?: 'none' | 'short' | 'full' | 'long'; brow?: string;
-  build?: 'adult' | 'stout' | 'kid' | 'tall'; turban?: string; trim?: string; veil?: string; seed?: number; quirk?: boolean; /** q101: a gently rounded front (Hagar, Genesis 16:4) */ belly?: boolean};
+  build?: 'adult' | 'stout' | 'kid' | 'tall'; turban?: string; trim?: string; veil?: string; seed?: number; quirk?: boolean; /** q101: a gently rounded front (Hagar, Genesis 16:4) */ belly?: boolean; /** q110: grey-streaked hair and beard: [light, dark] strokes, and wild tufts at the temples */ streak?: [string, string]; /** lf11 (rc/EdenCard.ts): drawn over the body: leaves in front of it, a garment of fig leaves, a tunic of skin */ outfit?: 'bush' | 'figleaf' | 'hide'; /** lf11: long loose hair over the shoulders */ mane?: boolean; /** lf11: the colour of the (bare) arms */ armC?: string};
 export const CARDS: Record<string, CardLook> = {
   jesus: {skin: '#f1c9a0', robe: '#f7f1e4', sash: '#c49a3c', mantle: '#2f63b0', hair: '#6a4226', hairStyle: 'long', beard: '#6a4226', beardStyle: 'short', build: 'tall', seed: 3},
   judas: {skin: '#e2b088', robe: '#6e5a44', robe2: '#4a3c2e', sash: '#9a2c22', hood: '#54443a', hair: '#1e140e', hairStyle: 'curly', beard: '#1e140e', beardStyle: 'short', seed: 11, quirk: true},
@@ -75,6 +77,23 @@ export const CARDS: Record<string, CardLook> = {
   judge: {skin: '#dcaa80', robe: '#3b3350', robe2: '#e6dcc4', sash: '#8a7a5a', turban: '#ece2cc', trim: '#8a7a5a', beard: '#a8a0a0', beardStyle: 'long', brow: '#6a6268', build: 'stout', seed: 115},
   // q108 (1 Jan 2027, Matthew 5:27-30): the man with clean hands: OUR picture, never named, never badged; a sunflower robe no other card wears (rc/Heart.tsx draws his big hands)
   cleanman: {skin: '#e6b68a', robe: '#f0c02c', sash: '#7a3a6a', hair: '#7a4a2a', hairStyle: 'curly', beard: '#7a4a2a', beardStyle: 'short', brow: '#4a2c18', build: 'adult', seed: 121},
+  // q110 (2 Jan 2027, Matthew 5:31-37): the jar seller and the buyer: OUR picture, never named, never badged. He wears the one emerald robe; big hands are rc/Market.tsx
+  seller: {skin: '#e0ac80', robe: '#1fa763', sash: '#f2902c', hair: '#8b857f', hairStyle: 'curly', beard: '#8b857f', beardStyle: 'full', brow: '#4c4643', build: 'stout', seed: 131, streak: ['#ece8e1', '#544d49']},
+  buyer: {skin: '#dca67a', robe: '#d9523e', sash: '#f2c04a', veil: '#f6ead0', brow: '#3a2418', build: 'adult', seed: 133},
+  // q109 (2 Jan 2027, Genesis 19): Lot, Abraham's nephew (peacock-blue robe no other card wears, mustard sash, greying curly hair and beard), his wife (raspberry robe, cream veil), their two daughters, and the two sons-in-law. The two men are visitor1 and visitor2 (q105)
+  lot: {skin: '#dfae84', robe: '#0f9fb4', robe2: '#f0dcae', sash: '#e8a82e', hair: '#6e5f58', hairStyle: 'curly', beard: '#6e5f58', beardStyle: 'full', brow: '#43352f', build: 'stout', seed: 131},
+  lotwife: {skin: '#ecbe94', robe: '#c43f6c', sash: '#f0c860', veil: '#f6e8cc', brow: '#4a2c20', build: 'adult', seed: 133},
+  lotgirl1: {skin: '#ecc09a', robe: '#e88a2c', sash: '#fff0cc', veil: '#f8d48a', brow: '#3a2218', build: 'adult', seed: 135},
+  lotgirl2: {skin: '#ecc09a', robe: '#8a66c4', sash: '#f0e0b0', veil: '#d8c4f0', brow: '#3a2218', build: 'adult', seed: 137},
+  soninlaw1: {skin: '#d8a476', robe: '#6f9a3a', sash: '#4a3020', hair: '#1e140e', hairStyle: 'curly', beard: '#1e140e', beardStyle: 'short', build: 'tall', seed: 139},
+  soninlaw2: {skin: '#e6ba8e', robe: '#d2603a', sash: '#f0dcae', hair: '#5a3420', hairStyle: 'short', brow: '#3a2014', build: 'stout', seed: 141},
+  // lf11 (2 Jan 2027, Genesis 3): Adam and Eve, ALWAYS covered: `_bush` before verse 7 (plants from the chest down), plain = fig-leaf garments (3:7), `_hide` = tunics of skin (3:21). One mouth track each (adam, eve)
+  adam_bush: {skin: '#d9a070', robe: '#d9a070', hair: '#3a2216', hairStyle: 'curly', beard: '#3a2216', beardStyle: 'short', brow: '#2a170e', build: 'tall', seed: 151, outfit: 'bush', armC: '#c48a5c'},
+  adam: {skin: '#d9a070', robe: '#d9a070', hair: '#3a2216', hairStyle: 'curly', beard: '#3a2216', beardStyle: 'short', brow: '#2a170e', build: 'tall', seed: 151, outfit: 'figleaf', armC: '#c48a5c'},
+  adam_hide: {skin: '#d9a070', robe: '#96683e', hair: '#3a2216', hairStyle: 'curly', beard: '#3a2216', beardStyle: 'short', brow: '#2a170e', build: 'tall', seed: 151, outfit: 'hide', armC: '#c48a5c'},
+  eve_bush: {skin: '#dea87c', robe: '#dea87c', hair: '#4a2618', hairStyle: 'long', brow: '#3a1c12', build: 'adult', seed: 153, outfit: 'bush', mane: true, armC: '#ca9468'},
+  eve: {skin: '#dea87c', robe: '#dea87c', hair: '#4a2618', hairStyle: 'long', brow: '#3a1c12', build: 'adult', seed: 153, outfit: 'figleaf', mane: true, armC: '#ca9468'},
+  eve_hide: {skin: '#dea87c', robe: '#a8784a', hair: '#4a2618', hairStyle: 'long', brow: '#3a1c12', build: 'adult', seed: 153, outfit: 'hide', mane: true, armC: '#ca9468'},
   hagar: {skin: '#c08c60', robe: '#ece2c8', sash: '#8a5e3a', veil: '#cdb688', brow: '#2a1a12', build: 'adult', belly: true, seed: 97},
 };
 CARDS.priest = CARDS.priest2; // the chief priest who speaks in Matthew 27:4 (same face as priest2, own mouth track "priest")
@@ -87,7 +106,7 @@ const hh = (i: number) => { const x = Math.sin(i * 91.7 + 13.3) * 43758.5453; re
 
 export type CardProps = {who: string; p: [number, number, number]; rot?: number; f: number; pose?: string; arms?: string; armBlend?: [string, number];
   emo?: string; emo2?: string; mixT?: number; talkO?: number; shape?: string; headPitch?: number; headYaw?: number; holds?: string; s?: number; id?: string; tint?: string; lean?: number; gaze?: [number, number]; dist?: number; tears?: number; /** q102: brightness 0..1 (a dark room) */ dim?: number;
-  /** q103: up / shake = pose 'prone' (head lift 0..1, laughing shoulders); tip = the card falls over about its feet (radians, toward the way it faces); down 0..1 = sinks from standing to its knees (a rise or a kneel inside one shot); pose2 + poseT >= 0.5 = change pose inside a shot; dusty 0..1 = dust on beard and robe */ up?: number; shake?: number; tip?: number; down?: number; pose2?: string; poseT?: number; dusty?: number; /** q105: closed rest mouth (the beard's mouth opening is covered, one dark line) */ shut?: boolean; /** q108: with shut, the closed mouth line curves: +1 smile .. -1 turned down */ smirk?: number; /** q108: eyes never blink */ noblink?: boolean};
+  /** q103: up / shake = pose 'prone' (head lift 0..1, laughing shoulders); tip = the card falls over about its feet (radians, toward the way it faces); down 0..1 = sinks from standing to its knees (a rise or a kneel inside one shot); pose2 + poseT >= 0.5 = change pose inside a shot; dusty 0..1 = dust on beard and robe */ up?: number; shake?: number; tip?: number; down?: number; pose2?: string; poseT?: number; dusty?: number; /** q105: closed rest mouth (the beard's mouth opening is covered, one dark line) */ shut?: boolean; /** q108: with shut, the closed mouth line curves: +1 smile .. -1 turned down */ smirk?: number; /** q108: eyes never blink */ noblink?: boolean; /** q109: where the hand on the screen's left / right goes (world point + weight 0..1): the arm follows it, so two cards can hold hands */ handL?: [number, number, number, number]; handR?: [number, number, number, number]; /** internal: the same in card units */ hL?: [number, number, number, number]; hR?: [number, number, number, number]; /** q109 fix: the arm that goes to handL / handR is one tapering sleeve: [half width at the shoulder (m), half width at the wrist (m, where the hand is)] */ armW?: [number, number]; /** q109 fix: the near arm is drawn before the robe, so its top is hidden behind the shoulder */ armBack?: boolean; /** q109: 0..1 white salt climbs the figure from the hem up, then a plain pillar (rc/Hands.ts) */ salt?: number; saltWarm?: number};
 
 type Pt = [number, number];
 // superellipse blob with crown/jaw exponents, egg taper, asymmetry, rotation and a little hand-drawn wobble
@@ -143,7 +162,7 @@ const ARMS: Record<string, [number, number, number, number, number, number]> = {
 };
 const lerpA = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t);
 // facial expression set (our names -> drawing recipe)
-const EXPR: Record<string, string> = {neutral: 'neutral', stern: 'stern', joy: 'grin', sad: 'sad', anxious: 'nervous', surprised: 'shock', compassion: 'smile', love: 'smile_closed', confident: 'smile', reverent: 'closed', attentive: 'open' /* q102: open-eyed listening, plain mouth */, wide: 'wide' /* q102: wide eyes, mouth closed */, awe: 'awe' /* q101: wide eyes, a small round mouth */, caught: 'caught' /* q105: found out: raised inner brows, a small down-turned mouth, a bead of sweat */};
+const EXPR: Record<string, string> = {neutral: 'neutral', stern: 'stern', joy: 'grin', sad: 'sad', anxious: 'nervous', surprised: 'shock', compassion: 'smile', love: 'smile_closed', confident: 'smile', reverent: 'closed', attentive: 'open' /* q102: open-eyed listening, plain mouth */, wide: 'wide' /* q102: wide eyes, mouth closed */, awe: 'awe' /* q101: wide eyes, a small round mouth */, caught: 'caught' /* q105: found out: raised inner brows, a small down-turned mouth, a bead of sweat */, longing: 'longing' /* q109: for a PROFILE only: open eye, the brow rising toward the nose, a small level mouth */};
 
 function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: number, side: boolean) {
   const W0 = 600, H0 = 1000; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W0, H0);
@@ -200,11 +219,20 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   if (beat && !sit) { const G = ARMS.gesture; for (let i = 0; i < 3; i++) A[i] = A[i] + (G[i] - A[i]) * beat * 0.7; }
   else if (beat && sit) { A[0] += 22 * beat; A[1] += 20 * beat; }
   const shoulderY = chin + 0.16 * HH, armLen = 0.98 * HH;
-  const armC = mix(L.mantle ?? L.robe, INK, 0.45);
+  const armC = L.armC ?? mix(L.mantle ?? L.robe, INK, 0.45);
   const arm = (sgn: number, ang: number, bend: number, reach: number, sw: number): Pt => {
     const sx = side ? cx + face * 2 * u : cx + sgn * tw * 0.4, sy = shoulderY;
     const t = (ang + sw) * Math.PI / 180, dir = side ? face : sgn;
     const hand: Pt = [sx + Math.sin(t) * armLen * reach * dir, sy + Math.cos(t) * armLen * reach];
+    const tg = side ? (sgn > 0 ? (face > 0 ? o.hR : o.hL) : (face > 0 ? o.hL : o.hR)) : sgn > 0 ? o.hR : o.hL; // q109: this hand goes to a point (holding hands); the card's own lean is taken out first
+    if (tg && tg[2] < 0) return hand; // q109: weight -1 = this arm is drawn big in front by the set (rc/Sodom.tsx clasp / open), so the thin one is left out
+    if (tg && tg[2] > 0.001 && o.armW) { // q109 fix: one unbroken sleeve from the shoulder to the wrist, wider as it comes toward the lens; inked along its sides only, so no open end ever shows
+      const dx = tg[0] - cx, dy = tg[1] - soleY, hx1 = cx + dx * Math.cos(lean) + dy * Math.sin(lean), hy1 = soleY - dx * Math.sin(lean) + dy * Math.cos(lean), E: Pt = [hand[0] + (hx1 - hand[0]) * tg[2], hand[1] + (hy1 - hand[1]) * tg[2]], S: Pt = [sx, sy], w0a = o.armW[0] / 0.00215, w1a = o.armW[1] * tg[3];
+      const D = Math.hypot(E[0] - S[0], E[1] - S[1]) || 1, M: Pt = [(S[0] + E[0]) / 2 + sgn * 0.1 * D, (S[1] + E[1]) / 2 + 0.06 * D], La: Pt[] = [], Ra: Pt[] = [];
+      for (let i = 0; i <= 18; i++) { const q = i / 18, x = (1 - q) ** 2 * S[0] + 2 * q * (1 - q) * M[0] + q * q * E[0], y = (1 - q) ** 2 * S[1] + 2 * q * (1 - q) * M[1] + q * q * E[1], tx = 2 * (1 - q) * (M[0] - S[0]) + 2 * q * (E[0] - M[0]), ty = 2 * (1 - q) * (M[1] - S[1]) + 2 * q * (E[1] - M[1]), n = Math.hypot(tx, ty) || 1, w = w0a + (w1a - w0a) * q; La.push([x - ty / n * w, y + tx / n * w]); Ra.push([x + ty / n * w, y - tx / n * w]); }
+      dot(g, S[0], S[1], w0a + 3); dot(g, S[0], S[1], w0a, armC); g.beginPath(); [...La, ...Ra.slice().reverse()].forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fillStyle = armC; g.fill(); stroke(g, La, 3.2 * u); stroke(g, Ra, 3.2 * u); return E; }
+    if (tg && tg[2] > 0.001) { const dx = tg[0] - cx, dy = tg[1] - soleY, hx1 = cx + dx * Math.cos(lean) + dy * Math.sin(lean), hy1 = soleY - dx * Math.sin(lean) + dy * Math.cos(lean); hand[0] += (hx1 - hand[0]) * tg[2]; hand[1] += (hy1 - hand[1]) * tg[2]; bend *= 1 - tg[2]; const D = Math.hypot(hand[0] - sx, hand[1] - sy), sl = Math.max(0, armLen * 0.96 - D) * 0.55 * tg[2];
+      g.save(); g.lineCap = 'round'; const m1: Pt = [(sx + hand[0]) / 2, (sy + hand[1]) / 2 + sl]; g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(m1[0], m1[1], hand[0], hand[1]); g.lineWidth = 7.4 * u + 6; g.strokeStyle = INK; g.stroke(); g.lineWidth = 7.4 * u; g.strokeStyle = mix(L.mantle ?? L.robe, INK, 0.18); g.stroke(); g.restore(); dot(g, hand[0], hand[1], 5.5 * u); return hand; }
     const mid: Pt = [(sx + hand[0]) / 2 + Math.cos(t) * bend * 0.6 * dir, (sy + hand[1]) / 2 - Math.sin(t) * bend * 0.6 + Math.abs(bend) * 0.2];
     g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(mid[0], mid[1], hand[0], hand[1]); g.lineWidth = 5.2 * u + 6; g.strokeStyle = INK; g.stroke(); g.lineWidth = 5.2 * u; g.strokeStyle = armC; g.stroke(); g.restore();
     dot(g, hand[0], hand[1], 5.5 * u); return hand;
@@ -212,7 +240,7 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   if (o.holds === 'bundle' || o.holds === 'bundleB') { const B = blob(cx - face * 0.46 * tw, chin + 0.34 * HH, 0.3 * tw, 0.26 * HH, {nTop: 2.2, nBot: 2.6, egg: 0.1, asym: 0, rot: -face * 0.3, seed: seed + 12, noise: 0.02}); inked(g, B, '#b4905e', SH_CLOTH, w0 * 0.8, 0.3 * tw, light, {spread: 0.4}); stroke(g, [[cx - face * 0.5 * tw, chin + 0.12 * HH], [cx - face * 0.42 * tw, chin + 0.2 * HH]], 3 * u, '#6a4a2e'); } // q101: a cloth bundle carried on the back
   // far arm behind the body
   const handFar = side ? arm(-1, A[3], A[4], A[5], -swing) : arm(-face, A[3], A[4], A[5], -swing);
-  const handNearB = !side && (o.armBlend ? (o.armBlend[0] === 'back' && o.armBlend[1] > 0.6) || (o.arms === 'back' && o.armBlend[1] < 0.4) : o.arms === 'back') ? arm(face, A[0], A[1], A[2], swing) : null; // q108: arms 'back' = the near arm goes behind the robe too
+  const handNearB = !side && (o.armBack || (o.armBlend ? (o.armBlend[0] === 'back' && o.armBlend[1] > 0.6) || (o.arms === 'back' && o.armBlend[1] < 0.4) : o.arms === 'back')) ? arm(face, A[0], A[1], A[2], swing) : null; // q108: arms 'back' = the near arm goes behind the robe too
   // ---------- robe torso (bean) ----------
   const ta = tw / 2 / 1.06, tb = (hemY - (chin - 0.25 * HH)) / 2, tcy = (chin - 0.25 * HH + hemY) / 2;
   g.save(); g.translate(cx, chin); g.transform(squash, 0, hemK, 1, 0, 0); g.translate(-cx, -chin);
@@ -245,11 +273,14 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
     g.beginPath(); g.moveTo(cx + la * 0.75, ly - lb * 0.1); g.quadraticCurveTo(cx + la * 0.2, ly + lb * 0.3, cx - la * 0.2, ly - lb * 0.4); g.stroke(); g.restore();
     stroke(g, [[cx - face * la * 0.42, soleY - 0.035 * HH], [cx - face * la * 0.2, soleY - 0.03 * HH]], 7.5 * u);
   }
+  if (L.outfit) drawOutfit(g, L.outfit, {cx, chin, hemY, HH, tw, u, face, soleY, woman: L.mane}); // lf11
+  if (L.mane && L.hair) drawMane(g, hx, hy, chin, a, b, HH, L.hair, f); // lf11
   // ---------- hood / veil / long hair behind the head ----------
   if (L.hood || L.veil) { const c = (L.hood ?? L.veil)!; const P = blob(hx, hy + 0.16 * HH, a * 1.16, b * 1.12, {nTop: 1.9, nBot: 2.0, egg: -0.05, asym: 0.04 * face, rot: tilt, seed: seed + 9});
     inked(g, P, c, SH_CLOTH, w0 * 0.9, a, light, {spread: 0.4}); g.beginPath(); g.moveTo(hx - a * 1.05, hy + 0.3 * HH); g.lineTo(hx - a * 0.85, chin + 0.3 * HH); g.lineTo(hx + a * 0.85, chin + 0.3 * HH); g.lineTo(hx + a * 1.05, hy + 0.3 * HH); g.closePath(); g.fillStyle = mul(c, SH_CLOTH); g.fill(); g.lineWidth = w0 * 0.55; g.strokeStyle = INK; g.stroke(); }
   if (L.hairStyle === 'long' && L.hair) { // two side locks from the temples to the shoulders (hidden behind the head and beard in the middle)
     for (const sx of [-1, 1]) { const P = blob(hx + sx * a * 0.84 - face * 3 * u, hy + 0.36 * HH, a * 0.24, b * 0.78, {nTop: 2, nBot: 2.2, egg: 0.1, asym: 0, rot: tilt + sx * 0.08, seed: seed + 5 + sx}); inked(g, P, L.hair, [0.78, 0.78, 0.84], w0 * 0.8, a * 0.5, light, {spread: 0.3}); } }
+  if (L.streak && L.hair) for (const sx of [-1, 1]) { for (const [dx, dy, r, c] of [[1.0, -0.1, 0.3, L.hair], [1.1, -0.36, 0.25, L.streak[0]], [1.02, 0.14, 0.24, L.streak[0]], [0.9, -0.58, 0.24, L.hair]] as [number, number, number, string][]) { const P = blob(hx + sx * a * dx, hy + b * dy, a * r, b * r, {nTop: 2, nBot: 2, egg: 0, asym: 0, rot: tilt, seed: seed + dx * 9, noise: 0.05}); inked(g, P, c, [0.8, 0.8, 0.86], w0 * 0.7, a * 0.3, light, {spread: 0.3}); } } // q110: tufts at the temples
   if (L.cloth) { const P = blob(hx, hy + 0.14 * HH, a * 1.14, b * 1.1, {nTop: 1.9, nBot: 2.1, egg: -0.02, asym: 0.05 * face, rot: tilt, seed: seed + 6}); inked(g, P, L.cloth, SH_CLOTH, w0 * 0.85, a, light, {spread: 0.4}); }
   // ---------- head ----------
   const Hd = blob(hx, hy, a, b * 0.97, {nTop: 1.75 + (hh(seed + 1) - 0.5) * 0.3, nBot: 2.3 + (hh(seed + 2) - 0.5) * 0.3, egg: -0.12, asym: 0.08 * face, rot: tilt, seed});
@@ -280,6 +311,11 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   else if (L.veil) capArc(0.32, L.veil);
   else if (L.hair && L.hairStyle !== 'none') capArc(L.hairStyle === 'long' ? 0.26 : 0.2, L.hair, (gg) => { if (L.hairStyle === 'curly') { gg.fillStyle = L.hair!; for (let i = 0; i < 9; i++) dot(gg, hx - a + i * a / 4, hy - b + 0.2 * HH + 3, 6 * u, L.hair!); }
     gg.strokeStyle = mix(L.hair!, '#ffffff', 0.25); gg.lineWidth = 1.5 * u; gg.beginPath(); gg.moveTo(hx - face * 20 * u, hy - b + 0.05 * HH); gg.quadraticCurveTo(hx, hy - b + 0.1 * HH, hx + face * 30 * u, hy - b + 0.16 * HH); gg.stroke(); });
+  if (L.streak && L.beard) { const S = L.streak; // q110: light and dark strokes through the beard and the hair
+    { const [bx, by] = fx(hx + face * 2 * u, hy + 0.9 * b); ell(g, bx, by, 0.54 * a, 0.16 * b, mix(L.beard, '#1e0a1e', 0.13), tilt); } // the chin line does not cut through this beard
+    const lt = mix(L.beard, S[0], 0.4), dk = mix(L.beard, S[1], 0.4); for (const [k, y0, y1, q] of [[-0.74, 0.5, 0.74, 0], [-0.56, 0.7, 0.96, 1], [-0.38, 0.86, 1.14, 0], [-0.2, 0.96, 1.26, 1], [-0.02, 1.02, 1.3, 0], [0.16, 0.98, 1.26, 1], [0.34, 0.88, 1.16, 0], [0.52, 0.74, 1.0, 1], [0.7, 0.54, 0.78, 0]] as [number, number, number, number][]) taper(g, fx(hx + k * a + face * 2 * u, hy + y0 * b), fx(hx + k * a * 0.86 + face * 2 * u, hy + y1 * b), 3.6 * u, 1.4 * u, q ? dk : lt);
+    for (const sx of [-1, 1]) { const m0 = fx(hx + face * 8 * u, hy + 13 * u), m1: Pt = [m0[0] + sx * 21 * u, m0[1] + 7 * u]; taper(g, [m0[0] + sx * 1 * u, m0[1]], m1, 9.5 * u, 3.4 * u, INK); taper(g, [m0[0] + sx * 1 * u, m0[1]], m1, 7.4 * u, 2 * u, mix(L.beard, S[0], 0.72)); } // a pale moustache
+    g.save(); path(g, Hd); g.clip(); for (const [k, c] of [[-0.5, 0], [-0.2, 1], [0.12, 0], [0.42, 1]] as [number, number][]) taper(g, fx(hx + k * a * 0.92, hy - 0.9 * b), fx(hx + k * a * 1.16, hy - 0.72 * b), 2 * u, 5 * u, mix(L.hair ?? L.beard, S[c], 0.7)); g.restore(); }
   // ---------- face ----------
   const E0 = EXPR[o.emo ?? 'neutral'] ?? 'neutral', E1 = o.emo2 ? EXPR[o.emo2] ?? E0 : E0, ex = (o.mixT ?? 0) > 0.5 ? E1 : E0;
   // blinks: gaps 0.5-2.3 s, 4-frame half / shut / shut / half
@@ -296,14 +332,14 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
     if (lid >= 1 || ex === 'closed') stroke(g, [[x - 8 * u, y + 1 * u], [x, y + 3 * u], [x + 8 * u, y + 1 * u]], 3.8 * u);
     else if (ex === 'shock' || ex === 'awe' || ex === 'wide') { ell(g, x, y, 11 * u, 11 * u * (1 - lid * 0.6), '#ffffff'); g.lineWidth = 3 * u; g.strokeStyle = INK; g.stroke(); dot(g, x + look * 3 * u, y + lookY * 2 * u, 3 * u); }
     else if (ex === 'grin' || ex === 'smile_closed') stroke(g, [[x - 8 * u, y + 2 * u], [x, y - 4 * u], [x + 8 * u, y + 2 * u]], 3.8 * u);
-    else if (ex === 'smile' || ex === 'sad' || ex === 'open' || ex === 'caught') { ell(g, x, y, 3.8 * u, 5.5 * u * (1 - lid * 0.85), INK); }
+    else if (ex === 'smile' || ex === 'sad' || ex === 'open' || ex === 'caught' || ex === 'longing') { ell(g, x, y, 3.8 * u, 5.5 * u * (1 - lid * 0.85), INK); }
     else if (ex === 'nervous') { ell(g, x, y, 3 * u, 4.5 * u * (1 - lid * 0.85), INK); }
     else { // lidded deadpan: lid line plus a dark half-disc under it
       const ly = y - 1 * u; g.save(); g.beginPath(); g.rect(x - 10 * u, ly, 20 * u, 10 * u); g.clip(); ell(g, x, ly, 7 * u, 6 * u * (1 - lid * 0.85), INK); g.restore();
       stroke(g, [[x - 9 * u, ly], [x + 9 * u, ly]], 3.8 * u); }
   }
   // brows per expression ([inner, outer] offsets in u, + = down)
-  const BR: Record<string, [number, number]> = {neutral: [0, -1], stern: [3, -2], grin: [-3, -3], nervous: [-3, 2], shock: [-7, -7], wide: [-7, -7], awe: [-6, -5], smile: [-1, 0], smile_closed: [0, -1], sad: [-4, 3], caught: [-6, 3], closed: [-1, 0], open: [-3, -3]};
+  const BR: Record<string, [number, number]> = {neutral: [0, -1], stern: [3, -2], grin: [-3, -3], nervous: [-3, 2], shock: [-7, -7], wide: [-7, -7], awe: [-6, -5], smile: [-1, 0], smile_closed: [0, -1], sad: [-4, 3], caught: [-6, 3], closed: [-1, 0], open: [-3, -3], longing: [1, -5]};
   const br = BR[ex] ?? BR.neutral; for (const k of ks) brow(k, br[0], br[1]);
   if ((ex === 'nervous' && (f % 90) < 70) || ex === 'caught') { const [x, y] = fx(hx - face * 30 * u, hy - 26 * u); g.beginPath(); g.moveTo(x, y - 6 * u); g.quadraticCurveTo(x + 4 * u, y + 2 * u, x, y + 4 * u); g.quadraticCurveTo(x - 4 * u, y + 2 * u, x, y - 6 * u); g.fillStyle = '#9fd4ff'; g.fill(); g.lineWidth = 1.2 * u; g.strokeStyle = INK; g.stroke(); }
   if ((o.tears ?? 0) > 0) for (const k of ks) { const sl = ((f * 0.3 + (k > 0 ? 5 : 0)) % 14) * u, [x, y] = fx(eyeX(k) + (side ? 0 : k * 2 * u), eyeY + 10 * u + sl); g.save(); g.globalAlpha = Math.min(1, o.tears!) * (1 - sl / (15 * u)); g.beginPath(); g.moveTo(x, y - 6 * u); g.quadraticCurveTo(x + 4 * u, y + 2 * u, x, y + 4 * u); g.quadraticCurveTo(x - 4 * u, y + 2 * u, x, y - 6 * u); g.fillStyle = '#9fd4ff'; g.fill(); g.lineWidth = 1.2 * u; g.strokeStyle = INK; g.stroke(); g.restore(); } // q101: tears (Act.tears)
@@ -322,7 +358,7 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
     else if (sh === 'E') openM(14, 12, false, true); else if (sh === 'F') openM(9, 9, false); else if (sh === 'G') { openM(18, 7); stroke(g, [[mx - 7 * u, my - 1 * u], [mx + 7 * u, my - 1 * u]], 2.2 * u, '#ffffff'); }
     else if (sh === 'H') openM(18, 10, true, true); else openM(16, 8);
   } else if (o.shut && !side && o.smirk != null) { if (L.beard && L.beardStyle && L.beardStyle !== 'none') { ell(g, mx, my, 14.5 * u, 10.5 * u, L.beard, tilt); g.fillStyle = 'rgba(30,10,30,0.10)'; g.fill(); } g.beginPath(); g.moveTo(mx - 8.5 * u, my - 1.6 * u * o.smirk); g.quadraticCurveTo(mx, my + 5.2 * u * o.smirk, mx + 8.5 * u, my - 1.6 * u * o.smirk); g.lineWidth = 3.8 * u; g.lineCap = 'round'; g.strokeStyle = INK; g.stroke(); // q108: shut + smirk = a closed mouth line that curves (+1 a proud closed smile, 0 flat, -1 turned down), the beard's mouth opening covered as with shut
-  } else if (o.shut && !side) { if (L.beard && L.beardStyle && L.beardStyle !== 'none') { ell(g, mx, my, 14.5 * u, 10.5 * u, L.beard, tilt); g.fillStyle = 'rgba(30,10,30,0.10)'; g.fill(); } stroke(g, [[mx - 6 * u, my + 0.5 * u], [mx + 6 * u, my + 0.5 * u]], 3.6 * u); // q105: shut
+  } else if (o.shut && (!side || L.outfit) /* lf11: Adam and Eve also in the side view */) { if (side && L.beard) { const [qx, qy] = fx(hx + face * 8 * u, hy + 20 * u); ell(g, qx, qy, 15 * u, 11 * u, L.beard, tilt); } if (L.beard && L.beardStyle && L.beardStyle !== 'none') { ell(g, mx, my, 14.5 * u, 10.5 * u, L.beard, tilt); g.fillStyle = 'rgba(30,10,30,0.10)'; g.fill(); } stroke(g, [[mx - 6 * u, my + 0.5 * u], [mx + 6 * u, my + 0.5 * u]], 3.6 * u); // q105: shut
   } else if (ex === 'caught') { g.beginPath(); g.moveTo(mx - 5 * u, my + 2.5 * u); g.quadraticCurveTo(mx, my - 2.2 * u, mx + 5 * u, my + 2.5 * u); g.lineWidth = 3.8 * u; g.strokeStyle = INK; g.stroke(); // q105: caught
   } else {
     if (ex === 'grin') openM(24, 8, true, false);
@@ -354,6 +390,7 @@ function drawCard(g: CanvasRenderingContext2D, L: CardLook, o: CardProps, face: 
   if (o.holds === 'rest') { const h = handNear; for (const k of [-1, 0, 1]) stroke(g, [[h[0] + k * 4.2 * u, h[1] - 1 * u], [h[0] + k * 4.6 * u, h[1] + 8 * u]], 3.6 * u); } // q103: the near hand rests on an edge (fingers curl over it)
   if (o.dusty) { g.save(); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = Math.min(1, o.dusty) * 0.5; for (let i = 0; i < 26; i++) { const x = cx + (hh(i * 7 + 1) - 0.5) * 1.5 * tw, y = chin - 0.2 * HH + hh(i * 13 + 2) * 1.9 * HH; ell(g, x, y, (6 + hh(i) * 16) * u * 0.5, (3 + hh(i + 3) * 6) * u * 0.5, '#e6d2a4', hh(i + 5) * 3); } g.restore(); } // q103: dust from the ground on beard and robe
   void handFar; g.restore();
+  if (o.salt) { if (o.salt >= 1) g.clearRect(0, 0, W0, H0); drawSalt(g, o.salt, o.saltWarm ?? 0); } // q109
 }
 
 export const Card: React.FC<CardProps> = (o) => {
@@ -367,6 +404,8 @@ export const Card: React.FC<CardProps> = (o) => {
   const sideness = fwd.dot(right), face = sideness >= 0 ? 1 : -1;
   const walk = o.pose === 'walk' || o.pose === 'run';
   const side = walk && Math.abs(sideness) > 0.72; // a side view only for walking across the screen
+  const onCard = (h?: [number, number, number, number]): [number, number, number, number] | undefined => { if (!h) return undefined; const d = new THREE.Vector3(h[0], h[1], h[2]).sub(camera.position), b = d.dot(toCam), t = new THREE.Vector3(...o.p).sub(camera.position).dot(toCam) / (Math.abs(b) < 1e-4 ? -1e-4 : b), q = camera.position.clone().addScaledVector(d, t), S = (o.s ?? 1) * 0.00215; return [300 + ((q.x - o.p[0]) * right.x + (q.z - o.p[2]) * right.z) / S, 1000 - (q.y - o.p[1] + 0.05) / S, h[3], t / S]; }; // q109: a world point as seen on this card's plane
+  if (o.handL || o.handR) o = {...o, hL: onCard(o.handL), hR: onCard(o.handR)};
   drawCard(cv.getContext('2d')!, L, o.pose2 && (o.poseT ?? 0) >= 0.5 ? {...o, pose: o.pose2} : o, face, side); tex.needsUpdate = true; // q103: pose2 / poseT
   const yaw = Math.atan2(toCam.x, toCam.z), Ht = (o.s ?? 1) * 2.15; // 1000 design units = 2.15 m (adult about 1.65 m)
   // Ricks Clips keeps faces clean: the scene tint reaches the cards at only 35%. Nearby fires add a warm flicker (no darkening)

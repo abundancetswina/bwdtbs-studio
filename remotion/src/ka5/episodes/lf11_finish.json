@@ -1,0 +1,405 @@
+{
+ "title": [
+  "THE FALL EXPLAINED",
+  "GENESIS 3, VERSE BY VERSE"
+ ],
+ "title_until": 4.6,
+ "title_big2": true,
+ "mood": "bittersweet",
+ "chapters": [
+  [
+   36.3,
+   "GENESIS 3:1-5",
+   "The serpent's question"
+  ],
+  [
+   116.0,
+   "GENESIS 3:6-13",
+   "The fruit and the hiding"
+  ],
+  [
+   195.8,
+   "GENESIS 3:14-24",
+   "What changed, and a promise"
+  ],
+  [
+   310.2,
+   "JESUS IN GENESIS 3",
+   "The promised Seed"
+  ],
+  [
+   379.6,
+   "RECAP",
+   "Three things to remember"
+  ],
+  [
+   395.6,
+   "FOR THIS WEEK",
+   "Three steps"
+  ]
+ ],
+ "scripture_in_picture": {
+  "note": "written word by word on paper cards inside the picture (rc/Eden.tsx papers, kind verse), each with its reference; the finisher draws no second copy",
+  "cards": [
+   [
+    11.12,
+    12.03,
+    "GENESIS 3:9",
+    "“Where are you?”"
+   ],
+   [
+    40.55,
+    45.07,
+    "GENESIS 3:1",
+    "“Now the serpent was more cunning than any beast of the field which the LORD God had made.”"
+   ],
+   [
+    54.78,
+    57.05,
+    "REVELATION 12:9",
+    "“…that serpent of old, called the Devil and Satan…”"
+   ],
+   [
+    83.56,
+    84.61,
+    "GENESIS 3:3",
+    "“…nor shall you touch it…”"
+   ],
+   [
+    97.71,
+    99.65,
+    "GENESIS 3:4",
+    "“You will not surely die.”"
+   ],
+   [
+    158.09,
+    159.0,
+    "GENESIS 3:9",
+    "“Where are you?”"
+   ],
+   [
+    219.61,
+    226.62,
+    "GENESIS 3:15",
+    "“And I will put enmity Between you and the woman, And between your seed and her Seed; He shall bruise your head, And you shall bruise His heel.”"
+   ],
+   [
+    244.14,
+    246.43,
+    "GENESIS 3:19",
+    "“…For dust you are, And to dust you shall return.”"
+   ],
+   [
+    269.63,
+    274.11,
+    "GENESIS 3:21",
+    "“Also for Adam and his wife the LORD God made tunics of skin, and clothed them.”"
+   ],
+   [
+    347.24,
+    354.15,
+    "ROMANS 5:19",
+    "“For as by one man’s disobedience many were made sinners, so also by one Man’s obedience many will be made righteous.”"
+   ],
+   [
+    358.2,
+    362.1,
+    "1 CORINTHIANS 15:22",
+    "“For as in Adam all die, even so in Christ all shall be made alive.”"
+   ]
+  ]
+ },
+ "badges": [
+  [
+   61.68,
+   66.27,
+   "GENESIS 3:1"
+  ],
+  [
+   173.2,
+   177.19,
+   "GENESIS 3:12"
+  ],
+  [
+   185.6,
+   187.74,
+   "GENESIS 3:13"
+  ]
+ ],
+ "cards": [],
+ "cap_off": [
+  [
+   10.97,
+   12.13
+  ],
+  [
+   40.4,
+   45.17
+  ],
+  [
+   54.63,
+   57.15
+  ],
+  [
+   83.41,
+   84.71
+  ],
+  [
+   97.56,
+   99.75
+  ],
+  [
+   157.94,
+   159.1
+  ],
+  [
+   219.46,
+   226.72
+  ],
+  [
+   243.99,
+   246.53
+  ],
+  [
+   269.48,
+   274.21
+  ],
+  [
+   347.09,
+   354.25
+  ],
+  [
+   358.05,
+   362.2
+  ]
+ ],
+ "question_in_picture": "IF GOD ASKED YOU TODAY / “WHERE ARE YOU?” / WHAT WOULD YOU SAY? (paper card in the picture, last line)",
+ "subscribe": 439.4,
+ "subscribe_y": 700,
+ "music": [
+  {
+   "file": "this_too_shall_pass_scott_buckley.mp3",
+   "offset": 40,
+   "from": 0,
+   "to": 309.5
+  },
+  {
+   "file": "resolutions_scott_buckley.mp3",
+   "offset": 20,
+   "from": 309.5,
+   "to": 443.7
+  }
+ ],
+ "music_level": 0.5,
+ "amb": [
+  [
+   0.0,
+   18.1,
+   "day"
+  ],
+  [
+   18.1,
+   19.0,
+   "wild"
+  ],
+  [
+   19.0,
+   210.2,
+   "day"
+  ],
+  [
+   210.2,
+   212.4,
+   "wild"
+  ],
+  [
+   212.4,
+   234.6,
+   "day"
+  ],
+  [
+   234.6,
+   237.5,
+   "wild"
+  ],
+  [
+   237.5,
+   239.3,
+   "day"
+  ],
+  [
+   239.3,
+   247.9,
+   "wild"
+  ],
+  [
+   247.9,
+   257.7,
+   "day"
+  ],
+  [
+   257.7,
+   261.4,
+   "wild"
+  ],
+  [
+   261.4,
+   298.7,
+   "day"
+  ],
+  [
+   298.7,
+   300.3,
+   "wind"
+  ],
+  [
+   300.3,
+   301.5,
+   "wild"
+  ],
+  [
+   301.5,
+   308.5,
+   "wind"
+  ],
+  [
+   308.5,
+   312.2,
+   "wild"
+  ],
+  [
+   312.2,
+   315.2,
+   "room"
+  ],
+  [
+   315.2,
+   320.2,
+   "day"
+  ],
+  [
+   320.2,
+   321.4,
+   "night"
+  ],
+  [
+   321.4,
+   325.6,
+   "room"
+  ],
+  [
+   325.6,
+   326.9,
+   "day"
+  ],
+  [
+   326.9,
+   329.9,
+   "night"
+  ],
+  [
+   329.9,
+   331.7,
+   "wild"
+  ],
+  [
+   331.7,
+   337.9,
+   "day"
+  ],
+  [
+   337.9,
+   347.1,
+   "room"
+  ],
+  [
+   347.1,
+   350.6,
+   "day"
+  ],
+  [
+   350.6,
+   355.3,
+   "wild"
+  ],
+  [
+   355.3,
+   358.1,
+   "room"
+  ],
+  [
+   358.1,
+   366.6,
+   "day"
+  ],
+  [
+   366.6,
+   369.1,
+   "wild"
+  ],
+  [
+   369.1,
+   371.4,
+   "day"
+  ],
+  [
+   371.4,
+   376.3,
+   "wind"
+  ],
+  [
+   376.3,
+   389.0,
+   "day"
+  ],
+  [
+   389.0,
+   392.0,
+   "room"
+  ],
+  [
+   392.0,
+   420.2,
+   "day"
+  ],
+  [
+   420.2,
+   423.9,
+   "wild"
+  ],
+  [
+   423.9,
+   429.9,
+   "day"
+  ],
+  [
+   429.9,
+   435.0,
+   "wild"
+  ],
+  [
+   435.0,
+   443.7,
+   "day"
+  ]
+ ],
+ "walk": [],
+ "gold": [
+  "GOD",
+  "LORD",
+  "GENESIS",
+  "GARDEN",
+  "SERPENT",
+  "TREE",
+  "FRUIT",
+  "PROMISE",
+  "SEED",
+  "JESUS",
+  "CHRIST",
+  "ADAM",
+  "EVE",
+  "CHERUBIM",
+  "LIFE",
+  "RESCUER"
+ ]
+}

@@ -12,7 +12,8 @@ finish.json keys:
   question: [t0, t1, "TEXT|TEXT"], subscribe: t
   music: [{"file": "x.mp3", "offset": s, "from": t0, "to": t1}, ...]   (3 s crossfades), music_level
   amb: [[t0, t1, "night"|"day"|"room"|"wind"|"market"], ...], walk: [[t0, t1, gain], ...]
-  gold: [words]"""
+  gold: [words]
+  cap_off: [[t0, t1], ...]   no captions in these seconds (Scripture is written word by word inside the picture)"""
 import sys, os, re, json, subprocess, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pipeline', 'vendor_audio'))
@@ -143,7 +144,7 @@ def draw(im, t):
         a = min(1, (t - ss) / 0.5); d.rounded_rectangle([W / 2 - 330, sy, W / 2 + 330, sy + 170], 46, fill=(205, 32, 31, int(240 * a)))
         ctext(d, sy + 18, 'SUBSCRIBE', font(84), (255, 255, 255, int(255 * a))); ctext(d, sy + 118, 'for the next Bible story', font(34), (255, 236, 236, int(255 * a)))
     for t0, t1, ws, who in cues:
-        if t0 <= t < t1:
+        if t0 <= t < t1 and not any(a <= t < b for a, b in C.get('cap_off', [])):  # cap_off (2 Jan 2027, lf11): the same words stand on a paper inside the picture
             f = font(50); sp = d.textlength(' ', font=f); wl = [d.textlength(w, font=f) for w in ws]; tw = sum(wl) + sp * (len(ws) - 1)
             x = (W - tw) / 2; y = 935; d.rounded_rectangle([x - 26, y - 12, x + tw + 26, y + 70], 20, fill=(10, 6, 10, 120))
             col = SPK.get(who, (255, 255, 255))

@@ -1,0 +1,114 @@
+[
+ {
+  "who": "narr_rc",
+  "text": "He swears by heaven, by earth, by his own head. He's selling a cracked jar.",
+  "gap": 0.35,
+  "start": 0.25,
+  "end": 4.263
+ },
+ {
+  "who": "narr_rc",
+  "text": "Picture a market, in Jesus' day. Nobody's buying it.",
+  "gap": 0.35,
+  "start": 4.613,
+  "end": 7.325
+ },
+ {
+  "who": "narr_rc",
+  "text": "This is Matthew's Gospel, the Sermon on the Mount. Jesus is teaching on a Galilee hillside.",
+  "gap": 0.3,
+  "start": 7.675,
+  "end": 12.753
+ },
+ {
+  "who": "narr_rc",
+  "text": "He's just spoken about divorce. Marriage matters to Him. Now, every other promise.",
+  "gap": 0.35,
+  "start": 13.053,
+  "end": 17.47
+ },
+ {
+  "who": "jesus",
+  "text": "\u201cBut I say to you, do not swear at all: neither by heaven, for it is God\u2019s throne; nor by the earth, for it is His footstool\u2026\u201d",
+  "gap": 0.45,
+  "start": 17.82,
+  "end": 25.924
+ },
+ {
+  "who": "narr_rc",
+  "text": "So heaven's taken. Earth's taken. What about his own head?",
+  "gap": 0.3,
+  "start": 26.374,
+  "end": 29.247
+ },
+ {
+  "who": "jesus",
+  "text": "\u201c\u2026you cannot make one hair white or black.\u201d",
+  "gap": 0.4,
+  "start": 29.547,
+  "end": 32.013
+ },
+ {
+  "who": "narr_rc",
+  "text": "The seller checks. Still grey.",
+  "gap": 0.45,
+  "start": 32.413,
+  "end": 33.778
+ },
+ {
+  "who": "narr_rc",
+  "text": "Wait. Then how does anyone believe you?",
+  "gap": 0.35,
+  "start": 34.228,
+  "end": 35.923
+ },
+ {
+  "who": "jesus",
+  "text": "\u201cBut let your \u2018Yes\u2019 be \u2018Yes,\u2019 and your \u2018No,\u2019 \u2018No.\u2019 \u2026\u201d",
+  "gap": 0.5,
+  "start": 36.273,
+  "end": 38.9
+ },
+ {
+  "who": "narr_rc",
+  "text": "No bigger words. Just true ones.",
+  "gap": 0.4,
+  "start": 39.4,
+  "end": 40.911
+ },
+ {
+  "who": "narr_rc",
+  "text": "But who's ever kept every yes? Later, Paul writes about Jesus:",
+  "gap": 0.3,
+  "start": 41.311,
+  "end": 44.642
+ },
+ {
+  "who": "narr_rc",
+  "text": "\u201c\u2026the Son of God, Jesus Christ \u2026 was not Yes and No, but in Him was Yes.\u201d",
+  "gap": 0.5,
+  "start": 44.942,
+  "end": 49.095
+ },
+ {
+  "who": "narr_rc",
+  "text": "Back at the stall, a buyer asks: is it cracked?",
+  "gap": 0.4,
+  "start": 49.595,
+  "end": 51.662
+ },
+ {
+  "who": "narr_rc",
+  "text": "The seller breathes out. Yes.",
+  "gap": 0.45,
+  "start": 52.062,
+  "end": 53.574
+ },
+ {
+  "who": "narr_rc",
+  "text": "Which yes do you still owe someone?",
+  "gap": 0.3,
+  "start": 54.024,
+  "end": 55.411
+ }
+]

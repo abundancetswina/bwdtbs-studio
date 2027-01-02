@@ -55,6 +55,21 @@ export const OBSTACLES: Record<string, {obs: Ob[]; walls?: {xMin?: number; xMax?
   wash: {obs: [{name: 'stone basin', c: [-1.5, -1.55], r: 0.6}, {name: 'water jar', c: [-2.55, -2.05], r: 0.4}, {name: 'water jar', c: [-3.1, -1.5], r: 0.3}, {name: 'line pole', c: [-3.3, -1.1], r: 0.1}, {name: 'bench', box: [4.8, 5.8, -2.33, -1.77]}], walls: {xMin: -4.9, xMax: 5.9, zMin: -2.6}},
   weed: {obs: [{name: 'house wall', box: [-0.3, 0.3, -6, 0]}]},
   lane: {obs: [{name: 'jar', c: [-1.0, 3.6], r: 0.3}, {name: 'bench', box: [0.8, 1.2, -2.25, -0.95]}], walls: {xMin: -1.3, xMax: 1.3, zMin: -8}},
+  // q110 (rc/Market.tsx): the potter's stall (counter, posts, shelves, baskets), the stalls across the lane; the sky-and-land flight and Paul's corner
+  market: {obs: [{name: 'counter' /* its back edge is at z -0.14: the seller stands against it */, box: [-0.3, 1.78, 0.0, 0.74]}, {name: 'awning post', c: [-1.34, 0.62], r: 0.06}, {name: 'awning post', c: [1.95, 0.62], r: 0.06}, {name: 'shelves', box: [0.4, 2.3, -1.8, -1.28]}, {name: 'basket', c: [1.95, 1.15], r: 0.34}, {name: 'stall W', c: [-3.0, -3.4], r: 1.1}, {name: 'stall E', c: [1.0, -5.2], r: 1.1},
+    {name: 'stall across W', box: [-3.5, -1.1, 4.8, 6.2]}, {name: 'stall across', box: [-0.45, 1.95, 5.0, 6.4]}, {name: 'stall across E', box: [2.6, 5.0, 4.8, 6.2]}], walls: {xMin: -6.0, xMax: 6.6, zMax: 7}},
+  aloft: {obs: []},
+  nook: {obs: [{name: 'table', box: [-0.95, 0.95, -0.4, 0.5]}], walls: {xMin: -2.15, xMax: 2.15, zMin: -1.58}},
+  // lf11 (rc/Eden.tsx): the tree in the midst, the trunks of the hiding place, the nearest garden trees; outside: rocks; the gate's trees and wall; the tomb
+  gden: {obs: [{name: 'the tree', c: [0, -4], r: 0.8}, {name: 'trunk', c: [11.5, 3.5], r: 0.45}, {name: 'trunk', c: [14.45, 3.3], r: 0.5}, {name: 'trunk', c: [13.1, 2.0], r: 0.4}, {name: 'tree', c: [7.6, -7.4], r: 0.4}, {name: 'tree', c: [8.2, 12.5], r: 0.4}, {name: 'tree', c: [-3.4, 11.5], r: 0.4}, {name: 'tree of life', c: [9.5, -15], r: 0.7}]},
+  gout: {obs: [{name: 'rock', c: [-6.2, -3.5], r: 1.1}, {name: 'rock', c: [6.4, -2.6], r: 0.9}, {name: 'rock', c: [-5.4, 2.4], r: 0.5}, {name: 'rock', c: [5.2, 2.8], r: 0.45}, {name: 'bare tree', c: [-7.4, -6.5], r: 0.4}]},
+  ggate: {obs: [{name: 'gate tree W', c: [-2.45, 0.2], r: 0.45}, {name: 'gate tree E', c: [2.45, 0.2], r: 0.45}, {name: 'garden wall W', box: [-30, -2.9, -1.4, 0.6]}, {name: 'garden wall E', box: [2.9, 30, -1.4, 0.6]}, {name: 'rock', c: [-5, 6], r: 0.7}, {name: 'rock', c: [4.2, 4.4], r: 0.4}]},
+  gtomb: {obs: [{name: 'rolled stone', box: [1.0, 3.3, -1.8, -1.2]}], walls: {zMin: -1.8}},
+  // q109 (rc/Sodom.tsx): Lot's house front (left and right of its open door), the lane's houses, the gate towers and the city wall, benches; on the plain the walls of Zoar
+  sodom: {obs: [{name: 'house front W', box: [-5.2, -0.55, -6.6, -6.0]}, {name: 'house front E', box: [0.55, 5.2, -6.6, -6.0]}, {name: 'bench', box: [1.7, 3.0, -5.75, -5.25]}, {name: 'jar', c: [-2.05, -5.3], r: 0.34}, {name: 'lane houses W', box: [-5.7, -2.1, -5.9, 9.9]}, {name: 'lane houses E', box: [2.1, 5.7, -5.9, 9.8]},
+    {name: 'jar', c: [-1.72, 0.4], r: 0.26}, {name: 'jar', c: [1.72, 3.9], r: 0.3}, {name: 'crate', c: [1.72, -0.6], r: 0.3}, {name: 'gate tower W', box: [-5.2, -1.5, 10.6, 14.2]}, {name: 'gate tower E', box: [1.5, 5.2, 10.6, 14.2]}, {name: 'city wall W', box: [-31, -5, 11.2, 13.6]}, {name: 'city wall E', box: [5, 31, 11.2, 13.6]}, {name: 'bench W', box: [-3.45, -1.95, 14.45, 15.05]}, {name: 'bench E', box: [1.95, 3.45, 14.45, 15.05]}]},
+  zoar: {obs: [{name: 'Zoar wall W', box: [-1.7, 3.85, -62.2, -60.8]}, {name: 'Zoar wall E', box: [6.15, 11.7, -62.2, -60.8]}, {name: 'jar', c: [6.75, -63.6], r: 0.3}]},
+  jroad: {obs: [{name: 'stone wall W', box: [-2.8, -2.0, -29, 9.5]}, {name: 'stone wall E', box: [2.0, 2.8, -29, 9.5]}]},
   jstreet: {obs: [
     {name: 'jar+crate', c: [-1.45, 5.1], r: 0.55}, {name: 'jar+crate', c: [1.7, -5.9], r: 0.55}, {name: 'jar+crate', c: [-1.3, -13.9], r: 0.55},
   ], walls: {xMin: -1.9, xMax: 1.9}},
